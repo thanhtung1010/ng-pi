@@ -135,17 +135,22 @@ export class PiPopover {
             const panel = this.panelRef()?.nativeElement;
             if (!trigger || !panel) return;
 
-            const pos = this._overlay.computePosition(trigger, panel, this.placement(), 8);
-            this.coords.set({
-                top: pos.top,
-                left: pos.left,
-                transformOrigin: pos.transformOrigin,
-                axis: pos.axis,
-            });
+            const updatePosition = (): void => {
+                const pos = this._overlay.computePosition(trigger, panel, this.placement(), 8);
+                this.coords.set({
+                    top: pos.top,
+                    left: pos.left,
+                    transformOrigin: pos.transformOrigin,
+                    axis: pos.axis,
+                });
+            };
+
+            updatePosition();
 
             const unbind = this._overlay.bindDismiss({
                 panelEl: panel,
                 triggerEl: trigger,
+                onReposition: updatePosition,
                 onDismiss: () => this.open.set(false),
             });
             onCleanup(unbind);

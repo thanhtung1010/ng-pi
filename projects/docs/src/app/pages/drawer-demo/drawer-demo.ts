@@ -1,14 +1,30 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
-import { PiDrawer, PiDrawerFooterDirective } from '@pi/feedback/drawer';
 import { IconComponent } from '@pi/base/icon';
+import { PiPopover } from '@pi/data-display/popover';
+import { PiTooltip } from '@pi/data-display/tooltip';
+import { IPiSelectOption, PiSelect } from '@pi/data-entry/select';
+import { PiDrawer, PiDrawerFooterDirective } from '@pi/feedback/drawer';
+import { PiModal } from '@pi/feedback/modal';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-drawer-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiDrawer, PiDrawerFooterDirective, ButtonComponent, IconComponent, TranslatePipe],
+    imports: [
+        DemoCardComponent,
+        ApiTableComponent,
+        PiDrawer,
+        PiDrawerFooterDirective,
+        PiModal,
+        PiSelect,
+        PiPopover,
+        PiTooltip,
+        ButtonComponent,
+        IconComponent,
+        TranslatePipe,
+    ],
     templateUrl: './drawer-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -16,6 +32,15 @@ export class DrawerDemoPageComponent {
     protected readonly rightOpen = signal(false);
     protected readonly leftOpen = signal(false);
     protected readonly customOpen = signal(false);
+    protected readonly nestedDrawerOpen = signal(false);
+    protected readonly nestedModalOpen = signal(false);
+    protected readonly nestedRole = signal<string | null>('admin');
+    protected readonly nestedRoleOptions: readonly IPiSelectOption[] = [
+        { value: 'admin', label: 'Administrator' },
+        { value: 'editor', label: 'Editor' },
+        { value: 'reviewer', label: 'Reviewer' },
+        { value: 'viewer', label: 'Viewer' },
+    ];
 
     protected readonly code = `import { Component, signal } from '@angular/core';
 import { ButtonComponent } from '@pi/base/button';
@@ -56,6 +81,55 @@ import { PiDrawer } from '@pi/feedback/drawer';
 })
 export class DrawerCustomComponent {
     protected readonly customOpen = signal(false);
+    protected readonly nestedDrawerOpen = signal(false);
+    protected readonly nestedModalOpen = signal(false);
+    protected readonly nestedRole = signal<string | null>('admin');
+    protected readonly nestedRoleOptions: readonly IPiSelectOption[] = [
+        { value: 'admin', label: 'Administrator' },
+        { value: 'editor', label: 'Editor' },
+        { value: 'reviewer', label: 'Reviewer' },
+        { value: 'viewer', label: 'Viewer' },
+    ];
+}`;
+
+    protected readonly nestedCode = `import { Component, signal } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { PiPopover } from '@pi/data-display/popover';
+import { PiTooltip } from '@pi/data-display/tooltip';
+import { IPiSelectOption, PiSelect } from '@pi/data-entry/select';
+import { PiDrawer } from '@pi/feedback/drawer';
+import { PiModal } from '@pi/feedback/modal';
+
+@Component({
+    selector: 'app-nested-overlays',
+    standalone: true,
+    imports: [PiDrawer, PiModal, PiSelect, PiPopover, PiTooltip, ButtonComponent],
+    template: \`
+        <button pi-button variant="primary" (click)="drawerOpen.set(true)">Open Nested Drawer</button>
+
+        <pi-drawer [(open)]="drawerOpen" title="Workspace Settings">
+            <button pi-button variant="primary" (click)="modalOpen.set(true)">Open Modal</button>
+
+            <pi-modal [(open)]="modalOpen" title="Assign Role" (confirmed)="modalOpen.set(false)">
+                <pi-select [options]="roles" [(value)]="selectedRole" searchable clearable />
+                <pi-popover title="Permissions" content="Admins can manage billing and members.">
+                    <button pi-button size="sm" type="button">Inspect Permissions</button>
+                </pi-popover>
+                <pi-tooltip text="Changes apply immediately" placement="top">
+                    <button pi-button size="sm" variant="text" type="button">Hover Info</button>
+                </pi-tooltip>
+            </pi-modal>
+        </pi-drawer>
+    \`,
+})
+export class NestedOverlaysComponent {
+    protected readonly drawerOpen = signal(false);
+    protected readonly modalOpen = signal(false);
+    protected readonly selectedRole = signal<string | null>('admin');
+    protected readonly roles: readonly IPiSelectOption[] = [
+        { value: 'admin', label: 'Administrator' },
+        { value: 'editor', label: 'Editor' },
+    ];
 }`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [

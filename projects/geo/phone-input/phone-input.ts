@@ -96,17 +96,22 @@ export class PiPhoneInput implements ControlValueAccessor {
             const panel = this.panelRef()?.nativeElement;
             if (!anchor || !trigger || !panel) return;
 
-            const pos = this._overlay.computePosition(anchor, panel, 'bottom-start', 6);
-            this.coords.set({
-                top: pos.top,
-                left: pos.left,
-                width: Math.max(anchor.offsetWidth, 260),
-                transformOrigin: pos.transformOrigin,
-            });
+            const updatePosition = (): void => {
+                const pos = this._overlay.computePosition(anchor, panel, 'bottom-start', 6);
+                this.coords.set({
+                    top: pos.top,
+                    left: pos.left,
+                    width: Math.max(anchor.offsetWidth, 260),
+                    transformOrigin: pos.transformOrigin,
+                });
+            };
+
+            updatePosition();
 
             const unbind = this._overlay.bindDismiss({
-                triggerEl: trigger,
+                triggerEl: anchor,
                 panelEl: panel,
+                onReposition: updatePosition,
                 onDismiss: () => this.close(),
             });
             onCleanup(unbind);

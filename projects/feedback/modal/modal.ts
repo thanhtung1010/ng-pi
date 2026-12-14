@@ -1,4 +1,4 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -37,6 +37,7 @@ export class PiModalFooterDirective {}
 })
 export class PiModal {
     private readonly _overlay = inject(PiOverlayService);
+    private readonly _document = inject(DOCUMENT);
 
     readonly open = model<boolean>(false);
     readonly title = input<string>('');
@@ -60,6 +61,7 @@ export class PiModal {
 
     protected readonly customHeader = contentChild(PiModalHeaderDirective);
     protected readonly customFooter = contentChild(PiModalFooterDirective);
+    protected readonly backdropRef = viewChild<ElementRef<HTMLElement>>('backdropRef');
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
 
     protected readonly transformOrigin = signal('center');
@@ -75,23 +77,36 @@ export class PiModal {
 
         effect((onCleanup) => {
             if (!this.open()) return;
-            const unlock = this._overlay.lockScroll();
             const panelEl = this.panelRef()?.nativeElement;
-            if (panelEl) {
-                this.transformOrigin.set(this._overlay.getClickOriginForElement(panelEl));
+            const backdropEl = this.backdropRef()?.nativeElement ?? null;
+            if (!panelEl) return;
+
+            this.transformOrigin.set(this._overlay.getClickOriginForElement(panelEl));
+
+            const overlayRef = this._overlay.registerOverlay({
+                panelEl,
+                backdropEl,
+                closeOnOutsideClick: this.maskClosable(),
+                closeOnEscape: true,
+                lockScroll: true,
+                onDismiss: () => this.close(),
+            });
+
+            const onFocusIn = (event: FocusEvent): void => {
+                if (!this._overlay.isInsideTopOrDescendantOverlay(overlayRef, event.target)) {
+                    panelEl.focus({ preventScroll: true });
+                }
+            };
+
+            if (this._overlay.isBrowser) {
+                this._document.addEventListener('focusin', onFocusIn, true);
             }
-            const unbind = panelEl
-                ? this._overlay.bindDismiss({
-                      panelEl,
-                      closeOnOutsideClick: this.maskClosable(),
-                      closeOnEscape: true,
-                      onDismiss: () => this.close(),
-                  })
-                : () => undefined;
 
             onCleanup(() => {
-                unbind();
-                unlock();
+                if (this._overlay.isBrowser) {
+                    this._document.removeEventListener('focusin', onFocusIn, true);
+                }
+                overlayRef.dispose();
             });
         });
     }

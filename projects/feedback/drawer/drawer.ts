@@ -1,4 +1,4 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -35,6 +35,7 @@ export class PiDrawerFooterDirective {}
 })
 export class PiDrawer {
     private readonly _overlay = inject(PiOverlayService);
+    private readonly _document = inject(DOCUMENT);
 
     readonly open = model<boolean>(false);
     readonly title = input<string>('');
@@ -52,6 +53,7 @@ export class PiDrawer {
 
     protected readonly customHeader = contentChild(PiDrawerHeaderDirective);
     protected readonly footerSlot = contentChild(PiDrawerFooterDirective);
+    protected readonly backdropRef = viewChild<ElementRef<HTMLElement>>('backdropRef');
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
 
     protected readonly hasCustomHeader = computed(() => Boolean(this.customHeader()));
@@ -81,20 +83,34 @@ export class PiDrawer {
 
         effect((onCleanup) => {
             if (!this.open()) return;
-            const unlock = this._overlay.lockScroll();
             const panelEl = this.panelRef()?.nativeElement;
-            const unbind = panelEl
-                ? this._overlay.bindDismiss({
-                      panelEl,
-                      closeOnOutsideClick: this.maskClosable(),
-                      closeOnEscape: true,
-                      onDismiss: () => this.close(),
-                  })
-                : () => undefined;
+            const backdropEl = this.backdropRef()?.nativeElement ?? null;
+            if (!panelEl) return;
+
+            const overlayRef = this._overlay.registerOverlay({
+                panelEl,
+                backdropEl,
+                closeOnOutsideClick: this.maskClosable(),
+                closeOnEscape: true,
+                lockScroll: true,
+                onDismiss: () => this.close(),
+            });
+
+            const onFocusIn = (event: FocusEvent): void => {
+                if (!this._overlay.isInsideTopOrDescendantOverlay(overlayRef, event.target)) {
+                    panelEl.focus({ preventScroll: true });
+                }
+            };
+
+            if (this._overlay.isBrowser) {
+                this._document.addEventListener('focusin', onFocusIn, true);
+            }
 
             onCleanup(() => {
-                unbind();
-                unlock();
+                if (this._overlay.isBrowser) {
+                    this._document.removeEventListener('focusin', onFocusIn, true);
+                }
+                overlayRef.dispose();
             });
         });
     }

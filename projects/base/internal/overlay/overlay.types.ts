@@ -16,10 +16,31 @@ export interface IOverlayPosition {
     readonly axis: 'x' | 'y';
 }
 
+export interface PiOverlayRef {
+    readonly id: number;
+    readonly panelEl: HTMLElement;
+    readonly backdropEl?: HTMLElement | null;
+    readonly triggerEl?: HTMLElement | null;
+    readonly backdropZIndex: number;
+    readonly panelZIndex: number;
+    readonly dispose: () => void;
+}
+
 export interface IOverlayDismissOptions {
     readonly panelEl: HTMLElement;
+    readonly backdropEl?: HTMLElement | null;
     readonly triggerEl?: HTMLElement | null;
     readonly closeOnOutsideClick?: boolean;
     readonly closeOnEscape?: boolean;
+    readonly lockScroll?: boolean;
+    readonly trackScroll?: boolean;
+    readonly onReposition?: () => void;
     readonly onDismiss: () => void;
+}
+
+export interface IOverlayTrackingOptions {
+    readonly panelEl: HTMLElement;
+    readonly closeOnEscape?: boolean;
+    readonly onReposition?: () => void;
+    readonly onDismiss?: () => void;
 }

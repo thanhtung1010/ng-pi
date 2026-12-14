@@ -1,11 +1,13 @@
 @if (open()) {
     <div
+        #backdropRef
         [class]="backdropClasses()"
         animate.enter="pi-backdrop-enter"
         animate.leave="pi-backdrop-leave"
     >
         <div
             #panelRef
+            tabindex="-1"
             role="dialog"
             aria-modal="true"
             [attr.aria-label]="title() || defaultAriaLabel()"

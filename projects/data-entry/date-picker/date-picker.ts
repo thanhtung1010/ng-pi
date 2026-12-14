@@ -206,16 +206,21 @@ export class PiDatePicker implements ControlValueAccessor {
 
             this._syncCalendarViewFromValue();
 
-            const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
-            this.coords.set({
-                top: pos.top,
-                left: pos.left,
-                transformOrigin: pos.transformOrigin,
-            });
+            const updatePosition = (): void => {
+                const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
+                this.coords.set({
+                    top: pos.top,
+                    left: pos.left,
+                    transformOrigin: pos.transformOrigin,
+                });
+            };
+
+            updatePosition();
 
             const unbind = this._overlay.bindDismiss({
                 panelEl: panel,
                 triggerEl: trigger,
+                onReposition: updatePosition,
                 onDismiss: () => this.open.set(false),
             });
             onCleanup(unbind);

@@ -3,8 +3,16 @@ import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import {
     IOverlayDismissOptions,
     IOverlayPosition,
+    IOverlayTrackingOptions,
     PI_OVERLAY_PLACEMENT,
+    PiOverlayRef,
 } from './overlay.types';
+
+interface IOverlayStackEntry extends PiOverlayRef {
+    readonly closeOnOutsideClick: boolean;
+    readonly closeOnEscape: boolean;
+    readonly onDismiss: () => void;
+}
 
 @Injectable({ providedIn: 'root' })
 export class PiOverlayService {
@@ -12,8 +20,48 @@ export class PiOverlayService {
     private readonly _document = inject(DOCUMENT);
     private _scrollLockCount = 0;
     private _previousOverflow = '';
+    private _stack: IOverlayStackEntry[] = [];
+    private _zIndexCounter = 1000;
+    private _nextId = 0;
     private _lastClick: { x: number; y: number } | null = null;
     private _lastClickTimer: ReturnType<typeof setTimeout> | null = null;
+
+    private readonly _onDocumentPointerDown = (event: PointerEvent): void => {
+        const target = event.target as Node | null;
+        if (!target || this._stack.length === 0) return;
+
+        let hitIndex = -1;
+        for (let i = this._stack.length - 1; i >= 0; i--) {
+            const entry = this._stack[i];
+            if (
+                entry.panelEl.contains(target) ||
+                (entry.triggerEl && entry.triggerEl.contains(target))
+            ) {
+                hitIndex = i;
+                break;
+            }
+        }
+
+        const toDismiss: IOverlayStackEntry[] = [];
+        for (let j = this._stack.length - 1; j > hitIndex; j--) {
+            const entry = this._stack[j];
+            if (entry.closeOnOutsideClick) {
+                toDismiss.push(entry);
+            }
+        }
+        for (const entry of toDismiss) {
+            entry.onDismiss();
+        }
+    };
+
+    private readonly _onDocumentKeyDown = (event: KeyboardEvent): void => {
+        if (event.key !== 'Escape' || this._stack.length === 0) return;
+        const top = this._stack[this._stack.length - 1];
+        if (top.closeOnEscape) {
+            event.stopPropagation();
+            top.onDismiss();
+        }
+    };
 
     constructor() {
         if (this.isBrowser) {
@@ -61,13 +109,15 @@ export class PiOverlayService {
         let { top, left } = coords;
         let finalPlacement = preferred;
 
-        // Flip vertically if clipped
-        if (preferred.startsWith('bottom') && top + panelRect.height > vh - 8 && triggerRect.top > panelRect.height + offset) {
-            finalPlacement = preferred.replace('bottom', 'top') as PI_OVERLAY_PLACEMENT;
-            ({ top, left } = this._calcCoords(triggerRect, panelRect, finalPlacement, offset));
-        } else if (preferred.startsWith('top') && top < 8 && vh - triggerRect.bottom > panelRect.height + offset) {
-            finalPlacement = preferred.replace('top', 'bottom') as PI_OVERLAY_PLACEMENT;
-            ({ top, left } = this._calcCoords(triggerRect, panelRect, finalPlacement, offset));
+        // Flip vertically if clipped while trigger is within viewport
+        if (triggerRect.bottom > 0 && triggerRect.top < vh) {
+            if (preferred.startsWith('bottom') && top + panelRect.height > vh - 8 && triggerRect.top > panelRect.height + offset) {
+                finalPlacement = preferred.replace('bottom', 'top') as PI_OVERLAY_PLACEMENT;
+                ({ top, left } = this._calcCoords(triggerRect, panelRect, finalPlacement, offset));
+            } else if (preferred.startsWith('top') && top < 8 && vh - triggerRect.bottom > panelRect.height + offset) {
+                finalPlacement = preferred.replace('top', 'bottom') as PI_OVERLAY_PLACEMENT;
+                ({ top, left } = this._calcCoords(triggerRect, panelRect, finalPlacement, offset));
+            }
         }
 
         // Flip horizontally if clipped
@@ -79,9 +129,10 @@ export class PiOverlayService {
             ({ top, left } = this._calcCoords(triggerRect, panelRect, finalPlacement, offset));
         }
 
-        // Clamp within viewport margins
-        left = Math.max(8, Math.min(left, vw - panelRect.width - 8));
-        top = Math.max(8, Math.min(top, vh - panelRect.height - 8));
+        // Clamp horizontally only when trigger is horizontally visible; allow top to scroll off-screen with trigger
+        if (triggerRect.right > 0 && triggerRect.left < vw) {
+            left = Math.max(8, Math.min(left, vw - panelRect.width - 8));
+        }
 
         return {
             top: Math.round(top),
@@ -131,39 +182,153 @@ export class PiOverlayService {
         }
     }
 
+    registerOverlay(options: IOverlayDismissOptions): PiOverlayRef {
+        if (!this.isBrowser) {
+            return {
+                id: ++this._nextId,
+                panelEl: options.panelEl,
+                backdropEl: options.backdropEl ?? null,
+                triggerEl: options.triggerEl ?? null,
+                backdropZIndex: 1000,
+                panelZIndex: 1001,
+                dispose: () => undefined,
+            };
+        }
+
+        const id = ++this._nextId;
+        const backdropZIndex = this._zIndexCounter;
+        const panelZIndex = this._zIndexCounter + 1;
+        this._zIndexCounter += 2;
+
+        if (options.backdropEl) {
+            options.backdropEl.style.zIndex = String(backdropZIndex);
+        }
+        options.panelEl.style.zIndex = String(panelZIndex);
+
+        const unlockScroll = options.lockScroll ? this.lockBodyScroll() : null;
+        const unbindTracking =
+            options.trackScroll !== false && options.onReposition
+                ? this._attachScrollResizeTracking(options.panelEl, options.onReposition)
+                : null;
+
+        let disposed = false;
+        const ref: IOverlayStackEntry = {
+            id,
+            panelEl: options.panelEl,
+            backdropEl: options.backdropEl ?? null,
+            triggerEl: options.triggerEl ?? null,
+            backdropZIndex,
+            panelZIndex,
+            closeOnOutsideClick: options.closeOnOutsideClick ?? true,
+            closeOnEscape: options.closeOnEscape ?? true,
+            onDismiss: options.onDismiss,
+            dispose: () => {
+                if (disposed) return;
+                disposed = true;
+                this._stack = this._stack.filter((item) => item.id !== id);
+                unbindTracking?.();
+                unlockScroll?.();
+                if (this._stack.length === 0) {
+                    this._zIndexCounter = 1000;
+                    this._document.removeEventListener('pointerdown', this._onDocumentPointerDown, true);
+                    this._document.removeEventListener('keydown', this._onDocumentKeyDown, true);
+                }
+            },
+        };
+
+        if (this._stack.length === 0) {
+            this._document.addEventListener('pointerdown', this._onDocumentPointerDown, true);
+            this._document.addEventListener('keydown', this._onDocumentKeyDown, true);
+        }
+        this._stack.push(ref);
+
+        return ref;
+    }
+
+    isInsideTopOrDescendantOverlay(overlayRef: PiOverlayRef, target: EventTarget | null): boolean {
+        if (!this.isBrowser || !(target instanceof Node)) {
+            return false;
+        }
+        const idx = this._stack.findIndex((entry) => entry.id === overlayRef.id);
+        if (idx === -1) {
+            return false;
+        }
+        for (let i = idx; i < this._stack.length; i++) {
+            if (this._stack[i].panelEl.contains(target)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     bindDismiss(options: IOverlayDismissOptions): () => void {
+        const ref = this.registerOverlay(options);
+        return () => ref.dispose();
+    }
+
+    bindPositionTracking(options: IOverlayTrackingOptions): () => void {
         if (!this.isBrowser) {
             return () => undefined;
         }
+        const ref = this.registerOverlay({
+            panelEl: options.panelEl,
+            closeOnOutsideClick: false,
+            closeOnEscape: options.closeOnEscape ?? false,
+            trackScroll: true,
+            onReposition: options.onReposition,
+            onDismiss: options.onDismiss ?? (() => undefined),
+        });
+        return () => ref.dispose();
+    }
 
-        const closeOnOutside = options.closeOnOutsideClick ?? true;
-        const closeOnEscape = options.closeOnEscape ?? true;
+    private _attachScrollResizeTracking(panelEl: HTMLElement, onReposition: () => void): () => void {
+        const win = this._document.defaultView;
+        let rafId: number | null = null;
+        let disposed = false;
 
-        const onPointerDown = (event: PointerEvent): void => {
-            if (!closeOnOutside) return;
-            const target = event.target as Node | null;
-            if (!target) return;
-            if (options.panelEl.contains(target)) return;
-            if (options.triggerEl && options.triggerEl.contains(target)) return;
-            options.onDismiss();
+        const runUpdate = (): void => {
+            rafId = null;
+            if (disposed) return;
+            onReposition();
         };
 
-        const onKeyDown = (event: KeyboardEvent): void => {
-            if (closeOnEscape && event.key === 'Escape') {
-                options.onDismiss();
+        const scheduleUpdate = (event?: Event): void => {
+            if (disposed) return;
+            if (
+                event?.type === 'scroll' &&
+                event.target instanceof Node &&
+                panelEl.contains(event.target)
+            ) {
+                return;
+            }
+            if (rafId !== null && win) {
+                win.cancelAnimationFrame(rafId);
+            }
+            if (win) {
+                rafId = win.requestAnimationFrame(runUpdate);
+            } else {
+                runUpdate();
             }
         };
 
-        this._document.addEventListener('pointerdown', onPointerDown, true);
-        this._document.addEventListener('keydown', onKeyDown, true);
+        const onScroll = (event: Event): void => scheduleUpdate(event);
+        const onResize = (): void => scheduleUpdate();
+
+        this._document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+        win?.addEventListener('resize', onResize, { passive: true });
 
         return () => {
-            this._document.removeEventListener('pointerdown', onPointerDown, true);
-            this._document.removeEventListener('keydown', onKeyDown, true);
+            disposed = true;
+            if (rafId !== null && win) {
+                win.cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            this._document.removeEventListener('scroll', onScroll, { capture: true });
+            win?.removeEventListener('resize', onResize);
         };
     }
 
-    lockScroll(): () => void {
+    lockBodyScroll(): () => void {
         if (!this.isBrowser) {
             return () => undefined;
         }
@@ -179,11 +344,20 @@ export class PiOverlayService {
         return () => {
             if (released) return;
             released = true;
-            this._scrollLockCount = Math.max(0, this._scrollLockCount - 1);
-            if (this._scrollLockCount === 0) {
-                body.style.overflow = this._previousOverflow;
-            }
+            this.unlockBodyScroll();
         };
+    }
+
+    unlockBodyScroll(): void {
+        if (!this.isBrowser) return;
+        this._scrollLockCount = Math.max(0, this._scrollLockCount - 1);
+        if (this._scrollLockCount === 0) {
+            this._document.body.style.overflow = this._previousOverflow;
+        }
+    }
+
+    lockScroll(): () => void {
+        return this.lockBodyScroll();
     }
 
     private _calcCoords(

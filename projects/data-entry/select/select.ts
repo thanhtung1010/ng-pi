@@ -74,17 +74,22 @@ export class PiSelect implements ControlValueAccessor {
             const panel = this.panelRef()?.nativeElement;
             if (!trigger || !panel) return;
 
-            const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
-            this.coords.set({
-                top: pos.top,
-                left: pos.left,
-                width: trigger.offsetWidth,
-                transformOrigin: pos.transformOrigin,
-            });
+            const updatePosition = (): void => {
+                const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
+                this.coords.set({
+                    top: pos.top,
+                    left: pos.left,
+                    width: trigger.offsetWidth,
+                    transformOrigin: pos.transformOrigin,
+                });
+            };
+
+            updatePosition();
 
             const unbind = this._overlay.bindDismiss({
                 panelEl: panel,
                 triggerEl: trigger,
+                onReposition: updatePosition,
                 onDismiss: () => this.open.set(false),
             });
             onCleanup(unbind);

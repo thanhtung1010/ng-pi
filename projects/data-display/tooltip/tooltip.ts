@@ -80,19 +80,29 @@ export class PiTooltip {
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
 
     constructor() {
-        effect(() => {
+        effect((onCleanup) => {
             if (!this.visible()) return;
             const trigger = this.triggerRef()?.nativeElement;
             const panel = this.panelRef()?.nativeElement;
             if (!trigger || !panel) return;
 
-            const pos = this._overlay.computePosition(trigger, panel, this.placement(), 8);
-            this.coords.set({
-                top: pos.top,
-                left: pos.left,
-                transformOrigin: pos.transformOrigin,
-                axis: pos.axis,
+            const updatePosition = (): void => {
+                const pos = this._overlay.computePosition(trigger, panel, this.placement(), 8);
+                this.coords.set({
+                    top: pos.top,
+                    left: pos.left,
+                    transformOrigin: pos.transformOrigin,
+                    axis: pos.axis,
+                });
+            };
+
+            updatePosition();
+
+            const unbind = this._overlay.bindPositionTracking({
+                panelEl: panel,
+                onReposition: updatePosition,
             });
+            onCleanup(unbind);
         });
     }
 

@@ -61,5 +61,59 @@
         </ng-template>
     </docs-demo-card>
 
+    <docs-demo-card title="FEEDBACK.DRAWER.DEMO_NESTED_TITLE" description="FEEDBACK.DRAWER.DEMO_NESTED_DESC" [code]="nestedCode">
+        <button pi-button variant="primary" type="button" (click)="nestedDrawerOpen.set(true)">
+            {{ 'FEEDBACK.DRAWER.BTN_OPEN_NESTED' | translate }}
+        </button>
+
+        <pi-drawer [(open)]="nestedDrawerOpen" title="Workspace Settings" placement="right">
+            <div class="space-y-4">
+                <p class="text-sm text-pi-text-secondary">
+                    {{ 'FEEDBACK.DRAWER.NESTED_LAYER1_DESC' | translate }}
+                </p>
+                <button pi-button variant="primary" type="button" (click)="nestedModalOpen.set(true)">
+                    {{ 'FEEDBACK.DRAWER.BTN_OPEN_NESTED_MODAL' | translate }}
+                </button>
+            </div>
+
+            <pi-modal
+                [(open)]="nestedModalOpen"
+                title="Assign Workspace Role"
+                (confirmed)="nestedModalOpen.set(false)"
+            >
+                <div class="space-y-4">
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-medium text-pi-text-secondary">
+                            {{ 'FEEDBACK.DRAWER.LABEL_ROLE_SELECT' | translate }}
+                        </label>
+                        <pi-select
+                            [options]="nestedRoleOptions"
+                            [(value)]="nestedRole"
+                            searchable
+                            clearable
+                        />
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <pi-popover
+                            title="Role Permissions"
+                            content="Administrators can invite members, manage billing, and configure SSO."
+                        >
+                            <button pi-button size="sm" type="button">
+                                {{ 'FEEDBACK.DRAWER.BTN_INSPECT_POPOVER' | translate }}
+                            </button>
+                        </pi-popover>
+
+                        <pi-tooltip text="Changes apply immediately to active sessions" placement="top">
+                            <button pi-button size="sm" variant="text" type="button">
+                                {{ 'FEEDBACK.DRAWER.BTN_HOVER_TOOLTIP' | translate }}
+                            </button>
+                        </pi-tooltip>
+                    </div>
+                </div>
+            </pi-modal>
+        </pi-drawer>
+    </docs-demo-card>
+
     <docs-api-table [rows]="apiRows" />
 </div>
