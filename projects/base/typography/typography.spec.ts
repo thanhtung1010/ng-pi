@@ -23,8 +23,8 @@ describe('TypographyComponent', () => {
 
         const heading = fixture.nativeElement.querySelector('h2') as HTMLElement;
         expect(heading.textContent).toContain('Display Heading');
-        expect(heading.className).toContain('text-pi-highlight');
-        expect(heading.className).toContain('font-bold');
+        expect(heading.className).toContain('pi-typography--color-highlight');
+        expect(heading.className).toContain('pi-typography--weight-bold');
 
         const copyBtn = fixture.nativeElement.querySelector(
             'button[aria-label="Copy text"]'
@@ -32,7 +32,6 @@ describe('TypographyComponent', () => {
         expect(copyBtn).toBeTruthy();
 
         const paragraphSpan = fixture.nativeElement.querySelector('p > span') as HTMLElement;
-        expect(paragraphSpan.className).toContain('text-ellipsis');
-        expect(paragraphSpan.className).toContain('overflow-hidden');
+        expect(paragraphSpan.className).toContain('pi-typography-content--ellipsis-single');
     });
 });

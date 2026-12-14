@@ -17,6 +17,7 @@ export class LanguageService {
     readonly lang = signal<DocsLanguage>('en');
     readonly isEnglish = computed(() => this.lang() === 'en');
     readonly isVietnamese = computed(() => this.lang() === 'vi');
+    readonly activeLangLabel = computed(() => this.lang().toUpperCase());
     readonly nextLangLabel = computed(() => (this.lang() === 'en' ? 'VI' : 'EN'));
 
     constructor() {
@@ -38,7 +39,11 @@ export class LanguageService {
 
     setLanguage(lang: DocsLanguage): void {
         this.lang.set(lang);
-        this._translate.use(lang);
+        this._translate.use(lang).subscribe({
+            error: () => {
+                // Ignore SSR relative-URL fetch failure; browser hydration loads /i18n/<lang>.json
+            },
+        });
 
         if (!isPlatformBrowser(this._platformId)) {
             return;

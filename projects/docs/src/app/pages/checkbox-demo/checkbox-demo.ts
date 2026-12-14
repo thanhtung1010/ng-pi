@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { PiCheckbox, PiCheckboxGroup } from 'pi/checkbox';
+import { PiCheckbox, PiCheckboxGroup } from '@pi/data-entry/checkbox';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

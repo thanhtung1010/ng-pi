@@ -58,11 +58,11 @@ describe('StepsComponent', () => {
         ctrl1.markAsTouched();
         fixture.detectChanges();
         expect(stepEls[0].textContent).toContain('Step 1');
-        expect(stepEls[0].querySelector('.text-pi-error')).toBeTruthy();
+        expect(stepEls[0].classList.contains('pi-step--error')).toBe(true);
 
         ctrl1.setValue('valid');
         fixture.componentRef.setInput('current', 1);
         fixture.detectChanges();
-        expect(stepEls[0].querySelector('.text-pi-error')).toBeFalsy();
+        expect(stepEls[0].classList.contains('pi-step--error')).toBe(false);
     });
 });

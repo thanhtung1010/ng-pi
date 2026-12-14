@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { ButtonComponent } from 'pi/button';
-import { PiSwitch } from 'pi/switch';
-import { IPiTimelineItem, PI_TIMELINE_STATUS, PiTimeline } from 'pi/timeline';
+import { ButtonComponent } from '@pi/base/button';
+import { PiSwitch } from '@pi/data-entry/switch';
+import { IPiTimelineItem, PI_TIMELINE_STATUS, PiTimeline } from '@pi/data-display/timeline';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ButtonComponent } from 'pi/button';
+import { ButtonComponent } from '@pi/base/button';
 import {
     FlexComponent,
     PI_FLEX_ALIGN,
     PI_FLEX_GAP_PRESET,
     PI_FLEX_JUSTIFY,
-} from 'pi/flex';
+} from '@pi/base/flex';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

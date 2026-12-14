@@ -5,7 +5,7 @@ import {
     PiInputNumber,
     PiNumberSeparatorDirective,
     PiNumberSeparatorPipe,
-} from 'pi/input-number';
+} from '@pi/data-entry/input-number';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

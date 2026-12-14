@@ -13,6 +13,14 @@ export const routes: Routes = [
             import('./pages/overview/overview').then((m) => m.OverviewPageComponent),
     },
     {
+        path: 'getting-started',
+        title: 'Getting Started — Pi UI',
+        loadComponent: () =>
+            import('./pages/getting-started/getting-started').then(
+                (m) => m.GettingStartedPageComponent
+            ),
+    },
+    {
         path: 'components/icon',
         title: 'Icon — Pi UI',
         loadComponent: () =>
@@ -359,6 +367,44 @@ export const routes: Routes = [
         title: 'Tree SVG — Pi UI',
         loadComponent: () =>
             import('./pages/tree-svg-demo/tree-svg-demo').then((m) => m.TreeSvgDemoPageComponent),
+    },
+    {
+        path: 'geo/country-select',
+        title: 'Country Select — Pi UI',
+        loadComponent: () =>
+            import('./pages/country-select-demo/country-select-demo').then(
+                (m) => m.CountrySelectDemoPageComponent
+            ),
+    },
+    {
+        path: 'geo/nationality-select',
+        title: 'Nationality Select — Pi UI',
+        loadComponent: () =>
+            import('./pages/nationality-select-demo/nationality-select-demo').then(
+                (m) => m.NationalitySelectDemoPageComponent
+            ),
+    },
+    {
+        path: 'geo/phone-input',
+        title: 'Phone Input — Pi UI',
+        loadComponent: () =>
+            import('./pages/phone-input-demo/phone-input-demo').then(
+                (m) => m.PhoneInputDemoPageComponent
+            ),
+    },
+    {
+        path: 'geo/address',
+        title: 'Address — Pi UI',
+        loadComponent: () =>
+            import('./pages/address-demo/address-demo').then((m) => m.AddressDemoPageComponent),
+    },
+    {
+        path: 'geo/vn-address-converter',
+        title: 'VN Address Converter — Pi UI',
+        loadComponent: () =>
+            import('./pages/vn-address-converter-demo/vn-address-converter-demo').then(
+                (m) => m.VnAddressConverterDemoPageComponent
+            ),
     },
     {
         path: '**',

@@ -1,18 +1,20 @@
 {
     "SHELL": {
-        "TAGLINE": "Angular 22 · Signals · Tailwind CSS v4 · SSR",
+        "TAGLINE": "Angular 22 · Signals · Pure Native CSS · SSR",
         "TOGGLE_NAV": "Toggle navigation",
         "SWITCH_LANGUAGE": "Switch language"
     },
     "NAV": {
         "OVERVIEW": "Overview",
+        "GETTING_STARTED": "Getting Started",
         "CATEGORIES": {
             "General": "General",
             "Layout": "Layout",
             "Navigation": "Navigation",
             "Data Entry": "Data Entry",
             "Data Display": "Data Display",
-            "Feedback": "Feedback"
+            "Feedback": "Feedback",
+            "Geo": "Geo"
         }
     },
     "STATUS": {
@@ -36,19 +38,150 @@
         "COPIED": "Copied"
     },
     "OVERVIEW": {
-        "BADGE": "Angular 22 · Signals · Tailwind CSS v4 · SSR Ready",
+        "BADGE": "Angular 22 · Signals · 6 Modular Packages · SSR Ready",
         "TITLE": "Pi UI Component Library",
-        "SUBTITLE": "A lightweight, tree-shakable, zoneless-compatible Angular 22 UI library inspired by ng-zorro-antd v22 APIs and powered natively by Tailwind CSS v4 design tokens.",
+        "SUBTITLE": "A lightweight, tree-shakable, zoneless-compatible Angular 22 UI library split into 6 category packages (@pi/base, @pi/navigation, @pi/data-entry, @pi/data-display, @pi/feedback, @pi/geo) with pure native CSS tokens.",
         "EXPLORE_BTN": "Explore Components",
         "ICONS_BTN": "Configure SVG Icons",
-        "ALERT_TITLE": "General, Data Entry & Feedback Components Ready",
-        "ALERT_DESC": "Secondary entry points pi/icon, pi/button, pi/typography, pi/float-button, pi/input, and pi/alert are live with SSR hydration & dark mode.",
-        "STEP1_TITLE": "1. Install Package",
-        "STEP1_DESC": "Import only feature entry points you use — tree-shakable.",
-        "STEP2_TITLE": "2. Configure Tailwind CSS v4",
-        "STEP2_DESC": "Import pi/styles once for theme tokens, dark mode & @source.",
+        "ALERT_TITLE": "All 6 @pi/* Category Packages Ready",
+        "ALERT_DESC": "Entry points across @pi/base, @pi/navigation, @pi/data-entry, @pi/data-display, @pi/feedback, and @pi/geo are live with SSR hydration, dark mode, and pure native CSS.",
+        "STEP1_TITLE": "1. Install Category Packages",
+        "STEP1_DESC": "Install only the @pi/* packages and secondary entry points you use.",
+        "STEP2_TITLE": "2. Import Pure Native CSS",
+        "STEP2_DESC": "Import @pi/base/styles/theme.css and base.css, followed by each category stylesheet.",
         "STEP3_TITLE": "3. Configure Sprite Sheets (Optional)",
         "STEP3_DESC": "Register one or more SVG sprite URLs globally using providePiIcon(...).",
         "ROADMAP_TITLE": "Component Roadmap"
+    },
+    "GEO": {
+        "COMMON": {
+            "SHOW_FLAG": "Show flag",
+            "SHOW_DIAL_CODE": "Show dial code",
+            "SELECTED_VALUE": "Selected value"
+        },
+        "COUNTRY_SELECT": {
+            "TITLE": "Country Select",
+            "DESC": "Searchable ISO-3166-1 alpha-2 country selector with preferred countries, flags, dial codes, and ControlValueAccessor support.",
+            "DEMO_TITLE": "Interactive Country Selector",
+            "DEMO_DESC": "Search by English/Vietnamese name, ISO code, or dial code. Switches language reactively with the docs locale.",
+            "PLACEHOLDER": "Select country",
+            "SEARCH": "Search country, code, or dial code...",
+            "EMPTY": "No country found"
+        },
+        "NATIONALITY_SELECT": {
+            "TITLE": "Nationality Select",
+            "DESC": "Searchable nationality selector backed by shared ISO country metadata with EN/VI locale support.",
+            "DEMO_TITLE": "Nationality Selection & Locale Sync",
+            "DEMO_DESC": "Displays localized nationality labels while binding the underlying ISO country code.",
+            "PLACEHOLDER": "Select nationality",
+            "SEARCH": "Search nationality or country...",
+            "EMPTY": "No nationality found"
+        },
+        "PHONE_INPUT": {
+            "TITLE": "Phone Input",
+            "DESC": "International phone number input powered by google-libphonenumber with live AsYouType formatting and E.164 validation metadata.",
+            "DEMO_TITLE": "Live Formatting & Metadata",
+            "DEMO_DESC": "Switch dial-code country and type a phone number to inspect parsed E.164, national, and validity metadata.",
+            "STATES_TITLE": "Validation & Disabled States",
+            "STATES_DESC": "Supports error, warning, disabled, and readonly states.",
+            "PLACEHOLDER": "Enter phone number",
+            "SEARCH": "Search country or dial code...",
+            "EMPTY": "No country found"
+        },
+        "ADDRESS": {
+            "TITLE": "Address",
+            "DESC": "Adaptive address composite control that switches between 2-tier Vietnam administrative units (Province -> Ward) and international address fields.",
+            "DEMO_TITLE": "Auto-Switching VN & International Address",
+            "DEMO_DESC": "Choose Vietnam (VN) for lazy-loaded 2-tier cascading selects, or Singapore / United States for manual international fields.",
+            "LABELS": {
+                "COUNTRY": "Country / Region",
+                "PROVINCE": "Province / City",
+                "WARD": "Ward / Commune",
+                "STREET": "Street / House number",
+                "LINE1": "Address Line 1",
+                "LINE2": "Building / Unit (Optional)",
+                "CITY": "City",
+                "STATE": "State / Region",
+                "POSTAL": "Postal Code"
+            },
+            "PLACEHOLDERS": {
+                "COUNTRY": "Select country",
+                "PROVINCE": "Select province or city",
+                "WARD": "Select ward or commune",
+                "STREET": "Enter street name and house number",
+                "LINE1": "Street address, P.O. box",
+                "LINE2": "Apartment, suite, floor, building",
+                "CITY": "Enter city",
+                "STATE": "Enter state or region",
+                "POSTAL": "Enter postal code",
+                "SEARCH": "Search...",
+                "EMPTY": "No options found",
+                "LOADING": "Loading administrative data..."
+            }
+        },
+        "VN_CONVERTER": {
+            "TITLE": "VN Address Converter",
+            "DESC": "Converts legacy 3-tier Vietnam addresses (Province -> District -> Ward) into the new 2-tier administrative units (Province -> Ward).",
+            "DEMO_TITLE": "3-Tier to 2-Tier Converter & Live Integration",
+            "DEMO_DESC": "Select an old province, district, and ward from the sample dataset, then click Apply to populate the Address control below.",
+            "SOURCE_TITLE": "Legacy 3-Tier Address",
+            "RESULT_TITLE": "New 2-Tier Administrative Unit",
+            "OLD_PROVINCE": "Province / City (Old)",
+            "OLD_PROVINCE_PH": "Select old province",
+            "OLD_DISTRICT": "District (Old)",
+            "OLD_DISTRICT_PH": "Select old district",
+            "OLD_WARD": "Ward / Commune (Old)",
+            "OLD_WARD_PH": "Select old ward",
+            "STREET": "Street / House number",
+            "STREET_PH": "Enter street name and house number",
+            "COPY": "Copy",
+            "COPIED": "Copied",
+            "APPLY": "Apply to Address",
+            "UNMATCHED": "No matching 2-tier administrative unit was found for this selection in the active dataset.",
+            "RESULT_PLACEHOLDER": "Select an old province, district, and ward to preview the 2-tier equivalent.",
+            "APPLIED_TITLE": "Applied <pi-address> Target"
+        }
+    },
+    "GETTING_STARTED": {
+        "BADGE": "Guide · 6 Modular Packages · Pure Native CSS",
+        "TITLE": "Getting Started",
+        "SUBTITLE": "Install only the category packages you need, load pure native stylesheets in dependency order, and customize theme tokens or translations with zero lock-in.",
+        "PACKAGES": {
+            "TITLE": "1. Architecture & Package Matrix",
+            "DESC": "Strict one-way dependency graph: @pi/data-display and @pi/geo depend on @pi/data-entry and @pi/base; @pi/navigation and @pi/feedback depend only on @pi/base.",
+            "COL_PKG": "Package",
+            "COL_PEERS": "Peer Dependencies",
+            "COL_INSTALL": "Install Command"
+        },
+        "STYLES": {
+            "TITLE": "2. Stylesheet Import Order",
+            "DESC": "Every @pi/* package ships pure native nested CSS with zero Tailwind dependency and no unlayered global resets. Import theme.css and base.css first, followed by only the category stylesheets your app uses.",
+            "TAILWIND_NOTE_TITLE": "Using Tailwind CSS v4 in your host app?",
+            "TAILWIND_NOTE_DESC": "Keep @pi/* stylesheets alongside @import \"tailwindcss\"; and avoid re-declaring --spacing, --font-sans, or --font-mono inside @theme inline so host tokens flow one-way into --pi-* without CSS variable cycles."
+        },
+        "THEME": {
+            "TITLE": "3. Theme & Dark Mode",
+            "DESC": "Register providePiTheme() in app.config.ts and toggle 'light', 'dark', or 'system' via PiThemeService (updates [data-theme=\"dark\"] on <html> SSR-safely)."
+        },
+        "TOKENS": {
+            "TITLE": "4. Host CSS Variable Overrides & Live Preview",
+            "DESC": "Override unprefixed host CSS variables (--primary, --purple-500, --spacing, --font-sans, --font-mono, --radius-*) in your app's :root and all @pi/* components adapt automatically.",
+            "PREVIEW_TITLE": "Scoped Live Token Preview",
+            "ACCENT": "Accent",
+            "SPACING": "Spacing",
+            "PRESET_PURPLE": "Purple",
+            "PRESET_BLUE": "Ocean Blue",
+            "PRESET_EMERALD": "Emerald",
+            "PREVIEW_BTN": "Primary Action",
+            "PREVIEW_INPUT": "Type here..."
+        },
+        "I18N": {
+            "TITLE": "5. Internationalization (@ngx-translate/core)",
+            "DESC": "@pi/* components have zero dependency on any i18n library. Every built-in label, placeholder, and empty-state string is exposed as an overridable input() you can bind with TranslatePipe (plus [locale] on @pi/geo)."
+        },
+        "GEO": {
+            "TITLE": "6. @pi/geo Lazy Administrative Data Setup",
+            "DESC": "Configure providePiGeo(...) with static JSON URLs or custom async loaders so full Vietnam 2-tier and 3-to-2 mapping datasets load lazily on demand without bloating your initial bundle."
+        }
     }
 }

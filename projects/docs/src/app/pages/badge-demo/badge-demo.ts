@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { AvatarComponent } from 'pi/avatar';
-import { BadgeComponent } from 'pi/badge';
+import { AvatarComponent } from '@pi/data-display/avatar';
+import { BadgeComponent } from '@pi/data-display/badge';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { BreadcrumbComponent, BreadcrumbItemComponent, IBreadcrumbItem } from 'pi/breadcrumb';
+import { BreadcrumbComponent, BreadcrumbItemComponent, IBreadcrumbItem } from '@pi/navigation/breadcrumb';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

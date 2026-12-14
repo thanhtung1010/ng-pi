@@ -1,0 +1,46 @@
+import { JsonPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
+import { PiPhoneValue } from '@pi/geo';
+import { PiPhoneInput } from '@pi/geo/phone-input';
+import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
+import { DemoCardComponent } from '../../components/demo-card/demo-card';
+import { LanguageService } from '../../services/language.service';
+
+@Component({
+    selector: 'docs-phone-input-demo-page',
+    imports: [FormsModule, JsonPipe, TranslatePipe, DemoCardComponent, ApiTableComponent, PiPhoneInput],
+    templateUrl: './phone-input-demo.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class PhoneInputDemoPageComponent {
+    private readonly _lang = inject(LanguageService);
+
+    protected readonly locale = this._lang.lang;
+    protected readonly phone = signal<string>('+84901234567');
+    protected readonly phoneMeta = signal<PiPhoneValue | null>(null);
+    protected readonly preferredCountries = ['VN', 'SG', 'US'] as const;
+
+    protected readonly htmlCode = `<pi-phone-input
+    defaultCountry="VN"
+    [locale]="locale()"
+    [preferredCountries]="['VN', 'SG', 'US']"
+    [ngModel]="phone()"
+    (ngModelChange)="phone.set($event)"
+    (phoneMetaChange)="phoneMeta.set($event)"
+/>`;
+
+    protected readonly tsCode = `import { PiPhoneInput } from '@pi/geo/phone-input';
+import { PiPhoneValue } from '@pi/geo';`;
+
+    protected readonly apiRows: readonly IApiTableRow[] = [
+        { name: 'defaultCountry', kind: 'input', type: 'string', defaultValue: "'VN'", description: 'Initial ISO country code for dial-code prefix and formatting.' },
+        { name: 'locale', kind: 'input', type: "'en' | 'vi'", defaultValue: "'en'", description: 'Display language for country dropdown.' },
+        { name: 'preferredCountries', kind: 'input', type: 'readonly string[]', defaultValue: "['VN', 'SG']", description: 'Pinned countries in the dial-code selector.' },
+        { name: 'showFlag', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Shows flag emoji in country trigger and list.' },
+        { name: 'status', kind: 'input', type: "'default' | 'error' | 'warning'", defaultValue: "'default'", description: 'Visual validation status.' },
+        { name: 'disabled / readonly', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Disables or locks editing.' },
+        { name: 'phoneMetaChange', kind: 'output', type: 'PiPhoneValue', defaultValue: '-', description: 'Emits parsed E.164, national/international format, and validity flags.' },
+    ];
+}

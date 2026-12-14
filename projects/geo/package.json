@@ -1,0 +1,28 @@
+{
+    "name": "@pi/geo",
+    "version": "0.0.1",
+    "description": "Geographic, country, nationality, and international phone input components for @pi.",
+    "license": "MIT",
+    "sideEffects": [
+        "*.css"
+    ],
+    "peerDependencies": {
+        "@angular/common": ">=22.0.0",
+        "@angular/core": ">=22.0.0",
+        "@angular/forms": ">=22.0.0",
+        "@pi/base": "^0.0.1",
+        "@pi/data-entry": "^0.0.1",
+        "google-libphonenumber": ">=3.2.0"
+    },
+    "dependencies": {
+        "tslib": "^2.3.0"
+    },
+    "exports": {
+        "./geo.css": {
+            "default": "./styles/geo.css"
+        },
+        "./styles/geo.css": {
+            "default": "./styles/geo.css"
+        }
+    }
+}

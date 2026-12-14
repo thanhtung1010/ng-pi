@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { IPiDescriptionItem, PiDescriptions } from 'pi/descriptions';
+import { IPiDescriptionItem, PiDescriptions } from '@pi/data-display/descriptions';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

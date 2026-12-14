@@ -1,0 +1,160 @@
+<div [class]="rootClasses()">
+    @if (showCountry()) {
+        <div class="pi-address-field pi-address-field--full">
+            <label class="pi-address-label">{{ countryLabel() }}</label>
+            <pi-country-select
+                [value]="countryCode()"
+                [locale]="locale()"
+                [preferredCountries]="preferredCountries()"
+                [disabled]="isControlDisabled()"
+                [status]="status()"
+                [placeholder]="countryPlaceholder()"
+                [searchPlaceholder]="searchPlaceholder()"
+                [emptyText]="emptyText()"
+                (valueChange)="onCountryChange($event)"
+            />
+        </div>
+    }
+
+    @if (isVnMode()) {
+        @if (vnLoading() && vnProvinces().length === 0) {
+            <div class="pi-address-loading">
+                <pi-icon name="loader" [size]="14" class="pi-address-loading-icon" />
+                <span>{{ loadingText() }}</span>
+            </div>
+        }
+
+        <div class="pi-address-grid">
+            <div class="pi-address-field">
+                <label class="pi-address-label">{{ provinceLabel() }}</label>
+                <pi-select
+                    size="lg"
+                    searchable
+                    clearable
+                    [options]="provinceOptions()"
+                    [value]="provinceCode()"
+                    [disabled]="isControlDisabled()"
+                    [invalid]="isInvalid()"
+                    [placeholder]="provincePlaceholder()"
+                    [searchPlaceholder]="searchPlaceholder()"
+                    [emptyText]="emptyText()"
+                    (valueChange)="onProvinceChange($event)"
+                />
+            </div>
+
+            <div class="pi-address-field">
+                <label class="pi-address-label">{{ wardLabel() }}</label>
+                <pi-select
+                    size="lg"
+                    searchable
+                    clearable
+                    [options]="wardOptions()"
+                    [value]="wardCode()"
+                    [disabled]="isControlDisabled() || !provinceCode()"
+                    [invalid]="isInvalid()"
+                    [placeholder]="wardPlaceholder()"
+                    [searchPlaceholder]="searchPlaceholder()"
+                    [emptyText]="emptyText()"
+                    (valueChange)="onWardChange($event)"
+                />
+            </div>
+        </div>
+
+        <div class="pi-address-field pi-address-field--full">
+            <label class="pi-address-label">{{ streetLabel() }}</label>
+            <pi-input
+                size="lg"
+                [value]="addressLine1()"
+                [placeholder]="streetPlaceholder()"
+                [disabled]="isDisabled()"
+                [readonly]="readonly()"
+                [status]="inputStatus()"
+                (valueChange)="onAddressLine1Change($event)"
+            />
+        </div>
+
+        @if (showAddressLine2()) {
+            <div class="pi-address-field pi-address-field--full">
+                <label class="pi-address-label">{{ addressLine2Label() }}</label>
+                <pi-input
+                    size="lg"
+                    [value]="addressLine2()"
+                    [placeholder]="addressLine2Placeholder()"
+                    [disabled]="isDisabled()"
+                    [readonly]="readonly()"
+                    [status]="inputStatus()"
+                    (valueChange)="onAddressLine2Change($event)"
+                />
+            </div>
+        }
+    } @else {
+        <div class="pi-address-field pi-address-field--full">
+            <label class="pi-address-label">{{ addressLine1Label() }}</label>
+            <pi-input
+                size="lg"
+                [value]="addressLine1()"
+                [placeholder]="addressLine1Placeholder()"
+                [disabled]="isDisabled()"
+                [readonly]="readonly()"
+                [status]="inputStatus()"
+                (valueChange)="onAddressLine1Change($event)"
+            />
+        </div>
+
+        @if (showAddressLine2()) {
+            <div class="pi-address-field pi-address-field--full">
+                <label class="pi-address-label">{{ addressLine2Label() }}</label>
+                <pi-input
+                    size="lg"
+                    [value]="addressLine2()"
+                    [placeholder]="addressLine2Placeholder()"
+                    [disabled]="isDisabled()"
+                    [readonly]="readonly()"
+                    [status]="inputStatus()"
+                    (valueChange)="onAddressLine2Change($event)"
+                />
+            </div>
+        }
+
+        <div class="pi-address-grid pi-address-grid--intl">
+            <div class="pi-address-field">
+                <label class="pi-address-label">{{ cityLabel() }}</label>
+                <pi-input
+                    size="lg"
+                    [value]="city()"
+                    [placeholder]="cityPlaceholder()"
+                    [disabled]="isDisabled()"
+                    [readonly]="readonly()"
+                    [status]="inputStatus()"
+                    (valueChange)="onCityChange($event)"
+                />
+            </div>
+
+            <div class="pi-address-field">
+                <label class="pi-address-label">{{ stateLabel() }}</label>
+                <pi-input
+                    size="lg"
+                    [value]="stateOrRegion()"
+                    [placeholder]="statePlaceholder()"
+                    [disabled]="isDisabled()"
+                    [readonly]="readonly()"
+                    [status]="inputStatus()"
+                    (valueChange)="onStateChange($event)"
+                />
+            </div>
+
+            <div class="pi-address-field">
+                <label class="pi-address-label">{{ postalCodeLabel() }}</label>
+                <pi-input
+                    size="lg"
+                    [value]="postalCode()"
+                    [placeholder]="postalCodePlaceholder()"
+                    [disabled]="isDisabled()"
+                    [readonly]="readonly()"
+                    [status]="inputStatus()"
+                    (valueChange)="onPostalCodeChange($event)"
+                />
+            </div>
+        </div>
+    }
+</div>

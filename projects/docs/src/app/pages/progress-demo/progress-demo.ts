@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { ButtonComponent } from 'pi/button';
-import { ProgressComponent } from 'pi/progress';
+import { ButtonComponent } from '@pi/base/button';
+import { ProgressComponent } from '@pi/feedback/progress';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

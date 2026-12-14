@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { AvatarComponent, AvatarGroupComponent } from 'pi/avatar';
+import { AvatarComponent, AvatarGroupComponent } from '@pi/data-display/avatar';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

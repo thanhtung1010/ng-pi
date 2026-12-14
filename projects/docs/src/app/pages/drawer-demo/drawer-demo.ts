@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { ButtonComponent } from 'pi/button';
-import { PiDrawer, PiDrawerFooterDirective } from 'pi/drawer';
-import { IconComponent } from 'pi/icon';
+import { ButtonComponent } from '@pi/base/button';
+import { PiDrawer, PiDrawerFooterDirective } from '@pi/feedback/drawer';
+import { IconComponent } from '@pi/base/icon';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

@@ -1,0 +1,86 @@
+import { JsonPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ButtonComponent } from '@pi/base/button';
+import { PiAddressValue } from '@pi/geo';
+import { PiAddress } from '@pi/geo/address';
+import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
+import { DemoCardComponent } from '../../components/demo-card/demo-card';
+import { LanguageService } from '../../services/language.service';
+
+@Component({
+    selector: 'docs-address-demo-page',
+    imports: [
+        FormsModule,
+        JsonPipe,
+        TranslatePipe,
+        DemoCardComponent,
+        ApiTableComponent,
+        ButtonComponent,
+        PiAddress,
+    ],
+    templateUrl: './address-demo.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class AddressDemoPageComponent {
+    private readonly _lang = inject(LanguageService);
+
+    protected readonly locale = this._lang.lang;
+    protected readonly formattedAddress = signal<string>('');
+    protected readonly addressValue = signal<PiAddressValue | null>({
+        countryCode: 'VN',
+        provinceCode: '79',
+        provinceName: 'Thành phố Hồ Chí Minh',
+        wardCode: '26734',
+        wardName: 'Phường Sài Gòn',
+        addressLine1: '123 Lê Lợi',
+    });
+
+    protected readonly htmlCode = `<pi-address
+    [locale]="locale()"
+    [ngModel]="addressValue()"
+    (ngModelChange)="addressValue.set($event)"
+    (formattedAddressChange)="formattedAddress.set($event)"
+/>`;
+
+    protected readonly tsCode = `import { PiAddress } from '@pi/geo/address';
+import { PiAddressValue } from '@pi/geo';`;
+
+    protected readonly apiRows: readonly IApiTableRow[] = [
+        { name: 'defaultCountry', kind: 'input', type: 'string', defaultValue: "'VN'", description: 'Initial country code; VN uses 2-tier Province -> Ward mode.' },
+        { name: 'locale', kind: 'input', type: "'en' | 'vi'", defaultValue: "'en'", description: 'Display language for country and administrative names.' },
+        { name: 'showCountry', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Shows country selector.' },
+        { name: 'showAddressLine2', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Shows optional apartment/building line.' },
+        { name: 'status', kind: 'input', type: "'default' | 'error' | 'warning'", defaultValue: "'default'", description: 'Validation status.' },
+        { name: 'countryChange', kind: 'output', type: 'string', defaultValue: '-', description: 'Emits ISO country code when country changes.' },
+        { name: 'formattedAddressChange', kind: 'output', type: 'string', defaultValue: '-', description: 'Emits single-line formatted address string.' },
+    ];
+
+    protected switchPreset(countryCode: 'VN' | 'SG' | 'US'): void {
+        if (countryCode === 'VN') {
+            this.addressValue.set({
+                countryCode: 'VN',
+                provinceCode: '79',
+                wardCode: '26734',
+                addressLine1: '123 Lê Lợi',
+            });
+        } else if (countryCode === 'SG') {
+            this.addressValue.set({
+                countryCode: 'SG',
+                addressLine1: '10 Marina Boulevard',
+                addressLine2: '#39-01 MBFC Tower 2',
+                city: 'Singapore',
+                postalCode: '018983',
+            });
+        } else {
+            this.addressValue.set({
+                countryCode: 'US',
+                addressLine1: '1600 Amphitheatre Pkwy',
+                city: 'Mountain View',
+                stateOrRegion: 'CA',
+                postalCode: '94043',
+            });
+        }
+    }
+}

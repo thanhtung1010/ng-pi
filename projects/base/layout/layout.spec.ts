@@ -36,8 +36,8 @@ describe('LayoutComponent', () => {
 
         const layouts = fixture.nativeElement.querySelectorAll('pi-layout') as NodeListOf<HTMLElement>;
         expect(layouts.length).toBe(2);
-        expect(layouts[0].className).toContain('flex-col');
-        expect(layouts[1].className).toContain('flex-row');
+        expect(layouts[0].className).toContain('pi-layout');
+        expect(layouts[1].className).toContain('pi-layout--has-sider');
 
         const sider = fixture.nativeElement.querySelector('pi-sider') as HTMLElement;
         expect(sider.style.width).toBe('240px');

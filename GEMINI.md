@@ -2,10 +2,19 @@
 
 project:
   name: tfe-template
-  type: Angular v22+ UI library (projects/ui, pkg "pi") & SSR docs site (projects/docs)
+  type: Angular v22+ 6-package UI library (@pi/base, @pi/navigation, @pi/data-entry, @pi/data-display, @pi/feedback, @pi/geo) & SSR docs site (projects/docs)
+  packages:
+    layout:
+      - projects/base (@pi/base): deps = none (theme, internal/overlay, icon, button, typography, divider, flex, grid, layout, space, splitter, loading, result)
+      - projects/navigation (@pi/navigation): deps = @pi/base
+      - projects/data-entry (@pi/data-entry): deps = @pi/base
+      - projects/data-display (@pi/data-display): deps = @pi/base, @pi/data-entry
+      - projects/feedback (@pi/feedback): deps = @pi/base
+      - projects/geo (@pi/geo): deps = @pi/base, @pi/data-entry (country-select, nationality-select, phone-input)
+    build_cmd: npm run build:libs
   data: static/frontend-only (no backend; local JSON or Signals)
   design_truth:
-    global_tokens: projects/ui/styles/theme.css
+    global_tokens: projects/base/styles/theme.css
     pen_tokens_source: design/style-guide/colors.pen # canonical source for .pen root variables/themes
     component_designs: design/<category>/<component>.pen # read ONLY the matching file for the active task
     rules:
@@ -28,7 +37,7 @@ stack:
     control_flow: "@if, @for, @switch (no *ngIf/*ngFor)"
     templates: separate .ts & .html; ZERO function or getter calls in HTML (use computed)
   styling:
-    ui_library: pure native nested CSS (.pi-<component> prefix + var(--pi-*) tokens) in projects/ui/styles/categories/<category>.css (imported via projects/ui/styles/components.css); zero Tailwind dependency
+    ui_library: pure native nested CSS (.pi-<component> prefix + var(--pi-*) tokens) in projects/<package>/styles/<package>.css (plus projects/base/styles/theme.css); zero Tailwind dependency
     docs_tailwind_v4: CSS-first @theme inline in projects/docs/src/styles.css; utility-first; dark: via [data-theme="dark"]; mobile-first (sm:, md:, lg:)
     hosts: block-level custom hosts must use display: block
   typescript:
@@ -59,7 +68,7 @@ quality_and_workflow:
 dev_server_and_verify:
   port: 8080 (http://localhost:8080 for projects/docs & SSR)
   forbid: NEVER run npm start, ng serve, ng build, background dev servers, or browser verification unless explicitly requested
-  verify_only: stop after editing files; user runs ng build ui && ng build docs manually after completing batches
+  verify_only: stop after editing files; user runs npm run build:libs && ng build docs manually after completing batches
 
 swarm_roles:
   note: Default to single-agent for 1-2 components; use /swarm only for 3+ independent folders. Call swarm{action:"models"} to verify IDs.
@@ -68,7 +77,7 @@ swarm_roles:
     role: plan component APIs, tokens from design/system.pen, and non-overlapping file ownership
   builder:
     model: gemini-4-hydrogen # Medium by default; drop to gemini-4-hydrogen-low for simple presentational components
-    role: implement assigned projects/ui and projects/docs files following GEMINI.md strictly
+    role: implement assigned projects/{base,navigation,data-entry,data-display,feedback,geo} and projects/docs files following GEMINI.md strictly
   reviewer-fixer:
     model: gemini-4-hydrogen-low
     role: audit diffs against GEMINI.md; report issues to @builder during parallel work, only edit files after @builder posts [done]

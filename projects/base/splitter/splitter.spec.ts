@@ -41,7 +41,7 @@ describe('SplitterComponent', () => {
         const separator = fixture.nativeElement.querySelector('[role="separator"]') as HTMLElement;
         expect(separator).toBeTruthy();
         expect(separator.getAttribute('aria-orientation')).toBe('vertical');
-        expect(separator.classList.contains('shrink-0')).toBe(true);
+        expect(separator.classList.contains('pi-splitter-bar')).toBe(true);
 
         const collapseBtn = separator.querySelector(
             'button[aria-label="Collapse previous panel"]'

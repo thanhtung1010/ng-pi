@@ -9,7 +9,7 @@ import {
     signal,
     viewChild,
 } from '@angular/core';
-import { FloatButtonComponent, FloatButtonGroupComponent } from 'pi/float-button';
+import { FloatButtonComponent, FloatButtonGroupComponent } from '@pi/navigation/float-button';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

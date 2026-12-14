@@ -14,8 +14,8 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from 'pi/button';
-import { IconComponent } from 'pi/icon';
+import { ButtonComponent } from '@pi/base/button';
+import { IconComponent } from '@pi/base/icon';
 import { filter } from 'rxjs';
 import { DOCS_NAV_CATEGORIES } from '../../data/nav';
 import { LanguageService } from '../../services/language.service';

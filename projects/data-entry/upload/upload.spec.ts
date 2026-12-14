@@ -28,11 +28,9 @@ describe('PiUpload', () => {
         fixture.detectChanges();
 
         const badFile = new File(['hello'], 'notes.txt', { type: 'text/plain' });
-        const dataTransfer = new DataTransfer();
-        dataTransfer.items.add(badFile);
 
         const inputEl = fixture.nativeElement.querySelector('input[type="file"]') as HTMLInputElement;
-        Object.defineProperty(inputEl, 'files', { value: dataTransfer.files });
+        Object.defineProperty(inputEl, 'files', { value: [badFile] });
         inputEl.dispatchEvent(new Event('change'));
         await fixture.whenStable();
         fixture.detectChanges();

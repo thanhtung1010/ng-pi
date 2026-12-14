@@ -19,22 +19,22 @@ describe('FlexComponent', () => {
 
     it('should apply default row, stretch, nowrap, and md gap classes', () => {
         const className = fixture.nativeElement.className;
-        expect(className).toContain('flex');
-        expect(className).toContain('flex-row');
-        expect(className).toContain('justify-start');
-        expect(className).toContain('items-stretch');
-        expect(className).toContain('flex-nowrap');
-        expect(className).toContain('gap-4');
+        expect(className).toContain('pi-flex');
+        expect(className).toContain('pi-flex--row');
+        expect(className).toContain('pi-flex--justify-start');
+        expect(className).toContain('pi-flex--align-stretch');
+        expect(className).toContain('pi-flex--nowrap');
+        expect(className).toContain('pi-flex--gap-md');
     });
 
     it('should switch direction classes for vertical and reverse inputs', () => {
         fixture.componentRef.setInput('vertical', true);
         fixture.detectChanges();
-        expect(fixture.nativeElement.className).toContain('flex-col');
+        expect(fixture.nativeElement.className).toContain('pi-flex--col');
 
         fixture.componentRef.setInput('reverse', true);
         fixture.detectChanges();
-        expect(fixture.nativeElement.className).toContain('flex-col-reverse');
+        expect(fixture.nativeElement.className).toContain('pi-flex--col-reverse');
     });
 
     it('should support space-between justify, align, wrap, and numeric gap style', () => {
@@ -45,9 +45,9 @@ describe('FlexComponent', () => {
         fixture.detectChanges();
 
         const el = fixture.nativeElement as HTMLElement;
-        expect(el.className).toContain('justify-between');
-        expect(el.className).toContain('items-center');
-        expect(el.className).toContain('flex-wrap');
+        expect(el.className).toContain('pi-flex--justify-between');
+        expect(el.className).toContain('pi-flex--align-center');
+        expect(el.className).toContain('pi-flex--wrap');
         expect(el.style.gap).toBe('20px');
     });
 });

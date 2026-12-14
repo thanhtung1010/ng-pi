@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { IPiSelectOption, PiSelect } from 'pi/select';
+import { IPiSelectOption, PiSelect } from '@pi/data-entry/select';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

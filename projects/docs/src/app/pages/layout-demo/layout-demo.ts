@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { ButtonComponent } from 'pi/button';
+import { ButtonComponent } from '@pi/base/button';
 import {
     ContentComponent,
     FooterComponent,
     HeaderComponent,
     LayoutComponent,
     SiderComponent,
-} from 'pi/layout';
-import { IconComponent } from 'pi/icon';
+} from '@pi/base/layout';
+import { IconComponent } from '@pi/base/icon';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

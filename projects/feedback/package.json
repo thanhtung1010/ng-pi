@@ -17,6 +17,9 @@
     "exports": {
         "./feedback.css": {
             "default": "./styles/feedback.css"
+        },
+        "./styles/feedback.css": {
+            "default": "./styles/feedback.css"
         }
     }
 }

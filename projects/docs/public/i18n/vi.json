@@ -1,18 +1,20 @@
 {
     "SHELL": {
-        "TAGLINE": "Angular 22 · Signals · Tailwind CSS v4 · SSR",
+        "TAGLINE": "Angular 22 · Signals · CSS Thuần · SSR",
         "TOGGLE_NAV": "Bật/tắt thanh điều hướng",
         "SWITCH_LANGUAGE": "Đổi ngôn ngữ"
     },
     "NAV": {
         "OVERVIEW": "Tổng quan",
+        "GETTING_STARTED": "Bắt đầu",
         "CATEGORIES": {
             "General": "Tổng quát",
             "Layout": "Bố cục",
             "Navigation": "Điều hướng",
             "Data Entry": "Nhập liệu",
             "Data Display": "Hiển thị dữ liệu",
-            "Feedback": "Phản hồi"
+            "Feedback": "Phản hồi",
+            "Geo": "Địa lý (Geo)"
         }
     },
     "STATUS": {
@@ -36,19 +38,150 @@
         "COPIED": "Đã sao chép"
     },
     "OVERVIEW": {
-        "BADGE": "Angular 22 · Signals · Tailwind CSS v4 · Hỗ trợ SSR",
+        "BADGE": "Angular 22 · Signals · 6 Gói Mô-đun · Hỗ trợ SSR",
         "TITLE": "Thư viện giao diện Pi UI",
-        "SUBTITLE": "Thư viện giao diện Angular 22 nhẹ, hỗ trợ tree-shaking và zoneless, lấy cảm hứng từ API của ng-zorro-antd v22 và sử dụng trực tiếp design token của Tailwind CSS v4.",
+        "SUBTITLE": "Thư viện giao diện Angular 22 nhẹ, hỗ trợ tree-shaking và zoneless, được tách thành 6 gói theo danh mục (@pi/base, @pi/navigation, @pi/data-entry, @pi/data-display, @pi/feedback, @pi/geo) với CSS thuần và design token.",
         "EXPLORE_BTN": "Khám phá thành phần",
         "ICONS_BTN": "Cấu hình SVG Icons",
-        "ALERT_TITLE": "Các thành phần Tổng quát, Nhập liệu & Phản hồi đã sẵn sàng",
-        "ALERT_DESC": "Các entry point phụ như pi/icon, pi/button, pi/typography, pi/float-button, pi/input và pi/alert đã hoạt động với SSR hydration & chế độ tối.",
-        "STEP1_TITLE": "1. Cài đặt gói",
-        "STEP1_DESC": "Chỉ import những entry point bạn cần — tối ưu tree-shaking.",
-        "STEP2_TITLE": "2. Cấu hình Tailwind CSS v4",
-        "STEP2_DESC": "Import pi/styles một lần cho theme token, dark mode & @source.",
+        "ALERT_TITLE": "Tất cả 6 gói @pi/* đã sẵn sàng",
+        "ALERT_DESC": "Các entry point thuộc @pi/base, @pi/navigation, @pi/data-entry, @pi/data-display, @pi/feedback và @pi/geo đã hoạt động với SSR hydration, chế độ tối và CSS thuần.",
+        "STEP1_TITLE": "1. Cài đặt gói theo danh mục",
+        "STEP1_DESC": "Chỉ cài đặt các gói @pi/* và entry point phụ mà ứng dụng của bạn sử dụng.",
+        "STEP2_TITLE": "2. Import CSS Thuần",
+        "STEP2_DESC": "Import @pi/base/styles/theme.css và base.css trước, sau đó import stylesheet của từng danh mục.",
         "STEP3_TITLE": "3. Cấu hình Sprite Sheets (Tuỳ chọn)",
         "STEP3_DESC": "Đăng ký toàn cục một hoặc nhiều URL SVG sprite bằng providePiIcon(...).",
         "ROADMAP_TITLE": "Lộ trình thành phần"
+    },
+    "GEO": {
+        "COMMON": {
+            "SHOW_FLAG": "Hiện quốc kỳ",
+            "SHOW_DIAL_CODE": "Hiện mã vùng",
+            "SELECTED_VALUE": "Giá trị đã chọn"
+        },
+        "COUNTRY_SELECT": {
+            "TITLE": "Chọn Quốc gia",
+            "DESC": "Bộ chọn quốc gia chuẩn ISO-3166-1 alpha-2 hỗ trợ tìm kiếm, quốc gia ưu tiên, quốc kỳ, mã vùng và ControlValueAccessor.",
+            "DEMO_TITLE": "Bộ chọn Quốc gia Tương tác",
+            "DEMO_DESC": "Tìm kiếm theo tên tiếng Việt/Anh, mã ISO hoặc mã vùng. Tự động đổi ngôn ngữ theo giao diện.",
+            "PLACEHOLDER": "Chọn quốc gia",
+            "SEARCH": "Tìm quốc gia, mã ISO hoặc mã vùng...",
+            "EMPTY": "Không tìm thấy quốc gia"
+        },
+        "NATIONALITY_SELECT": {
+            "TITLE": "Chọn Quốc tịch",
+            "DESC": "Bộ chọn quốc tịch hỗ trợ tìm kiếm dựa trên dữ liệu ISO dùng chung với song ngữ EN/VI.",
+            "DEMO_TITLE": "Chọn Quốc tịch & Đồng bộ Ngôn ngữ",
+            "DEMO_DESC": "Hiển thị tên quốc tịch theo ngôn ngữ hiện tại và lưu mã quốc gia ISO.",
+            "PLACEHOLDER": "Chọn quốc tịch",
+            "SEARCH": "Tìm quốc tịch hoặc quốc gia...",
+            "EMPTY": "Không tìm thấy quốc tịch"
+        },
+        "PHONE_INPUT": {
+            "TITLE": "Nhập Số điện thoại",
+            "DESC": "Trường nhập số điện thoại quốc tế dùng google-libphonenumber với định dạng trực tiếp và metadata chuẩn E.164.",
+            "DEMO_TITLE": "Định dạng Trực tiếp & Metadata",
+            "DEMO_DESC": "Đổi mã quốc gia và nhập số điện thoại để xem kết quả phân tích E.164 và trạng thái hợp lệ.",
+            "STATES_TITLE": "Trạng thái Lỗi & Vô hiệu hoá",
+            "STATES_DESC": "Hỗ trợ trạng thái error, warning, disabled và readonly.",
+            "PLACEHOLDER": "Nhập số điện thoại",
+            "SEARCH": "Tìm quốc gia hoặc mã vùng...",
+            "EMPTY": "Không tìm thấy quốc gia"
+        },
+        "ADDRESS": {
+            "TITLE": "Địa chỉ",
+            "DESC": "Thành phần nhập địa chỉ tự động chuyển đổi giữa mô hình Việt Nam 2 cấp (Tỉnh/Thành -> Phường/Xã) và địa chỉ quốc tế.",
+            "DEMO_TITLE": "Tự động chuyển đổi VN & Quốc tế",
+            "DEMO_DESC": "Chọn Việt Nam (VN) cho danh sách 2 cấp tải lười, hoặc Singapore / Hoa Kỳ cho các trường quốc tế.",
+            "LABELS": {
+                "COUNTRY": "Quốc gia / Khu vực",
+                "PROVINCE": "Tỉnh / Thành phố",
+                "WARD": "Phường / Xã",
+                "STREET": "Số nhà, tên đường",
+                "LINE1": "Địa chỉ dòng 1",
+                "LINE2": "Tòa nhà / Căn hộ (Tuỳ chọn)",
+                "CITY": "Thành phố",
+                "STATE": "Bang / Khu vực",
+                "POSTAL": "Mã bưu chính"
+            },
+            "PLACEHOLDERS": {
+                "COUNTRY": "Chọn quốc gia",
+                "PROVINCE": "Chọn tỉnh / thành phố",
+                "WARD": "Chọn phường / xã",
+                "STREET": "Nhập số nhà, tên đường",
+                "LINE1": "Số nhà, tên đường",
+                "LINE2": "Căn hộ, tầng, tòa nhà",
+                "CITY": "Nhập thành phố",
+                "STATE": "Nhập bang / khu vực",
+                "POSTAL": "Nhập mã bưu chính",
+                "SEARCH": "Tìm kiếm...",
+                "EMPTY": "Không có dữ liệu",
+                "LOADING": "Đang tải dữ liệu hành chính..."
+            }
+        },
+        "VN_CONVERTER": {
+            "TITLE": "Chuyển đổi Địa chỉ VN",
+            "DESC": "Chuyển đổi địa chỉ Việt Nam 3 cấp cũ (Tỉnh -> Quận/Huyện -> Phường/Xã) sang đơn vị hành chính 2 cấp mới (Tỉnh -> Phường/Xã).",
+            "DEMO_TITLE": "Chuyển đổi 3 cấp sang 2 cấp & Tích hợp trực tiếp",
+            "DEMO_DESC": "Chọn tỉnh, quận/huyện và phường/xã cũ từ dữ liệu mẫu, sau đó bấm Áp dụng để điền vào trường Địa chỉ bên dưới.",
+            "SOURCE_TITLE": "Địa chỉ 3 cấp cũ",
+            "RESULT_TITLE": "Đơn vị hành chính 2 cấp mới",
+            "OLD_PROVINCE": "Tỉnh / Thành phố (Cũ)",
+            "OLD_PROVINCE_PH": "Chọn tỉnh cũ",
+            "OLD_DISTRICT": "Quận / Huyện (Cũ)",
+            "OLD_DISTRICT_PH": "Chọn quận / huyện cũ",
+            "OLD_WARD": "Phường / Xã (Cũ)",
+            "OLD_WARD_PH": "Chọn phường / xã cũ",
+            "STREET": "Số nhà, tên đường",
+            "STREET_PH": "Nhập số nhà, tên đường",
+            "COPY": "Sao chép",
+            "COPIED": "Đã sao chép",
+            "APPLY": "Áp dụng vào Địa chỉ",
+            "UNMATCHED": "Không tìm thấy đơn vị 2 cấp tương ứng trong bộ dữ liệu hiện tại.",
+            "RESULT_PLACEHOLDER": "Chọn tỉnh, quận/huyện và phường/xã cũ để xem đơn vị 2 cấp tương ứng.",
+            "APPLIED_TITLE": "Thành phần <pi-address> đã áp dụng"
+        }
+    },
+    "GETTING_STARTED": {
+        "BADGE": "Hướng dẫn · 6 Gói Mô-đun · Pure Native CSS",
+        "TITLE": "Bắt đầu sử dụng",
+        "SUBTITLE": "Chỉ cài đặt những gói bạn cần, import CSS thuần theo đúng thứ tự phụ thuộc và tùy biến design token hoặc đa ngôn ngữ linh hoạt.",
+        "PACKAGES": {
+            "TITLE": "1. Kiến trúc & Danh sách Gói",
+            "DESC": "Đồ thị phụ thuộc một chiều chặt chẽ: @pi/data-display và @pi/geo phụ thuộc vào @pi/data-entry và @pi/base; @pi/navigation và @pi/feedback chỉ phụ thuộc vào @pi/base.",
+            "COL_PKG": "Gói",
+            "COL_PEERS": "Peer Dependencies",
+            "COL_INSTALL": "Lệnh cài đặt"
+        },
+        "STYLES": {
+            "TITLE": "2. Thứ tự Import Stylesheet",
+            "DESC": "Mỗi gói @pi/* chỉ sử dụng CSS thuần (không phụ thuộc Tailwind, không reset toàn cục ngoài @layer). Hãy import theme.css và base.css trước, sau đó chỉ import CSS của các nhóm thành phần bạn sử dụng.",
+            "TAILWIND_NOTE_TITLE": "Ứng dụng của bạn có dùng Tailwind CSS v4?",
+            "TAILWIND_NOTE_DESC": "Đặt stylesheet của @pi/* cùng với @import \"tailwindcss\"; và tránh khai báo lại --spacing, --font-sans hoặc --font-mono trong @theme inline để token truyền một chiều vào --pi-* không gây vòng lặp CSS."
+        },
+        "THEME": {
+            "TITLE": "3. Giao diện & Chế độ tối (Dark Mode)",
+            "DESC": "Đăng ký providePiTheme() trong app.config.ts và chuyển đổi 'light', 'dark' hoặc 'system' qua PiThemeService (cập nhật [data-theme=\"dark\"] trên <html> an toàn với SSR)."
+        },
+        "TOKENS": {
+            "TITLE": "4. Ghi đè Biến CSS & Xem trước Trực tiếp",
+            "DESC": "Ghi đè các biến CSS không tiền tố (--primary, --purple-500, --spacing, --font-sans, --font-mono, --radius-*) trong :root của ứng dụng để toàn bộ thành phần @pi/* tự động đồng bộ.",
+            "PREVIEW_TITLE": "Xem trước Token Phạm vi cục bộ",
+            "ACCENT": "Màu nhấn",
+            "SPACING": "Khoảng cách",
+            "PRESET_PURPLE": "Tím mặc định",
+            "PRESET_BLUE": "Xanh dương",
+            "PRESET_EMERALD": "Ngọc lục bảo",
+            "PREVIEW_BTN": "Nút chính",
+            "PREVIEW_INPUT": "Nhập tại đây..."
+        },
+        "I18N": {
+            "TITLE": "5. Đa ngôn ngữ (@ngx-translate/core)",
+            "DESC": "Các thành phần @pi/* không phụ thuộc vào thư viện i18n nào. Mọi nhãn, placeholder và thông báo rỗng đều là input() có thể ghi đè qua TranslatePipe (cùng [locale] trên @pi/geo)."
+        },
+        "GEO": {
+            "TITLE": "6. Cấu hình Dữ liệu Hành chính Tải lười (@pi/geo)",
+            "DESC": "Cấu hình providePiGeo(...) với đường dẫn JSON tĩnh hoặc hàm tải bất đồng bộ riêng để dữ liệu Việt Nam 2 cấp và bảng ánh xạ 3-sang-2 chỉ tải khi cần, không làm phình bundle khởi tạo."
+        }
     }
 }

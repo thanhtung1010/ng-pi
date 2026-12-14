@@ -17,6 +17,9 @@
     "exports": {
         "./navigation.css": {
             "default": "./styles/navigation.css"
+        },
+        "./styles/navigation.css": {
+            "default": "./styles/navigation.css"
         }
     }
 }

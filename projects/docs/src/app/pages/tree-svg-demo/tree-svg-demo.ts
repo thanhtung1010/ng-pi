@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { IPiSegmentedOption, PiSegmented } from 'pi/segmented';
-import { IPiTreeSvgNode, PI_TREE_SVG_ORIENTATION, PiTreeSvgComponent } from 'pi/tree-svg';
+import { IPiSegmentedOption, PiSegmented } from '@pi/data-display/segmented';
+import { IPiTreeSvgNode, PI_TREE_SVG_ORIENTATION, PiTreeSvgComponent } from '@pi/data-display/tree-svg';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

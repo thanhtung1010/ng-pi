@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { BreadcrumbComponent, IBreadcrumbItem } from 'pi/breadcrumb';
-import { ButtonComponent } from 'pi/button';
-import { PageHeaderComponent } from 'pi/page-header';
-import { TagComponent } from 'pi/tag';
+import { BreadcrumbComponent, IBreadcrumbItem } from '@pi/navigation/breadcrumb';
+import { ButtonComponent } from '@pi/base/button';
+import { PageHeaderComponent } from '@pi/navigation/page-header';
+import { TagComponent } from '@pi/data-display/tag';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

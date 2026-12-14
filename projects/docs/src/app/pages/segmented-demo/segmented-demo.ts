@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { IPiSegmentedOption, PiSegmented } from 'pi/segmented';
-import { PiSwitch } from 'pi/switch';
+import { IPiSegmentedOption, PiSegmented } from '@pi/data-display/segmented';
+import { PiSwitch } from '@pi/data-entry/switch';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

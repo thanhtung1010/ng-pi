@@ -20,6 +20,12 @@
         },
         "./base.css": {
             "default": "./styles/base.css"
+        },
+        "./styles/theme.css": {
+            "default": "./styles/theme.css"
+        },
+        "./styles/base.css": {
+            "default": "./styles/base.css"
         }
     }
 }

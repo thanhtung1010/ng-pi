@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { SplitterComponent, SplitterPanelComponent } from 'pi/splitter';
+import { SplitterComponent, SplitterPanelComponent } from '@pi/base/splitter';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

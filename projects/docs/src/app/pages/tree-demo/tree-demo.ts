@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { PiSwitch } from 'pi/switch';
-import { IPiTreeNode, PiTree } from 'pi/tree';
+import { PiSwitch } from '@pi/data-entry/switch';
+import { IPiTreeNode, PiTree } from '@pi/data-display/tree';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

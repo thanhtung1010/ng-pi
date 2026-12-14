@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { ButtonComponent } from 'pi/button';
-import { PiSwitch } from 'pi/switch';
-import { IPiTableColumn, IPiTableSort, PiTable } from 'pi/table';
+import { ButtonComponent } from '@pi/base/button';
+import { PiSwitch } from '@pi/data-entry/switch';
+import { IPiTableColumn, IPiTableSort, PiTable } from '@pi/data-display/table';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

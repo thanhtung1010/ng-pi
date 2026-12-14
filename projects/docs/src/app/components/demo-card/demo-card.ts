@@ -10,8 +10,8 @@ import {
     input,
     signal,
 } from '@angular/core';
-import { ButtonComponent } from 'pi/button';
-import { IconComponent } from 'pi/icon';
+import { ButtonComponent } from '@pi/base/button';
+import { IconComponent } from '@pi/base/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({

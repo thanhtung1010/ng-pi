@@ -41,14 +41,14 @@ describe('IconComponent', () => {
         fixture.componentRef.setInput('name', 'sparkles');
         fixture.componentRef.setInput('label', 'Sparkles icon');
         fixture.componentRef.setInput('size', 28);
-        fixture.componentRef.setInput('spin', true);
+        fixture.componentRef.setInput('rotate', 90);
         fixture.detectChanges();
 
         expect(fixture.nativeElement.querySelector('svg')).toBeTruthy();
         expect(fixture.nativeElement.getAttribute('role')).toBe('img');
         expect(fixture.nativeElement.getAttribute('aria-label')).toBe('Sparkles icon');
         expect(fixture.nativeElement.style.width).toBe('28px');
-        expect(fixture.nativeElement.className).toContain('animate-spin');
+        expect(fixture.nativeElement.className).toContain('pi-icon');
     });
 
     it('should strip unsafe script tags when sanitizing svg', () => {

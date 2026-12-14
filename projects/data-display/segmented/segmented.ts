@@ -12,6 +12,7 @@ import {
     input,
     model,
     signal,
+    untracked,
     viewChild,
     viewChildren,
 } from '@angular/core';
@@ -149,7 +150,7 @@ export class PiSegmented {
             return;
         }
 
-        const wasReady = this.indicatorRect().ready;
+        const wasReady = untracked(() => this.indicatorRect().ready);
         this.indicatorRect.set({
             left: btn.offsetLeft,
             top: btn.offsetTop,

@@ -26,59 +26,8 @@
             "@pi/data-display/*": ["./dist/data-display/*"],
             "@pi/feedback": ["./dist/feedback"],
             "@pi/feedback/*": ["./dist/feedback/*"],
-            "pi": ["./projects/ui/src/index.ts"],
-            "pi/icon": ["./projects/ui/icon/index.ts"],
-            "pi/button": ["./projects/ui/button/index.ts"],
-            "pi/input": ["./projects/ui/input/index.ts"],
-            "pi/textarea": ["./projects/ui/textarea/index.ts"],
-            "pi/editor": ["./projects/ui/editor/index.ts"],
-            "pi/checkbox": ["./projects/ui/checkbox/index.ts"],
-            "pi/radio": ["./projects/ui/radio/index.ts"],
-            "pi/switch": ["./projects/ui/switch/index.ts"],
-            "pi/input-number": ["./projects/ui/input-number/index.ts"],
-            "pi/alert": ["./projects/ui/alert/index.ts"],
-            "pi/typography": ["./projects/ui/typography/index.ts"],
-            "pi/float-button": ["./projects/ui/float-button/index.ts"],
-            "pi/divider": ["./projects/ui/divider/index.ts"],
-            "pi/flex": ["./projects/ui/flex/index.ts"],
-            "pi/grid": ["./projects/ui/grid/index.ts"],
-            "pi/layout": ["./projects/ui/layout/index.ts"],
-            "pi/space": ["./projects/ui/space/index.ts"],
-            "pi/splitter": ["./projects/ui/splitter/index.ts"],
-            "pi/avatar": ["./projects/ui/avatar/index.ts"],
-            "pi/badge": ["./projects/ui/badge/index.ts"],
-            "pi/tag": ["./projects/ui/tag/index.ts"],
-            "pi/loading": ["./projects/ui/loading/index.ts"],
-            "pi/progress": ["./projects/ui/progress/index.ts"],
-            "pi/result": ["./projects/ui/result/index.ts"],
-            "pi/breadcrumb": ["./projects/ui/breadcrumb/index.ts"],
-            "pi/page-header": ["./projects/ui/page-header/index.ts"],
-            "pi/steps": ["./projects/ui/steps/index.ts"],
-            "pi/pagination": ["./projects/ui/pagination/index.ts"],
-            "pi/internal/overlay": ["./projects/ui/internal/overlay/index.ts"],
-            "pi/tabs": ["./projects/ui/tabs/index.ts"],
-            "pi/segmented": ["./projects/ui/segmented/index.ts"],
-            "pi/anchor": ["./projects/ui/anchor/index.ts"],
-            "pi/card": ["./projects/ui/card/index.ts"],
-            "pi/descriptions": ["./projects/ui/descriptions/index.ts"],
-            "pi/collapse": ["./projects/ui/collapse/index.ts"],
-            "pi/timeline": ["./projects/ui/timeline/index.ts"],
-            "pi/modal": ["./projects/ui/modal/index.ts"],
-            "pi/drawer": ["./projects/ui/drawer/index.ts"],
-            "pi/message": ["./projects/ui/message/index.ts"],
-            "pi/notification": ["./projects/ui/notification/index.ts"],
-            "pi/tooltip": ["./projects/ui/tooltip/index.ts"],
-            "pi/popover": ["./projects/ui/popover/index.ts"],
-            "pi/dropdown": ["./projects/ui/dropdown/index.ts"],
-            "pi/menu": ["./projects/ui/menu/index.ts"],
-            "pi/form": ["./projects/ui/form/index.ts"],
-            "pi/upload": ["./projects/ui/upload/index.ts"],
-            "pi/select": ["./projects/ui/select/index.ts"],
-            "pi/date-picker": ["./projects/ui/date-picker/index.ts"],
-            "pi/time-picker": ["./projects/ui/time-picker/index.ts"],
-            "pi/table": ["./projects/ui/table/index.ts"],
-            "pi/tree": ["./projects/ui/tree/index.ts"],
-            "pi/tree-svg": ["./projects/ui/tree-svg/index.ts"]
+            "@pi/geo": ["./dist/geo"],
+            "@pi/geo/*": ["./dist/geo/*"]
         }
     },
     "angularCompilerOptions": {
@@ -90,10 +39,40 @@
     "files": [],
     "references": [
         {
-            "path": "./projects/ui/tsconfig.lib.json"
+            "path": "./projects/base/tsconfig.lib.json"
         },
         {
-            "path": "./projects/ui/tsconfig.spec.json"
+            "path": "./projects/base/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/navigation/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/navigation/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/data-entry/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/data-entry/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/data-display/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/data-display/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/feedback/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/feedback/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/geo/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/geo/tsconfig.spec.json"
         },
         {
             "path": "./projects/docs/tsconfig.app.json"

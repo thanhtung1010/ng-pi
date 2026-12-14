@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, effect, signal } from '@angular/core';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ButtonComponent } from 'pi/button';
-import { InputComponent } from 'pi/input';
-import { IStepItem, StepComponent, StepsComponent } from 'pi/steps';
-import { PiSwitch } from 'pi/switch';
+import { ButtonComponent } from '@pi/base/button';
+import { InputComponent } from '@pi/data-entry/input';
+import { IStepItem, StepComponent, StepsComponent } from '@pi/data-entry/steps';
+import { PiSwitch } from '@pi/data-entry/switch';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

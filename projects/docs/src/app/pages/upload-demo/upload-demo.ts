@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { PiModal } from 'pi/modal';
-import { IPiUploadFile, IPiUploadRequest, PiUpload } from 'pi/upload';
+import { PiModal } from '@pi/feedback/modal';
+import { IPiUploadFile, IPiUploadRequest, PiUpload } from '@pi/data-entry/upload';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

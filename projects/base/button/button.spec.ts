@@ -22,8 +22,8 @@ describe('ButtonComponent', () => {
         fixture.detectChanges();
 
         const className = fixture.nativeElement.className;
-        expect(className).toContain('bg-pi-primary');
-        expect(className).toContain('h-10');
+        expect(className).toContain('pi-button--primary');
+        expect(className).toContain('pi-button--lg');
     });
 
     it('should render spinner icon and aria-busy when loading', () => {

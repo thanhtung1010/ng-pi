@@ -37,7 +37,7 @@
                 [attr.aria-label]="'SHELL.SWITCH_LANGUAGE' | translate"
                 (click)="onToggleLanguage()"
             >
-                <span class="font-mono text-xs font-semibold">{{ languageService.nextLangLabel() }}</span>
+                <span class="font-mono text-xs font-semibold">{{ languageService.activeLangLabel() }}</span>
             </button>
             <button
                 pi-button
@@ -64,7 +64,7 @@
     <div class="mx-auto flex w-full max-w-[1440px] flex-1 items-start">
         <aside #sidebarRef [class]="sidebarClasses()">
             <nav aria-label="Component navigation" class="space-y-4">
-                <div>
+                <div class="space-y-0.5">
                     <a
                         routerLink="/overview"
                         routerLinkActive="border-pi-sweet-border bg-pi-sweet text-pi-on-sweet font-semibold"
@@ -74,6 +74,16 @@
                     >
                         <pi-icon name="home" [size]="15" />
                         <span>{{ 'NAV.OVERVIEW' | translate }}</span>
+                    </a>
+                    <a
+                        routerLink="/getting-started"
+                        routerLinkActive="border-pi-sweet-border bg-pi-sweet text-pi-on-sweet font-semibold"
+                        ariaCurrentWhenActive="page"
+                        class="flex items-center gap-2 rounded-pi-md border border-transparent px-3 py-2 text-[13.5px] font-medium text-pi-text-secondary no-underline transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
+                        (click)="onCloseMobileMenu()"
+                    >
+                        <pi-icon name="rocket" [size]="15" />
+                        <span>{{ 'NAV.GETTING_STARTED' | translate }}</span>
                     </a>
                 </div>
 

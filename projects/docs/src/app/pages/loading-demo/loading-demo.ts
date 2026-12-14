@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { ButtonComponent } from 'pi/button';
-import { IconComponent } from 'pi/icon';
+import { ButtonComponent } from '@pi/base/button';
+import { IconComponent } from '@pi/base/icon';
 import {
     PiLoadingBarComponent,
     PiSkeletonAvatar,
@@ -8,8 +8,8 @@ import {
     PiSkeletonComponent,
     PiSkeletonInput,
     PiSpinComponent,
-} from 'pi/loading';
-import { PiSwitch } from 'pi/switch';
+} from '@pi/base/loading';
+import { PiSwitch } from '@pi/data-entry/switch';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

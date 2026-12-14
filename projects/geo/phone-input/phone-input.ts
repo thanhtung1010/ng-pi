@@ -1,0 +1,313 @@
+import {
+    ChangeDetectionStrategy,
+    Component,
+    ElementRef,
+    booleanAttribute,
+    computed,
+    effect,
+    forwardRef,
+    inject,
+    input,
+    output,
+    signal,
+    viewChild,
+} from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { IconComponent } from '@pi/base/icon';
+import { PiOverlayService } from '@pi/base/internal/overlay';
+import { ResultComponent } from '@pi/base/result';
+import {
+    PI_COUNTRIES,
+    PiCountry,
+    PiGeoLocale,
+    PiGeoStatus,
+    PiPhoneValue,
+    findCountryByCode,
+    sortCountriesWithPreferred,
+} from '@pi/geo';
+import { AsYouTypeFormatter, PhoneNumberFormat, PhoneNumberUtil } from 'google-libphonenumber';
+
+interface PiPhoneCountryOptionView {
+    readonly country: PiCountry;
+    readonly displayName: string;
+    readonly selected: boolean;
+}
+
+@Component({
+    selector: 'pi-phone-input',
+    imports: [IconComponent, ResultComponent],
+    templateUrl: './phone-input.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => PiPhoneInput),
+            multi: true,
+        },
+    ],
+    host: {
+        class: 'pi-phone-input-host',
+    },
+})
+export class PiPhoneInput implements ControlValueAccessor {
+    private readonly _overlay = inject(PiOverlayService);
+    private readonly _phoneUtil = PhoneNumberUtil.getInstance();
+
+    readonly defaultCountry = input<string>('VN');
+    readonly locale = input<PiGeoLocale>('en');
+    readonly preferredCountries = input<readonly string[]>(['VN', 'SG']);
+    readonly countries = input<readonly PiCountry[]>(PI_COUNTRIES);
+    readonly showFlag = input(true, { transform: booleanAttribute });
+    readonly disabled = input(false, { transform: booleanAttribute });
+    readonly readonly = input(false, { transform: booleanAttribute });
+    readonly status = input<PiGeoStatus>('default');
+    readonly placeholder = input<string>('Enter phone number');
+    readonly searchPlaceholder = input<string>('Search country or dial code...');
+    readonly emptyText = input<string>('No country found');
+    readonly countryButtonAriaLabel = input<string>('Select country code');
+
+    readonly phoneMetaChange = output<PiPhoneValue>();
+    readonly countryChange = output<string>();
+
+    protected readonly open = signal(false);
+    protected readonly query = signal('');
+    protected readonly displayValue = signal('');
+    protected readonly selectedCountryCode = signal<string | null>(null);
+    protected readonly coords = signal({
+        top: -9999,
+        left: -9999,
+        width: 280,
+        transformOrigin: 'top left',
+    });
+    private readonly _cvaDisabled = signal(false);
+
+    protected readonly rootRef = viewChild<ElementRef<HTMLElement>>('rootRef');
+    protected readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerRef');
+    protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
+
+    private _onChange: (value: string) => void = () => undefined;
+    private _onTouched: () => void = () => undefined;
+
+    constructor() {
+        effect((onCleanup) => {
+            if (!this.open()) return;
+            const anchor = this.rootRef()?.nativeElement ?? this.triggerRef()?.nativeElement;
+            const trigger = this.triggerRef()?.nativeElement;
+            const panel = this.panelRef()?.nativeElement;
+            if (!anchor || !trigger || !panel) return;
+
+            const pos = this._overlay.computePosition(anchor, panel, 'bottom-start', 6);
+            this.coords.set({
+                top: pos.top,
+                left: pos.left,
+                width: Math.max(anchor.offsetWidth, 260),
+                transformOrigin: pos.transformOrigin,
+            });
+
+            const unbind = this._overlay.bindDismiss({
+                triggerEl: trigger,
+                panelEl: panel,
+                onDismiss: () => this.close(),
+            });
+            onCleanup(unbind);
+        });
+    }
+
+    protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
+
+    protected readonly activeCountryCode = computed(
+        () => (this.selectedCountryCode() ?? this.defaultCountry() ?? 'VN').toUpperCase(),
+    );
+
+    protected readonly activeCountry = computed<PiCountry>(() => {
+        const list = this.countries();
+        return (
+            findCountryByCode(list, this.activeCountryCode()) ??
+            findCountryByCode(list, 'VN') ??
+            list[0]
+        );
+    });
+
+    protected readonly orderedCountries = computed(() =>
+        sortCountriesWithPreferred(this.countries(), this.preferredCountries()),
+    );
+
+    protected readonly filteredOptions = computed<readonly PiPhoneCountryOptionView[]>(() => {
+        const q = this.query().trim().toLowerCase();
+        const current = this.activeCountry().code.toUpperCase();
+        const isVi = this.locale() === 'vi';
+
+        return this.orderedCountries()
+            .filter((country) => {
+                if (!q) return true;
+                return (
+                    country.nameEn.toLowerCase().includes(q) ||
+                    country.nameVi.toLowerCase().includes(q) ||
+                    country.code.toLowerCase().includes(q) ||
+                    country.dialCode.toLowerCase().includes(q)
+                );
+            })
+            .map((country) => ({
+                country,
+                displayName: isVi ? country.nameVi : country.nameEn,
+                selected: country.code.toUpperCase() === current,
+            }));
+    });
+
+    protected readonly wrapperClasses = computed(() => {
+        const classes = ['pi-phone-input'];
+        if (this.status() === 'error') classes.push('pi-phone-input--error');
+        else if (this.status() === 'warning') classes.push('pi-phone-input--warning');
+        if (this.isDisabled()) classes.push('pi-phone-input--disabled');
+        if (this.readonly()) classes.push('pi-phone-input--readonly');
+        return classes.join(' ');
+    });
+
+    writeValue(val: string | null): void {
+        const raw = (val ?? '').trim();
+        if (!raw) {
+            this.displayValue.set('');
+            return;
+        }
+
+        const region = this.activeCountry().code;
+        try {
+            const parsed = this._phoneUtil.parseAndKeepRawInput(raw, region);
+            const detectedRegion = this._phoneUtil.getRegionCodeForNumber(parsed);
+            if (detectedRegion && findCountryByCode(this.countries(), detectedRegion)) {
+                this.selectedCountryCode.set(detectedRegion.toUpperCase());
+            }
+            const formatted = this._phoneUtil.format(parsed, PhoneNumberFormat.NATIONAL);
+            this.displayValue.set(formatted);
+        } catch {
+            this.displayValue.set(raw);
+        }
+    }
+
+    registerOnChange(fn: (value: string) => void): void {
+        this._onChange = fn;
+    }
+
+    registerOnTouched(fn: () => void): void {
+        this._onTouched = fn;
+    }
+
+    setDisabledState(isDisabled: boolean): void {
+        this._cvaDisabled.set(isDisabled);
+    }
+
+    protected toggleDropdown(): void {
+        if (this.isDisabled() || this.readonly()) return;
+        if (this.open()) {
+            this.close();
+        } else {
+            this.query.set('');
+            this.open.set(true);
+        }
+    }
+
+    protected close(): void {
+        if (!this.open()) return;
+        this.open.set(false);
+        this.query.set('');
+    }
+
+    protected selectCountry(country: PiCountry): void {
+        if (this.isDisabled() || this.readonly()) return;
+        this.selectedCountryCode.set(country.code);
+        this.countryChange.emit(country.code);
+        this.close();
+        this._processRawInput(this.displayValue());
+    }
+
+    protected onSearchInput(event: Event): void {
+        const target = event.target as HTMLInputElement | null;
+        this.query.set(target?.value ?? '');
+    }
+
+    protected onNumberInput(event: Event): void {
+        if (this.isDisabled() || this.readonly()) return;
+        const target = event.target as HTMLInputElement | null;
+        const raw = target?.value ?? '';
+        this._processRawInput(raw);
+    }
+
+    protected onNumberBlur(): void {
+        this._onTouched();
+    }
+
+    private _processRawInput(raw: string): void {
+        const country = this.activeCountry();
+        const region = country.code;
+        const trimmed = raw.trim();
+
+        if (!trimmed) {
+            this.displayValue.set('');
+            this._onChange('');
+            this.phoneMetaChange.emit({
+                e164: '',
+                nationalNumber: '',
+                internationalNumber: '',
+                country: region,
+                dialCode: country.dialCode,
+                isValid: false,
+                isPossible: false,
+            });
+            return;
+        }
+
+        const formattedDisplay = this._formatAsYouType(trimmed, region);
+        this.displayValue.set(formattedDisplay);
+
+        let e164 = trimmed;
+        let nationalNumber = formattedDisplay;
+        let internationalNumber = formattedDisplay;
+        let isValid = false;
+        let isPossible = false;
+
+        try {
+            const parsed = this._phoneUtil.parseAndKeepRawInput(trimmed, region);
+            isPossible = this._phoneUtil.isPossibleNumber(parsed);
+            isValid = this._phoneUtil.isValidNumberForRegion(parsed, region) || this._phoneUtil.isValidNumber(parsed);
+            nationalNumber = this._phoneUtil.format(parsed, PhoneNumberFormat.NATIONAL);
+            internationalNumber = this._phoneUtil.format(parsed, PhoneNumberFormat.INTERNATIONAL);
+            const parsedE164 = this._phoneUtil.format(parsed, PhoneNumberFormat.E164);
+            if (isValid) {
+                e164 = parsedE164;
+            }
+        } catch {
+            isValid = false;
+            isPossible = false;
+        }
+
+        this._onChange(e164);
+        this.phoneMetaChange.emit({
+            e164,
+            nationalNumber,
+            internationalNumber,
+            country: region,
+            dialCode: country.dialCode,
+            isValid,
+            isPossible,
+        });
+    }
+
+    private _formatAsYouType(raw: string, regionCode: string): string {
+        const cleaned = raw.replace(/[^\d+]/g, '');
+        if (!cleaned) return '';
+
+        try {
+            const formatter = new AsYouTypeFormatter(regionCode);
+            formatter.clear();
+            let result = '';
+            for (let i = 0; i < cleaned.length; i++) {
+                const ch = cleaned[i];
+                if (ch === '+' && i > 0) continue;
+                result = formatter.inputDigit(ch);
+            }
+            return result || cleaned;
+        } catch {
+            return raw;
+        }
+    }
+}

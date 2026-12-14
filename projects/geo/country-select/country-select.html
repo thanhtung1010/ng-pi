@@ -1,0 +1,93 @@
+<div
+    #triggerRef
+    role="combobox"
+    [attr.aria-expanded]="open()"
+    [attr.aria-disabled]="isDisabled()"
+    [attr.tabindex]="isDisabled() ? -1 : 0"
+    [class]="triggerClasses()"
+    (click)="toggle()"
+    (keydown.enter)="toggle()"
+>
+    <div class="pi-country-select-value-wrap">
+        @if (selectedCountry(); as selected) {
+            @if (showFlag()) {
+                <span class="pi-country-select-flag" aria-hidden="true">{{ selected.flag }}</span>
+            }
+            <span class="pi-country-select-label">{{ selectedDisplayName() }}</span>
+            @if (showDialCode()) {
+                <span class="pi-country-select-dial">{{ selected.dialCode }}</span>
+            }
+        } @else {
+            <span class="pi-country-select-placeholder">{{ placeholder() }}</span>
+        }
+    </div>
+
+    <div class="pi-country-select-actions">
+        @if (clearable() && selectedCountry() && !isDisabled()) {
+            <button
+                type="button"
+                class="pi-country-select-clear"
+                [attr.aria-label]="clearAriaLabel()"
+                (click)="clear($event)"
+            >
+                <pi-icon name="x" [size]="12" />
+            </button>
+        }
+        <pi-icon name="chevron-down" [size]="14" class="pi-country-select-caret" />
+    </div>
+</div>
+
+@if (open()) {
+    <div
+        #panelRef
+        role="listbox"
+        class="pi-geo-panel"
+        [style.top.px]="coords().top"
+        [style.left.px]="coords().left"
+        [style.width.px]="coords().width"
+        [style.transformOrigin]="coords().transformOrigin"
+    >
+        <div class="pi-geo-search">
+            <pi-icon name="search" [size]="14" class="pi-geo-search-icon" />
+            <input
+                type="text"
+                class="pi-geo-search-input"
+                [placeholder]="searchPlaceholder()"
+                [value]="query()"
+                (input)="onSearchInput($event)"
+                (click)="$event.stopPropagation()"
+            />
+        </div>
+
+        <div class="pi-geo-options">
+            @for (opt of filteredOptions(); track opt.country.code) {
+                <button
+                    type="button"
+                    role="option"
+                    [attr.aria-selected]="opt.selected"
+                    class="pi-geo-option"
+                    [class.pi-geo-option--selected]="opt.selected"
+                    (click)="selectCountry(opt.country)"
+                >
+                    <span class="pi-geo-option-main">
+                        @if (showFlag()) {
+                            <span class="pi-geo-option-flag" aria-hidden="true">{{ opt.country.flag }}</span>
+                        }
+                        <span class="pi-geo-option-label">{{ opt.displayName }}</span>
+                        <span class="pi-geo-option-code">{{ opt.country.code }}</span>
+                    </span>
+                    <span class="pi-geo-option-right">
+                        @if (showDialCode()) {
+                            <span class="pi-geo-option-dial">{{ opt.country.dialCode }}</span>
+                        }
+                        @if (opt.selected) {
+                            <pi-icon name="check" [size]="14" class="pi-geo-option-check" />
+                        }
+                    </span>
+                </button>
+            } @empty {
+                <pi-result status="empty" size="sm" [title]="emptyText()" />
+            }
+        </div>
+    </div>
+}

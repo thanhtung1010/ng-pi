@@ -13,6 +13,7 @@ import {
     model,
     output,
     signal,
+    untracked,
     viewChild,
     viewChildren,
 } from '@angular/core';
@@ -203,7 +204,7 @@ export class PiAnchor {
 
         const listRect = listEl.getBoundingClientRect();
         const linkRect = activeEl.getBoundingClientRect();
-        const wasReady = this.indicatorRect().ready;
+        const wasReady = untracked(() => this.indicatorRect().ready);
 
         this.indicatorRect.set({
             left: linkRect.left - listRect.left + listEl.scrollLeft,

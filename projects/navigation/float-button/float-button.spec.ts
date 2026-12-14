@@ -27,8 +27,8 @@ describe('FloatButtonComponent & FloatButtonGroupComponent', () => {
 
         const buttons = fixture.nativeElement.querySelectorAll('button');
         expect(buttons.length).toBe(2);
-        expect(buttons[0].className).toContain('size-10');
-        expect(buttons[0].className).toContain('rounded-pi-lg');
+        expect(buttons[0].className).toContain('pi-float-button--md');
+        expect(buttons[0].className).toContain('pi-float-button--square');
         expect(fixture.nativeElement.textContent).toContain('5');
 
         // Expand speed dial group
@@ -38,6 +38,6 @@ describe('FloatButtonComponent & FloatButtonGroupComponent', () => {
         expect(fixture.componentInstance.groupOpen).toBe(true);
         const expandedButtons = fixture.nativeElement.querySelectorAll('button');
         expect(expandedButtons.length).toBe(3);
-        expect(expandedButtons[1].className).toContain('size-9');
+        expect(expandedButtons[1].className).toContain('pi-float-button--sm');
     });
 });

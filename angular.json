@@ -7,35 +7,6 @@
     },
     "newProjectRoot": "projects",
     "projects": {
-        "ui": {
-            "projectType": "library",
-            "root": "projects/ui",
-            "sourceRoot": "projects/ui",
-            "prefix": "pi",
-            "architect": {
-                "build": {
-                    "builder": "@angular/build:ng-packagr",
-                    "options": {
-                        "project": "projects/ui/ng-package.json"
-                    },
-                    "configurations": {
-                        "production": {
-                            "tsConfig": "projects/ui/tsconfig.lib.prod.json"
-                        },
-                        "development": {
-                            "tsConfig": "projects/ui/tsconfig.lib.json"
-                        }
-                    },
-                    "defaultConfiguration": "production"
-                },
-                "test": {
-                    "builder": "@angular/build:unit-test",
-                    "options": {
-                        "tsConfig": "projects/ui/tsconfig.spec.json"
-                    }
-                }
-            }
-        },
         "base": {
             "projectType": "library",
             "root": "projects/base",
@@ -181,6 +152,35 @@
                 }
             }
         },
+        "geo": {
+            "projectType": "library",
+            "root": "projects/geo",
+            "sourceRoot": "projects/geo",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/geo/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/geo/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/geo/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/geo/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
         "docs": {
             "projectType": "application",
             "root": "projects/docs",
@@ -190,6 +190,7 @@
                 "build": {
                     "builder": "@angular/build:application",
                     "options": {
+                        "allowedCommonJsDependencies": ["google-libphonenumber"],
                         "browser": "projects/docs/src/main.ts",
                         "tsConfig": "projects/docs/tsconfig.app.json",
                         "assets": [

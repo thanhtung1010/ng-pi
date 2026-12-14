@@ -1,5 +1,5 @@
 import { Injectable, computed, inject } from '@angular/core';
-import { PiThemeService } from 'pi';
+import { PiThemeService } from '@pi/base';
 
 @Injectable({
     providedIn: 'root',

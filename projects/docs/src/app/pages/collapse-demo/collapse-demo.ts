@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { ButtonComponent } from 'pi/button';
-import { PiCollapse, PiCollapsePanel } from 'pi/collapse';
-import { IconComponent } from 'pi/icon';
-import { PiSwitch } from 'pi/switch';
+import { ButtonComponent } from '@pi/base/button';
+import { PiCollapse, PiCollapsePanel } from '@pi/data-display/collapse';
+import { IconComponent } from '@pi/base/icon';
+import { PiSwitch } from '@pi/data-entry/switch';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

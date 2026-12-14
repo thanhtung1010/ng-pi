@@ -18,6 +18,9 @@
     "exports": {
         "./data-entry.css": {
             "default": "./styles/data-entry.css"
+        },
+        "./styles/data-entry.css": {
+            "default": "./styles/data-entry.css"
         }
     }
 }

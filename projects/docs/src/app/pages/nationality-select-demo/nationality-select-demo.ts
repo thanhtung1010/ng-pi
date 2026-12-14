@@ -1,0 +1,40 @@
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { PiSwitch } from '@pi/data-entry/switch';
+import { PiNationalitySelect } from '@pi/geo/nationality-select';
+import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
+import { DemoCardComponent } from '../../components/demo-card/demo-card';
+import { LanguageService } from '../../services/language.service';
+
+@Component({
+    selector: 'docs-nationality-select-demo-page',
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, PiNationalitySelect, PiSwitch],
+    templateUrl: './nationality-select-demo.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class NationalitySelectDemoPageComponent {
+    private readonly _lang = inject(LanguageService);
+
+    protected readonly locale = this._lang.lang;
+    protected readonly nationalityCode = signal<string | null>('VN');
+    protected readonly showFlag = signal(true);
+    protected readonly preferredCountries = ['VN', 'SG', 'US'] as const;
+
+    protected readonly htmlCode = `<pi-nationality-select
+    [(value)]="nationalityCode"
+    [locale]="locale()"
+    [preferredCountries]="['VN', 'SG', 'US']"
+    [showFlag]="showFlag()"
+    clearable
+/>`;
+
+    protected readonly tsCode = `import { PiNationalitySelect } from '@pi/geo/nationality-select';`;
+
+    protected readonly apiRows: readonly IApiTableRow[] = [
+        { name: 'value', kind: 'model', type: 'string | null', defaultValue: 'null', description: 'ISO 3166-1 alpha-2 country code mapped to nationality with CVA support.' },
+        { name: 'locale', kind: 'input', type: "'en' | 'vi'", defaultValue: "'en'", description: 'Switches between English and Vietnamese nationality labels.' },
+        { name: 'showFlag', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Displays country flag emoji.' },
+        { name: 'preferredCountries', kind: 'input', type: 'readonly string[]', defaultValue: "['VN', 'SG']", description: 'Pinned entries shown first in the dropdown.' },
+        { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Disables the control.' },
+    ];
+}

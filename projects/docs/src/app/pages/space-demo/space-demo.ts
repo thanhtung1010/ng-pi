@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { ButtonComponent } from 'pi/button';
-import { InputComponent } from 'pi/input';
+import { ButtonComponent } from '@pi/base/button';
+import { InputComponent } from '@pi/data-entry/input';
 import {
     PI_SPACE_ALIGN,
     PI_SPACE_PRESET_SIZE,
     SpaceCompactComponent,
     SpaceComponent,
     SpaceItemDirective,
-} from 'pi/space';
+} from '@pi/base/space';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

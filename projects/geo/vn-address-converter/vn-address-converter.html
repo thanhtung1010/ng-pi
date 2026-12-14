@@ -1,0 +1,145 @@
+<div [class]="rootClasses()">
+    @if (isLoading() && oldProvinces().length === 0) {
+        <div class="pi-vn-converter-loading">
+            <pi-icon name="loader" [size]="14" class="pi-vn-converter-loading-icon" />
+            <span>{{ loadingText() }}</span>
+        </div>
+    }
+
+    <div class="pi-vn-converter-layout">
+        <div class="pi-vn-converter-section">
+            <div class="pi-vn-converter-section-title">{{ sourceTitle() }}</div>
+
+            <div class="pi-vn-converter-fields">
+                <div class="pi-vn-converter-field">
+                    <label class="pi-vn-converter-label">{{ oldProvinceLabel() }}</label>
+                    <pi-select
+                        size="lg"
+                        searchable
+                        clearable
+                        [options]="oldProvinceOptions()"
+                        [value]="oldProvinceCode()"
+                        [disabled]="disabled()"
+                        [placeholder]="oldProvincePlaceholder()"
+                        [searchPlaceholder]="searchPlaceholder()"
+                        [emptyText]="emptyText()"
+                        (valueChange)="onOldProvinceChange($event)"
+                    />
+                </div>
+
+                <div class="pi-vn-converter-field">
+                    <label class="pi-vn-converter-label">{{ oldDistrictLabel() }}</label>
+                    <pi-select
+                        size="lg"
+                        searchable
+                        clearable
+                        [options]="oldDistrictOptions()"
+                        [value]="oldDistrictCode()"
+                        [disabled]="disabled() || !oldProvinceCode()"
+                        [placeholder]="oldDistrictPlaceholder()"
+                        [searchPlaceholder]="searchPlaceholder()"
+                        [emptyText]="emptyText()"
+                        (valueChange)="onOldDistrictChange($event)"
+                    />
+                </div>
+
+                <div class="pi-vn-converter-field">
+                    <label class="pi-vn-converter-label">{{ oldWardLabel() }}</label>
+                    <pi-select
+                        size="lg"
+                        searchable
+                        clearable
+                        [options]="oldWardOptions()"
+                        [value]="oldWardCode()"
+                        [disabled]="disabled() || !oldDistrictCode()"
+                        [placeholder]="oldWardPlaceholder()"
+                        [searchPlaceholder]="searchPlaceholder()"
+                        [emptyText]="emptyText()"
+                        (valueChange)="onOldWardChange($event)"
+                    />
+                </div>
+
+                @if (showStreet()) {
+                    <div class="pi-vn-converter-field">
+                        <label class="pi-vn-converter-label">{{ streetLabel() }}</label>
+                        <pi-input
+                            size="lg"
+                            [value]="street()"
+                            [placeholder]="streetPlaceholder()"
+                            [disabled]="disabled()"
+                            (valueChange)="onStreetChange($event)"
+                        />
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="pi-vn-converter-arrow" aria-hidden="true">
+            <pi-icon name="arrow-right" [size]="18" />
+        </div>
+
+        <div class="pi-vn-converter-section pi-vn-converter-section--result">
+            <div class="pi-vn-converter-section-title">{{ resultTitle() }}</div>
+
+            @if (result(); as res) {
+                @if (res.matched && res.newAddress) {
+                    <div class="pi-vn-converter-result-box">
+                        <div class="pi-vn-converter-result-line">
+                            {{ formattedNewAddress() }}
+                        </div>
+
+                        <div class="pi-vn-converter-result-meta">
+                            <span>{{ res.newAddress.wardName }} ({{ res.newAddress.wardCode }})</span>
+                            <span>•</span>
+                            <span>{{ res.newAddress.provinceName }} ({{ res.newAddress.provinceCode }})</span>
+                        </div>
+
+                        @if (res.note) {
+                            <div class="pi-vn-converter-note">
+                                <pi-icon name="info" [size]="14" />
+                                <span>{{ res.note }}</span>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="pi-vn-converter-actions">
+                        <button
+                            pi-button
+                            type="button"
+                            variant="default"
+                            size="sm"
+                            [icon]="copied() ? 'check' : 'copy'"
+                            [disabled]="disabled()"
+                            (click)="copyNewAddress()"
+                        >
+                            {{ copied() ? copiedButtonText() : copyButtonText() }}
+                        </button>
+
+                        @if (showApplyButton()) {
+                            <button
+                                pi-button
+                                type="button"
+                                variant="primary"
+                                size="sm"
+                                icon="check"
+                                [disabled]="disabled()"
+                                (click)="applyToAddress()"
+                            >
+                                {{ applyButtonText() }}
+                            </button>
+                        }
+                    </div>
+                } @else {
+                    <div class="pi-vn-converter-unmatched">
+                        <pi-icon name="triangle-alert" [size]="16" />
+                        <span>{{ unmatchedText() }}</span>
+                    </div>
+                }
+            } @else {
+                <div class="pi-vn-converter-empty">
+                    {{ placeholderResultText() }}
+                </div>
+            }
+        </div>
+    </div>
+</div>

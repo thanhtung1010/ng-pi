@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { IPiDateRange, PiDatePicker } from 'pi/date-picker';
+import { IPiDateRange, PiDatePicker } from '@pi/data-entry/date-picker';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

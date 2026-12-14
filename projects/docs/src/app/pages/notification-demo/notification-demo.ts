@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { ButtonComponent } from 'pi/button';
+import { ButtonComponent } from '@pi/base/button';
 import {
     PiNotificationContainer,
     PiNotificationService,
     PiToastPlacement,
-} from 'pi/notification';
+} from '@pi/feedback/notification';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
     PI_TYPOGRAPHY_COLOR,
     TypographyComponent,
-} from 'pi/typography';
+} from '@pi/base/typography';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 

@@ -8,7 +8,8 @@ import { provideClientHydration, withEventReplay } from '@angular/platform-brows
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
-import { providePiIcon } from 'pi/icon';
+import { providePiIcon } from '@pi/base/icon';
+import { providePiGeo } from '@pi/geo';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -32,5 +33,6 @@ export const appConfig: ApplicationConfig = {
         providePiIcon({
             spriteUrl: '/assets/svg/sprite.svg',
         }),
+        providePiGeo(),
     ],
 };

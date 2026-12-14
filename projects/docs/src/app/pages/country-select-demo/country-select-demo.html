@@ -1,0 +1,59 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/geo/country-select</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">
+            {{ 'GEO.COUNTRY_SELECT.TITLE' | translate }}
+        </h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            {{ 'GEO.COUNTRY_SELECT.DESC' | translate }}
+        </p>
+    </header>
+
+    <docs-demo-card
+        [title]="'GEO.COUNTRY_SELECT.DEMO_TITLE' | translate"
+        [description]="'GEO.COUNTRY_SELECT.DEMO_DESC' | translate"
+        [htmlCode]="htmlCode"
+        [tsCode]="tsCode"
+        defaultExpanded
+    >
+        <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-6 text-sm text-pi-text-secondary">
+                <label class="inline-flex items-center gap-2">
+                    <pi-switch [(checked)]="showFlag" />
+                    <span>{{ 'GEO.COMMON.SHOW_FLAG' | translate }}</span>
+                </label>
+                <label class="inline-flex items-center gap-2">
+                    <pi-switch [(checked)]="showDialCode" />
+                    <span>{{ 'GEO.COMMON.SHOW_DIAL_CODE' | translate }}</span>
+                </label>
+                <span class="font-mono text-xs text-pi-text-muted">
+                    {{ 'GEO.COMMON.SELECTED_VALUE' | translate }}: <strong>{{ countryCode() ?? 'null' }}</strong>
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <pi-country-select
+                    [(value)]="countryCode"
+                    [locale]="locale()"
+                    [preferredCountries]="preferredCountries"
+                    [showFlag]="showFlag()"
+                    [showDialCode]="showDialCode()"
+                    [placeholder]="'GEO.COUNTRY_SELECT.PLACEHOLDER' | translate"
+                    [searchPlaceholder]="'GEO.COUNTRY_SELECT.SEARCH' | translate"
+                    [emptyText]="'GEO.COUNTRY_SELECT.EMPTY' | translate"
+                    clearable
+                />
+
+                <pi-country-select
+                    value="SG"
+                    [locale]="locale()"
+                    [showFlag]="showFlag()"
+                    [showDialCode]="showDialCode()"
+                    disabled
+                />
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

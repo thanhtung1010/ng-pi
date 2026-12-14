@@ -1,0 +1,206 @@
+import {
+    ChangeDetectionStrategy,
+    Component,
+    ElementRef,
+    booleanAttribute,
+    computed,
+    effect,
+    forwardRef,
+    inject,
+    input,
+    model,
+    signal,
+    viewChild,
+} from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { IconComponent } from '@pi/base/icon';
+import { PiOverlayService } from '@pi/base/internal/overlay';
+import { ResultComponent } from '@pi/base/result';
+import {
+    PI_COUNTRIES,
+    PiCountry,
+    PiGeoLocale,
+    PiGeoStatus,
+    findCountryByCode,
+    sortCountriesWithPreferred,
+} from '@pi/geo';
+
+interface PiNationalityOptionView {
+    readonly country: PiCountry;
+    readonly displayNationality: string;
+    readonly selected: boolean;
+}
+
+@Component({
+    selector: 'pi-nationality-select',
+    imports: [IconComponent, ResultComponent],
+    templateUrl: './nationality-select.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => PiNationalitySelect),
+            multi: true,
+        },
+    ],
+    host: {
+        class: 'pi-nationality-select-host',
+    },
+})
+export class PiNationalitySelect implements ControlValueAccessor {
+    private readonly _overlay = inject(PiOverlayService);
+
+    readonly value = model<string | null>(null);
+    readonly locale = input<PiGeoLocale>('en');
+    readonly showFlag = input(true, { transform: booleanAttribute });
+    readonly preferredCountries = input<readonly string[]>(['VN', 'SG']);
+    readonly countries = input<readonly PiCountry[]>(PI_COUNTRIES);
+    readonly disabled = input(false, { transform: booleanAttribute });
+    readonly clearable = input(false, { transform: booleanAttribute });
+    readonly status = input<PiGeoStatus>('default');
+    readonly placeholder = input<string>('Select nationality');
+    readonly searchPlaceholder = input<string>('Search nationality or country...');
+    readonly emptyText = input<string>('No nationality found');
+    readonly clearAriaLabel = input<string>('Clear nationality');
+
+    protected readonly open = signal(false);
+    protected readonly query = signal('');
+    protected readonly coords = signal({
+        top: -9999,
+        left: -9999,
+        width: 260,
+        transformOrigin: 'top left',
+    });
+    private readonly _cvaDisabled = signal(false);
+
+    protected readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerRef');
+    protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
+
+    private _onChange: (value: string | null) => void = () => undefined;
+    private _onTouched: () => void = () => undefined;
+
+    constructor() {
+        effect((onCleanup) => {
+            if (!this.open()) return;
+            const trigger = this.triggerRef()?.nativeElement;
+            const panel = this.panelRef()?.nativeElement;
+            if (!trigger || !panel) return;
+
+            const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
+            this.coords.set({
+                top: pos.top,
+                left: pos.left,
+                width: Math.max(trigger.offsetWidth, 240),
+                transformOrigin: pos.transformOrigin,
+            });
+
+            const unbind = this._overlay.bindDismiss({
+                triggerEl: trigger,
+                panelEl: panel,
+                onDismiss: () => this.close(),
+            });
+            onCleanup(unbind);
+        });
+    }
+
+    protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
+
+    protected readonly orderedCountries = computed(() =>
+        sortCountriesWithPreferred(this.countries(), this.preferredCountries()),
+    );
+
+    protected readonly selectedCountry = computed(() =>
+        findCountryByCode(this.countries(), this.value()),
+    );
+
+    protected readonly selectedDisplayNationality = computed(() => {
+        const selected = this.selectedCountry();
+        if (!selected) return '';
+        return this.locale() === 'vi' ? selected.nationalityVi : selected.nationalityEn;
+    });
+
+    protected readonly filteredOptions = computed<readonly PiNationalityOptionView[]>(() => {
+        const q = this.query().trim().toLowerCase();
+        const current = this.value()?.toUpperCase() ?? '';
+        const isVi = this.locale() === 'vi';
+
+        return this.orderedCountries()
+            .filter((country) => {
+                if (!q) return true;
+                return (
+                    country.nationalityEn.toLowerCase().includes(q) ||
+                    country.nationalityVi.toLowerCase().includes(q) ||
+                    country.nameEn.toLowerCase().includes(q) ||
+                    country.nameVi.toLowerCase().includes(q) ||
+                    country.code.toLowerCase().includes(q)
+                );
+            })
+            .map((country) => ({
+                country,
+                displayNationality: isVi ? country.nationalityVi : country.nationalityEn,
+                selected: country.code.toUpperCase() === current,
+            }));
+    });
+
+    protected readonly triggerClasses = computed(() => {
+        const classes = ['pi-nationality-select-trigger'];
+        if (this.open()) classes.push('pi-nationality-select-trigger--open');
+        if (this.status() === 'error') classes.push('pi-nationality-select-trigger--error');
+        else if (this.status() === 'warning') classes.push('pi-nationality-select-trigger--warning');
+        if (this.isDisabled()) classes.push('pi-nationality-select-trigger--disabled');
+        return classes.join(' ');
+    });
+
+    writeValue(val: string | null): void {
+        this.value.set(val ?? null);
+    }
+
+    registerOnChange(fn: (value: string | null) => void): void {
+        this._onChange = fn;
+    }
+
+    registerOnTouched(fn: () => void): void {
+        this._onTouched = fn;
+    }
+
+    setDisabledState(isDisabled: boolean): void {
+        this._cvaDisabled.set(isDisabled);
+    }
+
+    protected toggle(): void {
+        if (this.isDisabled()) return;
+        if (this.open()) {
+            this.close();
+        } else {
+            this.query.set('');
+            this.open.set(true);
+        }
+    }
+
+    protected close(): void {
+        if (!this.open()) return;
+        this.open.set(false);
+        this.query.set('');
+        this._onTouched();
+    }
+
+    protected selectNationality(country: PiCountry): void {
+        if (this.isDisabled()) return;
+        this.value.set(country.code);
+        this._onChange(country.code);
+        this.close();
+    }
+
+    protected clear(event: Event): void {
+        event.stopPropagation();
+        if (this.isDisabled()) return;
+        this.value.set(null);
+        this._onChange(null);
+        this._onTouched();
+    }
+
+    protected onSearchInput(event: Event): void {
+        const target = event.target as HTMLInputElement | null;
+        this.query.set(target?.value ?? '');
+    }
+}

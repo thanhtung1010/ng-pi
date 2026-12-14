@@ -19,6 +19,9 @@
     "exports": {
         "./data-display.css": {
             "default": "./styles/data-display.css"
+        },
+        "./styles/data-display.css": {
+            "default": "./styles/data-display.css"
         }
     }
 }

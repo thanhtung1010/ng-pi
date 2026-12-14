@@ -30,8 +30,8 @@ describe('SpaceComponent', () => {
     it('should create', () => {
         fixture.detectChanges();
         expect(fixture.componentInstance).toBeTruthy();
-        expect(fixture.nativeElement.className).toContain('inline-flex');
-        expect(fixture.nativeElement.className).toContain('gap-2');
+        expect(fixture.nativeElement.className).toContain('pi-space');
+        expect(fixture.nativeElement.className).toContain('pi-space--gap-sm');
     });
 
     it('should switch layout classes for vertical direction, custom numeric size, and wrap', () => {
@@ -42,11 +42,10 @@ describe('SpaceComponent', () => {
         fixture.detectChanges();
 
         const host = fixture.nativeElement as HTMLElement;
-        expect(host.className).toContain('flex');
-        expect(host.className).toContain('w-full');
-        expect(host.className).toContain('flex-col');
-        expect(host.className).toContain('items-end');
-        expect(host.className).toContain('flex-wrap');
+        expect(host.className).toContain('pi-space');
+        expect(host.className).toContain('pi-space--vertical');
+        expect(host.className).toContain('pi-space--align-end');
+        expect(host.className).toContain('pi-space--wrap');
         expect(host.style.gap).toBe('20px');
     });
 
@@ -76,14 +75,13 @@ describe('SpaceCompactComponent', () => {
     it('should create', () => {
         fixture.detectChanges();
         expect(fixture.componentInstance).toBeTruthy();
-        expect(fixture.nativeElement.className).toContain('inline-flex');
+        expect(fixture.nativeElement.className).toContain('pi-space-compact');
     });
 
     it('should expand to full width when block is true', () => {
         fixture.componentRef.setInput('block', true);
         fixture.detectChanges();
 
-        expect(fixture.nativeElement.className).toContain('flex');
-        expect(fixture.nativeElement.className).toContain('w-full');
+        expect(fixture.nativeElement.className).toContain('pi-space-compact--block');
     });
 });

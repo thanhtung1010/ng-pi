@@ -1,7 +1,11 @@
 @import "tailwindcss";
-@import "../../ui/styles/theme.css";
-@import "../../ui/styles/components.css";
-@source "../../ui";
+@import "../../base/styles/theme.css";
+@import "../../base/styles/base.css";
+@import "../../navigation/styles/navigation.css";
+@import "../../data-entry/styles/data-entry.css";
+@import "../../geo/styles/geo.css";
+@import "../../data-display/styles/data-display.css";
+@import "../../feedback/styles/feedback.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 

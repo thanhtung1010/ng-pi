@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, effect, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ButtonComponent } from 'pi/button';
-import { PiFormFieldComponent } from 'pi/form';
-import { PiTextareaComponent } from 'pi/textarea';
+import { ButtonComponent } from '@pi/base/button';
+import { PiFormFieldComponent } from '@pi/data-entry/form';
+import { PiTextareaComponent } from '@pi/data-entry/textarea';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
