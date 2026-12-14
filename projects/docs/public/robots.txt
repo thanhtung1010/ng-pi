@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ui.example.com/sitemap.xml
+Sitemap: https://pi.tfe.id.vn/sitemap.xml

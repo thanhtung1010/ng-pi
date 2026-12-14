@@ -15,7 +15,7 @@ import { filter } from 'rxjs';
 import { DOCS_NAV_CATEGORIES, IDocsNavCategory, IDocsNavItem } from '../../data/nav';
 import { LanguageService } from '../../services/language.service';
 
-export const SITE_URL = 'https://ui.example.com';
+export const SITE_URL = 'https://pi.tfe.id.vn';
 
 const CATEGORY_I18N_PREFIX: Record<string, string> = {
     General: 'BASE',
