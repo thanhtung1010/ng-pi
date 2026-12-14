@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import {
     FlexComponent,
@@ -26,7 +27,7 @@ interface IGapPresetSample {
 
 @Component({
     selector: 'docs-flex-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, FlexComponent, ButtonComponent],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, FlexComponent, ButtonComponent],
     templateUrl: './flex-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -93,42 +94,42 @@ export class FlexDemoPageComponent {
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Switches flex direction to column.',
+            description: 'BASE.FLEX.API.VERTICAL',
         },
         {
             name: 'reverse',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Reverses item order along main axis.',
+            description: 'BASE.FLEX.API.REVERSE',
         },
         {
             name: 'justify',
             kind: 'input',
             type: "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly' | 'space-between'",
             defaultValue: "'start'",
-            description: 'Main-axis content justification.',
+            description: 'BASE.FLEX.API.JUSTIFY',
         },
         {
             name: 'align',
             kind: 'input',
             type: "'start' | 'center' | 'end' | 'stretch' | 'baseline'",
             defaultValue: "'stretch'",
-            description: 'Cross-axis item alignment.',
+            description: 'BASE.FLEX.API.ALIGN',
         },
         {
             name: 'gap',
             kind: 'input',
             type: "'sm' | 'md' | 'lg' | number",
             defaultValue: "'md'",
-            description: '4px scale: sm 8px, md 16px, lg 24px, or custom px number.',
+            description: 'BASE.FLEX.API.GAP',
         },
         {
             name: 'wrap',
             kind: 'input',
             type: "boolean | 'nowrap' | 'wrap' | 'wrap-reverse'",
             defaultValue: 'false',
-            description: 'Enables multi-line flex wrapping.',
+            description: 'BASE.FLEX.API.WRAP',
         },
     ];
 }

@@ -1,15 +1,15 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/loading</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Loading</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/base/loading</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'BASE.LOADING.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Dedicated loading components exported from <code class="font-mono text-pi-highlight">pi/loading</code>: <code class="font-mono text-pi-highlight">pi-spin</code>, <code class="font-mono text-pi-highlight">pi-skeleton</code>, and <code class="font-mono text-pi-highlight">pi-loading-bar</code>.
+            {{ 'BASE.LOADING.DESC' | translate }} <code class="font-mono text-pi-highlight">&#64;pi/base/loading</code>: <code class="font-mono text-pi-highlight">pi-spin</code>, <code class="font-mono text-pi-highlight">pi-skeleton</code>, <code class="font-mono text-pi-highlight">pi-loading-bar</code>.
         </p>
     </header>
 
     <docs-demo-card
-        title="Spin & Custom Icons"
-        description="Aligned inline sizes, custom spinning icons, custom templates, and centered overlay container."
+        title="BASE.LOADING.SPIN_TITLE"
+        description="BASE.LOADING.SPIN_DESC"
         [htmlCode]="spinCode"
         defaultExpanded
     >
@@ -72,8 +72,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Skeleton Placeholders"
-        description="High-contrast light & dark shimmer skeletons plus composable avatar, button, and input primitives."
+        title="BASE.LOADING.SKELETON_TITLE"
+        description="BASE.LOADING.SKELETON_DESC"
         [htmlCode]="skeletonCode"
     >
         <div class="space-y-5">
@@ -104,8 +104,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Loading Bar (Indeterminate)"
-        description="Lightweight indeterminate sliding bar for async network or route transitions."
+        title="BASE.LOADING.BAR_TITLE"
+        description="BASE.LOADING.BAR_DESC"
         [htmlCode]="barCode"
     >
         <div class="space-y-4">

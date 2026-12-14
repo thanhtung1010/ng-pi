@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AvatarComponent, AvatarGroupComponent } from '@pi/data-display/avatar';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-avatar-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, AvatarComponent, AvatarGroupComponent],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, AvatarComponent, AvatarGroupComponent],
     templateUrl: './avatar-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -41,56 +42,56 @@ export class AvatarDemoPageComponent {
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Image URL; falls back to text or icon if loading fails.',
+            description: 'DATA_DISPLAY.AVATAR.API.SRC',
         },
         {
             name: 'alt',
             kind: 'input',
             type: 'string',
             defaultValue: "''",
-            description: 'Accessible alternative text for the avatar image.',
+            description: 'DATA_DISPLAY.AVATAR.API.ALT',
         },
         {
             name: 'text',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Initials or short text displayed when no image is shown.',
+            description: 'DATA_DISPLAY.AVATAR.API.TEXT',
         },
         {
             name: 'icon',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: "'user'",
-            description: 'Icon name passed to <pi-icon> when no image or text is set.',
+            description: 'DATA_DISPLAY.AVATAR.API.ICON',
         },
         {
             name: 'size',
             kind: 'input',
             type: "'sm' | 'md' | 'lg' | 'xl'",
             defaultValue: "'md'",
-            description: 'Avatar dimensions (24px, 32px, 40px, or 48px).',
+            description: 'DATA_DISPLAY.AVATAR.API.SIZE',
         },
         {
             name: 'shape',
             kind: 'input',
             type: "'circle' | 'square'",
             defaultValue: "'circle'",
-            description: 'Border radius preset for the avatar frame.',
+            description: 'DATA_DISPLAY.AVATAR.API.SHAPE',
         },
         {
             name: 'tone',
             kind: 'input',
             type: "'default' | 'primary' | 'success' | 'warning' | 'error' | 'info'",
             defaultValue: "'default'",
-            description: 'Semantic background and foreground tint for initials/icon.',
+            description: 'DATA_DISPLAY.AVATAR.API.TONE',
         },
         {
             name: 'max (AvatarGroup)',
             kind: 'input',
             type: 'number | undefined',
             defaultValue: 'undefined',
-            description: 'Maximum visible avatars before rendering a +N overflow counter.',
+            description: 'DATA_DISPLAY.AVATAR.API.MAX',
         },
     ];
 }

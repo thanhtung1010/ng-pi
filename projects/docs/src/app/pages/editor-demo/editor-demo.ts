@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { PiEditorComponent } from '@pi/data-entry/editor';
 import { PiFormFieldComponent } from '@pi/data-entry/form';
@@ -10,6 +11,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
     selector: 'docs-editor-demo-page',
     imports: [
         ReactiveFormsModule,
+        TranslatePipe,
         DemoCardComponent,
         ApiTableComponent,
         PiEditorComponent,
@@ -57,13 +59,13 @@ export class EditorDemoPageComponent {
 </pi-form-field>`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'value', kind: 'model', type: 'string', defaultValue: "''", description: 'Two-way bound sanitized HTML string.' },
-        { name: 'placeholder', kind: 'input', type: 'string', defaultValue: "'Write something...'", description: 'Placeholder text when editor is empty.' },
-        { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Disables toolbar and editing.' },
-        { name: 'readonly', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Prevents editing while keeping content readable.' },
-        { name: 'minHeight', kind: 'input', type: 'string', defaultValue: "'160px'", description: 'Minimum height of the editable area.' },
-        { name: 'maxHeight', kind: 'input', type: 'string | null', defaultValue: 'null', description: 'Optional max height before scrolling.' },
-        { name: 'status', kind: 'input', type: "'default' | 'error'", defaultValue: "'default'", description: 'Visual validation status.' },
+        { name: 'value', kind: 'model', type: 'string', defaultValue: "''", description: 'DATA_ENTRY.EDITOR.API.VALUE' },
+        { name: 'placeholder', kind: 'input', type: 'string', defaultValue: "'Write something...'", description: 'DATA_ENTRY.EDITOR.API.PLACEHOLDER' },
+        { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_ENTRY.EDITOR.API.DISABLED' },
+        { name: 'readonly', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_ENTRY.EDITOR.API.READONLY' },
+        { name: 'minHeight', kind: 'input', type: 'string', defaultValue: "'160px'", description: 'DATA_ENTRY.EDITOR.API.MIN_HEIGHT' },
+        { name: 'maxHeight', kind: 'input', type: 'string | null', defaultValue: 'null', description: 'DATA_ENTRY.EDITOR.API.MAX_HEIGHT' },
+        { name: 'status', kind: 'input', type: "'default' | 'error'", defaultValue: "'default'", description: 'DATA_ENTRY.EDITOR.API.STATUS' },
     ];
 
     protected injectXssPayload(): void {

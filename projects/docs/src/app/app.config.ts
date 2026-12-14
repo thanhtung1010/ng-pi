@@ -33,6 +33,10 @@ export const appConfig: ApplicationConfig = {
         providePiIcon({
             spriteUrl: '/assets/svg/sprite.svg',
         }),
-        providePiGeo(),
+        providePiGeo({
+            vnNewUrl: '/geo/vn-new.json',
+            vnOldUrl: '/geo/vn-old.json',
+            vnMappingUrl: '/geo/vn-mapping.json',
+        }),
     ],
 };

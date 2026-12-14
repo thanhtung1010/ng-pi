@@ -1,18 +1,17 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/typography</div>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/base/typography</div>
         <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">
-            Typography
+            {{ 'BASE.TYPOGRAPHY.TITLE' | translate }}
         </h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Consistent text hierarchy, semantic color tokens, inline formatting, ellipsis truncation,
-            and copyable text utilities.
+            {{ 'BASE.TYPOGRAPHY.DESC' | translate }}
         </p>
     </header>
 
     <docs-demo-card
-        title="Headings & Text Scale"
-        description="Display headings (H1–H5), subtitles, body copy, and captions mapped directly from our Inter design tokens."
+        title="BASE.TYPOGRAPHY.SCALE_TITLE"
+        description="BASE.TYPOGRAPHY.SCALE_DESC"
         [htmlCode]="scaleHtml"
         defaultExpanded
     >
@@ -82,8 +81,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Semantic Colors & Inline Formatting"
-        description="Eight semantic color roles paired with strong, underline, strikethrough, inline code, ellipsis, and click-to-copy actions."
+        title="BASE.TYPOGRAPHY.FORMAT_TITLE"
+        description="BASE.TYPOGRAPHY.FORMAT_DESC"
         [htmlCode]="formattingHtml"
     >
         <div class="space-y-4">

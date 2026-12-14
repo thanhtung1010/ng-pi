@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { IPiDateRange, PiDatePicker } from '@pi/data-entry/date-picker';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-date-picker-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiDatePicker],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, PiDatePicker],
     templateUrl: './date-picker-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -21,11 +22,11 @@ export class DatePickerDemoPageComponent {
 <pi-date-picker mode="range" [(value)]="rangeDate" />`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'mode', kind: 'input', type: "'single' | 'range'", defaultValue: "'single'", description: 'Single date or start/end range selection.' },
-        { name: 'value', kind: 'model', type: 'string | IPiDateRange | null', defaultValue: 'null', description: 'Bound ISO 8601 timestamp string or range (blank null by default; supports CVA).' },
-        { name: 'format', kind: 'input', type: 'string', defaultValue: "'YYYY-MM-DD'", description: 'Display format pattern (e.g. DD/MM/YYYY, MMM D, YYYY); output remains ISO 8601.' },
-        { name: 'allowInput', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Allows typing YYYY-MM-DD directly in single mode; set false for select-only.' },
-        { name: 'size', kind: 'input', type: "'sm' | 'md' | 'lg'", defaultValue: "'lg'", description: 'Trigger height (32px, 36px, or 40px).' },
-        { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Disables interaction.' },
+        { name: 'mode', kind: 'input', type: "'single' | 'range'", defaultValue: "'single'", description: 'DATA_ENTRY.DATE_PICKER.API.MODE' },
+        { name: 'value', kind: 'model', type: 'string | IPiDateRange | null', defaultValue: 'null', description: 'DATA_ENTRY.DATE_PICKER.API.VALUE' },
+        { name: 'format', kind: 'input', type: 'string', defaultValue: "'YYYY-MM-DD'", description: 'DATA_ENTRY.DATE_PICKER.API.FORMAT' },
+        { name: 'allowInput', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'DATA_ENTRY.DATE_PICKER.API.ALLOW_INPUT' },
+        { name: 'size', kind: 'input', type: "'sm' | 'md' | 'lg'", defaultValue: "'lg'", description: 'DATA_ENTRY.DATE_PICKER.API.SIZE' },
+        { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_ENTRY.DATE_PICKER.API.DISABLED' },
     ];
 }

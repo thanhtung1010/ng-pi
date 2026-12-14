@@ -17,35 +17,53 @@
                         </span>
                     }
                 }
-                <span [class]="labelClasses()">{{ item.label }}</span>
+                <span [class]="labelClasses()" [attr.aria-hidden]="collapsed() && !isHorizontal() ? true : null">{{ item.label }}</span>
             </span>
 
-            @if (!collapsed() && !isHorizontal()) {
-                <span class="pi-menu-item-meta">
+            @if (!isHorizontal()) {
+                <span
+                    class="pi-menu-item-meta"
+                    [class.pi-menu-item-meta--collapsed]="collapsed()"
+                    [attr.aria-hidden]="collapsed() ? true : null"
+                >
                     @if (item.badge) {
                         <span class="pi-menu-badge">
                             {{ item.badge }}
                         </span>
                     }
                     @if (item.hasChildren) {
-                        <pi-icon [name]="item.chevron" [size]="14" class="pi-menu-chevron" />
+                        <pi-icon
+                            [name]="item.chevron"
+                            [size]="14"
+                            class="pi-menu-chevron"
+                            [class.pi-menu-chevron--open]="item.isExpanded"
+                        />
                     }
                 </span>
             }
         </button>
 
-        @if (item.hasChildren && item.isExpanded && !collapsed() && !isHorizontal()) {
-            <div class="pi-menu-submenu">
-                @for (child of item.children; track child.key) {
-                    <button
-                        type="button"
-                        [disabled]="child.disabled"
-                        [class]="child.classes"
-                        (click)="onChildClick(child)"
-                    >
-                        <span class="pi-menu-subitem-label">{{ child.label }}</span>
-                    </button>
-                }
+        @if (item.hasChildren && !isHorizontal()) {
+            <div
+                class="pi-menu-submenu-wrap"
+                [class.pi-menu-submenu-wrap--open]="item.isExpanded && !collapsed()"
+                [attr.aria-hidden]="!item.isExpanded || collapsed() ? true : null"
+                [attr.inert]="!item.isExpanded || collapsed() ? '' : null"
+            >
+                <div class="pi-menu-submenu-inner">
+                    <div class="pi-menu-submenu">
+                        @for (child of item.children; track child.key) {
+                            <button
+                                type="button"
+                                [disabled]="child.disabled"
+                                [class]="child.classes"
+                                (click)="onChildClick(child)"
+                            >
+                                <span class="pi-menu-subitem-label">{{ child.label }}</span>
+                            </button>
+                        }
+                    </div>
+                </div>
             </div>
         }
     }

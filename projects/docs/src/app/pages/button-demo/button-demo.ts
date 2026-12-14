@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-button-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, ButtonComponent],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, ButtonComponent],
     templateUrl: './button-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -48,56 +49,56 @@ export class ButtonDemoPageComponent {
             kind: 'input',
             type: "'primary' | 'default' | 'dashed' | 'text' | 'link'",
             defaultValue: "'default'",
-            description: 'Visual button style variant.',
+            description: 'BASE.BUTTON.API.VARIANT',
         },
         {
             name: 'size',
             kind: 'input',
             type: "'sm' | 'md' | 'lg'",
             defaultValue: "'md'",
-            description: 'Strict 4px scale: sm 32px, md 36px, lg 40px max.',
+            description: 'BASE.BUTTON.API.SIZE',
         },
         {
             name: 'shape',
             kind: 'input',
             type: "'default' | 'circle' | 'round'",
             defaultValue: "'default'",
-            description: 'Standard (8px), pill round, or circular icon shape.',
+            description: 'BASE.BUTTON.API.SHAPE',
         },
         {
             name: 'danger',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Applies destructive error tokens.',
+            description: 'BASE.BUTTON.API.DANGER',
         },
         {
             name: 'ghost',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Transparent fill with colored border and ink.',
+            description: 'BASE.BUTTON.API.GHOST',
         },
         {
             name: 'block',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Expands width to 100% of parent container.',
+            description: 'BASE.BUTTON.API.BLOCK',
         },
         {
             name: 'loading',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Shows spinner via pi-icon and locks interaction.',
+            description: 'BASE.BUTTON.API.LOADING',
         },
         {
             name: 'disabled',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Disables clicks and sets native/ARIA state.',
+            description: 'BASE.BUTTON.API.DISABLED',
         },
         {
             name: 'icon',

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { PiDrawer, PiDrawerFooterDirective } from '@pi/feedback/drawer';
 import { IconComponent } from '@pi/base/icon';
@@ -7,7 +8,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-drawer-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiDrawer, PiDrawerFooterDirective, ButtonComponent, IconComponent],
+    imports: [DemoCardComponent, ApiTableComponent, PiDrawer, PiDrawerFooterDirective, ButtonComponent, IconComponent, TranslatePipe],
     templateUrl: './drawer-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -31,9 +32,9 @@ export class DrawerDemoPageComponent {
 />`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'open', kind: 'model', type: 'boolean', defaultValue: 'false', description: 'Controls drawer visibility.' },
-        { name: 'placement', kind: 'input', type: "'left' | 'right'", defaultValue: "'right'", description: 'Edge from which the drawer slides.' },
-        { name: 'width', kind: 'input', type: 'string', defaultValue: "'400px'", description: 'Maximum drawer width.' },
-        { name: 'headerTemplate / contentTemplate / footerTemplate', kind: 'input', type: 'TemplateRef<unknown> | null', defaultValue: 'null', description: 'Custom templates for header, body, and footer (or use [piDrawerHeader] / [piDrawerFooter]).' },
+        { name: 'open', kind: 'model', type: 'boolean', defaultValue: 'false', description: 'FEEDBACK.DRAWER.API_OPEN' },
+        { name: 'placement', kind: 'input', type: "'left' | 'right'", defaultValue: "'right'", description: 'FEEDBACK.DRAWER.API_PLACEMENT' },
+        { name: 'width', kind: 'input', type: 'string', defaultValue: "'400px'", description: 'FEEDBACK.DRAWER.API_WIDTH' },
+        { name: 'headerTemplate / contentTemplate / footerTemplate', kind: 'input', type: 'TemplateRef<unknown> | null', defaultValue: 'null', description: 'FEEDBACK.DRAWER.API_TEMPLATES' },
     ];
 }

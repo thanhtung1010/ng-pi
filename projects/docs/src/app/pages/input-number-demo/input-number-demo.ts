@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
     PiInputNumber,
     PiNumberSeparatorDirective,
@@ -12,6 +13,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 @Component({
     selector: 'docs-input-number-demo-page',
     imports: [
+        TranslatePipe,
         DemoCardComponent,
         ApiTableComponent,
         PiInputNumber,
@@ -67,63 +69,63 @@ export class InputNumberDemoPageComponent {
             kind: 'model',
             type: 'number | null',
             defaultValue: 'null',
-            description: 'Numeric value signal with ControlValueAccessor support.',
+            description: 'DATA_ENTRY.INPUT_NUMBER.API.VALUE',
         },
         {
             name: 'size',
             kind: 'input',
             type: "'sm' | 'md' | 'lg'",
             defaultValue: "'lg'",
-            description: 'Input height: 32px (sm), 36px (md), or 40px (lg).',
+            description: 'DATA_ENTRY.INPUT_NUMBER.API.SIZE',
         },
         {
             name: 'controlsMode',
             kind: 'input',
             type: "'stacked' | 'split' | 'none'",
             defaultValue: "'stacked'",
-            description: 'Right-side stacked steppers, split - / value / + buttons, or no buttons.',
+            description: 'DATA_ENTRY.INPUT_NUMBER.API.CONTROLS_MODE',
         },
         {
             name: 'separator / decimalSeparator',
             kind: 'input',
             type: 'boolean | string / string',
             defaultValue: "false / '.'",
-            description: "Enables thousand grouping separator (defaults to ',' when true).",
+            description: 'DATA_ENTRY.INPUT_NUMBER.API.SEPARATOR',
         },
         {
             name: 'piNumberSeparator (Pipe & Directive)',
             kind: 'input',
             type: 'PiNumberSeparatorPipe | input[piNumberSeparator]',
             defaultValue: "','",
-            description: 'Pipe for formatting display numbers and directive for native <input> CVA formatting.',
+            description: 'DATA_ENTRY.INPUT_NUMBER.API.SEPARATOR_PIPE',
         },
         {
             name: 'min / max / step',
             kind: 'input',
             type: 'number',
             defaultValue: 'undefined / undefined / 1',
-            description: 'Bounds (clamped on blur) and stepper increment.',
+            description: 'DATA_ENTRY.INPUT_NUMBER.API.MIN_MAX',
         },
         {
             name: 'precision',
             kind: 'input',
             type: 'number | undefined',
             defaultValue: 'undefined',
-            description: 'Fixed decimal places formatted on blur and step.',
+            description: 'DATA_ENTRY.INPUT_NUMBER.API.PRECISION',
         },
         {
             name: 'prefix / suffix',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Optional currency or unit affixes inside the input.',
+            description: 'DATA_ENTRY.INPUT_NUMBER.API.AFFIXES',
         },
         {
             name: 'status',
             kind: 'input',
             type: "'default' | 'error'",
             defaultValue: "'default'",
-            description: 'Validation highlight status.',
+            description: 'DATA_ENTRY.INPUT_NUMBER.API.STATUS',
         },
     ];
 }

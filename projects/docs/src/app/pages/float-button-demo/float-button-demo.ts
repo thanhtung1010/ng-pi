@@ -9,6 +9,7 @@ import {
     signal,
     viewChild,
 } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { FloatButtonComponent, FloatButtonGroupComponent } from '@pi/navigation/float-button';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
@@ -16,6 +17,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 @Component({
     selector: 'docs-float-button-demo-page',
     imports: [
+        TranslatePipe,
         DemoCardComponent,
         ApiTableComponent,
         FloatButtonComponent,
@@ -73,49 +75,49 @@ export class FloatButtonDemoPageComponent implements AfterViewInit {
             kind: 'input',
             type: 'string | undefined',
             defaultValue: "'sparkles'",
-            description: 'Icon name rendered via <pi-icon> (defaults to arrow-up in backTop mode).',
+            description: 'NAV_DEMO.FLOAT_BUTTON.API.ICON',
         },
         {
             name: 'type',
             kind: 'input',
             type: "'default' | 'primary' | 'sweet'",
             defaultValue: "'default'",
-            description: 'Raised surface, primary brand fill, or subtle sweet accent.',
+            description: 'NAV_DEMO.FLOAT_BUTTON.API.TYPE',
         },
         {
             name: 'shape',
             kind: 'input',
             type: "'circle' | 'square'",
             defaultValue: "'circle'",
-            description: 'Circular pill or 10px rounded square.',
+            description: 'NAV_DEMO.FLOAT_BUTTON.API.SHAPE',
         },
         {
             name: 'size',
             kind: 'input',
             type: "'md' | 'sm'",
             defaultValue: "'md'",
-            description: 'Strict 4px scale: md 40px, sm 36px.',
+            description: 'NAV_DEMO.FLOAT_BUTTON.API.SIZE',
         },
         {
             name: 'tooltip',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Accessible floating hint label on hover or focus.',
+            description: 'NAV_DEMO.FLOAT_BUTTON.API.TOOLTIP',
         },
         {
             name: 'badge',
             kind: 'input',
             type: 'number | boolean | undefined',
             defaultValue: 'undefined',
-            description: 'Count badge (99+ cap) or red status dot indicator.',
+            description: 'NAV_DEMO.FLOAT_BUTTON.API.BADGE',
         },
         {
             name: 'backTop',
             kind: 'input',
             type: 'boolean | number',
             defaultValue: 'false',
-            description: 'Scroll-to-top mode & visibility threshold in pixels.',
+            description: 'NAV_DEMO.FLOAT_BUTTON.API.BACK_TOP',
         },
     ];
 

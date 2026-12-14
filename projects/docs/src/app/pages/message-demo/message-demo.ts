@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { PiMessageContainer, PiMessageService, PiToastPlacement } from '@pi/feedback/message';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
@@ -6,7 +7,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-message-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiMessageContainer, ButtonComponent],
+    imports: [DemoCardComponent, ApiTableComponent, PiMessageContainer, ButtonComponent, TranslatePipe],
     templateUrl: './message-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -19,10 +20,10 @@ export class MessageDemoPageComponent {
 console.log('Message closed!');`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'info / success / warning / error', kind: 'method', type: '(content: string, args?: number | IPiMessageArgs) => Promise<PiToastCloseReason>', defaultValue: '3000ms', description: 'Shows a toast and resolves after it closes.' },
-        { name: 'loading', kind: 'method', type: '(content: string, args?: number | IPiMessageArgs) => Promise<PiToastCloseReason>', defaultValue: '0ms', description: 'Shows a spinner toast.' },
-        { name: 'IPiMessageArgs.placement', kind: 'input', type: 'PiToastPlacement', defaultValue: "'top'", description: 'top | top-left | top-right | bottom | bottom-left | bottom-right.' },
-        { name: 'IPiMessageArgs.closable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Renders a close button on the message.' },
+        { name: 'info / success / warning / error', kind: 'method', type: '(content: string, args?: number | IPiMessageArgs) => Promise<PiToastCloseReason>', defaultValue: '3000ms', description: 'FEEDBACK.MESSAGE.API_TYPES' },
+        { name: 'loading', kind: 'method', type: '(content: string, args?: number | IPiMessageArgs) => Promise<PiToastCloseReason>', defaultValue: '0ms', description: 'FEEDBACK.MESSAGE.API_LOADING' },
+        { name: 'IPiMessageArgs.placement', kind: 'input', type: 'PiToastPlacement', defaultValue: "'top'", description: 'FEEDBACK.MESSAGE.API_PLACEMENT' },
+        { name: 'IPiMessageArgs.closable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'FEEDBACK.MESSAGE.API_CLOSABLE' },
     ];
 
     protected async trigger(

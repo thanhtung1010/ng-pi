@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { TagComponent } from '@pi/data-display/tag';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
@@ -6,7 +7,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-tag-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, TagComponent, ButtonComponent],
+    imports: [DemoCardComponent, ApiTableComponent, TagComponent, ButtonComponent, TranslatePipe],
     templateUrl: './tag-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -48,70 +49,70 @@ export class TagDemoPageComponent {
             kind: 'input',
             type: "'default' | 'primary' | 'success' | 'warning' | 'error' | 'info'",
             defaultValue: "'default'",
-            description: 'Semantic color palette for the tag.',
+            description: 'DATA_DISPLAY.TAG.API_VARIANT',
         },
         {
             name: 'appearance',
             kind: 'input',
             type: "'subtle' | 'bordered'",
             defaultValue: "'subtle'",
-            description: 'Tinted subtle fill or bordered outline style.',
+            description: 'DATA_DISPLAY.TAG.API_APPEARANCE',
         },
         {
             name: 'bordered',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Shorthand to enable bordered appearance.',
+            description: 'DATA_DISPLAY.TAG.API_BORDERED',
         },
         {
             name: 'size',
             kind: 'input',
             type: "'sm' | 'md'",
             defaultValue: "'md'",
-            description: 'Tag height (24px or 28px) and text scale.',
+            description: 'DATA_DISPLAY.TAG.API_SIZE',
         },
         {
             name: 'icon',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Optional leading icon name rendered via <pi-icon>.',
+            description: 'DATA_DISPLAY.TAG.API_ICON',
         },
         {
             name: 'closable',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Displays a close button that hides the tag and emits closed.',
+            description: 'DATA_DISPLAY.TAG.API_CLOSABLE',
         },
         {
             name: 'checkable',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Enables interactive toggle selection.',
+            description: 'DATA_DISPLAY.TAG.API_CHECKABLE',
         },
         {
             name: 'checked',
             kind: 'model',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Two-way checked state when checkable is enabled.',
+            description: 'DATA_DISPLAY.TAG.API_CHECKED',
         },
         {
             name: 'disabled',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Disables interaction and applies muted styling.',
+            description: 'DATA_DISPLAY.TAG.API_DISABLED',
         },
         {
             name: 'closed',
             kind: 'output',
             type: 'void',
             defaultValue: '—',
-            description: 'Emits when the close button is clicked.',
+            description: 'DATA_DISPLAY.TAG.API_CLOSED',
         },
     ];
 

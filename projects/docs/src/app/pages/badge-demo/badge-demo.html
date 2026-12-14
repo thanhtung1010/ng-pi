@@ -1,15 +1,15 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/badge</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Badge</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/data-display/badge</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'DATA_DISPLAY.BADGE.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Notification counters, dot indicators, semantic status dots, and standalone pill counts.
+            {{ 'DATA_DISPLAY.BADGE.DESC' | translate }}
         </p>
     </header>
 
     <docs-demo-card
-        title="Attached Count & Dot"
-        description="Numeric counts with overflow formatting (99+) and dot mode attached to avatars or icons."
+        title="DATA_DISPLAY.BADGE.ATTACHED_TITLE"
+        description="DATA_DISPLAY.BADGE.ATTACHED_DESC"
         [htmlCode]="attachedHtml"
         defaultExpanded
     >
@@ -33,8 +33,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Standalone Status Dots"
-        description="Semantic status indicators with optional descriptive labels."
+        title="DATA_DISPLAY.BADGE.STATUS_TITLE"
+        description="DATA_DISPLAY.BADGE.STATUS_DESC"
         [htmlCode]="statusHtml"
     >
         <div class="flex flex-wrap items-center gap-6">
@@ -47,8 +47,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Standalone Pill Counts"
-        description="Inline count pills in default, primary, and subtle variants."
+        title="DATA_DISPLAY.BADGE.PILL_TITLE"
+        description="DATA_DISPLAY.BADGE.PILL_DESC"
         [htmlCode]="standaloneHtml"
     >
         <div class="flex flex-wrap items-center gap-4">

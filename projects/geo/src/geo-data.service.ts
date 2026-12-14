@@ -46,6 +46,9 @@ export class PiGeoDataService {
     readonly mappingsLoading = signal(false);
 
     getVnNewProvinces(): Promise<readonly PiVnProvince[]> {
+        if (!isPlatformBrowser(this._platformId)) {
+            return Promise.resolve(PI_VN_NEW_SAMPLE);
+        }
         if (!this._newProvincesPromise) {
             this._newProvincesPromise = this._loadDataset(
                 this.newProvincesLoading,
@@ -58,6 +61,9 @@ export class PiGeoDataService {
     }
 
     getVnOldProvinces(): Promise<readonly PiVnOldProvince[]> {
+        if (!isPlatformBrowser(this._platformId)) {
+            return Promise.resolve(PI_VN_OLD_SAMPLE);
+        }
         if (!this._oldProvincesPromise) {
             this._oldProvincesPromise = this._loadDataset(
                 this.oldProvincesLoading,
@@ -70,6 +76,9 @@ export class PiGeoDataService {
     }
 
     getVnMappings(): Promise<readonly PiVnAddressMapping[]> {
+        if (!isPlatformBrowser(this._platformId)) {
+            return Promise.resolve(PI_VN_MAPPING_SAMPLE);
+        }
         if (!this._mappingsPromise) {
             this._mappingsPromise = this._loadDataset(
                 this.mappingsLoading,

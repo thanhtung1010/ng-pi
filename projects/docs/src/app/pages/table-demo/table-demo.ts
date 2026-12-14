@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { PiSwitch } from '@pi/data-entry/switch';
 import { IPiTableColumn, IPiTableSort, PiTable } from '@pi/data-display/table';
@@ -24,7 +25,7 @@ const STATUS_PRIORITY: Record<string, number> = {
 
 @Component({
     selector: 'docs-table-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiTable, ButtonComponent, PiSwitch],
+    imports: [DemoCardComponent, ApiTableComponent, PiTable, ButtonComponent, PiSwitch, TranslatePipe],
     templateUrl: './table-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -102,16 +103,16 @@ export class TableDemoPageComponent {
 />`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'columns', kind: 'input', type: 'readonly IPiTableColumn[]', defaultValue: '[]', description: 'Column definitions supporting sortable, width, and fixed left/right.' },
-        { name: 'data', kind: 'input', type: 'readonly Record<string, unknown>[]', defaultValue: '[]', description: 'Table row records (rendered in the exact order provided).' },
-        { name: 'selectable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Enables row selection checkboxes.' },
-        { name: 'loading', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Displays skeleton loading rows matching visible columns.' },
-        { name: 'page / pageSize', kind: 'model', type: 'number / number', defaultValue: '1 / 10', description: 'Two-way pagination models synced with pi-pagination.' },
-        { name: 'showPagination', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Shows pagination footer and slices rows by page/pageSize.' },
-        { name: 'sort', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Master toggle enabling column sorting.' },
-        { name: 'multiSort', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Allows sorting by multiple columns simultaneously.' },
-        { name: 'sortState', kind: 'model', type: 'readonly IPiTableSort[]', defaultValue: '[]', description: 'Two-way bound array of active { key, direction } sorts.' },
-        { name: 'sortChange', kind: 'output', type: 'readonly IPiTableSort[]', defaultValue: '—', description: 'Emits the updated sort array when a sortable header is clicked.' },
+        { name: 'columns', kind: 'input', type: 'readonly IPiTableColumn[]', defaultValue: '[]', description: 'DATA_DISPLAY.TABLE.API_COLUMNS' },
+        { name: 'data', kind: 'input', type: 'readonly Record<string, unknown>[]', defaultValue: '[]', description: 'DATA_DISPLAY.TABLE.API_DATA' },
+        { name: 'selectable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_SELECTABLE' },
+        { name: 'loading', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_LOADING' },
+        { name: 'page / pageSize', kind: 'model', type: 'number / number', defaultValue: '1 / 10', description: 'DATA_DISPLAY.TABLE.API_PAGE' },
+        { name: 'showPagination', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'DATA_DISPLAY.TABLE.API_SHOW_PAGINATION' },
+        { name: 'sort', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_SORT' },
+        { name: 'multiSort', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_MULTI_SORT' },
+        { name: 'sortState', kind: 'model', type: 'readonly IPiTableSort[]', defaultValue: '[]', description: 'DATA_DISPLAY.TABLE.API_SORT_STATE' },
+        { name: 'sortChange', kind: 'output', type: 'readonly IPiTableSort[]', defaultValue: '—', description: 'DATA_DISPLAY.TABLE.API_SORT_CHANGE' },
     ];
 
     protected onMultiSortChange(enabled: boolean): void {

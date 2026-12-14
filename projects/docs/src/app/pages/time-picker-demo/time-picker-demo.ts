@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { PiTimePicker } from '@pi/data-entry/time-picker';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-time-picker-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiTimePicker],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, PiTimePicker],
     templateUrl: './time-picker-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -19,10 +20,10 @@ export class TimePickerDemoPageComponent {
 <pi-time-picker [allowInput]="false" [(value)]="selectOnlyTime" />`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'value', kind: 'model', type: 'string | null', defaultValue: 'new Date().toISOString()', description: 'ISO 8601 timestamp string (defaults to current time on mount; supports CVA).' },
-        { name: 'use12Hours', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Enables 12-hour AM/PM column and formatting.' },
-        { name: 'allowInput', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Allows direct keyboard input with auto-colon masking; set false for select-only mode.' },
-        { name: 'size', kind: 'input', type: "'sm' | 'md' | 'lg'", defaultValue: "'lg'", description: 'Trigger height (32px, 36px, or 40px).' },
-        { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Disables interaction.' },
+        { name: 'value', kind: 'model', type: 'string | null', defaultValue: 'new Date().toISOString()', description: 'DATA_ENTRY.TIME_PICKER.API.VALUE' },
+        { name: 'use12Hours', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_ENTRY.TIME_PICKER.API.USE_12_HOURS' },
+        { name: 'allowInput', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'DATA_ENTRY.TIME_PICKER.API.ALLOW_INPUT' },
+        { name: 'size', kind: 'input', type: "'sm' | 'md' | 'lg'", defaultValue: "'lg'", description: 'DATA_ENTRY.TIME_PICKER.API.SIZE' },
+        { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_ENTRY.TIME_PICKER.API.DISABLED' },
     ];
 }

@@ -1,15 +1,15 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/pagination</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Pagination</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/data-display/pagination</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'DATA_DISPLAY.PAGINATION.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Container-responsive two-section pagination bar with editable page &amp; page-size comboboxes, strict numeric clamping, and adaptive navigation controls.
+            {{ 'DATA_DISPLAY.PAGINATION.DESC' | translate }}
         </p>
     </header>
 
     <docs-demo-card
-        title="Two-Section Bar with Editable Comboboxes"
-        description="Type a page or limit directly (clamped to >= 1) or pick from the animated dropdowns on the left; navigate with Prev/Next and ellipsis jumps on the right."
+        title="DATA_DISPLAY.PAGINATION.BASIC_TITLE"
+        description="DATA_DISPLAY.PAGINATION.BASIC_DESC"
         [htmlCode]="basicHtml"
         defaultExpanded
     >
@@ -30,8 +30,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Sizes (sm 32px & md 36px) & Item Range"
-        description="Compact 32px controls for dense tables and standard 36px controls with optional item range summary."
+        title="DATA_DISPLAY.PAGINATION.SIZES_TITLE"
+        description="DATA_DISPLAY.PAGINATION.SIZES_DESC"
         [htmlCode]="sizesHtml"
     >
         <div class="space-y-4">
@@ -45,8 +45,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Container-Query Breakpoints & Simple Mode"
-        description="Adapts automatically from full Prev/Next + numbered buttons (@md+), to compact numbers (@sm–@md), to icon-only chevrons with non-clickable page/total (< @sm)."
+        title="DATA_DISPLAY.PAGINATION.RESPONSIVE_TITLE"
+        description="DATA_DISPLAY.PAGINATION.RESPONSIVE_DESC"
         [htmlCode]="responsiveSimpleHtml"
     >
         <div class="space-y-4">

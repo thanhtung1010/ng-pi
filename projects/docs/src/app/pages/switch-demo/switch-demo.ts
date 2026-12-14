@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { PiSwitch } from '@pi/data-entry/switch';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-switch-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiSwitch, ReactiveFormsModule],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, PiSwitch, ReactiveFormsModule],
     templateUrl: './switch-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -56,56 +57,56 @@ export class SwitchDemoPageComponent {
             kind: 'model',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Two-way signal state with ControlValueAccessor support.',
+            description: 'DATA_ENTRY.SWITCH.API.CHECKED',
         },
         {
             name: 'size',
             kind: 'input',
             type: "'sm' | 'md'",
             defaultValue: "'md'",
-            description: 'Switch height: 20px (sm) or 24px (md).',
+            description: 'DATA_ENTRY.SWITCH.API.SIZE',
         },
         {
             name: 'disabled',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Disables interaction.',
+            description: 'DATA_ENTRY.SWITCH.API.DISABLED',
         },
         {
             name: 'loading',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Displays an inline spinner inside the thumb and blocks toggling.',
+            description: 'DATA_ENTRY.SWITCH.API.LOADING',
         },
         {
             name: 'checkedLabel / uncheckedLabel',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Optional short indicator text (e.g. ON / OFF) inside the track.',
+            description: 'DATA_ENTRY.SWITCH.API.LABELS',
         },
         {
             name: 'icon',
             kind: 'input',
             type: 'string | null',
             defaultValue: 'null',
-            description: 'Icon name rendered inside the thumb circle in both states.',
+            description: 'DATA_ENTRY.SWITCH.API.ICON',
         },
         {
             name: 'activeIcon / inactiveIcon',
             kind: 'input',
             type: 'string | null',
             defaultValue: 'null',
-            description: 'Icon names rendered inside the thumb when checked or unchecked (override icon).',
+            description: 'DATA_ENTRY.SWITCH.API.ACTIVE_ICONS',
         },
         {
             name: 'description',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Optional helper description next to the switch.',
+            description: 'DATA_ENTRY.SWITCH.API.DESCRIPTION',
         },
     ];
 }

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
     PI_TYPOGRAPHY_COLOR,
     TypographyComponent,
@@ -14,7 +15,7 @@ interface IColorRoleSample {
 
 @Component({
     selector: 'docs-typography-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, TypographyComponent],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, TypographyComponent],
     templateUrl: './typography-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -53,49 +54,49 @@ export class TypographyDemoPageComponent {
             kind: 'input',
             type: "'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'subtitle1' | 'body1' | 'body2' | 'caption1'...",
             defaultValue: "'body2'",
-            description: 'Typography scale preset mapped from Inter design tokens.',
+            description: 'BASE.TYPOGRAPHY.API.VARIANT',
         },
         {
             name: 'color',
             kind: 'input',
             type: "'primary' | 'secondary' | 'tertiary' | 'disabled' | 'highlight' | 'success' | 'warning' | 'danger'",
             defaultValue: "'primary'",
-            description: 'Semantic text color token role for Light & Dark modes.',
+            description: 'BASE.TYPOGRAPHY.API.COLOR',
         },
         {
             name: 'weight',
             kind: 'input',
             type: "'normal' | 'medium' | 'semibold' | 'bold' | undefined",
             defaultValue: 'undefined',
-            description: 'Font weight override (400–700).',
+            description: 'BASE.TYPOGRAPHY.API.WEIGHT',
         },
         {
             name: 'underline / delete',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Renders underline or strikethrough text decoration.',
+            description: 'BASE.TYPOGRAPHY.API.DECORATION',
         },
         {
             name: 'code',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Formats content as a monospace inline code pill.',
+            description: 'BASE.TYPOGRAPHY.API.CODE',
         },
         {
             name: 'ellipsis',
             kind: 'input',
             type: 'boolean | number',
             defaultValue: 'false',
-            description: 'Single-line (true) or multi-line (line count >= 2) truncation.',
+            description: 'BASE.TYPOGRAPHY.API.ELLIPSIS',
         },
         {
             name: 'copyable',
             kind: 'input',
             type: 'boolean | string',
             defaultValue: 'false',
-            description: 'Appends accessible click-to-copy icon button.',
+            description: 'BASE.TYPOGRAPHY.API.COPYABLE',
         },
     ];
 }

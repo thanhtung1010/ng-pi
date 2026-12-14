@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { InputComponent } from '@pi/data-entry/input';
 import {
@@ -19,6 +20,7 @@ interface ISpaceSizeSample {
 @Component({
     selector: 'docs-space-demo-page',
     imports: [
+        TranslatePipe,
         DemoCardComponent,
         ApiTableComponent,
         SpaceComponent,
@@ -110,56 +112,56 @@ export class SpaceDemoPageComponent {
             kind: 'input',
             type: "'horizontal' | 'vertical'",
             defaultValue: "'horizontal'",
-            description: 'Axis along which items are spaced.',
+            description: 'BASE.SPACE.API.DIRECTION',
         },
         {
             name: 'size',
             kind: 'input',
             type: "'sm' | 'md' | 'lg' | number",
             defaultValue: "'sm'",
-            description: '4px scale: sm 8, md 16, lg 24px, or custom numeric px.',
+            description: 'BASE.SPACE.API.SIZE',
         },
         {
             name: 'align',
             kind: 'input',
             type: "'start' | 'center' | 'end' | 'baseline'",
             defaultValue: "'center'",
-            description: 'Cross-axis alignment of spaced items.',
+            description: 'BASE.SPACE.API.ALIGN',
         },
         {
             name: 'wrap',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Wraps horizontal items onto new rows.',
+            description: 'BASE.SPACE.API.WRAP',
         },
         {
             name: 'split',
             kind: 'input',
             type: 'string | TemplateRef<unknown> | undefined',
             defaultValue: 'undefined',
-            description: 'Separator rendered between [piSpaceItem] siblings.',
+            description: 'BASE.SPACE.API.SPLIT',
         },
         {
             name: '[piSpaceItem]',
             kind: 'slot',
             type: 'ng-template',
             defaultValue: '—',
-            description: 'Structural item directive (*piSpaceItem) for split separator items.',
+            description: 'BASE.SPACE.API.ITEM',
         },
         {
             name: 'pi-space-compact',
             kind: 'slot',
             type: 'component',
             defaultValue: '—',
-            description: 'Joins adjacent 40px buttons & inputs.',
+            description: 'BASE.SPACE.API.COMPACT',
         },
         {
             name: 'block (compact)',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Expands pi-space-compact to 100% of container width.',
+            description: 'BASE.SPACE.API.COMPACT_BLOCK',
         },
     ];
 }

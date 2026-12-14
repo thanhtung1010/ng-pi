@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { IconComponent } from '@pi/base/icon';
 import {
@@ -16,6 +17,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 @Component({
     selector: 'docs-loading-demo-page',
     imports: [
+        TranslatePipe,
         DemoCardComponent,
         ApiTableComponent,
         PiSpinComponent,
@@ -56,11 +58,11 @@ export class LoadingDemoPageComponent {
     protected readonly barCode = `<pi-loading-bar [loading]="barLoading()" tip="Connecting to edge cluster..." />`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'pi-spin: loading / overlay', kind: 'input', type: 'boolean / boolean', defaultValue: 'true / false', description: 'Controls spinner visibility and centered overlay wrapping.' },
-        { name: 'pi-spin: size / tip', kind: 'input', type: "'sm' | 'md' | 'lg' / string", defaultValue: "'md' / ''", description: 'Spinner size (16 / 24 / 36px) and optional status label.' },
-        { name: 'pi-spin: icon / iconTemplate', kind: 'input', type: 'string | null / TemplateRef | null', defaultValue: 'null', description: 'Custom spinning <pi-icon> name or custom TemplateRef.' },
-        { name: 'pi-skeleton: loading / active', kind: 'input', type: 'boolean / boolean', defaultValue: 'true / false', description: 'Toggles placeholder vs projected content and shimmer animation.' },
-        { name: 'pi-skeleton: rows / avatar / title', kind: 'input', type: 'number / boolean / boolean', defaultValue: '3 / false / true', description: 'Configures placeholder rows, avatar circle, and title bar.' },
-        { name: 'pi-loading-bar: loading / size / tip', kind: 'input', type: "boolean / 'sm' | 'md' | 'lg' / string", defaultValue: "true / 'md' / ''", description: 'Indeterminate sliding loading bar visibility, track height, and helper text.' },
+        { name: 'pi-spin: loading / overlay', kind: 'input', type: 'boolean / boolean', defaultValue: 'true / false', description: 'BASE.LOADING.API.SPIN_LOADING' },
+        { name: 'pi-spin: size / tip', kind: 'input', type: "'sm' | 'md' | 'lg' / string", defaultValue: "'md' / ''", description: 'BASE.LOADING.API.SPIN_SIZE' },
+        { name: 'pi-spin: icon / iconTemplate', kind: 'input', type: 'string | null / TemplateRef | null', defaultValue: 'null', description: 'BASE.LOADING.API.SPIN_ICON' },
+        { name: 'pi-skeleton: loading / active', kind: 'input', type: 'boolean / boolean', defaultValue: 'true / false', description: 'BASE.LOADING.API.SKELETON_LOADING' },
+        { name: 'pi-skeleton: rows / avatar / title', kind: 'input', type: 'number / boolean / boolean', defaultValue: '3 / false / true', description: 'BASE.LOADING.API.SKELETON_ROWS' },
+        { name: 'pi-loading-bar: loading / size / tip', kind: 'input', type: "boolean / 'sm' | 'md' | 'lg' / string", defaultValue: "true / 'md' / ''", description: 'BASE.LOADING.API.BAR' },
     ];
 }

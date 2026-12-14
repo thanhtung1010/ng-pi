@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { IPiDropdownItem, PiDropdown } from '@pi/navigation/dropdown';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
@@ -6,7 +7,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-dropdown-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiDropdown, ButtonComponent],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, PiDropdown, ButtonComponent],
     templateUrl: './dropdown-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -25,8 +26,8 @@ export class DropdownDemoPageComponent {
 </pi-dropdown>`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'items', kind: 'input', type: 'readonly IPiDropdownItem[]', defaultValue: '[]', description: 'Menu items with icons, shortcuts, and danger/disabled flags.' },
-        { name: 'placement', kind: 'input', type: 'PI_OVERLAY_PLACEMENT', defaultValue: "'bottom-start'", description: 'Floating menu placement.' },
-        { name: 'itemSelect', kind: 'output', type: 'IPiDropdownItem', defaultValue: '—', description: 'Emitted when an enabled item is clicked.' },
+        { name: 'items', kind: 'input', type: 'readonly IPiDropdownItem[]', defaultValue: '[]', description: 'NAV_DEMO.DROPDOWN.API.ITEMS' },
+        { name: 'placement', kind: 'input', type: 'PI_OVERLAY_PLACEMENT', defaultValue: "'bottom-start'", description: 'NAV_DEMO.DROPDOWN.API.PLACEMENT' },
+        { name: 'itemSelect', kind: 'output', type: 'IPiDropdownItem', defaultValue: '—', description: 'NAV_DEMO.DROPDOWN.API.ITEM_SELECT' },
     ];
 }

@@ -1518,13 +1518,17 @@
 
 .pi-popover {
     position: fixed;
-    z-index: 50;
+    z-index: 1050;
     width: calc(var(--pi-spacing) * 72);
     border-radius: var(--pi-radius-lg);
     border: 1px solid var(--pi-border-strong);
-    background-color: var(--pi-surface);
+    background-color: var(--pi-surface, #ffffff);
     padding: calc(var(--pi-spacing) * 3.5);
     box-shadow: var(--pi-shadow-lg);
+
+    [data-theme="dark"] & {
+        background-color: var(--pi-surface, #141418);
+    }
 
     .pi-popover-confirm-header {
         margin-bottom: calc(var(--pi-spacing) * 1.5);
@@ -1592,15 +1596,19 @@
 .pi-tooltip {
     pointer-events: none;
     position: fixed;
-    z-index: 50;
+    z-index: 1060;
     border-radius: var(--pi-radius-sm);
-    background-color: var(--pi-tooltip-bg);
+    background-color: var(--pi-tooltip-bg, #131a22);
     padding-inline: calc(var(--pi-spacing) * 2.5);
     padding-block: calc(var(--pi-spacing) * 1.5);
     font-size: 12px;
     font-weight: 500;
-    color: var(--pi-tooltip-fg);
+    color: var(--pi-tooltip-fg, #ffffff);
     box-shadow: var(--pi-shadow-md);
+
+    [data-theme="dark"] & {
+        background-color: var(--pi-tooltip-bg, #27272a);
+    }
 }
 
 /* ==========================================================================

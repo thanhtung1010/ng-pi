@@ -1,13 +1,13 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/card</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Card</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/data-display/card</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'DATA_DISPLAY.CARD.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Flexible surface container with header, cover media slot, footer actions, and hoverable state.
+            {{ 'DATA_DISPLAY.CARD.DESC' | translate }}
         </p>
     </header>
 
-    <docs-demo-card title="Card Variants" description="Default bordered, cover slot, and hoverable cards." [htmlCode]="code" defaultExpanded>
+    <docs-demo-card title="DATA_DISPLAY.CARD.VARIANTS_TITLE" description="DATA_DISPLAY.CARD.VARIANTS_DESC" [htmlCode]="code" defaultExpanded>
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <pi-card title="Project Summary" extra="More" hoverable>
                 Unified component library built with Angular 22 Signals and Tailwind CSS v4 tokens.

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { IPiSegmentedOption, PiSegmented } from '@pi/data-display/segmented';
 import { IPiTreeSvgNode, PI_TREE_SVG_ORIENTATION, PiTreeSvgComponent } from '@pi/data-display/tree-svg';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
@@ -11,7 +12,7 @@ interface IOrgMemberData {
 
 @Component({
     selector: 'docs-tree-svg-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiTreeSvgComponent, PiSegmented],
+    imports: [DemoCardComponent, ApiTableComponent, PiTreeSvgComponent, PiSegmented, TranslatePipe],
     templateUrl: './tree-svg-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -93,14 +94,14 @@ export class TreeSvgDemoPageComponent {
 />`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'nodes', kind: 'input', type: 'readonly IPiTreeSvgNode[]', defaultValue: '[]', description: 'Hierarchical node tree with optional badge, status, avatar, and data.' },
-        { name: 'nodeWidth / nodeHeight', kind: 'input', type: 'number / number', defaultValue: '180 / 96', description: 'Dimensions of each node card inside foreignObject.' },
-        { name: 'horizontalGap / verticalGap', kind: 'input', type: 'number / number', defaultValue: '24 / 48', description: 'Spacing between sibling nodes and tree levels.' },
-        { name: 'orientation', kind: 'input', type: "'vertical' | 'horizontal'", defaultValue: "'vertical'", description: 'Top-down or left-to-right hierarchical layout.' },
-        { name: 'zoomable / pannable', kind: 'input', type: 'boolean / boolean', defaultValue: 'true / true', description: 'Enables wheel zoom, corner zoom controls, and canvas drag panning.' },
-        { name: 'nodeTemplate', kind: 'input', type: 'TemplateRef | null', defaultValue: 'null', description: 'Custom card template receiving { $implicit, hovered, selected }.' },
-        { name: 'selectedId', kind: 'model', type: 'string | null', defaultValue: 'null', description: 'Two-way bound selected node ID.' },
-        { name: 'nodeClick / nodeHover', kind: 'output', type: 'IPiTreeSvgNode / IPiTreeSvgNode | null', defaultValue: '—', description: 'Emits on node card click or hover changes.' },
+        { name: 'nodes', kind: 'input', type: 'readonly IPiTreeSvgNode[]', defaultValue: '[]', description: 'DATA_DISPLAY.TREE_SVG.API_NODES' },
+        { name: 'nodeWidth / nodeHeight', kind: 'input', type: 'number / number', defaultValue: '180 / 96', description: 'DATA_DISPLAY.TREE_SVG.API_NODE_SIZE' },
+        { name: 'horizontalGap / verticalGap', kind: 'input', type: 'number / number', defaultValue: '24 / 48', description: 'DATA_DISPLAY.TREE_SVG.API_GAP' },
+        { name: 'orientation', kind: 'input', type: "'vertical' | 'horizontal'", defaultValue: "'vertical'", description: 'DATA_DISPLAY.TREE_SVG.API_ORIENTATION' },
+        { name: 'zoomable / pannable', kind: 'input', type: 'boolean / boolean', defaultValue: 'true / true', description: 'DATA_DISPLAY.TREE_SVG.API_ZOOM_PAN' },
+        { name: 'nodeTemplate', kind: 'input', type: 'TemplateRef | null', defaultValue: 'null', description: 'DATA_DISPLAY.TREE_SVG.API_NODE_TEMPLATE' },
+        { name: 'selectedId', kind: 'model', type: 'string | null', defaultValue: 'null', description: 'DATA_DISPLAY.TREE_SVG.API_SELECTED_ID' },
+        { name: 'nodeClick / nodeHover', kind: 'output', type: 'IPiTreeSvgNode / IPiTreeSvgNode | null', defaultValue: '—', description: 'DATA_DISPLAY.TREE_SVG.API_EVENTS' },
     ];
 
     protected onOrientationChange(val: string): void {

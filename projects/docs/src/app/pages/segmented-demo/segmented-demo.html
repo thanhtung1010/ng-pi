@@ -1,16 +1,16 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/segmented</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Segmented</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/data-display/segmented</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'DATA_DISPLAY.SEGMENTED.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Compact pill-track switcher in 32px, 36px, and 40px sizes with icon support.
+            {{ 'DATA_DISPLAY.SEGMENTED.SUBTITLE' | translate }}
         </p>
     </header>
 
-    <docs-demo-card title="Sizes & Disabled Option" description="Small (32px), Medium (36px), and Large (40px) segmented controls." [htmlCode]="basicCode" defaultExpanded>
+    <docs-demo-card title="DATA_DISPLAY.SEGMENTED.DEMO_SIZES_TITLE" description="DATA_DISPLAY.SEGMENTED.DEMO_SIZES_DESC" [htmlCode]="basicCode" defaultExpanded>
         <div class="flex flex-col items-start gap-4">
             <div class="flex w-full items-center justify-end">
-                <pi-switch [(checked)]="animated" label="Animated" size="sm" />
+                <pi-switch [(checked)]="animated" size="sm">{{ 'DATA_DISPLAY.SEGMENTED.LABEL_ANIMATED' | translate }}</pi-switch>
             </div>
             <pi-segmented [options]="periodOptions" [(value)]="period" size="sm" [animated]="animated()" />
             <pi-segmented [options]="periodOptions" [(value)]="period" size="md" [animated]="animated()" />

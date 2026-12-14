@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { ProgressComponent } from '@pi/feedback/progress';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
@@ -6,7 +7,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-progress-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, ProgressComponent, ButtonComponent],
+    imports: [DemoCardComponent, ApiTableComponent, ProgressComponent, ButtonComponent, TranslatePipe],
     templateUrl: './progress-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -35,42 +36,42 @@ export class ProgressDemoPageComponent {
             kind: 'input',
             type: "'line' | 'circle'",
             defaultValue: "'line'",
-            description: 'Progress indicator shape.',
+            description: 'FEEDBACK.PROGRESS.API_TYPE',
         },
         {
             name: 'percent',
             kind: 'input',
             type: 'number',
             defaultValue: '0',
-            description: 'Completion percentage (automatically clamped between 0 and 100).',
+            description: 'FEEDBACK.PROGRESS.API_PERCENT',
         },
         {
             name: 'status',
             kind: 'input',
             type: "'default' | 'success' | 'warning' | 'error'",
             defaultValue: "'default'",
-            description: 'Semantic color and status icon.',
+            description: 'FEEDBACK.PROGRESS.API_STATUS',
         },
         {
             name: 'size',
             kind: 'input',
             type: "'sm' | 'md'",
             defaultValue: "'md'",
-            description: 'Track height (4px/8px for line) or ring diameter (64px/96px for circle).',
+            description: 'FEEDBACK.PROGRESS.API_SIZE',
         },
         {
             name: 'showInfo',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'true',
-            description: 'Displays percentage readout or status icon.',
+            description: 'FEEDBACK.PROGRESS.API_SHOW_INFO',
         },
         {
             name: 'labelPosition',
             kind: 'input',
             type: "'outside' | 'inside'",
             defaultValue: "'outside'",
-            description: 'Percentage label placement for linear progress bars.',
+            description: 'FEEDBACK.PROGRESS.API_LABEL_POSITION',
         },
     ];
 

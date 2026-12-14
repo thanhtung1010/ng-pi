@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { PiModal } from '@pi/feedback/modal';
 import { IPiUploadFile, IPiUploadRequest, PiUpload } from '@pi/data-entry/upload';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
@@ -6,7 +7,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-upload-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiUpload, PiModal],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, PiUpload, PiModal],
     templateUrl: './upload-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -74,19 +75,19 @@ export class UploadDemoPageComponent {
 />`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'mode', kind: 'input', type: "'button' | 'dropzone'", defaultValue: "'button'", description: 'Upload trigger presentation.' },
-        { name: 'files', kind: 'model', type: 'readonly IPiUploadFile[]', defaultValue: '[]', description: 'Managed file list (supports CVA).' },
-        { name: 'multiple', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Allows selecting multiple files.' },
-        { name: 'accept', kind: 'input', type: 'string', defaultValue: "''", description: 'Comma-separated MIME/wildcard/.ext filter validated in JS on select & drop.' },
-        { name: 'maxSize', kind: 'input', type: 'number | null', defaultValue: 'null', description: 'Maximum file size per file in MB.' },
-        { name: 'maxCount', kind: 'input', type: 'number | null', defaultValue: 'null', description: 'Maximum file count (1 replaces existing; > 1 caps slots).' },
-        { name: 'directory', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Enables webkitdirectory folder selection and filters OS metadata files.' },
-        { name: 'listType', kind: 'input', type: "'text' | 'picture' | 'picture-card'", defaultValue: "'text'", description: 'Presentation style for the uploaded file list.' },
-        { name: 'showUploadList', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Whether to render the file list.' },
-        { name: 'title / hint', kind: 'input', type: 'string', defaultValue: "''", description: 'Optional custom trigger title and dropzone hint text.' },
-        { name: 'beforeUpload', kind: 'input', type: '((file: File, list: File[]) => boolean | Promise<boolean>) | null', defaultValue: 'null', description: 'Async/sync hook to allow or skip a valid file before upload.' },
-        { name: 'customRequest', kind: 'input', type: '((req: IPiUploadRequest) => { unsubscribe?: () => void } | void) | null', defaultValue: 'null', description: 'Custom upload handler with progress/success/error callbacks and abort handle.' },
-        { name: 'preview / remove', kind: 'output', type: 'IPiUploadFile', defaultValue: '—', description: 'Emitted when previewing or removing a file.' },
+        { name: 'mode', kind: 'input', type: "'button' | 'dropzone'", defaultValue: "'button'", description: 'DATA_ENTRY.UPLOAD.API.MODE' },
+        { name: 'files', kind: 'model', type: 'readonly IPiUploadFile[]', defaultValue: '[]', description: 'DATA_ENTRY.UPLOAD.API.FILES' },
+        { name: 'multiple', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_ENTRY.UPLOAD.API.MULTIPLE' },
+        { name: 'accept', kind: 'input', type: 'string', defaultValue: "''", description: 'DATA_ENTRY.UPLOAD.API.ACCEPT' },
+        { name: 'maxSize', kind: 'input', type: 'number | null', defaultValue: 'null', description: 'DATA_ENTRY.UPLOAD.API.MAX_SIZE' },
+        { name: 'maxCount', kind: 'input', type: 'number | null', defaultValue: 'null', description: 'DATA_ENTRY.UPLOAD.API.MAX_COUNT' },
+        { name: 'directory', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_ENTRY.UPLOAD.API.DIRECTORY' },
+        { name: 'listType', kind: 'input', type: "'text' | 'picture' | 'picture-card'", defaultValue: "'text'", description: 'DATA_ENTRY.UPLOAD.API.LIST_TYPE' },
+        { name: 'showUploadList', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'DATA_ENTRY.UPLOAD.API.SHOW_LIST' },
+        { name: 'title / hint', kind: 'input', type: 'string', defaultValue: "''", description: 'DATA_ENTRY.UPLOAD.API.TITLE_HINT' },
+        { name: 'beforeUpload', kind: 'input', type: '((file: File, list: File[]) => boolean | Promise<boolean>) | null', defaultValue: 'null', description: 'DATA_ENTRY.UPLOAD.API.BEFORE_UPLOAD' },
+        { name: 'customRequest', kind: 'input', type: '((req: IPiUploadRequest) => { unsubscribe?: () => void } | void) | null', defaultValue: 'null', description: 'DATA_ENTRY.UPLOAD.API.CUSTOM_REQUEST' },
+        { name: 'preview / remove', kind: 'output', type: 'IPiUploadFile', defaultValue: '—', description: 'DATA_ENTRY.UPLOAD.API.PREVIEW_REMOVE' },
     ];
 
     protected onPreview(file: IPiUploadFile): void {

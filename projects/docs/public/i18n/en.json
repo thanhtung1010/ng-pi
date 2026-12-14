@@ -1,6 +1,5 @@
 {
     "SHELL": {
-        "TAGLINE": "Angular 22 · Signals · Pure Native CSS · SSR",
         "TOGGLE_NAV": "Toggle navigation",
         "SWITCH_LANGUAGE": "Switch language"
     },
@@ -182,6 +181,956 @@
         "GEO": {
             "TITLE": "6. @pi/geo Lazy Administrative Data Setup",
             "DESC": "Configure providePiGeo(...) with static JSON URLs or custom async loaders so full Vietnam 2-tier and 3-to-2 mapping datasets load lazily on demand without bloating your initial bundle."
+        }
+    },
+    "BASE": {
+        "ICON": {
+            "TITLE": "Icon",
+            "DESC": "SSR-safe SVG sprite sheet, inline registry, and remote URL icon loader configured via",
+            "DEMO_TITLE": "Sprite Symbols, Dynamic Registration & Rotate",
+            "DEMO_DESC": "Icons load from sprite.svg on init and can be extended at runtime via registerIcon(), registerIcons(), or registerSprite().",
+            "SPRITE_SYMBOL": "Sprite Symbol",
+            "ROTATE_BTN": "Rotate",
+            "GALLERY_TITLE": "Icons",
+            "GALLERY_DESC": "Loaded from /assets/svg/sprite.svg — click any icon to copy",
+            "SEARCH_PLACEHOLDER": "Search icons...",
+            "SHOWN": "shown",
+            "NO_MATCH": "No icons matched",
+            "LOAD_MORE": "Load More Icons",
+            "API": {
+                "NAME": "Inline icon key or sprite symbol id.",
+                "SRC": "External SVG URL resolved via baseUrl.",
+                "SIZE": "Uniform width & height (px or CSS unit).",
+                "DIMENSIONS": "Independent non-square dimensions.",
+                "COLOR": "CSS color applied to host element.",
+                "ROTATE": "Static rotation angle in degrees.",
+                "LABEL": "Accessible aria-label (sets role=\"img\")."
+            }
+        },
+        "BUTTON": {
+            "TITLE": "Button",
+            "DESC": "Native <button pi-button> and <a pi-button> directive component on a strict 4px height scale",
+            "VARIANTS_TITLE": "Variants",
+            "VARIANTS_DESC": "Five core button variants covering primary actions, default outlines, dashed, text, and link buttons (36px md).",
+            "SIZES_TITLE": "Sizes (32px · 36px · 40px) & Shapes",
+            "SIZES_DESC": "Strict 4px height steps (sm: 32px, md: 36px, lg: 40px max) paired with default, pill round, and circle icon shapes.",
+            "STATES_TITLE": "Icons, Loading, Danger & Ghost",
+            "STATES_DESC": "Start/end icon positioning, built-in loading spinner via pi-icon, danger, ghost, and disabled states.",
+            "BLOCK_TITLE": "Block & Anchor",
+            "BLOCK_DESC": "Full-width 40px block button and semantic anchor link.",
+            "API": {
+                "VARIANT": "Visual button style variant.",
+                "SIZE": "Strict 4px scale: sm 32px, md 36px, lg 40px max.",
+                "SHAPE": "Standard (8px), pill round, or circular icon shape.",
+                "DANGER": "Applies destructive error tokens.",
+                "GHOST": "Transparent fill with colored border and ink.",
+                "BLOCK": "Expands width to 100% of parent container.",
+                "LOADING": "Shows spinner via pi-icon and locks interaction.",
+                "DISABLED": "Disables clicks and sets native/ARIA state."
+            }
+        },
+        "TYPOGRAPHY": {
+            "TITLE": "Typography",
+            "DESC": "Consistent text hierarchy, semantic color tokens, inline formatting, ellipsis truncation, and copyable text utilities.",
+            "SCALE_TITLE": "Headings & Text Scale",
+            "SCALE_DESC": "Display headings (H1–H5), subtitles, body copy, and captions mapped directly from our Inter design tokens.",
+            "FORMAT_TITLE": "Semantic Colors & Inline Formatting",
+            "FORMAT_DESC": "Eight semantic color roles paired with strong, underline, strikethrough, inline code, ellipsis, and click-to-copy actions.",
+            "API": {
+                "VARIANT": "Typography scale preset mapped from Inter design tokens.",
+                "COLOR": "Semantic text color token role for Light & Dark modes.",
+                "WEIGHT": "Font weight override (400–700).",
+                "DECORATION": "Renders underline or strikethrough text decoration.",
+                "CODE": "Formats content as a monospace inline code pill.",
+                "ELLIPSIS": "Single-line (true) or multi-line (line count >= 2) truncation.",
+                "COPYABLE": "Appends accessible click-to-copy icon button."
+            }
+        },
+        "DIVIDER": {
+            "TITLE": "Divider",
+            "DESC": "Horizontal and vertical dividing lines with solid, dashed, or dotted strokes and optional text labels.",
+            "VARIANTS_TITLE": "Horizontal Variants (Solid, Dashed, Dotted)",
+            "VARIANTS_DESC": "Separate stacked content blocks cleanly with solid, dashed, or dotted hairline rules.",
+            "LABELS_TITLE": "Horizontal with Text Label (Left, Center, Right, Plain)",
+            "LABELS_DESC": "Embed section headings or subtle plain labels aligned left, center, or right along the divider.",
+            "VERTICAL_TITLE": "Vertical Inline Divider",
+            "VERTICAL_DESC": "Use type=\"vertical\" to separate inline text links and compact toolbar actions.",
+            "API": {
+                "TYPE": "Axis orientation of the divider.",
+                "VARIANT": "Border stroke pattern preset.",
+                "ORIENTATION": "Label alignment along horizontal line.",
+                "TEXT": "Optional label text inside divider.",
+                "PLAIN": "Renders label in regular secondary ink.",
+                "DASHED": "Shorthand alias for variant=\"dashed\"."
+            }
+        },
+        "FLEX": {
+            "TITLE": "Flex",
+            "DESC": "Declarative flexbox container for direction, reverse order, justification, alignment, 4px gap presets, and wrapping.",
+            "DIRECTION_TITLE": "Direction (Row, Row-Reverse, Column)",
+            "DIRECTION_DESC": "Switch between horizontal row, reversed row, and vertical column flow using vertical and reverse inputs.",
+            "JUSTIFY_TITLE": "Justify & Align",
+            "JUSTIFY_DESC": "Control main-axis distribution (start, center, end, space-between) and cross-axis alignment (start, center, end).",
+            "GAP_TITLE": "Gap Presets (sm: 8px · md: 16px · lg: 24px) & Wrap",
+            "GAP_DESC": "4px-scale gap presets paired with 40px action buttons and multi-line flex wrapping.",
+            "API": {
+                "VERTICAL": "Switches flex direction to column.",
+                "REVERSE": "Reverses item order along main axis.",
+                "JUSTIFY": "Main-axis content justification.",
+                "ALIGN": "Cross-axis item alignment.",
+                "GAP": "4px scale: sm 8px, md 16px, lg 24px, or custom px number.",
+                "WRAP": "Enables multi-line flex wrapping."
+            }
+        },
+        "GRID": {
+            "TITLE": "Grid (24-Column)",
+            "DESC": "Responsive 24-column CSS grid layout system with 4px-scale gutters, column offsets, and breakpoint spans.",
+            "SPLITS_TITLE": "Basic 24-Column Splits",
+            "SPLITS_DESC": "Divide any row cleanly into 24 equal tracks: 24, 12+12, 8+8+8, and 6+6+6+6.",
+            "GUTTER_TITLE": "Gutter Spacing (4px Scale: 8px · 16px · 24px)",
+            "GUTTER_DESC": "Horizontal and vertical track gutters aligned strictly to the 4px spacing scale.",
+            "OFFSET_TITLE": "Column Offset & Responsive Breakpoints (xs · sm · md · lg · xl)",
+            "OFFSET_DESC": "Shift columns with [offset] tracks and adapt spans cleanly across five standard breakpoints.",
+            "API": {
+                "GUTTER": "Horizontal & vertical 4px-scale gap.",
+                "ALIGN": "Vertical alignment of columns in row.",
+                "JUSTIFY": "Horizontal justification of columns.",
+                "SPAN": "Column width in 24-column grid tracks.",
+                "OFFSET": "Leading empty tracks before column.",
+                "BREAKPOINTS": "Responsive span/offset per viewport."
+            }
+        },
+        "LAYOUT": {
+            "TITLE": "Layout",
+            "DESC": "Semantic page-structure containers (Header, Sider, Content, Footer) for classic, collapsible, and nested app shells.",
+            "CLASSIC_TITLE": "Classic Compositions (Top-Only & Top-Side-Content)",
+            "CLASSIC_DESC": "Compose Header, Sider, Content, and Footer into standard single-column or sidebar-assisted layouts.",
+            "SIDER_TITLE": "Collapsible Left Sider",
+            "SIDER_DESC": "Bind [(collapsed)] on pi-sider to transition smoothly between full navigation and a 64px icon rail.",
+            "NESTED_TITLE": "Nested Layouts (Header + Left Sider + Inner Content & Right Inspector)",
+            "NESTED_DESC": "Nest pi-layout containers to combine primary navigation with a contextual right-hand inspector.",
+            "API": {
+                "LAYOUT": "Root flex shell (auto-detects child pi-sider for row vs column).",
+                "HEADER": "Top navigation header bar container.",
+                "SIDER": "Fixed or collapsible sidebar container.",
+                "COLLAPSED": "Two-way collapsed state signal on pi-sider.",
+                "COLLAPSIBLE": "Renders built-in 40px bottom collapse toggle bar.",
+                "BREAKPOINT": "SSR-safe responsive viewport auto-collapse threshold.",
+                "CONTENT_FOOTER": "Flexible main workspace body and bottom footer bar."
+            }
+        },
+        "SPACE": {
+            "TITLE": "Space",
+            "DESC": "Consistent spacing wrapper for inline or stacked controls with alignment, wrap, split separators, and compact groups.",
+            "SIZES_TITLE": "Horizontal & Vertical Sizes (sm: 8px · md: 16px · lg: 24px)",
+            "SIZES_DESC": "Set uniform 4px-scale gaps between sibling controls horizontally or vertically.",
+            "ALIGN_TITLE": "Alignment (Start, Center, End, Baseline) & Wrap",
+            "ALIGN_DESC": "Align mixed-height siblings vertically and wrap overflowing control sets across multiple lines.",
+            "SPLIT_TITLE": "Split Separator & Compact Mode (Joined 40px Controls)",
+            "SPLIT_DESC": "Insert automatic split separators between items or join 40px buttons and inputs flush via pi-space-compact.",
+            "API": {
+                "DIRECTION": "Axis along which items are spaced.",
+                "SIZE": "4px scale: sm 8, md 16, lg 24px, or custom numeric px.",
+                "ALIGN": "Cross-axis alignment of spaced items.",
+                "WRAP": "Wraps horizontal items onto new rows.",
+                "SPLIT": "Separator rendered between [piSpaceItem] siblings.",
+                "ITEM": "Structural item directive (*piSpaceItem) for split separator items.",
+                "COMPACT": "Joins adjacent 40px buttons & inputs.",
+                "COMPACT_BLOCK": "Expands pi-space-compact to 100% of container width."
+            }
+        },
+        "SPLITTER": {
+            "TITLE": "Splitter",
+            "DESC": "Resizable split-pane container supporting horizontal, vertical, and nested splits with min/max constraints, keyboard arrows, and collapsible handles.",
+            "BASIC_TITLE": "Horizontal & Vertical Splits",
+            "BASIC_DESC": "Drag the resize bar (or focus and press arrow keys) to redistribute space horizontally or vertically.",
+            "NESTED_TITLE": "Nested Splits & Min/Max Size Constraints",
+            "NESTED_DESC": "Nest horizontal and vertical splitters while enforcing min and max pixel bounds.",
+            "COLLAPSIBLE_TITLE": "Collapsible Pane Handle",
+            "COLLAPSIBLE_DESC": "Enable collapsible quick-toggle arrows on the resize bar to collapse or restore adjacent panes in one click.",
+            "API": {
+                "LAYOUT": "Split axis direction for child panels.",
+                "SIZE": "Panel size in % or px (two-way model signal).",
+                "MIN_MAX": "Minimum and maximum resize bounds (% or px).",
+                "COLLAPSIBLE": "Renders quick-collapse arrow buttons on the resize bar.",
+                "RESIZABLE": "Enables or locks pointer & keyboard drag resizing.",
+                "RESIZE": "Emits panel percentages during and after dragging."
+            }
+        },
+        "LOADING": {
+            "TITLE": "Loading",
+            "DESC": "Dedicated loading components exported from",
+            "SPIN_TITLE": "Spin & Custom Icons",
+            "SPIN_DESC": "Aligned inline sizes, custom spinning icons, custom templates, and centered overlay container.",
+            "SKELETON_TITLE": "Skeleton Placeholders",
+            "SKELETON_DESC": "High-contrast light & dark shimmer skeletons plus composable avatar, button, and input primitives.",
+            "BAR_TITLE": "Loading Bar (Indeterminate)",
+            "BAR_DESC": "Lightweight indeterminate sliding bar for async network or route transitions.",
+            "API": {
+                "SPIN_LOADING": "Controls spinner visibility and centered overlay wrapping.",
+                "SPIN_SIZE": "Spinner size (16 / 24 / 36px) and optional status label.",
+                "SPIN_ICON": "Custom spinning <pi-icon> name or custom TemplateRef.",
+                "SKELETON_LOADING": "Toggles placeholder vs projected content and shimmer animation.",
+                "SKELETON_ROWS": "Configures placeholder rows, avatar circle, and title bar.",
+                "BAR": "Indeterminate sliding loading bar visibility, track height, and helper text."
+            }
+        },
+        "RESULT": {
+            "TITLE": "Result",
+            "DESC": "Full-section feedback states for operation outcomes, warnings, and HTTP error pages.",
+            "STATUSES_TITLE": "Semantic Statuses",
+            "STATUSES_DESC": "Success, info, warning, and error states with semantic icon badges and action slots.",
+            "HTTP_TITLE": "HTTP & Empty-Style States",
+            "HTTP_DESC": "Built-in 404 and 403 status badges with lg (40px) action buttons.",
+            "EMPTY_TITLE": "Empty State (Default & Compact)",
+            "EMPTY_DESC": "Use status='empty' with size='md' for sections or size='sm' inside tables and dropdowns.",
+            "API": {
+                "STATUS": "Semantic status badge, empty state, or HTTP status code.",
+                "SIZE": "Compact padding/icon scale for tables and dropdowns vs full-section display.",
+                "TITLE": "Primary result heading.",
+                "SUBTITLE": "Supporting helper text below the heading.",
+                "ICON": "Overrides the default status icon via <pi-icon>.",
+                "EXTRA": "Action buttons slot centered below the subtitle."
+            }
+        }
+    },
+    "NAV_DEMO": {
+        "COMMON": {
+            "ANIMATED": "Animated"
+        },
+        "ANCHOR": {
+            "TITLE": "Anchor",
+            "DESC": "Vertical and horizontal section navigation with sliding line, pill, and dot active indicators.",
+            "OUTLINE_TITLE": "Document Outline",
+            "OUTLINE_DESC": "Click items to watch the sliding rail indicator track nested sub-links. Toggle Animated to compare smooth vs instant switching.",
+            "VARIANTS_TITLE": "Variant Showcase",
+            "VARIANTS_DESC": "Vertical anchors in line, pill, and dot indicator styles.",
+            "HORIZONTAL_TITLE": "Horizontal Anchor",
+            "HORIZONTAL_DESC": "Inline top-level section navigation for sticky sub-headers in line and pill variants.",
+            "API": {
+                "ITEMS": "Nested anchor link items.",
+                "ACTIVE_KEY": "Currently highlighted anchor key.",
+                "OFFSET_TOP": "Scroll offset in pixels.",
+                "DIRECTION": "Layout orientation of the anchor list.",
+                "VARIANT": "Active indicator visual style.",
+                "ANIMATED": "Enables smooth sliding indicator transitions."
+            }
+        },
+        "BREADCRUMB": {
+            "TITLE": "Breadcrumb",
+            "DESC": "Hierarchical trail showing the current page location with slash/chevron separators, leading icons, and middle-ellipsis overflow.",
+            "SEPARATORS_TITLE": "Separators",
+            "SEPARATORS_DESC": "Default slash (/) and custom chevron (>) separators between hierarchy levels.",
+            "ICONS_TITLE": "Leading Icons & Declarative Items",
+            "ICONS_DESC": "Attach leading icons per item via data-driven items or declarative <pi-breadcrumb-item> children.",
+            "OVERFLOW_TITLE": "Collapsed Overflow (Middle Ellipsis)",
+            "OVERFLOW_DESC": "Set maxItems to collapse deep paths into an interactive ellipsis button.",
+            "API": {
+                "ITEMS": "Data-driven list of breadcrumb items.",
+                "SEPARATOR": "Separator character or built-in chevron icon.",
+                "MAX_ITEMS": "Collapses middle items into an interactive ellipsis when exceeded.",
+                "ARIA_LABEL": "Accessible label for the navigation landmark.",
+                "ITEM_CLICK": "Emits when a non-disabled breadcrumb item is clicked."
+            }
+        },
+        "DROPDOWN": {
+            "TITLE": "Dropdown",
+            "DESC": "Floating action menu with icons, keyboard shortcut hints, dividers, disabled, and danger items.",
+            "ACTION_TITLE": "Action Menu",
+            "ACTION_DESC": "Click trigger to open floating menu.",
+            "ACTIONS_BTN": "Actions",
+            "SELECTED": "Selected",
+            "API": {
+                "ITEMS": "Menu items with icons, shortcuts, and danger/disabled flags.",
+                "PLACEMENT": "Floating menu placement.",
+                "ITEM_SELECT": "Emitted when an enabled item is clicked."
+            }
+        },
+        "FLOAT_BUTTON": {
+            "TITLE": "Float Button",
+            "DESC": "Floating action buttons, expandable speed-dial action groups, badge counters, and smooth scroll-to-top triggers.",
+            "BASIC_TITLE": "Basic, Shapes, Sizes & Badges",
+            "BASIC_DESC": "Circle and Square float buttons in Primary and Default raised variants on our strict 4px scale (40px md, 36px sm).",
+            "GROUP_TITLE": "Group (Speed Dial) & BackTop",
+            "GROUP_DESC": "Expandable vertical quick-action menu with tooltips alongside a viewport-anchored BackTop scroll trigger.",
+            "API": {
+                "ICON": "Icon name rendered via <pi-icon> (defaults to arrow-up in backTop mode).",
+                "TYPE": "Raised surface, primary brand fill, or subtle sweet accent.",
+                "SHAPE": "Circular pill or 10px rounded square.",
+                "SIZE": "Strict 4px scale: md 40px, sm 36px.",
+                "TOOLTIP": "Accessible floating hint label on hover or focus.",
+                "BADGE": "Count badge (99+ cap) or red status dot indicator.",
+                "BACK_TOP": "Scroll-to-top mode & visibility threshold in pixels."
+            }
+        },
+        "MENU": {
+            "TITLE": "Menu",
+            "DESC": "Vertical sidebar navigation with collapsible submenus, icon-only rail, and horizontal top menu.",
+            "MODES_TITLE": "Horizontal & Vertical Menus",
+            "MODES_DESC": "Switch between expanded sidebar, collapsed icon rail, and horizontal bar.",
+            "EXPAND": "Expand Sidebar",
+            "COLLAPSE": "Collapse to Icon Rail",
+            "API": {
+                "ITEMS": "Menu tree items.",
+                "MODE": "Sidebar or topbar layout.",
+                "COLLAPSED": "Collapses vertical menu to icon rail.",
+                "SELECTED_KEY": "Active item key."
+            }
+        },
+        "PAGE_HEADER": {
+            "TITLE": "Page Header",
+            "DESC": "Top-of-view header combining optional back navigation, status tags, right-aligned actions, breadcrumbs, and summary metadata.",
+            "STANDARD_TITLE": "Standard Header",
+            "STANDARD_DESC": "Optional back button, title, status tag, subtitle, and far-right action buttons (md 36px & lg 40px).",
+            "COMPOSED_TITLE": "Composed Header (Breadcrumb + Metadata)",
+            "COMPOSED_DESC": "Top breadcrumb trail, action bar, subtle divider, and bottom summary metadata.",
+            "API": {
+                "TITLE": "Primary page heading text.",
+                "SUBTITLE": "Secondary description displayed beneath the title.",
+                "SHOW_BACK": "Renders the leading back button.",
+                "BORDERED": "Applies outer border around the header container.",
+                "BREADCRUMB": "Top breadcrumb slot above the title row.",
+                "TAGS": "Status tag slot next to the title.",
+                "EXTRA": "Right-aligned trailing actions slot.",
+                "BACK_CLICK": "Emits when the back button is clicked."
+            }
+        },
+        "TABS": {
+            "TITLE": "Tabs",
+            "DESC": "Switch between related views with line, card/pill, and vertical tab layouts.",
+            "LINE_TITLE": "Line Tabs",
+            "LINE_DESC": "Underline active indicator with icons, badges, and disabled state.",
+            "CARD_TITLE": "Card & Vertical Tabs",
+            "CARD_DESC": "Contained pill track and vertical sidebar orientation.",
+            "API": {
+                "ACTIVE_KEY": "Two-way bound active tab key.",
+                "TYPE": "Visual tab bar style.",
+                "ORIENTATION": "Tab list orientation.",
+                "SIZE": "Tab trigger height (32/36/40px).",
+                "ANIMATED": "Enables sliding header indicator and direction-aware panel transitions."
+            }
+        }
+    },
+    "DATA_ENTRY": {
+        "INPUT": {
+            "TITLE": "Input",
+            "DESC": "Standardized 40px input wrapper supporting two-way model() signals, ControlValueAccessor, and Angular 22 Signal Forms.",
+            "BASIC_TITLE": "Basic Usage & 40px Button Alignment",
+            "BASIC_DESC": "Standard 40px input aligns flush alongside 40px large action buttons.",
+            "VARIANTS_TITLE": "Variants, States & Validation Status (All 40px)",
+            "VARIANTS_DESC": "Outlined, filled, borderless, error, warning, readonly, and disabled states all share an exact 40px height.",
+            "ADDONS_TITLE": "Icons, Addons, Password & Character Count",
+            "ADDONS_DESC": "Built-in icons powered by @pi/base/icon for search, clear, and password visibility toggle at 40px height.",
+            "FORMS_TITLE": "Reactive Forms & Angular 22 Signal Forms",
+            "FORMS_DESC": "Works seamlessly with both [formControl] and Angular 22 [formField].",
+            "API": {
+                "VALUE": "Two-way signal value & Signal Forms FormField binding.",
+                "TYPE": "Native HTML input type.",
+                "HEIGHT": "Standardized height matching lg button.",
+                "VARIANT": "Surface border and fill style.",
+                "STATUS": "Validation highlight status.",
+                "ALLOW_CLEAR": "Shows clear button when non-empty and editable.",
+                "PASSWORD_TOGGLE": "Shows eye visibility toggle on password type.",
+                "SHOW_COUNT": "Live character count display inside input wrapper.",
+                "ICONS": "Icons rendered via <pi-icon>.",
+                "ADDONS": "Joined 40px outer text addons.",
+                "CLEARED": "Emits when clear button is clicked."
+            }
+        },
+        "TEXTAREA": {
+            "TITLE": "Textarea",
+            "DESC": "Multi-line text input with auto-grow sizing, character counter, resize control, and Reactive Forms integration.",
+            "BASIC_TITLE": "Basic Textarea",
+            "BASIC_DESC": "Standard multi-line input matching @pi/data-entry/input surface and focus tokens.",
+            "AUTO_TITLE": "Auto-Size & Character Count",
+            "AUTO_DESC": "Automatic vertical growth and subtle bottom-right counter.",
+            "FORM_TITLE": "Inside Form Field with Validation",
+            "FORM_DESC": "Zero layout shift inside <pi-form-field>.",
+            "API": {
+                "VALUE": "Two-way bound text value.",
+                "PLACEHOLDER": "Placeholder text.",
+                "ROWS": "Initial visible row count.",
+                "DISABLED": "Disables the textarea.",
+                "READONLY": "Makes the textarea read-only.",
+                "MAX_LENGTH": "Maximum character limit.",
+                "SHOW_COUNT": "Displays character counter at bottom-right.",
+                "AUTO_SIZE": "Automatically grows height to fit content.",
+                "RESIZE": "CSS resize behavior when autoSize is off.",
+                "STATUS": "Visual validation status."
+            }
+        },
+        "EDITOR": {
+            "TITLE": "Editor",
+            "DESC": "Secure allowlist-sanitized rich text editor with semantic headings, text sizes, lists, blockquotes, and Reactive Forms support.",
+            "BASIC_TITLE": "Rich Text Editor & XSS Sanitization",
+            "BASIC_DESC": "All paste, drop, input, and writeValue updates pass through DOMParser allowlist sanitization. Test XSS stripping below.",
+            "FORM_TITLE": "Inside Form Field with Reactive Forms",
+            "FORM_DESC": "Seamless ControlValueAccessor integration with <pi-form-field>.",
+            "API": {
+                "VALUE": "Two-way bound sanitized HTML string.",
+                "PLACEHOLDER": "Placeholder text when editor is empty.",
+                "DISABLED": "Disables toolbar and editing.",
+                "READONLY": "Prevents editing while keeping content readable.",
+                "MIN_HEIGHT": "Minimum height of the editable area.",
+                "MAX_HEIGHT": "Optional max height before scrolling.",
+                "STATUS": "Visual validation status."
+            }
+        },
+        "FORM": {
+            "TITLE": "Form & Form Field",
+            "DESC": "Unified form container and field wrapper with top-aligned labels, automatic NgControl validation syncing, and reserved bottom message space to prevent layout shifts.",
+            "CONTAINER_TITLE": "Form Container",
+            "CONTAINER_DESC": "Structured <pi-form> with <pi-form-field> items.",
+            "STANDALONE_TITLE": "Standalone Form Field",
+            "STANDALONE_DESC": "Use <pi-form-field> independently outside <pi-form> with auto-detected required markers.",
+            "REACTIVE_TITLE": "Reactive Forms & Zero Layout Shift",
+            "REACTIVE_DESC": "Click Validate to trigger errors across Input, Input Number, Select, Textarea, and Editor without shifting surrounding controls.",
+            "API": {
+                "LAYOUT": "Label-to-control arrangement for child <pi-form-field> items.",
+                "LABEL_WIDTH": "Label width in horizontal mode.",
+                "SUBMITTED": "Emitted on form submit and reset.",
+                "LABEL": "Label text rendered above the control (or via [piLabel]).",
+                "REQUIRED": "Shows (*) marker; auto-detects Validators.required on NgControl when omitted.",
+                "HINT": "Helper text shown in the reserved bottom slot when no error is active.",
+                "ERROR": "Explicit error message override; falls back to NgControl errors when touched/dirty.",
+                "FOR_ID": "Optional HTML for attribute linking the label to a native input ID."
+            }
+        },
+        "INPUT_NUMBER": {
+            "TITLE": "Input Number",
+            "DESC": "Numeric input with stacked, split, or buttonless modes, thousand separator formatting (piNumberSeparator pipe & directive), and ControlValueAccessor.",
+            "SIZES_TITLE": "Sizes (32px, 36px, 40px)",
+            "SIZES_DESC": "Small (32px), Medium (36px), and Large (40px — standard input height).",
+            "STEPPER_TITLE": "Stepper Controls (Stacked, Split & None)",
+            "STEPPER_DESC": "Choose between right-side stacked up/down steppers, split - / value / + layout, or buttonless input (controlsMode='none').",
+            "SEPARATOR_TITLE": "Number Separator Pipe & Directive",
+            "SEPARATOR_DESC": "Format read-only values with the piNumberSeparator pipe, or attach [piNumberSeparator] to a native <input> while keeping the FormControl value numeric.",
+            "STATES_TITLE": "States & Formatting",
+            "STATES_DESC": "Default, disabled, error status, and currency/percentage prefix & suffix.",
+            "FORMS_TITLE": "Reactive Forms Integration",
+            "FORMS_DESC": "Clamps to [0, 100] on blur and syncs with FormControl.",
+            "API": {
+                "VALUE": "Numeric value signal with ControlValueAccessor support.",
+                "SIZE": "Input height: 32px (sm), 36px (md), or 40px (lg).",
+                "CONTROLS_MODE": "Right-side stacked steppers, split - / value / + buttons, or no buttons.",
+                "SEPARATOR": "Enables thousand grouping separator (defaults to ',' when true).",
+                "SEPARATOR_PIPE": "Pipe for formatting display numbers and directive for native <input> CVA formatting.",
+                "MIN_MAX": "Bounds (clamped on blur) and stepper increment.",
+                "PRECISION": "Fixed decimal places formatted on blur and step.",
+                "AFFIXES": "Optional currency or unit affixes inside the input.",
+                "STATUS": "Validation highlight status."
+            }
+        },
+        "CHECKBOX": {
+            "TITLE": "Checkbox",
+            "DESC": "Binary and indeterminate selection controls with model() signals, ControlValueAccessor, and PiCheckboxGroup support.",
+            "STATES_TITLE": "States",
+            "STATES_DESC": "Unchecked, checked, indeterminate, disabled, and error states.",
+            "SIZES_TITLE": "Sizes & Helper Descriptions",
+            "SIZES_DESC": "Small (16px) and Medium (20px) boxes with aligned labels and optional helper text.",
+            "GROUP_TITLE": "CheckboxGroup & Select All",
+            "GROUP_DESC": "Horizontal/vertical group layouts and a Select All parent with indeterminate state.",
+            "FORMS_TITLE": "Reactive Forms Integration",
+            "FORMS_DESC": "Binds directly to FormControl via ControlValueAccessor.",
+            "API": {
+                "CHECKED": "Two-way signal state for standalone checkbox.",
+                "INDETERMINATE": "Displays mixed/partial state dash.",
+                "SIZE": "Box size: 16px (sm) or 20px (md).",
+                "STATUS": "Highlights checkbox and label in error state.",
+                "DESCRIPTION": "Optional helper text rendered below the label.",
+                "GROUP_VALUE": "Selected values array with ControlValueAccessor support.",
+                "GROUP_DIRECTION": "Layout direction for grouped checkboxes."
+            }
+        },
+        "RADIO": {
+            "TITLE": "Radio",
+            "DESC": "Single-choice selection controls with horizontal, vertical, and segmented button PiRadioGroup variants.",
+            "STATES_TITLE": "States & Group Layouts",
+            "STATES_DESC": "Horizontal and vertical RadioGroup layouts including disabled options and descriptions.",
+            "BUTTON_TITLE": "Button / Segmented RadioGroup (40px)",
+            "BUTTON_DESC": "Solid and outline segmented option buttons capped at 40px height.",
+            "FORMS_TITLE": "Reactive Forms Integration",
+            "FORMS_DESC": "Supports [formControl] via ControlValueAccessor.",
+            "API": {
+                "GROUP_VALUE": "Selected option value with ControlValueAccessor support.",
+                "GROUP_DIRECTION": "Layout direction in default option mode.",
+                "OPTION_TYPE": "Renders classic radio circles or 40px segmented buttons.",
+                "BUTTON_STYLE": "Visual style when optionType is button.",
+                "ANIMATED": "Enables sliding active indicator animation in button mode.",
+                "VALUE": "Option value matched against parent PiRadioGroup.",
+                "DISABLED": "Disables individual radio option."
+            }
+        },
+        "SWITCH": {
+            "TITLE": "Switch",
+            "DESC": "Accessible role=\"switch\" toggle controls with sm / md sizes, loading spinner, and ControlValueAccessor support.",
+            "SIZES_TITLE": "Sizes (20px & 24px)",
+            "SIZES_DESC": "Small (20px height) and Medium (24px height) switches.",
+            "STATES_TITLE": "States (Disabled & Loading)",
+            "STATES_DESC": "Unchecked, checked, disabled, and loading states with inline thumb spinner.",
+            "LABELS_TITLE": "Labels, Descriptions & Inner Indicators",
+            "LABELS_DESC": "Inline label/description and ON/OFF inner track indicators.",
+            "ICONS_TITLE": "Thumb Icons",
+            "ICONS_DESC": "Render a single icon or distinct active/inactive icons centered inside the thumb circle.",
+            "FORMS_TITLE": "Reactive Forms Integration",
+            "FORMS_DESC": "Binds seamlessly to FormControl.",
+            "API": {
+                "CHECKED": "Two-way signal state with ControlValueAccessor support.",
+                "SIZE": "Switch height: 20px (sm) or 24px (md).",
+                "DISABLED": "Disables interaction.",
+                "LOADING": "Displays an inline spinner inside the thumb and blocks toggling.",
+                "LABELS": "Optional short indicator text (e.g. ON / OFF) inside the track.",
+                "ICON": "Icon name rendered inside the thumb circle in both states.",
+                "ACTIVE_ICONS": "Icon names rendered inside the thumb when checked or unchecked (override icon).",
+                "DESCRIPTION": "Optional helper description next to the switch."
+            }
+        },
+        "SELECT": {
+            "TITLE": "Select",
+            "DESC": "Single and multi-select dropdowns with search, clearable trigger, sizes, and ControlValueAccessor support.",
+            "BASIC_TITLE": "Single, Multiple & States",
+            "BASIC_DESC": "40px default height, searchable dropdown, and multi-select tags.",
+            "API": {
+                "OPTIONS": "Selectable options.",
+                "VALUE": "Selected value(s) with CVA support.",
+                "MULTIPLE": "Enables multi-select tag pills.",
+                "SEARCHABLE": "Shows search filter inside dropdown.",
+                "CLEARABLE": "Shows clear button."
+            }
+        },
+        "DATE_PICKER": {
+            "TITLE": "Date Picker",
+            "DESC": "40px date trigger defaulting to blank (null), emitting ISO 8601 strings across single, select-only, and range modes.",
+            "BASIC_TITLE": "Single, Select-Only & Range Selection",
+            "BASIC_DESC": "Type YYYY-MM-DD or pick from the floating calendar popover.",
+            "API": {
+                "MODE": "Single date or start/end range selection.",
+                "VALUE": "Bound ISO 8601 timestamp string or range (blank null by default; supports CVA).",
+                "FORMAT": "Display format pattern (e.g. DD/MM/YYYY, MMM D, YYYY); output remains ISO 8601.",
+                "ALLOW_INPUT": "Allows typing YYYY-MM-DD directly in single mode; set false for select-only.",
+                "SIZE": "Trigger height (32px, 36px, or 40px).",
+                "DISABLED": "Disables interaction."
+            }
+        },
+        "TIME_PICKER": {
+            "TITLE": "Time Picker",
+            "DESC": "40px time trigger defaulting to current time (ISO 8601), with auto-scrolled columns, masked keyboard input, and select-only mode.",
+            "BASIC_TITLE": "24-Hour, 12-Hour & Select-Only Pickers",
+            "BASIC_DESC": "Type a time directly (auto-inserts ':') or set [allowInput]='false' for select-only mode.",
+            "API": {
+                "VALUE": "ISO 8601 timestamp string (defaults to current time on mount; supports CVA).",
+                "USE_12_HOURS": "Enables 12-hour AM/PM column and formatting.",
+                "ALLOW_INPUT": "Allows direct keyboard input with auto-colon masking; set false for select-only mode.",
+                "SIZE": "Trigger height (32px, 36px, or 40px).",
+                "DISABLED": "Disables interaction."
+            }
+        },
+        "UPLOAD": {
+            "TITLE": "Upload",
+            "DESC": "Button and drag-and-drop file uploaders with JS validation, text / picture / picture-card lists, and upload lifecycle hooks.",
+            "BASIC_TITLE": "Button & Dropzone Upload",
+            "BASIC_DESC": "Upload triggers with accept, maxSize (MB), and maxCount validation.",
+            "LIST_TITLE": "Picture & Picture-Card Lists",
+            "LIST_DESC": "Thumbnail list rows and square picture-card gallery with preview & remove actions.",
+            "LIFECYCLE_TITLE": "Custom Request & Progress Lifecycle",
+            "LIFECYCLE_DESC": "Simulated upload progress with automatic cancellation when removing an uploading file.",
+            "API": {
+                "MODE": "Upload trigger presentation.",
+                "FILES": "Managed file list (supports CVA).",
+                "MULTIPLE": "Allows selecting multiple files.",
+                "ACCEPT": "Comma-separated MIME/wildcard/.ext filter validated in JS on select & drop.",
+                "MAX_SIZE": "Maximum file size per file in MB.",
+                "MAX_COUNT": "Maximum file count (1 replaces existing; > 1 caps slots).",
+                "DIRECTORY": "Enables webkitdirectory folder selection and filters OS metadata files.",
+                "LIST_TYPE": "Presentation style for the uploaded file list.",
+                "SHOW_LIST": "Whether to render the file list.",
+                "TITLE_HINT": "Optional custom trigger title and dropzone hint text.",
+                "BEFORE_UPLOAD": "Async/sync hook to allow or skip a valid file before upload.",
+                "CUSTOM_REQUEST": "Custom upload handler with progress/success/error callbacks and abort handle.",
+                "PREVIEW_REMOVE": "Emitted when previewing or removing a file."
+            }
+        },
+        "STEPS": {
+            "TITLE": "Steps",
+            "DESC": "Multi-step progress indicator supporting finish, process, wait, and error states across horizontal and vertical layouts.",
+            "INTERACTIVE_TITLE": "Interactive Horizontal Steps",
+            "INTERACTIVE_DESC": "Click any step or use the controls below to switch the active step.",
+            "REACTIVE_TITLE": "Reactive Forms Status Syncing",
+            "REACTIVE_DESC": "Bind [form] on <pi-step> to a FormGroup, FormControl, or FormArray. Click Next to validate via markAllAsTouched() and watch step states transition live.",
+            "ERROR_TITLE": "Error State & Compact Size (sm)",
+            "ERROR_DESC": "Explicit error state indicator and compact 24px step circles.",
+            "VERTICAL_TITLE": "Vertical Steps",
+            "VERTICAL_DESC": "Vertical progression with connecting rails and multi-line descriptions.",
+            "API": {
+                "CURRENT": "Zero-based index of the active step (supports two-way binding).",
+                "DIRECTION": "Layout orientation of the step sequence.",
+                "SIZE": "Indicator size (24px for sm, 32px for md).",
+                "STATUS": "Optional status override for the current step.",
+                "CLICKABLE": "Allows clicking steps to jump directly to them.",
+                "ANIMATED": "Enables smooth connector fill, badge color, and icon pop-in animations.",
+                "ITEMS": "Optional data-driven step array; alternatively project <pi-step> children.",
+                "FORM": "Syncs step status (error / process / finish / wait) from a FormGroup, FormControl, or FormArray."
+            }
+        }
+    },
+    "DATA_DISPLAY": {
+        "AVATAR": {
+            "TITLE": "Avatar",
+            "DESC": "Circular and rounded-square user identity tokens supporting images, initials, icons, semantic tones, and overlapping avatar groups.",
+            "SIZES_TITLE": "Sizes & Shapes",
+            "SIZES_DESC": "Four standardized sizes (24px, 32px, 40px, 48px) in circle or square shapes.",
+            "TYPES_TITLE": "Types & Semantic Tones",
+            "TYPES_DESC": "Render image URLs (with automatic fallback), uppercase initials, or pi-icon glyphs across 6 tones.",
+            "GROUP_TITLE": "Avatar Group",
+            "GROUP_DESC": "Overlapping avatar stack with automatic +N overflow indicator.",
+            "API": {
+                "SRC": "Image URL; falls back to text or icon on load error.",
+                "ALT": "Accessible alt text for image avatars.",
+                "TEXT": "Initials or short text displayed when src is omitted.",
+                "ICON": "Optional pi-icon name rendered inside the avatar.",
+                "SIZE": "Avatar dimensions (24 / 32 / 40 / 48px).",
+                "SHAPE": "Corner radius style (full circle or rounded square).",
+                "TONE": "Background and foreground semantic palette.",
+                "MAX": "Maximum visible avatars in <pi-avatar-group> before showing +N."
+            }
+        },
+        "BADGE": {
+            "TITLE": "Badge",
+            "DESC": "Compact numeric counters, dot indicators, and semantic status pills for notifications and state labels.",
+            "PILL_TITLE": "Numeric & Overflow Badges",
+            "PILL_DESC": "Wrap icons or buttons with count badges and automatic overflowCount clamping.",
+            "ATTACHED_TITLE": "Attached Corner Badges",
+            "ATTACHED_DESC": "Attach dot or numeric badges to the top-right corner of avatars and cards.",
+            "STATUS_TITLE": "Standalone Status Dots",
+            "STATUS_DESC": "Inline colored dots with optional status text labels.",
+            "API": {
+                "COUNT": "Numeric count or custom string displayed inside the badge.",
+                "OVERFLOW": "Maximum number before rendering '+' suffix (e.g. 99+).",
+                "SHOW_ZERO": "Whether to render the badge when count is 0.",
+                "DOT": "Renders a compact 8px dot instead of a number.",
+                "STANDALONE": "Renders the badge inline without wrapping a child element.",
+                "STATUS": "Preset status dot color (success, processing, warning, error, default).",
+                "TEXT": "Optional label displayed next to standalone status dots.",
+                "VARIANT": "Semantic color variant for numeric and dot badges."
+            }
+        },
+        "CARD": {
+            "TITLE": "Card",
+            "DESC": "Flexible surface containers with optional header title, extra action slot, bordered or subtle styling, and hover elevation.",
+            "VARIANTS_TITLE": "Variants & Interactive Hover",
+            "VARIANTS_DESC": "Standard, subtle, bordered, compact (sm), and hoverable card layouts.",
+            "API": {
+                "TITLE": "Optional header title displayed at the top of the card.",
+                "SIZE": "Padding scale (sm or md).",
+                "BORDERED": "Adds a 1px border around the card container.",
+                "HOVERABLE": "Applies subtle elevation and border highlight on hover.",
+                "EXTRA": "Projected header action slot on the top-right."
+            }
+        },
+        "COLLAPSE": {
+            "TITLE": "Collapse",
+            "DESC": "Expandable accordion panels with smooth height transitions, single-panel accordion mode, ghost styling, and custom header actions.",
+            "ACCORDION_TITLE": "Accordion Mode",
+            "ACCORDION_DESC": "Restrict expansion to one panel at a time using accordion mode.",
+            "CUSTOM_TITLE": "Ghost & Custom Header Actions",
+            "CUSTOM_DESC": "Borderless ghost panels with leading icons and trailing action buttons.",
+            "API": {
+                "ACTIVE_KEYS": "Two-way bound array of currently expanded panel keys.",
+                "ACCORDION": "Allows only one panel to be open at a time.",
+                "GHOST": "Removes outer borders and background fill for lightweight lists.",
+                "ANIMATED": "Enables smooth height and chevron rotation transitions.",
+                "ICON": "Optional leading pi-icon name on <pi-collapse-panel>.",
+                "ACTIONS": "Projected trailing action slot inside the panel header."
+            }
+        },
+        "DESCRIPTIONS": {
+            "TITLE": "Descriptions",
+            "DESC": "Structured key-value metadata grids for entity summaries, configuration specs, and detail pages.",
+            "BASIC_TITLE": "Bordered & Horizontal Layouts",
+            "BASIC_DESC": "Responsive multi-column key-value pairs with optional title and leading icon.",
+            "API": {
+                "ITEMS": "Array of { label, value, span } description entries.",
+                "TITLE": "Optional section heading above the description list.",
+                "ICON": "Optional leading icon next to the title.",
+                "COLUMN": "Number of key-value columns per row.",
+                "BORDERED": "Renders table-style borders around cells.",
+                "LAYOUT": "Horizontal or vertical label-value arrangement."
+            }
+        },
+        "PAGINATION": {
+            "TITLE": "Pagination",
+            "DESC": "Page navigation bar with total item summary, page-size selector, compact simple mode, and responsive layout.",
+            "BASIC_TITLE": "Basic & Page Size Changer",
+            "BASIC_DESC": "Navigate pages and switch pageSize dynamically.",
+            "SIZES_TITLE": "Sizes & Simple Mode",
+            "SIZES_DESC": "Compact sm (32px), md (36px), and minimal prev/next simple mode.",
+            "RESPONSIVE_TITLE": "Responsive Container Behavior",
+            "RESPONSIVE_DESC": "Adapts cleanly inside narrow sidebars or mobile viewports.",
+            "API": {
+                "TOTAL": "Total number of items across all pages.",
+                "PAGE": "Two-way bound current 1-based page number.",
+                "PAGE_SIZE": "Two-way bound number of items per page.",
+                "SHOW_SIZE_CHANGER": "Displays the pageSize dropdown selector.",
+                "PAGE_SIZE_OPTIONS": "Selectable page size options.",
+                "SHOW_TOTAL": "Displays total items and current range summary.",
+                "SIMPLE": "Compact prev/current/next layout without page buttons.",
+                "SIZE": "Control height (sm or md).",
+                "DISABLED": "Disables all pagination controls."
+            }
+        },
+        "POPOVER": {
+            "TITLE": "Popover",
+            "DESC": "Floating contextual card anchored to any trigger with click/hover support, custom actions, and confirm mode.",
+            "BASIC_TITLE": "Placements & Triggers",
+            "BASIC_DESC": "Hover or click triggers to display rich floating content.",
+            "CONFIRM_TITLE": "Popconfirm Mode",
+            "CONFIRM_DESC": "Inline confirmation dialog with OK/Cancel buttons and danger mode.",
+            "ACTIONS_TITLE": "Custom Action Slot",
+            "ACTIONS_DESC": "Provide custom footer buttons via [piPopoverActions].",
+            "API": {
+                "TITLE": "Optional header title inside the floating panel.",
+                "CONTENT": "Body text content of the popover.",
+                "PLACEMENT": "Preferred floating placement relative to the trigger.",
+                "OPEN": "Two-way bound visibility state.",
+                "CONFIRM": "Enables built-in OK / Cancel confirmation footer.",
+                "DANGER": "Styles the confirm button as destructive.",
+                "OK_CANCEL": "Customizable confirm and cancel button labels.",
+                "ACTIONS": "Projected custom footer actions slot.",
+                "EVENTS": "Emitted when confirm or cancel buttons are clicked."
+            }
+        },
+        "SEGMENTED": {
+            "TITLE": "Segmented",
+            "SUBTITLE": "Compact pill-track switcher in 32px, 36px, and 40px sizes with icon support.",
+            "DEMO_SIZES_TITLE": "Sizes & Disabled Option",
+            "DEMO_SIZES_DESC": "Small (32px), Medium (36px), and Large (40px) segmented controls.",
+            "LABEL_ANIMATED": "Animated",
+            "API_OPTIONS": "Segmented option items.",
+            "API_VALUE": "Two-way bound selected value.",
+            "API_SIZE": "Control height (32 / 36 / 40px).",
+            "API_BLOCK": "Stretches to full container width.",
+            "API_ANIMATED": "Enables sliding pill indicator animation."
+        },
+        "TABLE": {
+            "TITLE": "Table",
+            "SUBTITLE": "Sortable data table with checkbox selection, loading/empty states, and pagination footer.",
+            "DEMO_BASIC_TITLE": "Skeleton, Fixed Columns, Multi-Sort & Pagination",
+            "DEMO_BASIC_DESC": "Scroll horizontally to test pinned checkbox + left/right columns, toggle Multi-Sort, or simulate skeleton rows.",
+            "LABEL_SELECTED_IDS": "Selected IDs",
+            "LABEL_NONE": "None",
+            "LABEL_SORT_STATE": "Sort state",
+            "LABEL_SHOW_PAGINATION": "Show Pagination",
+            "LABEL_MULTI_SORT": "Multi-Sort",
+            "BTN_STOP_LOADING": "Stop Loading",
+            "BTN_SIMULATE_LOADING": "Simulate Skeleton Loading",
+            "API_COLUMNS": "Column definitions supporting sortable, width, and fixed left/right.",
+            "API_DATA": "Table row records (rendered in the exact order provided).",
+            "API_SELECTABLE": "Enables row selection checkboxes.",
+            "API_LOADING": "Displays skeleton loading rows matching visible columns.",
+            "API_PAGE": "Two-way pagination models synced with pi-pagination.",
+            "API_SHOW_PAGINATION": "Shows pagination footer and slices rows by page/pageSize.",
+            "API_SORT": "Master toggle enabling column sorting.",
+            "API_MULTI_SORT": "Allows sorting by multiple columns simultaneously.",
+            "API_SORT_STATE": "Two-way bound array of active { key, direction } sorts.",
+            "API_SORT_CHANGE": "Emits the updated sort array when a sortable header is clicked."
+        },
+        "TAG": {
+            "TITLE": "Tag",
+            "SUBTITLE": "Categorization chips, semantic status labels, closable items, and checkable filter toggles.",
+            "DEMO_VARIANTS_TITLE": "Variants (Subtle & Bordered)",
+            "DEMO_VARIANTS_DESC": "Six semantic palettes in subtle tinted and bordered styles.",
+            "DEMO_STATES_TITLE": "States & Interactive Modes",
+            "DEMO_STATES_DESC": "Leading icons, closable tags, checkable toggles, and disabled states.",
+            "BTN_RESET": "Reset Tags",
+            "DEMO_SIZES_TITLE": "Sizes",
+            "DEMO_SIZES_DESC": "Compact sm (24px) and standard md (28px) heights.",
+            "API_VARIANT": "Semantic color palette for the tag.",
+            "API_APPEARANCE": "Tinted subtle fill or bordered outline style.",
+            "API_BORDERED": "Shorthand to enable bordered appearance.",
+            "API_SIZE": "Tag height (24px or 28px) and text scale.",
+            "API_ICON": "Optional leading icon name rendered via <pi-icon>.",
+            "API_CLOSABLE": "Displays a close button that hides the tag and emits closed.",
+            "API_CHECKABLE": "Enables interactive toggle selection.",
+            "API_CHECKED": "Two-way checked state when checkable is enabled.",
+            "API_DISABLED": "Disables interaction and applies muted styling.",
+            "API_CLOSED": "Emits when the close button is clicked."
+        },
+        "TIMELINE": {
+            "TITLE": "Timeline",
+            "SUBTITLE": "Vertical chronological feed with semantic status dots, timestamps, and custom icon nodes.",
+            "DEMO_SEMANTIC_TITLE": "Semantic Timeline",
+            "DEMO_SEMANTIC_DESC": "Status dots and custom icon nodes.",
+            "DEMO_STATUS_TITLE": "Status & Jump Animation",
+            "DEMO_STATUS_DESC": "Jump the active 'process' status between items with a sliding highlight ring.",
+            "BTN_PREV_STATUS": "Previous Status",
+            "BTN_NEXT_STATUS": "Next Status",
+            "LABEL_ANIMATED": "Animated",
+            "API_ITEMS": "Chronological timeline events (supports tone, status, icon).",
+            "API_ANIMATED": "Enables status-jump ring slide and dot/rail transitions.",
+            "API_ITEM_STATUS": "Semantic step status for node styling and active process ring."
+        },
+        "TOOLTIP": {
+            "TITLE": "Tooltip",
+            "SUBTITLE": "High-contrast floating text bubble triggered on hover or keyboard focus.",
+            "DEMO_PLACEMENTS_TITLE": "4 Placements",
+            "DEMO_PLACEMENTS_DESC": "Hover or focus buttons to preview top, bottom, left, and right placements.",
+            "API_TEXT": "Tooltip text content.",
+            "API_PLACEMENT": "Preferred floating placement."
+        },
+        "TREE": {
+            "TITLE": "Tree",
+            "SUBTITLE": "Expandable nested hierarchy with checkable indeterminate propagation and node selection.",
+            "DEMO_BASIC_TITLE": "Checkable & Selectable Tree",
+            "DEMO_BASIC_DESC": "Expand folders, toggle checkboxes, or select a node.",
+            "LABEL_ANIMATED": "Animated",
+            "LABEL_SELECTED": "Selected",
+            "LABEL_CHECKED": "Checked",
+            "LABEL_NONE": "None",
+            "API_NODES": "Hierarchical tree data.",
+            "API_CHECKABLE": "Shows checkboxes with indeterminate propagation.",
+            "API_ANIMATED": "Enables smooth subtree expand/collapse and chevron rotation.",
+            "API_CONTROLLED": "Controlled tree state."
+        },
+        "TREE_SVG": {
+            "TITLE": "Tree SVG",
+            "SUBTITLE": "Interactive pan-and-zoom SVG hierarchy and org-chart canvas with rounded orthogonal connectors and custom foreignObject node cards.",
+            "DEMO_ORG_TITLE": "Interactive Org Chart",
+            "DEMO_ORG_DESC": "Drag to pan, scroll or use corner controls to zoom, hover nodes to highlight branches, and click a card to select.",
+            "LABEL_SELECTED": "Selected",
+            "LABEL_HOVERED": "Hovered",
+            "LABEL_NONE": "None",
+            "API_NODES": "Hierarchical node tree with optional badge, status, avatar, and data.",
+            "API_NODE_SIZE": "Dimensions of each node card inside foreignObject.",
+            "API_GAP": "Spacing between sibling nodes and tree levels.",
+            "API_ORIENTATION": "Top-down or left-to-right hierarchical layout.",
+            "API_ZOOM_PAN": "Enables wheel zoom, corner zoom controls, and canvas drag panning.",
+            "API_NODE_TEMPLATE": "Custom card template receiving { $implicit, hovered, selected }.",
+            "API_SELECTED_ID": "Two-way bound selected node ID.",
+            "API_EVENTS": "Emits on node card click or hover changes."
+        }
+    },
+    "FEEDBACK": {
+        "ALERT": {
+            "TITLE": "Alert",
+            "SUBTITLE_PREFIX": "Inline semantic feedback banners with status icons powered by",
+            "SUBTITLE_SUFFIX": ", action slots, and accessible ARIA roles.",
+            "DEMO_TYPES_TITLE": "Semantic Types",
+            "DEMO_TYPES_DESC": "Four semantic alert statuses with built-in tree-shakable icons.",
+            "DEMO_DESC_ACTION_TITLE": "Description & Action Slot",
+            "DEMO_DESC_ACTION_DESC": "Detailed descriptions paired with trailing [piAlertAction] buttons.",
+            "DEMO_CLOSABLE_TITLE": "Closable & Banner Mode",
+            "DEMO_CLOSABLE_DESC": "Dismissible alerts with icon or custom closeText, plus full-width banner styling.",
+            "BTN_RESTORE": "Restore Dismissed Alerts",
+            "LABEL_CLOSED_EVENTS": "Closed events emitted",
+            "API_TYPE": "Semantic status palette and default icon.",
+            "API_TITLE": "Primary alert heading text.",
+            "API_DESCRIPTION": "Optional secondary details below the title.",
+            "API_SHOW_ICON": "Displays the status icon via <pi-icon>.",
+            "API_ICON": "Overrides the default status icon name.",
+            "API_CLOSABLE": "Enables dismissing the alert.",
+            "API_CLOSE_TEXT": "Optional text label replacing the close icon.",
+            "API_BANNER": "Full-bleed top banner styling with icon enabled automatically.",
+            "API_ACTION_SLOT": "Trailing action slot for buttons or links.",
+            "API_CLOSED": "Emits when the user closes the alert."
+        },
+        "DRAWER": {
+            "TITLE": "Drawer",
+            "SUBTITLE": "Left and right slide-over panels with header, scrollable body, and sticky footer slot.",
+            "DEMO_DIRECTIONS_TITLE": "Left & Right Drawers",
+            "DEMO_DIRECTIONS_DESC": "Trigger slide-over panels from either edge.",
+            "BTN_OPEN_LEFT": "Open Left Drawer",
+            "BTN_OPEN_RIGHT": "Open Right Drawer",
+            "BTN_CANCEL": "Cancel",
+            "BTN_APPLY": "Apply",
+            "DEMO_CUSTOM_TITLE": "Custom Header / Content / Footer Templates",
+            "DEMO_CUSTOM_DESC": "Supply custom TemplateRefs for header, scrollable body, and footer.",
+            "BTN_OPEN_CUSTOM": "Open Custom Template Drawer",
+            "LABEL_WORKSPACE_INSPECTOR": "Workspace Inspector",
+            "LABEL_SYNCED": "Synced",
+            "BTN_DONE": "Done",
+            "API_OPEN": "Controls drawer visibility.",
+            "API_PLACEMENT": "Edge from which the drawer slides.",
+            "API_WIDTH": "Maximum drawer width.",
+            "API_TEMPLATES": "Custom templates for header, body, and footer (or use [piDrawerHeader] / [piDrawerFooter])."
+        },
+        "MODAL": {
+            "TITLE": "Modal",
+            "SUBTITLE": "Accessible dialog overlays with backdrop scroll lock, Escape dismissal, and danger confirmation mode.",
+            "DEMO_BASIC_TITLE": "Standard & Danger Modals",
+            "DEMO_BASIC_DESC": "Click buttons to open centered dialogs.",
+            "BTN_OPEN_STANDARD": "Open Standard Modal",
+            "BTN_OPEN_DANGER": "Open Danger Modal",
+            "DEMO_CUSTOM_TITLE": "Custom Header / Content / Footer Templates",
+            "DEMO_CUSTOM_DESC": "Override any modal slot with headerTemplate, contentTemplate, and footerTemplate.",
+            "BTN_OPEN_CUSTOM": "Open Custom Template Modal",
+            "LABEL_CUSTOM_HEADER": "Custom Release Summary",
+            "LABEL_CUSTOM_FOOTER": "Custom template footer",
+            "BTN_DISMISS": "Dismiss",
+            "BTN_ACKNOWLEDGE": "Acknowledge",
+            "API_OPEN": "Controls modal visibility.",
+            "API_TITLE": "Dialog header title.",
+            "API_DANGER": "Styles confirm button and icon as destructive.",
+            "API_CENTERED": "Vertically centers the dialog.",
+            "API_TEMPLATES": "Custom templates for header, body, and footer (or use [piModalHeader] / [piModalFooter]).",
+            "API_CONFIRMED": "Emitted when Confirm is clicked."
+        },
+        "MESSAGE": {
+            "TITLE": "Message",
+            "SUBTITLE": "Global top-center floating toast service powered by Angular Signals.",
+            "DEMO_BASIC_TITLE": "Toast Variants & Placement",
+            "DEMO_BASIC_DESC": "Trigger info, success, warning, error, loading, or custom-positioned messages and await their close Promise.",
+            "BTN_INFO": "Info",
+            "BTN_SUCCESS": "Success",
+            "BTN_WARNING": "Warning",
+            "BTN_ERROR": "Error",
+            "BTN_LOADING": "Loading",
+            "LABEL_PLACEMENT_CLOSABLE": "Placement + Closable",
+            "BTN_TOP_LEFT": "Top Left",
+            "BTN_TOP_RIGHT": "Top Right",
+            "BTN_BOTTOM": "Bottom",
+            "BTN_BOTTOM_LEFT": "Bottom Left",
+            "BTN_BOTTOM_RIGHT": "Bottom Right",
+            "LABEL_CALLBACK": "Close Promise callback",
+            "API_TYPES": "Shows a toast and resolves after it closes.",
+            "API_LOADING": "Shows a spinner toast.",
+            "API_PLACEMENT": "top | top-left | top-right | bottom | bottom-left | bottom-right.",
+            "API_CLOSABLE": "Renders a close button on the message."
+        },
+        "NOTIFICATION": {
+            "TITLE": "Notification",
+            "SUBTITLE": "Top-right rich alert cards with status icon, description, close button, and optional action.",
+            "DEMO_BASIC_TITLE": "Notification Cards & Placement",
+            "DEMO_BASIC_DESC": "Trigger semantic notification cards in any corner and await the close Promise.",
+            "BTN_INFO": "Info",
+            "BTN_SUCCESS_ACTION": "Success (with Action)",
+            "BTN_WARNING": "Warning",
+            "BTN_ERROR": "Error",
+            "LABEL_PLACEMENT": "Placement",
+            "BTN_TOP": "Top",
+            "BTN_TOP_LEFT": "Top Left",
+            "BTN_BOTTOM_LEFT": "Bottom Left",
+            "BTN_BOTTOM_RIGHT": "Bottom Right",
+            "LABEL_CALLBACK": "Close Promise callback",
+            "API_OPEN": "Opens a notification card and resolves when it closes.",
+            "API_SHORTCUTS": "Shortcut helpers returning a close Promise.",
+            "API_PLACEMENT": "top | top-left | top-right | bottom | bottom-left | bottom-right.",
+            "API_CLOSABLE": "Shows or hides the close button."
+        },
+        "PROGRESS": {
+            "TITLE": "Progress",
+            "SUBTITLE": "Linear bars and circular SVG rings for determinate task completion and semantic status feedback.",
+            "DEMO_LINEAR_TITLE": "Linear Bar — Statuses",
+            "DEMO_LINEAR_DESC": "Semantic color mapping for default, success, warning, and error states.",
+            "DEMO_SIZES_TITLE": "Track Heights & Inside Label",
+            "DEMO_SIZES_DESC": "Supports sm (4px), md (8px), and pill-style inside percentage labels.",
+            "DEMO_CIRCLE_TITLE": "Circular Ring",
+            "DEMO_CIRCLE_DESC": "Compact sm (64px) and standard md (96px) rings with percentage or semantic icons.",
+            "API_TYPE": "Progress indicator shape.",
+            "API_PERCENT": "Completion percentage (automatically clamped between 0 and 100).",
+            "API_STATUS": "Semantic color and status icon.",
+            "API_SIZE": "Track height (4px/8px for line) or ring diameter (64px/96px for circle).",
+            "API_SHOW_INFO": "Displays percentage readout or status icon.",
+            "API_LABEL_POSITION": "Percentage label placement for linear progress bars."
         }
     }
 }

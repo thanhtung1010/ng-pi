@@ -88,7 +88,7 @@ export class PiMenu {
                 isExpanded,
                 isActive,
                 btnClasses: btnClasses.join(' '),
-                chevron: isExpanded ? 'chevron-down' : 'chevron-right',
+                chevron: 'chevron-right',
                 children,
             };
         });

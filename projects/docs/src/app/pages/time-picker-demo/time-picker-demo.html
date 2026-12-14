@@ -1,13 +1,13 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/time-picker</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Time Picker</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/data-entry/time-picker</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'DATA_ENTRY.TIME_PICKER.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            40px time trigger defaulting to current time (ISO 8601), with auto-scrolled columns, masked keyboard input, and select-only mode.
+            {{ 'DATA_ENTRY.TIME_PICKER.DESC' | translate }}
         </p>
     </header>
 
-    <docs-demo-card title="24-Hour, 12-Hour &amp; Select-Only Pickers" description="Type a time directly (auto-inserts ':') or set [allowInput]='false' for select-only mode." [htmlCode]="code" defaultExpanded>
+    <docs-demo-card title="DATA_ENTRY.TIME_PICKER.BASIC_TITLE" description="DATA_ENTRY.TIME_PICKER.BASIC_DESC" [htmlCode]="code" defaultExpanded>
         <div class="grid max-w-3xl gap-6 sm:grid-cols-3">
             <div class="space-y-2">
                 <div class="text-xs font-medium text-pi-text-muted">24-Hour (Editable, default now)</div>

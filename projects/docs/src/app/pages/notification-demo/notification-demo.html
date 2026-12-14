@@ -1,32 +1,32 @@
 <div class="space-y-6">
     <pi-notification-container />
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/notification</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Notification</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/feedback/notification</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'FEEDBACK.NOTIFICATION.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Top-right rich alert cards with status icon, description, close button, and optional action.
+            {{ 'FEEDBACK.NOTIFICATION.SUBTITLE' | translate }}
         </p>
     </header>
 
-    <docs-demo-card title="Notification Cards & Placement" description="Trigger semantic notification cards in any corner and await the close Promise." [htmlCode]="code" defaultExpanded>
+    <docs-demo-card title="FEEDBACK.NOTIFICATION.DEMO_BASIC_TITLE" description="FEEDBACK.NOTIFICATION.DEMO_BASIC_DESC" [htmlCode]="code" defaultExpanded>
         <div class="space-y-4">
             <div class="flex flex-wrap gap-2.5">
-                <button pi-button type="button" (click)="show('info')">Info</button>
-                <button pi-button variant="primary" type="button" (click)="show('success')">Success (with Action)</button>
-                <button pi-button type="button" (click)="show('warning')">Warning</button>
-                <button pi-button variant="primary" danger type="button" (click)="show('error')">Error</button>
+                <button pi-button type="button" (click)="show('info')">{{ 'FEEDBACK.NOTIFICATION.BTN_INFO' | translate }}</button>
+                <button pi-button variant="primary" type="button" (click)="show('success')">{{ 'FEEDBACK.NOTIFICATION.BTN_SUCCESS_ACTION' | translate }}</button>
+                <button pi-button type="button" (click)="show('warning')">{{ 'FEEDBACK.NOTIFICATION.BTN_WARNING' | translate }}</button>
+                <button pi-button variant="primary" danger type="button" (click)="show('error')">{{ 'FEEDBACK.NOTIFICATION.BTN_ERROR' | translate }}</button>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 pt-1">
-                <span class="text-xs font-medium text-pi-text-muted">Placement:</span>
-                <button pi-button size="sm" type="button" (click)="showPlaced('top')">Top</button>
-                <button pi-button size="sm" type="button" (click)="showPlaced('top-left')">Top Left</button>
-                <button pi-button size="sm" type="button" (click)="showPlaced('bottom-left')">Bottom Left</button>
-                <button pi-button size="sm" type="button" (click)="showPlaced('bottom-right')">Bottom Right</button>
+                <span class="text-xs font-medium text-pi-text-muted">{{ 'FEEDBACK.NOTIFICATION.LABEL_PLACEMENT' | translate }}:</span>
+                <button pi-button size="sm" type="button" (click)="showPlaced('top')">{{ 'FEEDBACK.NOTIFICATION.BTN_TOP' | translate }}</button>
+                <button pi-button size="sm" type="button" (click)="showPlaced('top-left')">{{ 'FEEDBACK.NOTIFICATION.BTN_TOP_LEFT' | translate }}</button>
+                <button pi-button size="sm" type="button" (click)="showPlaced('bottom-left')">{{ 'FEEDBACK.NOTIFICATION.BTN_BOTTOM_LEFT' | translate }}</button>
+                <button pi-button size="sm" type="button" (click)="showPlaced('bottom-right')">{{ 'FEEDBACK.NOTIFICATION.BTN_BOTTOM_RIGHT' | translate }}</button>
             </div>
 
             <div class="text-xs text-pi-text-muted">
-                Close Promise callback: <span class="font-mono text-pi-text">{{ lastCallback() }}</span>
+                {{ 'FEEDBACK.NOTIFICATION.LABEL_CALLBACK' | translate }}: <span class="font-mono text-pi-text">{{ lastCallback() }}</span>
             </div>
         </div>
     </docs-demo-card>

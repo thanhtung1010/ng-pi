@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, signal } from '@angular/core';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { InputComponent } from '@pi/data-entry/input';
 import { IStepItem, StepComponent, StepsComponent } from '@pi/data-entry/steps';
@@ -11,6 +12,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
     selector: 'docs-steps-demo-page',
     imports: [
         ReactiveFormsModule,
+        TranslatePipe,
         DemoCardComponent,
         ApiTableComponent,
         StepsComponent,
@@ -165,56 +167,56 @@ export class StepsDemoPageComponent {
             kind: 'model',
             type: 'number',
             defaultValue: '0',
-            description: 'Zero-based index of the active step (supports two-way binding).',
+            description: 'DATA_ENTRY.STEPS.API.CURRENT',
         },
         {
             name: 'direction',
             kind: 'input',
             type: "'horizontal' | 'vertical'",
             defaultValue: "'horizontal'",
-            description: 'Layout orientation of the step sequence.',
+            description: 'DATA_ENTRY.STEPS.API.DIRECTION',
         },
         {
             name: 'size',
             kind: 'input',
             type: "'sm' | 'md'",
             defaultValue: "'md'",
-            description: 'Indicator size (24px for sm, 32px for md).',
+            description: 'DATA_ENTRY.STEPS.API.SIZE',
         },
         {
             name: 'status',
             kind: 'input',
             type: "'wait' | 'process' | 'finish' | 'error' | undefined",
             defaultValue: 'undefined',
-            description: 'Optional status override for the current step.',
+            description: 'DATA_ENTRY.STEPS.API.STATUS',
         },
         {
             name: 'clickable',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Allows clicking steps to jump directly to them.',
+            description: 'DATA_ENTRY.STEPS.API.CLICKABLE',
         },
         {
             name: 'animated',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'true',
-            description: 'Enables smooth connector fill, badge color, and icon pop-in animations.',
+            description: 'DATA_ENTRY.STEPS.API.ANIMATED',
         },
         {
             name: 'steps',
             kind: 'input',
             type: 'ReadonlyArray<IStepItem>',
             defaultValue: '[]',
-            description: 'Optional data-driven step array; alternatively project <pi-step> children.',
+            description: 'DATA_ENTRY.STEPS.API.ITEMS',
         },
         {
             name: 'form (pi-step)',
             kind: 'input',
             type: 'AbstractControl | null',
             defaultValue: 'null',
-            description: 'Syncs step status (error / process / finish / wait) from a FormGroup, FormControl, or FormArray.',
+            description: 'DATA_ENTRY.STEPS.API.FORM',
         },
     ];
 

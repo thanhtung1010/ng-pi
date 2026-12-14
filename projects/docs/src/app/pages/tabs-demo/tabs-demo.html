@@ -1,17 +1,17 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/tabs</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Tabs</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/navigation/tabs</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'NAV_DEMO.TABS.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Switch between related views with line, card/pill, and vertical tab layouts.
+            {{ 'NAV_DEMO.TABS.DESC' | translate }}
         </p>
     </header>
 
     <div class="flex items-center justify-end">
-        <pi-switch [(checked)]="animated" size="sm">Animated</pi-switch>
+        <pi-switch [(checked)]="animated" size="sm">{{ 'NAV_DEMO.COMMON.ANIMATED' | translate }}</pi-switch>
     </div>
 
-    <docs-demo-card title="Line Tabs" description="Underline active indicator with icons, badges, and disabled state." [htmlCode]="lineCode" defaultExpanded>
+    <docs-demo-card title="NAV_DEMO.TABS.LINE_TITLE" description="NAV_DEMO.TABS.LINE_DESC" [htmlCode]="lineCode" defaultExpanded>
         <pi-tabs [(activeKey)]="activeTab" [animated]="animated()">
             <pi-tab-pane key="overview" label="Overview" icon="layers">
                 <div class="rounded-pi-md bg-pi-bg-subtle p-4 text-[13px] text-pi-text-secondary">
@@ -27,7 +27,7 @@
         </pi-tabs>
     </docs-demo-card>
 
-    <docs-demo-card title="Card & Vertical Tabs" description="Contained pill track and vertical sidebar orientation." [htmlCode]="cardVerticalCode">
+    <docs-demo-card title="NAV_DEMO.TABS.CARD_TITLE" description="NAV_DEMO.TABS.CARD_DESC" [htmlCode]="cardVerticalCode">
         <div class="space-y-6">
             <pi-tabs type="card" [animated]="animated()">
                 <pi-tab-pane key="general" label="General">

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { PiEditorComponent } from '@pi/data-entry/editor';
 import { PiForm, PiFormFieldComponent } from '@pi/data-entry/form';
@@ -14,6 +15,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
     selector: 'docs-form-demo-page',
     imports: [
         ReactiveFormsModule,
+        TranslatePipe,
         DemoCardComponent,
         ApiTableComponent,
         PiForm,
@@ -123,14 +125,14 @@ export class FormDemoPageComponent {
 </form>`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'layout (pi-form)', kind: 'input', type: "'vertical' | 'horizontal'", defaultValue: "'vertical'", description: 'Label-to-control arrangement for child <pi-form-field> items.' },
-        { name: 'labelWidth (pi-form)', kind: 'input', type: 'string', defaultValue: "'140px'", description: 'Label width in horizontal mode.' },
-        { name: 'submitted / resetForm (pi-form)', kind: 'output', type: 'void', defaultValue: '—', description: 'Emitted on form submit and reset.' },
-        { name: 'label (pi-form-field)', kind: 'input', type: 'string', defaultValue: "''", description: 'Label text rendered above the control (or via [piLabel]).' },
-        { name: 'required (pi-form-field)', kind: 'input', type: 'boolean | undefined', defaultValue: 'undefined', description: 'Shows (*) marker; auto-detects Validators.required on NgControl when omitted.' },
-        { name: 'hint (pi-form-field)', kind: 'input', type: 'string', defaultValue: "''", description: 'Helper text shown in the reserved bottom slot when no error is active.' },
-        { name: 'error (pi-form-field)', kind: 'input', type: 'string', defaultValue: "''", description: 'Explicit error message override; falls back to NgControl errors when touched/dirty.' },
-        { name: 'forId (pi-form-field)', kind: 'input', type: 'string', defaultValue: "''", description: 'Optional HTML for attribute linking the label to a native input ID.' },
+        { name: 'layout (pi-form)', kind: 'input', type: "'vertical' | 'horizontal'", defaultValue: "'vertical'", description: 'DATA_ENTRY.FORM.API.LAYOUT' },
+        { name: 'labelWidth (pi-form)', kind: 'input', type: 'string', defaultValue: "'140px'", description: 'DATA_ENTRY.FORM.API.LABEL_WIDTH' },
+        { name: 'submitted / resetForm (pi-form)', kind: 'output', type: 'void', defaultValue: '—', description: 'DATA_ENTRY.FORM.API.SUBMITTED' },
+        { name: 'label (pi-form-field)', kind: 'input', type: 'string', defaultValue: "''", description: 'DATA_ENTRY.FORM.API.LABEL' },
+        { name: 'required (pi-form-field)', kind: 'input', type: 'boolean | undefined', defaultValue: 'undefined', description: 'DATA_ENTRY.FORM.API.REQUIRED' },
+        { name: 'hint (pi-form-field)', kind: 'input', type: 'string', defaultValue: "''", description: 'DATA_ENTRY.FORM.API.HINT' },
+        { name: 'error (pi-form-field)', kind: 'input', type: 'string', defaultValue: "''", description: 'DATA_ENTRY.FORM.API.ERROR' },
+        { name: 'forId (pi-form-field)', kind: 'input', type: 'string', defaultValue: "''", description: 'DATA_ENTRY.FORM.API.FOR_ID' },
     ];
 
     protected validateAll(): void {

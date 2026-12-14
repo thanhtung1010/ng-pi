@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { PiCheckbox, PiCheckboxGroup } from '@pi/data-entry/checkbox';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-checkbox-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiCheckbox, PiCheckboxGroup, ReactiveFormsModule],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, PiCheckbox, PiCheckboxGroup, ReactiveFormsModule],
     templateUrl: './checkbox-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -72,49 +73,49 @@ export class CheckboxDemoPageComponent {
             kind: 'model',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Two-way signal state for standalone checkbox.',
+            description: 'DATA_ENTRY.CHECKBOX.API.CHECKED',
         },
         {
             name: 'indeterminate',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Displays mixed/partial state dash.',
+            description: 'DATA_ENTRY.CHECKBOX.API.INDETERMINATE',
         },
         {
             name: 'size',
             kind: 'input',
             type: "'sm' | 'md'",
             defaultValue: "'md'",
-            description: 'Box size: 16px (sm) or 20px (md).',
+            description: 'DATA_ENTRY.CHECKBOX.API.SIZE',
         },
         {
             name: 'status',
             kind: 'input',
             type: "'' | 'error'",
             defaultValue: "''",
-            description: 'Highlights checkbox and label in error state.',
+            description: 'DATA_ENTRY.CHECKBOX.API.STATUS',
         },
         {
             name: 'description',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Optional helper text rendered below the label.',
+            description: 'DATA_ENTRY.CHECKBOX.API.DESCRIPTION',
         },
         {
             name: 'PiCheckboxGroup.value',
             kind: 'model',
             type: 'ReadonlyArray<string | number>',
             defaultValue: '[]',
-            description: 'Selected values array with ControlValueAccessor support.',
+            description: 'DATA_ENTRY.CHECKBOX.API.GROUP_VALUE',
         },
         {
             name: 'PiCheckboxGroup.direction',
             kind: 'input',
             type: "'horizontal' | 'vertical'",
             defaultValue: "'horizontal'",
-            description: 'Layout direction for grouped checkboxes.',
+            description: 'DATA_ENTRY.CHECKBOX.API.GROUP_DIRECTION',
         },
     ];
 

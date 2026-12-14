@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BreadcrumbComponent, BreadcrumbItemComponent, IBreadcrumbItem } from '@pi/navigation/breadcrumb';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-breadcrumb-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, BreadcrumbComponent, BreadcrumbItemComponent],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, BreadcrumbComponent, BreadcrumbItemComponent],
     templateUrl: './breadcrumb-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -63,35 +64,35 @@ export class BreadcrumbDemoPageComponent {
             kind: 'input',
             type: 'ReadonlyArray<IBreadcrumbItem>',
             defaultValue: '[]',
-            description: 'Data-driven list of breadcrumb items.',
+            description: 'NAV_DEMO.BREADCRUMB.API.ITEMS',
         },
         {
             name: 'separator',
             kind: 'input',
             type: "'/' | 'chevron' | string",
             defaultValue: "'/'",
-            description: 'Separator character or built-in chevron icon.',
+            description: 'NAV_DEMO.BREADCRUMB.API.SEPARATOR',
         },
         {
             name: 'maxItems',
             kind: 'input',
             type: 'number | undefined',
             defaultValue: 'undefined',
-            description: 'Collapses middle items into an interactive ellipsis when exceeded.',
+            description: 'NAV_DEMO.BREADCRUMB.API.MAX_ITEMS',
         },
         {
             name: 'ariaLabel',
             kind: 'input',
             type: 'string',
             defaultValue: "'Breadcrumb'",
-            description: 'Accessible label for the navigation landmark.',
+            description: 'NAV_DEMO.BREADCRUMB.API.ARIA_LABEL',
         },
         {
             name: 'itemClick',
             kind: 'output',
             type: 'IBreadcrumbItem',
             defaultValue: '—',
-            description: 'Emits when a non-disabled breadcrumb item is clicked.',
+            description: 'NAV_DEMO.BREADCRUMB.API.ITEM_CLICK',
         },
     ];
 

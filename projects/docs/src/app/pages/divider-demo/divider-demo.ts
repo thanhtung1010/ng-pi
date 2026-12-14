@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { DividerComponent } from '@pi/base/divider';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-divider-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, DividerComponent],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, DividerComponent],
     templateUrl: './divider-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -36,42 +37,42 @@ export class DividerDemoPageComponent {
             kind: 'input',
             type: "'horizontal' | 'vertical'",
             defaultValue: "'horizontal'",
-            description: 'Axis orientation of the divider.',
+            description: 'BASE.DIVIDER.API.TYPE',
         },
         {
             name: 'variant',
             kind: 'input',
             type: "'solid' | 'dashed' | 'dotted'",
             defaultValue: "'solid'",
-            description: 'Border stroke pattern preset.',
+            description: 'BASE.DIVIDER.API.VARIANT',
         },
         {
             name: 'orientation',
             kind: 'input',
             type: "'left' | 'center' | 'right'",
             defaultValue: "'center'",
-            description: 'Label alignment along horizontal line.',
+            description: 'BASE.DIVIDER.API.ORIENTATION',
         },
         {
             name: 'text',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Optional label text inside divider.',
+            description: 'BASE.DIVIDER.API.TEXT',
         },
         {
             name: 'plain',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Renders label in regular secondary ink.',
+            description: 'BASE.DIVIDER.API.PLAIN',
         },
         {
             name: 'dashed',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Shorthand alias for variant="dashed".',
+            description: 'BASE.DIVIDER.API.DASHED',
         },
     ];
 }

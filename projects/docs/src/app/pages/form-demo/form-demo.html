@@ -1,13 +1,13 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/form</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Form &amp; Form Field</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/data-entry/form</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'DATA_ENTRY.FORM.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Unified form container and field wrapper with top-aligned labels, automatic NgControl validation syncing, and reserved bottom message space to prevent layout shifts.
+            {{ 'DATA_ENTRY.FORM.DESC' | translate }}
         </p>
     </header>
 
-    <docs-demo-card title="Form Container" description="Structured <pi-form> with <pi-form-field> items." [htmlCode]="code" defaultExpanded>
+    <docs-demo-card title="DATA_ENTRY.FORM.CONTAINER_TITLE" description="DATA_ENTRY.FORM.CONTAINER_DESC" [htmlCode]="code" defaultExpanded>
         <div class="max-w-lg space-y-4">
             <pi-form (submitted)="submittedMsg.set('Form submitted!')">
                 <pi-form-field label="Workspace Name" required hint="Visible in URLs and team invites.">
@@ -27,7 +27,7 @@
         </div>
     </docs-demo-card>
 
-    <docs-demo-card title="Standalone Form Field" description="Use <pi-form-field> independently outside <pi-form> with auto-detected required markers." [htmlCode]="standaloneHtml">
+    <docs-demo-card title="DATA_ENTRY.FORM.STANDALONE_TITLE" description="DATA_ENTRY.FORM.STANDALONE_DESC" [htmlCode]="standaloneHtml">
         <div class="max-w-sm">
             <pi-form-field label="Email" hint="We'll never share your email.">
                 <pi-input placeholder="ada@acme.dev" [formControl]="standaloneEmail" />
@@ -36,8 +36,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Reactive Forms & Zero Layout Shift"
-        description="Click Validate to trigger errors across Input, Input Number, Select, Textarea, and Editor without shifting surrounding controls."
+        title="DATA_ENTRY.FORM.REACTIVE_TITLE"
+        description="DATA_ENTRY.FORM.REACTIVE_DESC"
         [htmlCode]="reactiveHtml"
     >
         <div class="space-y-4">

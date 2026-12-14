@@ -32,9 +32,9 @@ export class AddressDemoPageComponent {
         countryCode: 'VN',
         provinceCode: '79',
         provinceName: 'Thành phố Hồ Chí Minh',
-        wardCode: '26734',
-        wardName: 'Phường Sài Gòn',
-        addressLine1: '123 Lê Lợi',
+        wardCode: '25750',
+        wardName: 'Phường Phú Lợi',
+        addressLine1: '210 Nguyễn Thị Minh Khai',
     });
 
     protected readonly htmlCode = `<pi-address
@@ -62,8 +62,8 @@ import { PiAddressValue } from '@pi/geo';`;
             this.addressValue.set({
                 countryCode: 'VN',
                 provinceCode: '79',
-                wardCode: '26734',
-                addressLine1: '123 Lê Lợi',
+                wardCode: '25750',
+        addressLine1: '210 Nguyễn Thị Minh Khai',
             });
         } else if (countryCode === 'SG') {
             this.addressValue.set({

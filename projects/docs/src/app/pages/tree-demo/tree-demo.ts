@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { PiSwitch } from '@pi/data-entry/switch';
 import { IPiTreeNode, PiTree } from '@pi/data-display/tree';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
@@ -6,7 +7,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-tree-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiTree, PiSwitch],
+    imports: [DemoCardComponent, ApiTableComponent, PiTree, PiSwitch, TranslatePipe],
     templateUrl: './tree-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -42,9 +43,9 @@ export class TreeDemoPageComponent {
     protected readonly code = `<pi-tree [nodes]="nodes" checkable [animated]="animated()" [(expandedKeys)]="expandedKeys" [(checkedKeys)]="checkedKeys" [(selectedKey)]="selectedKey" />`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'nodes', kind: 'input', type: 'readonly IPiTreeNode[]', defaultValue: '[]', description: 'Hierarchical tree data.' },
-        { name: 'checkable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Shows checkboxes with indeterminate propagation.' },
-        { name: 'animated', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Enables smooth subtree expand/collapse and chevron rotation.' },
-        { name: 'expandedKeys / checkedKeys / selectedKey', kind: 'model', type: 'Signal models', defaultValue: '[]', description: 'Controlled tree state.' },
+        { name: 'nodes', kind: 'input', type: 'readonly IPiTreeNode[]', defaultValue: '[]', description: 'DATA_DISPLAY.TREE.API_NODES' },
+        { name: 'checkable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TREE.API_CHECKABLE' },
+        { name: 'animated', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'DATA_DISPLAY.TREE.API_ANIMATED' },
+        { name: 'expandedKeys / checkedKeys / selectedKey', kind: 'model', type: 'Signal models', defaultValue: '[]', description: 'DATA_DISPLAY.TREE.API_CONTROLLED' },
     ];
 }

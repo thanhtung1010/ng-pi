@@ -1,13 +1,13 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/upload</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Upload</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/data-entry/upload</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'DATA_ENTRY.UPLOAD.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Button and drag-and-drop file uploaders with JS validation, <code class="font-mono text-xs">text</code> / <code class="font-mono text-xs">picture</code> / <code class="font-mono text-xs">picture-card</code> lists, and upload lifecycle hooks.
+            {{ 'DATA_ENTRY.UPLOAD.DESC' | translate }}
         </p>
     </header>
 
-    <docs-demo-card title="Button &amp; Dropzone Upload" description="Upload triggers with accept, maxSize (MB), and maxCount validation." [htmlCode]="code" defaultExpanded>
+    <docs-demo-card title="DATA_ENTRY.UPLOAD.BASIC_TITLE" description="DATA_ENTRY.UPLOAD.BASIC_DESC" [htmlCode]="code" defaultExpanded>
         <div class="space-y-6">
             <upload [(files)]="files" multiple />
             <upload
@@ -22,7 +22,7 @@
         </div>
     </docs-demo-card>
 
-    <docs-demo-card title="Picture &amp; Picture-Card Lists" description="Thumbnail list rows and square picture-card gallery with preview &amp; remove actions." [htmlCode]="listTypesCode">
+    <docs-demo-card title="DATA_ENTRY.UPLOAD.LIST_TITLE" description="DATA_ENTRY.UPLOAD.LIST_DESC" [htmlCode]="listTypesCode">
         <div class="space-y-6">
             <div class="space-y-2">
                 <div class="text-xs font-medium text-pi-text-muted">listType="picture"</div>
@@ -49,7 +49,7 @@
         </div>
     </docs-demo-card>
 
-    <docs-demo-card title="Custom Request &amp; Progress Lifecycle" description="Simulated upload progress with automatic cancellation when removing an uploading file." [htmlCode]="lifecycleCode">
+    <docs-demo-card title="DATA_ENTRY.UPLOAD.LIFECYCLE_TITLE" description="DATA_ENTRY.UPLOAD.LIFECYCLE_DESC" [htmlCode]="lifecycleCode">
         <upload
             mode="dropzone"
             multiple

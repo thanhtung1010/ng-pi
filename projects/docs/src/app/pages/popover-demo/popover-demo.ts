@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { PiPopover } from '@pi/data-display/popover';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
@@ -6,7 +7,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-popover-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiPopover, ButtonComponent],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, PiPopover, ButtonComponent],
     templateUrl: './popover-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -41,15 +42,15 @@ export class PopoverDemoPageComponent {
 </pi-popover>`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'title', kind: 'input', type: 'string', defaultValue: "''", description: 'Popover card heading.' },
-        { name: 'content', kind: 'input', type: 'string', defaultValue: "''", description: 'Body text (or use [piPopoverContent]).' },
-        { name: 'placement', kind: 'input', type: 'PI_OVERLAY_PLACEMENT', defaultValue: "'bottom'", description: 'Floating placement.' },
-        { name: 'actionsTemplate', kind: 'input', type: 'TemplateRef | null', defaultValue: 'null', description: 'Optional footer actions template (or use [piPopoverActions]).' },
-        { name: 'confirm', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Enables confirmation mode with alert icon and Cancel / Confirm buttons.' },
-        { name: 'okText / cancelText', kind: 'input', type: 'string / string', defaultValue: "'Confirm' / 'Cancel'", description: 'Button labels in confirm mode.' },
-        { name: 'danger', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Applies destructive styling in confirm mode.' },
-        { name: 'confirmed / cancelled', kind: 'output', type: 'void', defaultValue: '—', description: 'Emitted when Confirm or Cancel is clicked in confirm mode.' },
-        { name: 'open', kind: 'model', type: 'boolean', defaultValue: 'false', description: 'Two-way open state.' },
+        { name: 'title', kind: 'input', type: 'string', defaultValue: "''", description: 'DATA_DISPLAY.POPOVER.API.TITLE' },
+        { name: 'content', kind: 'input', type: 'string', defaultValue: "''", description: 'DATA_DISPLAY.POPOVER.API.CONTENT' },
+        { name: 'placement', kind: 'input', type: 'PI_OVERLAY_PLACEMENT', defaultValue: "'bottom'", description: 'DATA_DISPLAY.POPOVER.API.PLACEMENT' },
+        { name: 'actionsTemplate', kind: 'input', type: 'TemplateRef | null', defaultValue: 'null', description: 'DATA_DISPLAY.POPOVER.API.ACTIONS' },
+        { name: 'confirm', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.POPOVER.API.CONFIRM' },
+        { name: 'okText / cancelText', kind: 'input', type: 'string / string', defaultValue: "'Confirm' / 'Cancel'", description: 'DATA_DISPLAY.POPOVER.API.OK_CANCEL' },
+        { name: 'danger', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.POPOVER.API.DANGER' },
+        { name: 'confirmed / cancelled', kind: 'output', type: 'void', defaultValue: '—', description: 'DATA_DISPLAY.POPOVER.API.EVENTS' },
+        { name: 'open', kind: 'model', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.POPOVER.API.OPEN' },
     ];
 
     protected onCancel(): void {

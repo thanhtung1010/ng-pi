@@ -1,16 +1,15 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/flex</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Flex</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/base/flex</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'BASE.FLEX.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Declarative flexbox container for direction, reverse order, justification, alignment,
-            4px gap presets, and wrapping.
+            {{ 'BASE.FLEX.DESC' | translate }}
         </p>
     </header>
 
     <docs-demo-card
-        title="Direction (Row, Row-Reverse, Column)"
-        description="Switch between horizontal row, reversed row, and vertical column flow using vertical and reverse inputs."
+        title="BASE.FLEX.DIRECTION_TITLE"
+        description="BASE.FLEX.DIRECTION_DESC"
         [htmlCode]="directionHtml"
         defaultExpanded
     >
@@ -100,8 +99,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Justify & Align"
-        description="Control main-axis distribution (start, center, end, space-between) and cross-axis alignment (start, center, end)."
+        title="BASE.FLEX.JUSTIFY_TITLE"
+        description="BASE.FLEX.JUSTIFY_DESC"
         [htmlCode]="justifyAlignHtml"
     >
         <div class="space-y-4">
@@ -176,8 +175,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Gap Presets (sm: 8px · md: 16px · lg: 24px) & Wrap"
-        description="4px-scale gap presets paired with 40px action buttons and multi-line flex wrapping."
+        title="BASE.FLEX.GAP_TITLE"
+        description="BASE.FLEX.GAP_DESC"
         [htmlCode]="gapWrapHtml"
     >
         <div class="space-y-3.5">

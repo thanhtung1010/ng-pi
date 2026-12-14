@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { ResultComponent } from '@pi/base/result';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
@@ -6,7 +7,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-result-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, ResultComponent, ButtonComponent],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, ResultComponent, ButtonComponent],
     templateUrl: './result-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -58,42 +59,42 @@ export class ResultDemoPageComponent {
             kind: 'input',
             type: "'empty' | 'success' | 'info' | 'warning' | 'error' | '403' | '404' | '500'",
             defaultValue: "'info'",
-            description: 'Semantic status badge, empty state, or HTTP status code.',
+            description: 'BASE.RESULT.API.STATUS',
         },
         {
             name: 'size',
             kind: 'input',
             type: "'sm' | 'md'",
             defaultValue: "'md'",
-            description: 'Compact padding/icon scale for tables and dropdowns vs full-section display.',
+            description: 'BASE.RESULT.API.SIZE',
         },
         {
             name: 'title',
             kind: 'input',
             type: 'string',
             defaultValue: "''",
-            description: 'Primary result heading.',
+            description: 'BASE.RESULT.API.TITLE',
         },
         {
             name: 'subTitle',
             kind: 'input',
             type: 'string',
             defaultValue: "''",
-            description: 'Supporting helper text below the heading.',
+            description: 'BASE.RESULT.API.SUBTITLE',
         },
         {
             name: 'icon',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Overrides the default status icon via <pi-icon>.',
+            description: 'BASE.RESULT.API.ICON',
         },
         {
             name: '[piResultExtra]',
             kind: 'slot',
             type: 'ng-content',
             defaultValue: '—',
-            description: 'Action buttons slot centered below the subtitle.',
+            description: 'BASE.RESULT.API.EXTRA',
         },
     ];
 }

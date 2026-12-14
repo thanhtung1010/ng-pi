@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AvatarComponent } from '@pi/data-display/avatar';
 import { BadgeComponent } from '@pi/data-display/badge';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
@@ -6,7 +7,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-badge-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, BadgeComponent, AvatarComponent],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, BadgeComponent, AvatarComponent],
     templateUrl: './badge-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -40,56 +41,56 @@ export class BadgeDemoPageComponent {
             kind: 'input',
             type: 'number | undefined',
             defaultValue: 'undefined',
-            description: 'Numeric count displayed in the badge.',
+            description: 'DATA_DISPLAY.BADGE.API.COUNT',
         },
         {
             name: 'overflowCount',
             kind: 'input',
             type: 'number',
             defaultValue: '99',
-            description: 'Threshold above which count renders as N+.',
+            description: 'DATA_DISPLAY.BADGE.API.OVERFLOW',
         },
         {
             name: 'showZero',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Whether to display the badge when count is 0.',
+            description: 'DATA_DISPLAY.BADGE.API.SHOW_ZERO',
         },
         {
             name: 'dot',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Renders a compact notification dot instead of a number.',
+            description: 'DATA_DISPLAY.BADGE.API.DOT',
         },
         {
             name: 'status',
             kind: 'input',
             type: "'default' | 'processing' | 'success' | 'warning' | 'error' | undefined",
             defaultValue: 'undefined',
-            description: 'Renders a standalone semantic status dot.',
+            description: 'DATA_DISPLAY.BADGE.API.STATUS',
         },
         {
             name: 'text',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Optional label beside a status dot.',
+            description: 'DATA_DISPLAY.BADGE.API.TEXT',
         },
         {
             name: 'variant',
             kind: 'input',
             type: "'default' | 'primary' | 'subtle'",
             defaultValue: "'default'",
-            description: 'Visual style for standalone pill counts.',
+            description: 'DATA_DISPLAY.BADGE.API.VARIANT',
         },
         {
             name: 'standalone',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Renders the badge inline without wrapping projected content.',
+            description: 'DATA_DISPLAY.BADGE.API.STANDALONE',
         },
     ];
 }

@@ -1,13 +1,13 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/select</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Select</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/data-entry/select</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'DATA_ENTRY.SELECT.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Single and multi-select dropdowns with search, clearable trigger, sizes, and ControlValueAccessor support.
+            {{ 'DATA_ENTRY.SELECT.DESC' | translate }}
         </p>
     </header>
 
-    <docs-demo-card title="Single, Multiple & States" description="40px default height, searchable dropdown, and multi-select tags." [htmlCode]="code" defaultExpanded>
+    <docs-demo-card title="DATA_ENTRY.SELECT.BASIC_TITLE" description="DATA_ENTRY.SELECT.BASIC_DESC" [htmlCode]="code" defaultExpanded>
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <pi-select [options]="options" [(value)]="singleVal" searchable clearable />
             <pi-select [options]="options" [(value)]="multiVal" multiple searchable />

@@ -1,18 +1,17 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/divider</div>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/base/divider</div>
         <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">
-            Divider
+            {{ 'BASE.DIVIDER.TITLE' | translate }}
         </h1>
         <p class="text-[14px] text-pi-text-secondary">
-            Horizontal and vertical dividing lines with solid, dashed, or dotted strokes and
-            optional text labels.
+            {{ 'BASE.DIVIDER.DESC' | translate }}
         </p>
     </header>
 
     <docs-demo-card
-        title="Horizontal Variants (Solid, Dashed, Dotted)"
-        description="Separate stacked content blocks cleanly with solid, dashed, or dotted hairline rules."
+        title="BASE.DIVIDER.VARIANTS_TITLE"
+        description="BASE.DIVIDER.VARIANTS_DESC"
         [htmlCode]="variantsHtml"
         defaultExpanded
     >
@@ -62,8 +61,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Horizontal with Text Label (Left, Center, Right, Plain)"
-        description="Embed section headings or subtle plain labels aligned left, center, or right along the divider."
+        title="BASE.DIVIDER.LABELS_TITLE"
+        description="BASE.DIVIDER.LABELS_DESC"
         [htmlCode]="labelsHtml"
     >
         <div class="space-y-5">
@@ -75,8 +74,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Vertical Inline Divider"
-        description='Use type="vertical" to separate inline text links and compact toolbar actions.'
+        title="BASE.DIVIDER.VERTICAL_TITLE"
+        description="BASE.DIVIDER.VERTICAL_DESC"
         [htmlCode]="verticalHtml"
     >
         <div class="space-y-3">

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { PiRadio, PiRadioGroup } from '@pi/data-entry/radio';
 import { PiSwitch } from '@pi/data-entry/switch';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
@@ -8,7 +9,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-radio-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiRadio, PiRadioGroup, PiSwitch, ReactiveFormsModule],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, PiRadio, PiRadioGroup, PiSwitch, ReactiveFormsModule],
     templateUrl: './radio-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -54,49 +55,49 @@ export class RadioDemoPageComponent {
             kind: 'model',
             type: 'string | number | null',
             defaultValue: 'null',
-            description: 'Selected option value with ControlValueAccessor support.',
+            description: 'DATA_ENTRY.RADIO.API.GROUP_VALUE',
         },
         {
             name: 'PiRadioGroup.direction',
             kind: 'input',
             type: "'horizontal' | 'vertical'",
             defaultValue: "'horizontal'",
-            description: 'Layout direction in default option mode.',
+            description: 'DATA_ENTRY.RADIO.API.GROUP_DIRECTION',
         },
         {
             name: 'PiRadioGroup.optionType',
             kind: 'input',
             type: "'default' | 'button'",
             defaultValue: "'default'",
-            description: 'Renders classic radio circles or 40px segmented buttons.',
+            description: 'DATA_ENTRY.RADIO.API.OPTION_TYPE',
         },
         {
             name: 'PiRadioGroup.buttonStyle',
             kind: 'input',
             type: "'solid' | 'outline'",
             defaultValue: "'outline'",
-            description: 'Visual style when optionType is button.',
+            description: 'DATA_ENTRY.RADIO.API.BUTTON_STYLE',
         },
         {
             name: 'PiRadioGroup.animated',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'true',
-            description: 'Enables sliding active indicator animation in button mode.',
+            description: 'DATA_ENTRY.RADIO.API.ANIMATED',
         },
         {
             name: 'PiRadio.value',
             kind: 'input',
             type: 'string | number',
             defaultValue: "''",
-            description: 'Option value matched against parent PiRadioGroup.',
+            description: 'DATA_ENTRY.RADIO.API.VALUE',
         },
         {
             name: 'PiRadio.disabled',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Disables individual radio option.',
+            description: 'DATA_ENTRY.RADIO.API.DISABLED',
         },
     ];
 }

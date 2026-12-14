@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { IconComponent } from '@pi/base/icon';
 import { PiModal } from '@pi/feedback/modal';
@@ -7,7 +8,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-modal-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiModal, ButtonComponent, IconComponent],
+    imports: [DemoCardComponent, ApiTableComponent, PiModal, ButtonComponent, IconComponent, TranslatePipe],
     templateUrl: './modal-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -29,11 +30,11 @@ export class ModalDemoPageComponent {
 />`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'open', kind: 'model', type: 'boolean', defaultValue: 'false', description: 'Controls modal visibility.' },
-        { name: 'title', kind: 'input', type: 'string', defaultValue: "''", description: 'Dialog header title.' },
-        { name: 'danger', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Styles confirm button and icon as destructive.' },
-        { name: 'centered', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Vertically centers the dialog.' },
-        { name: 'headerTemplate / contentTemplate / footerTemplate', kind: 'input', type: 'TemplateRef<unknown> | null', defaultValue: 'null', description: 'Custom templates for header, body, and footer (or use [piModalHeader] / [piModalFooter]).' },
-        { name: 'confirmed', kind: 'output', type: 'void', defaultValue: '—', description: 'Emitted when Confirm is clicked.' },
+        { name: 'open', kind: 'model', type: 'boolean', defaultValue: 'false', description: 'FEEDBACK.MODAL.API_OPEN' },
+        { name: 'title', kind: 'input', type: 'string', defaultValue: "''", description: 'FEEDBACK.MODAL.API_TITLE' },
+        { name: 'danger', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'FEEDBACK.MODAL.API_DANGER' },
+        { name: 'centered', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'FEEDBACK.MODAL.API_CENTERED' },
+        { name: 'headerTemplate / contentTemplate / footerTemplate', kind: 'input', type: 'TemplateRef<unknown> | null', defaultValue: 'null', description: 'FEEDBACK.MODAL.API_TEMPLATES' },
+        { name: 'confirmed', kind: 'output', type: 'void', defaultValue: '—', description: 'FEEDBACK.MODAL.API_CONFIRMED' },
     ];
 }

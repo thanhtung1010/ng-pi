@@ -1,15 +1,15 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/page-header</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Page Header</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/navigation/page-header</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'NAV_DEMO.PAGE_HEADER.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Top-of-view header combining optional back navigation, status tags, right-aligned actions, breadcrumbs, and summary metadata.
+            {{ 'NAV_DEMO.PAGE_HEADER.DESC' | translate }}
         </p>
     </header>
 
     <docs-demo-card
-        title="Standard Header"
-        description="Optional back button, title, status tag, subtitle, and far-right action buttons (md 36px & lg 40px)."
+        title="NAV_DEMO.PAGE_HEADER.STANDARD_TITLE"
+        description="NAV_DEMO.PAGE_HEADER.STANDARD_DESC"
         [htmlCode]="standardHtml"
         defaultExpanded
     >
@@ -45,8 +45,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Composed Header (Breadcrumb + Metadata)"
-        description="Top breadcrumb trail, action bar, subtle divider, and bottom summary metadata."
+        title="NAV_DEMO.PAGE_HEADER.COMPOSED_TITLE"
+        description="NAV_DEMO.PAGE_HEADER.COMPOSED_DESC"
         [htmlCode]="composedHtml"
     >
         <pi-page-header

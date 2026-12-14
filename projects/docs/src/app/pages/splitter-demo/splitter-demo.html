@@ -1,20 +1,17 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/splitter</div>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/base/splitter</div>
         <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">
-            Splitter
+            {{ 'BASE.SPLITTER.TITLE' | translate }}
         </h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Resizable split-pane container supporting horizontal, vertical, and nested splits with
-            <code class="font-mono text-xs text-pi-highlight">min</code> /
-            <code class="font-mono text-xs text-pi-highlight">max</code> constraints, keyboard arrows,
-            and collapsible handles.
+            {{ 'BASE.SPLITTER.DESC' | translate }}
         </p>
     </header>
 
     <docs-demo-card
-        title="Horizontal & Vertical Splits"
-        description="Drag the resize bar (or focus and press arrow keys) to redistribute space horizontally or vertically."
+        title="BASE.SPLITTER.BASIC_TITLE"
+        description="BASE.SPLITTER.BASIC_DESC"
         [htmlCode]="basicHtml"
         defaultExpanded
     >
@@ -72,8 +69,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Nested Splits & Min/Max Size Constraints"
-        description="Nest horizontal and vertical splitters while enforcing min and max pixel bounds."
+        title="BASE.SPLITTER.NESTED_TITLE"
+        description="BASE.SPLITTER.NESTED_DESC"
         [htmlCode]="nestedHtml"
     >
         <div class="h-[240px] overflow-hidden rounded-pi-lg border border-pi-border">
@@ -107,8 +104,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Collapsible Pane Handle"
-        description="Enable collapsible quick-toggle arrows on the resize bar to collapse or restore adjacent panes in one click."
+        title="BASE.SPLITTER.COLLAPSIBLE_TITLE"
+        description="BASE.SPLITTER.COLLAPSIBLE_DESC"
         [htmlCode]="collapsibleHtml"
     >
         <div class="h-[184px] overflow-hidden rounded-pi-lg border border-pi-border">

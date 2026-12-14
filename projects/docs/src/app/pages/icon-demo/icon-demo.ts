@@ -7,6 +7,7 @@ import {
     inject,
     signal,
 } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { InputComponent } from '@pi/data-entry/input';
 import { IconComponent, IconService } from '@pi/base/icon';
@@ -173,6 +174,7 @@ const CATEGORY_KEYWORDS: Record<Exclude<ICON_CATEGORY, 'All'>, readonly string[]
 @Component({
     selector: 'docs-icon-demo-page',
     imports: [
+        TranslatePipe,
         DemoCardComponent,
         ApiTableComponent,
         IconComponent,

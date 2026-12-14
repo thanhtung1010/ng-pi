@@ -1,16 +1,15 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/space</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Space</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/base/space</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'BASE.SPACE.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Consistent spacing wrapper for inline or stacked controls with alignment, wrap, split
-            separators, and compact groups.
+            {{ 'BASE.SPACE.DESC' | translate }}
         </p>
     </header>
 
     <docs-demo-card
-        title="Horizontal & Vertical Sizes (sm: 8px · md: 16px · lg: 24px)"
-        description="Set uniform 4px-scale gaps between sibling controls horizontally or vertically."
+        title="BASE.SPACE.SIZES_TITLE"
+        description="BASE.SPACE.SIZES_DESC"
         [htmlCode]="sizesHtml"
         defaultExpanded
     >
@@ -56,8 +55,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Alignment (Start, Center, End, Baseline) & Wrap"
-        description="Align mixed-height siblings vertically and wrap overflowing control sets across multiple lines."
+        title="BASE.SPACE.ALIGN_TITLE"
+        description="BASE.SPACE.ALIGN_DESC"
         [htmlCode]="alignWrapHtml"
     >
         <div class="space-y-3.5">
@@ -110,8 +109,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Split Separator & Compact Mode (Joined 40px Controls)"
-        description="Insert automatic split separators between items or join 40px buttons and inputs flush via pi-space-compact."
+        title="BASE.SPACE.SPLIT_TITLE"
+        description="BASE.SPACE.SPLIT_DESC"
         [htmlCode]="splitCompactHtml"
     >
         <div class="space-y-4">

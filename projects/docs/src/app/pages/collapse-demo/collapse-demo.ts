@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { PiCollapse, PiCollapsePanel } from '@pi/data-display/collapse';
 import { IconComponent } from '@pi/base/icon';
@@ -8,7 +9,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-collapse-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiCollapse, PiCollapsePanel, PiSwitch, ButtonComponent, IconComponent],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, PiCollapse, PiCollapsePanel, PiSwitch, ButtonComponent, IconComponent],
     templateUrl: './collapse-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -31,12 +32,12 @@ export class CollapseDemoPageComponent {
 </pi-collapse>`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'activeKeys', kind: 'model', type: 'readonly string[]', defaultValue: '[]', description: 'Expanded panel keys.' },
-        { name: 'accordion', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Allows at most one open panel at a time.' },
-        { name: 'ghost', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Borderless minimal variant.' },
-        { name: 'animated', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Enables smooth expand/collapse and chevron rotation animations.' },
-        { name: 'icon (panel)', kind: 'input', type: 'string | null', defaultValue: 'null', description: 'Custom icon name replacing the default chevron (or use [piCollapseIcon]).' },
-        { name: 'actionsTemplate (panel)', kind: 'input', type: 'TemplateRef | null', defaultValue: 'null', description: 'Right-aligned header actions template (or use [piCollapseActions]).' },
+        { name: 'activeKeys', kind: 'model', type: 'readonly string[]', defaultValue: '[]', description: 'DATA_DISPLAY.COLLAPSE.API.ACTIVE_KEYS' },
+        { name: 'accordion', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.COLLAPSE.API.ACCORDION' },
+        { name: 'ghost', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.COLLAPSE.API.GHOST' },
+        { name: 'animated', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'DATA_DISPLAY.COLLAPSE.API.ANIMATED' },
+        { name: 'icon (panel)', kind: 'input', type: 'string | null', defaultValue: 'null', description: 'DATA_DISPLAY.COLLAPSE.API.ICON' },
+        { name: 'actionsTemplate (panel)', kind: 'input', type: 'TemplateRef | null', defaultValue: 'null', description: 'DATA_DISPLAY.COLLAPSE.API.ACTIONS' },
     ];
 
     protected onHeaderAction(): void {

@@ -1,15 +1,15 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/steps</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Steps</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/data-entry/steps</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'DATA_ENTRY.STEPS.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Multi-step progress indicator supporting finish, process, wait, and error states across horizontal and vertical layouts.
+            {{ 'DATA_ENTRY.STEPS.DESC' | translate }}
         </p>
     </header>
 
     <docs-demo-card
-        title="Interactive Horizontal Steps"
-        description="Click any step or use the controls below to switch the active step."
+        title="DATA_ENTRY.STEPS.INTERACTIVE_TITLE"
+        description="DATA_ENTRY.STEPS.INTERACTIVE_DESC"
         [htmlCode]="interactiveHtml"
         defaultExpanded
     >
@@ -43,8 +43,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Reactive Forms Status Syncing"
-        description="Bind [form] on <pi-step> to a FormGroup, FormControl, or FormArray. Click Next to validate via markAllAsTouched() and watch step states transition live."
+        title="DATA_ENTRY.STEPS.REACTIVE_TITLE"
+        description="DATA_ENTRY.STEPS.REACTIVE_DESC"
         [htmlCode]="formSyncedHtml"
     >
         <div class="space-y-5">
@@ -164,8 +164,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Error State & Compact Size (sm)"
-        description="Explicit error state indicator and compact 24px step circles."
+        title="DATA_ENTRY.STEPS.ERROR_TITLE"
+        description="DATA_ENTRY.STEPS.ERROR_DESC"
         [htmlCode]="statusSizesHtml"
     >
         <div class="space-y-4">
@@ -179,8 +179,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Vertical Steps"
-        description="Vertical progression with connecting rails and multi-line descriptions."
+        title="DATA_ENTRY.STEPS.VERTICAL_TITLE"
+        description="DATA_ENTRY.STEPS.VERTICAL_DESC"
         [htmlCode]="verticalHtml"
     >
         <div class="rounded-pi-lg border border-pi-border bg-pi-bg p-5">

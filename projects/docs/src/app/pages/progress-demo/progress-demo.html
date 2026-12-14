@@ -1,15 +1,15 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/progress</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Progress</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/feedback/progress</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'FEEDBACK.PROGRESS.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Linear bars and circular SVG rings for determinate task completion and semantic status feedback.
+            {{ 'FEEDBACK.PROGRESS.SUBTITLE' | translate }}
         </p>
     </header>
 
     <docs-demo-card
-        title="Linear Bar — Statuses"
-        description="Semantic color mapping for default, success, warning, and error states."
+        title="FEEDBACK.PROGRESS.DEMO_LINEAR_TITLE"
+        description="FEEDBACK.PROGRESS.DEMO_LINEAR_DESC"
         [htmlCode]="linearHtml"
         defaultExpanded
     >
@@ -22,8 +22,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Track Heights & Inside Label"
-        description="Supports sm (4px), md (8px), and pill-style inside percentage labels."
+        title="FEEDBACK.PROGRESS.DEMO_SIZES_TITLE"
+        description="FEEDBACK.PROGRESS.DEMO_SIZES_DESC"
         [htmlCode]="sizesHtml"
     >
         <div class="space-y-4">
@@ -34,8 +34,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Circular Ring"
-        description="Compact sm (64px) and standard md (96px) rings with percentage or semantic icons."
+        title="FEEDBACK.PROGRESS.DEMO_CIRCLE_TITLE"
+        description="FEEDBACK.PROGRESS.DEMO_CIRCLE_DESC"
         [htmlCode]="circleHtml"
     >
         <div class="space-y-4">

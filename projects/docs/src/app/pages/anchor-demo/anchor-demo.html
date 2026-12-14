@@ -1,21 +1,21 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/anchor</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Anchor</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/navigation/anchor</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'NAV_DEMO.ANCHOR.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Vertical and horizontal section navigation with sliding line, pill, and dot active indicators.
+            {{ 'NAV_DEMO.ANCHOR.DESC' | translate }}
         </p>
     </header>
 
     <docs-demo-card
-        title="Document Outline"
-        description="Click items to watch the sliding rail indicator track nested sub-links. Toggle Animated to compare smooth vs instant switching."
+        title="NAV_DEMO.ANCHOR.OUTLINE_TITLE"
+        description="NAV_DEMO.ANCHOR.OUTLINE_DESC"
         [htmlCode]="code"
         defaultExpanded
     >
         <div class="space-y-4">
             <div class="flex items-center justify-end">
-                <pi-switch [(checked)]="animated" size="sm">Animated</pi-switch>
+                <pi-switch [(checked)]="animated" size="sm">{{ 'NAV_DEMO.COMMON.ANIMATED' | translate }}</pi-switch>
             </div>
             <div class="flex flex-col gap-6 sm:flex-row">
                 <div class="w-60 shrink-0">
@@ -29,8 +29,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Variant Showcase"
-        description="Vertical anchors in line, pill, and dot indicator styles."
+        title="NAV_DEMO.ANCHOR.VARIANTS_TITLE"
+        description="NAV_DEMO.ANCHOR.VARIANTS_DESC"
         [htmlCode]="variantCode"
     >
         <div class="grid gap-6 sm:grid-cols-3">
@@ -50,8 +50,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Horizontal Anchor"
-        description="Inline top-level section navigation for sticky sub-headers in line and pill variants."
+        title="NAV_DEMO.ANCHOR.HORIZONTAL_TITLE"
+        description="NAV_DEMO.ANCHOR.HORIZONTAL_DESC"
         [htmlCode]="horizontalCode"
     >
         <div class="space-y-6">

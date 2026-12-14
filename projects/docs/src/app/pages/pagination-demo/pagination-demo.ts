@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { PaginationComponent } from '@pi/data-display/pagination';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-pagination-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PaginationComponent],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, PaginationComponent],
     templateUrl: './pagination-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -45,63 +46,63 @@ export class PaginationDemoPageComponent {
             kind: 'model',
             type: 'number',
             defaultValue: '1',
-            description: 'Current 1-based page number (supports two-way binding).',
+            description: 'DATA_DISPLAY.PAGINATION.API.PAGE',
         },
         {
             name: 'pageSize',
             kind: 'model',
             type: 'number',
             defaultValue: '20',
-            description: 'Number of items per page (supports two-way binding and custom numeric input).',
+            description: 'DATA_DISPLAY.PAGINATION.API.PAGE_SIZE',
         },
         {
             name: 'total',
             kind: 'input',
             type: 'number',
             defaultValue: '0',
-            description: 'Total number of items across all pages.',
+            description: 'DATA_DISPLAY.PAGINATION.API.TOTAL',
         },
         {
             name: 'size',
             kind: 'input',
             type: "'sm' | 'md'",
             defaultValue: "'md'",
-            description: 'Control height (32px for sm, 36px for md).',
+            description: 'DATA_DISPLAY.PAGINATION.API.SIZE',
         },
         {
             name: 'simple',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Compact input mode (2 / 12).',
+            description: 'DATA_DISPLAY.PAGINATION.API.SIMPLE',
         },
         {
             name: 'disabled',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Disables all pagination controls.',
+            description: 'DATA_DISPLAY.PAGINATION.API.DISABLED',
         },
         {
             name: 'showTotal',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Appends the current item range summary (e.g. 1–20 of 240) to the left section.',
+            description: 'DATA_DISPLAY.PAGINATION.API.SHOW_TOTAL',
         },
         {
             name: 'showSizeChanger',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Kept for backwards compatibility; the left section always includes the editable page-size combobox.',
+            description: 'DATA_DISPLAY.PAGINATION.API.SHOW_SIZE_CHANGER',
         },
         {
             name: 'pageSizeOptions',
             kind: 'input',
             type: 'ReadonlyArray<number>',
             defaultValue: '[10, 20, 50, 100]',
-            description: 'Preset options shown in the page-size dropdown.',
+            description: 'DATA_DISPLAY.PAGINATION.API.PAGE_SIZE_OPTIONS',
         },
     ];
 }

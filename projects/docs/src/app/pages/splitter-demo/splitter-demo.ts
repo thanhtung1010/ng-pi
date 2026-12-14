@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { SplitterComponent, SplitterPanelComponent } from '@pi/base/splitter';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-splitter-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, SplitterComponent, SplitterPanelComponent],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, SplitterComponent, SplitterPanelComponent],
     templateUrl: './splitter-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -48,42 +49,42 @@ export class SplitterDemoPageComponent {
             kind: 'input',
             type: "'horizontal' | 'vertical'",
             defaultValue: "'horizontal'",
-            description: 'Split axis direction for child panels.',
+            description: 'BASE.SPLITTER.API.LAYOUT',
         },
         {
             name: 'size',
             kind: 'model',
             type: 'number | string | undefined',
             defaultValue: 'auto',
-            description: 'Panel size in % or px (two-way model signal).',
+            description: 'BASE.SPLITTER.API.SIZE',
         },
         {
             name: 'min / max',
             kind: 'input',
             type: 'number | string | undefined',
             defaultValue: 'undefined',
-            description: 'Minimum and maximum resize bounds (% or px).',
+            description: 'BASE.SPLITTER.API.MIN_MAX',
         },
         {
             name: 'collapsible',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Renders quick-collapse arrow buttons on the resize bar.',
+            description: 'BASE.SPLITTER.API.COLLAPSIBLE',
         },
         {
             name: 'resizable',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'true',
-            description: 'Enables or locks pointer & keyboard drag resizing.',
+            description: 'BASE.SPLITTER.API.RESIZABLE',
         },
         {
             name: 'resize / resizeEnd',
             kind: 'output',
             type: 'readonly number[]',
             defaultValue: '—',
-            description: 'Emits panel percentages during and after dragging.',
+            description: 'BASE.SPLITTER.API.RESIZE',
         },
     ];
 

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { BreadcrumbComponent, IBreadcrumbItem } from '@pi/navigation/breadcrumb';
 import { ButtonComponent } from '@pi/base/button';
 import { PageHeaderComponent } from '@pi/navigation/page-header';
@@ -9,6 +10,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 @Component({
     selector: 'docs-page-header-demo-page',
     imports: [
+        TranslatePipe,
         DemoCardComponent,
         ApiTableComponent,
         PageHeaderComponent,
@@ -68,56 +70,56 @@ export class PageHeaderDemoPageComponent {
             kind: 'input',
             type: 'string',
             defaultValue: "''",
-            description: 'Primary page heading text.',
+            description: 'NAV_DEMO.PAGE_HEADER.API.TITLE',
         },
         {
             name: 'subTitle',
             kind: 'input',
             type: 'string',
             defaultValue: "''",
-            description: 'Secondary description displayed beneath the title.',
+            description: 'NAV_DEMO.PAGE_HEADER.API.SUBTITLE',
         },
         {
             name: 'showBack',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Renders the leading back button.',
+            description: 'NAV_DEMO.PAGE_HEADER.API.SHOW_BACK',
         },
         {
             name: 'bordered',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'true',
-            description: 'Applies outer border around the header container.',
+            description: 'NAV_DEMO.PAGE_HEADER.API.BORDERED',
         },
         {
             name: '[piPageHeaderBreadcrumb]',
             kind: 'slot',
             type: 'ng-content',
             defaultValue: '—',
-            description: 'Top breadcrumb slot above the title row.',
+            description: 'NAV_DEMO.PAGE_HEADER.API.BREADCRUMB',
         },
         {
             name: '[piPageHeaderTags]',
             kind: 'slot',
             type: 'ng-content',
             defaultValue: '—',
-            description: 'Status tag slot next to the title.',
+            description: 'NAV_DEMO.PAGE_HEADER.API.TAGS',
         },
         {
             name: '[piPageHeaderExtra]',
             kind: 'slot',
             type: 'ng-content',
             defaultValue: '—',
-            description: 'Right-aligned trailing actions slot.',
+            description: 'NAV_DEMO.PAGE_HEADER.API.EXTRA',
         },
         {
             name: 'backClick',
             kind: 'output',
             type: 'void',
             defaultValue: '—',
-            description: 'Emits when the back button is clicked.',
+            description: 'NAV_DEMO.PAGE_HEADER.API.BACK_CLICK',
         },
     ];
 

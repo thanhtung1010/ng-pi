@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FormField, form, required } from '@angular/forms/signals';
@@ -10,6 +11,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 @Component({
     selector: 'docs-input-demo-page',
     imports: [
+        TranslatePipe,
         DemoCardComponent,
         ApiTableComponent,
         InputComponent,
@@ -87,77 +89,77 @@ protected readonly profileForm = form(this._signalModel, (path) => {
             kind: 'model',
             type: 'string',
             defaultValue: "''",
-            description: 'Two-way signal value & Signal Forms FormField binding.',
+            description: 'DATA_ENTRY.INPUT.API.VALUE',
         },
         {
             name: 'type',
             kind: 'input',
             type: "'text' | 'password' | 'email' | 'search'...",
             defaultValue: "'text'",
-            description: 'Native HTML input type.',
+            description: 'DATA_ENTRY.INPUT.API.TYPE',
         },
         {
             name: 'height',
             kind: 'token',
             type: '40px',
             defaultValue: '40px',
-            description: 'Standardized height matching lg button.',
+            description: 'DATA_ENTRY.INPUT.API.HEIGHT',
         },
         {
             name: 'variant',
             kind: 'input',
             type: "'outlined' | 'filled' | 'borderless'",
             defaultValue: "'outlined'",
-            description: 'Surface border and fill style.',
+            description: 'DATA_ENTRY.INPUT.API.VARIANT',
         },
         {
             name: 'status',
             kind: 'input',
             type: "'' | 'error' | 'warning'",
             defaultValue: "''",
-            description: 'Validation highlight status.',
+            description: 'DATA_ENTRY.INPUT.API.STATUS',
         },
         {
             name: 'allowClear',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Shows clear button when non-empty and editable.',
+            description: 'DATA_ENTRY.INPUT.API.ALLOW_CLEAR',
         },
         {
             name: 'passwordToggle',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'true',
-            description: 'Shows eye visibility toggle on password type.',
+            description: 'DATA_ENTRY.INPUT.API.PASSWORD_TOGGLE',
         },
         {
             name: 'showCount / maxLength',
             kind: 'input',
             type: 'boolean / number',
             defaultValue: 'false',
-            description: 'Live character count display inside input wrapper.',
+            description: 'DATA_ENTRY.INPUT.API.SHOW_COUNT',
         },
         {
             name: 'prefixIcon / suffixIcon',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Icons rendered via <pi-icon>.',
+            description: 'DATA_ENTRY.INPUT.API.ICONS',
         },
         {
             name: 'addonBefore / addonAfter',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Joined 40px outer text addons.',
+            description: 'DATA_ENTRY.INPUT.API.ADDONS',
         },
         {
             name: 'cleared',
             kind: 'output',
             type: 'void',
             defaultValue: '—',
-            description: 'Emits when clear button is clicked.',
+            description: 'DATA_ENTRY.INPUT.API.CLEARED',
         },
     ];
 

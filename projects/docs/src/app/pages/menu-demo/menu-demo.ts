@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { IPiMenuItem, PiMenu } from '@pi/navigation/menu';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
@@ -6,7 +7,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-menu-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiMenu, ButtonComponent],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, PiMenu, ButtonComponent],
     templateUrl: './menu-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -31,9 +32,9 @@ export class MenuDemoPageComponent {
     protected readonly code = `<pi-menu [items]="items" [(selectedKey)]="selectedKey" [collapsed]="collapsed()" />`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'items', kind: 'input', type: 'readonly IPiMenuItem[]', defaultValue: '[]', description: 'Menu tree items.' },
-        { name: 'mode', kind: 'input', type: "'vertical' | 'horizontal'", defaultValue: "'vertical'", description: 'Sidebar or topbar layout.' },
-        { name: 'collapsed', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Collapses vertical menu to icon rail.' },
-        { name: 'selectedKey', kind: 'model', type: 'string', defaultValue: "''", description: 'Active item key.' },
+        { name: 'items', kind: 'input', type: 'readonly IPiMenuItem[]', defaultValue: '[]', description: 'NAV_DEMO.MENU.API.ITEMS' },
+        { name: 'mode', kind: 'input', type: "'vertical' | 'horizontal'", defaultValue: "'vertical'", description: 'NAV_DEMO.MENU.API.MODE' },
+        { name: 'collapsed', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'NAV_DEMO.MENU.API.COLLAPSED' },
+        { name: 'selectedKey', kind: 'model', type: 'string', defaultValue: "''", description: 'NAV_DEMO.MENU.API.SELECTED_KEY' },
     ];
 }

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import {
     PiNotificationContainer,
@@ -10,7 +11,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-notification-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiNotificationContainer, ButtonComponent],
+    imports: [DemoCardComponent, ApiTableComponent, PiNotificationContainer, ButtonComponent, TranslatePipe],
     templateUrl: './notification-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -23,10 +24,10 @@ export class NotificationDemoPageComponent {
 console.log('Notification closed!');`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'open', kind: 'method', type: '(options: IPiNotificationOptions, args?: IPiNotificationArgs) => Promise<PiToastCloseReason>', defaultValue: '—', description: 'Opens a notification card and resolves when it closes.' },
-        { name: 'info / success / warning / error', kind: 'method', type: '(title: string, description?: string, args?: number | IPiNotificationArgs) => Promise<PiToastCloseReason>', defaultValue: '4500ms', description: 'Shortcut helpers returning a close Promise.' },
-        { name: 'IPiNotificationArgs.placement', kind: 'input', type: 'PiToastPlacement', defaultValue: "'top-right'", description: 'top | top-left | top-right | bottom | bottom-left | bottom-right.' },
-        { name: 'IPiNotificationArgs.closable', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Shows or hides the close button.' },
+        { name: 'open', kind: 'method', type: '(options: IPiNotificationOptions, args?: IPiNotificationArgs) => Promise<PiToastCloseReason>', defaultValue: '—', description: 'FEEDBACK.NOTIFICATION.API_OPEN' },
+        { name: 'info / success / warning / error', kind: 'method', type: '(title: string, description?: string, args?: number | IPiNotificationArgs) => Promise<PiToastCloseReason>', defaultValue: '4500ms', description: 'FEEDBACK.NOTIFICATION.API_SHORTCUTS' },
+        { name: 'IPiNotificationArgs.placement', kind: 'input', type: 'PiToastPlacement', defaultValue: "'top-right'", description: 'FEEDBACK.NOTIFICATION.API_PLACEMENT' },
+        { name: 'IPiNotificationArgs.closable', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'FEEDBACK.NOTIFICATION.API_CLOSABLE' },
     ];
 
     protected async show(type: 'info' | 'success' | 'warning' | 'error'): Promise<void> {

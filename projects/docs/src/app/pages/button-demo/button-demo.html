@@ -1,17 +1,15 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/button</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Button</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/base/button</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'BASE.BUTTON.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Native <code class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs text-pi-highlight">&lt;button pi-button&gt;</code>
-            and <code class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs text-pi-highlight">&lt;a pi-button&gt;</code>
-            directive component on a strict 4px height scale (<code class="font-mono text-xs">32px / 36px / 40px</code>).
+            {{ 'BASE.BUTTON.DESC' | translate }} (<code class="font-mono text-xs">32px / 36px / 40px</code>).
         </p>
     </header>
 
     <docs-demo-card
-        title="Variants"
-        description="Five core button variants covering primary actions, default outlines, dashed, text, and link buttons (36px md)."
+        title="BASE.BUTTON.VARIANTS_TITLE"
+        description="BASE.BUTTON.VARIANTS_DESC"
         [htmlCode]="variantsHtml"
         defaultExpanded
     >
@@ -25,8 +23,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Sizes (32px · 36px · 40px) & Shapes"
-        description="Strict 4px height steps (sm: 32px, md: 36px, lg: 40px max) paired with default, pill round, and circle icon shapes."
+        title="BASE.BUTTON.SIZES_TITLE"
+        description="BASE.BUTTON.SIZES_DESC"
         [htmlCode]="sizesShapesHtml"
     >
         <div class="flex flex-wrap items-center gap-3">
@@ -48,8 +46,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Icons, Loading, Danger & Ghost"
-        description="Start/end icon positioning, built-in loading spinner via pi-icon, danger, ghost, and disabled states."
+        title="BASE.BUTTON.STATES_TITLE"
+        description="BASE.BUTTON.STATES_DESC"
         [htmlCode]="iconsLoadingHtml"
     >
         <div class="flex flex-wrap items-center gap-3">
@@ -74,8 +72,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Block & Anchor"
-        description="Full-width 40px block button and semantic anchor link."
+        title="BASE.BUTTON.BLOCK_TITLE"
+        description="BASE.BUTTON.BLOCK_DESC"
         [htmlCode]="blockAnchorHtml"
     >
         <div class="space-y-3">

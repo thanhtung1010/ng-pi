@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AlertComponent } from '@pi/feedback/alert';
 import { ButtonComponent } from '@pi/base/button';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
@@ -6,7 +7,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-alert-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, AlertComponent, ButtonComponent],
+    imports: [DemoCardComponent, ApiTableComponent, AlertComponent, ButtonComponent, TranslatePipe],
     templateUrl: './alert-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -53,70 +54,70 @@ export class AlertDemoPageComponent {
             kind: 'input',
             type: "'info' | 'success' | 'warning' | 'error'",
             defaultValue: "'info'",
-            description: 'Semantic status palette and default icon.',
+            description: 'FEEDBACK.ALERT.API_TYPE',
         },
         {
             name: 'title',
             kind: 'input',
             type: 'string',
             defaultValue: "''",
-            description: 'Primary alert heading text.',
+            description: 'FEEDBACK.ALERT.API_TITLE',
         },
         {
             name: 'description',
             kind: 'input',
             type: 'string',
             defaultValue: "''",
-            description: 'Optional secondary details below the title.',
+            description: 'FEEDBACK.ALERT.API_DESCRIPTION',
         },
         {
             name: 'showIcon',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Displays the status icon via <pi-icon>.',
+            description: 'FEEDBACK.ALERT.API_SHOW_ICON',
         },
         {
             name: 'icon',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Overrides the default status icon name.',
+            description: 'FEEDBACK.ALERT.API_ICON',
         },
         {
             name: 'closable',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Enables dismissing the alert.',
+            description: 'FEEDBACK.ALERT.API_CLOSABLE',
         },
         {
             name: 'closeText',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Optional text label replacing the close icon.',
+            description: 'FEEDBACK.ALERT.API_CLOSE_TEXT',
         },
         {
             name: 'banner',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Full-bleed top banner styling with icon enabled automatically.',
+            description: 'FEEDBACK.ALERT.API_BANNER',
         },
         {
             name: '[piAlertAction]',
             kind: 'slot',
             type: 'ng-content',
             defaultValue: '—',
-            description: 'Trailing action slot for buttons or links.',
+            description: 'FEEDBACK.ALERT.API_ACTION_SLOT',
         },
         {
             name: 'closed',
             kind: 'output',
             type: 'void',
             defaultValue: '—',
-            description: 'Emits when the user closes the alert.',
+            description: 'FEEDBACK.ALERT.API_CLOSED',
         },
     ];
 

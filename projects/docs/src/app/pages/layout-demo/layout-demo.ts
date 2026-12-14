@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import {
     ContentComponent,
@@ -14,6 +15,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 @Component({
     selector: 'docs-layout-demo-page',
     imports: [
+        TranslatePipe,
         DemoCardComponent,
         ApiTableComponent,
         LayoutComponent,
@@ -87,49 +89,49 @@ export class LayoutDemoPageComponent {
             kind: 'slot',
             type: 'hasSider?: boolean',
             defaultValue: 'auto',
-            description: 'Root flex shell (auto-detects child pi-sider for row vs column).',
+            description: 'BASE.LAYOUT.API.LAYOUT',
         },
         {
             name: 'pi-header',
             kind: 'slot',
             type: 'height?: number | string',
             defaultValue: '56',
-            description: 'Top navigation header bar container.',
+            description: 'BASE.LAYOUT.API.HEADER',
         },
         {
             name: 'pi-sider',
             kind: 'slot',
             type: 'width / collapsedWidth',
             defaultValue: '240 / 64',
-            description: 'Fixed or collapsible sidebar container.',
+            description: 'BASE.LAYOUT.API.SIDER',
         },
         {
             name: 'collapsed',
             kind: 'model',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Two-way collapsed state signal on pi-sider.',
+            description: 'BASE.LAYOUT.API.COLLAPSED',
         },
         {
             name: 'collapsible',
             kind: 'input',
             type: 'boolean',
             defaultValue: 'false',
-            description: 'Renders built-in 40px bottom collapse toggle bar.',
+            description: 'BASE.LAYOUT.API.COLLAPSIBLE',
         },
         {
             name: 'breakpoint',
             kind: 'input',
             type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
             defaultValue: 'undefined',
-            description: 'SSR-safe responsive viewport auto-collapse threshold.',
+            description: 'BASE.LAYOUT.API.BREAKPOINT',
         },
         {
             name: 'pi-content / footer',
             kind: 'slot',
             type: 'semantic containers',
             defaultValue: '—',
-            description: 'Flexible main workspace body and bottom footer bar.',
+            description: 'BASE.LAYOUT.API.CONTENT_FOOTER',
         },
     ];
 

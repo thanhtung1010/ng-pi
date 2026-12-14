@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { PiSwitch } from '@pi/data-entry/switch';
 import { IPiTimelineItem, PI_TIMELINE_STATUS, PiTimeline } from '@pi/data-display/timeline';
@@ -7,7 +8,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-timeline-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiTimeline, ButtonComponent, PiSwitch],
+    imports: [DemoCardComponent, ApiTableComponent, PiTimeline, ButtonComponent, PiSwitch, TranslatePipe],
     templateUrl: './timeline-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -49,9 +50,9 @@ export class TimelineDemoPageComponent {
     protected readonly statusCode = `<pi-timeline [items]="statusItems()" [animated]="animated()" />`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'items', kind: 'input', type: 'readonly IPiTimelineItem[]', defaultValue: '[]', description: 'Chronological timeline events (supports tone, status, icon).' },
-        { name: 'animated', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Enables status-jump ring slide and dot/rail transitions.' },
-        { name: 'item.status', kind: 'input', type: "'wait' | 'process' | 'finish' | 'error'", defaultValue: 'undefined', description: 'Semantic step status for node styling and active process ring.' },
+        { name: 'items', kind: 'input', type: 'readonly IPiTimelineItem[]', defaultValue: '[]', description: 'DATA_DISPLAY.TIMELINE.API_ITEMS' },
+        { name: 'animated', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'DATA_DISPLAY.TIMELINE.API_ANIMATED' },
+        { name: 'item.status', kind: 'input', type: "'wait' | 'process' | 'finish' | 'error'", defaultValue: 'undefined', description: 'DATA_DISPLAY.TIMELINE.API_ITEM_STATUS' },
     ];
 
     protected prevStatus(): void {

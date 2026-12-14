@@ -1,18 +1,17 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/grid</div>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/base/grid</div>
         <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">
-            Grid (24-Column)
+            {{ 'BASE.GRID.TITLE' | translate }}
         </h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Responsive 24-column CSS grid layout system with 4px-scale gutters, column offsets, and
-            breakpoint spans.
+            {{ 'BASE.GRID.DESC' | translate }}
         </p>
     </header>
 
     <docs-demo-card
-        title="Basic 24-Column Splits"
-        description="Divide any row cleanly into 24 equal tracks: 24, 12+12, 8+8+8, and 6+6+6+6."
+        title="BASE.GRID.SPLITS_TITLE"
+        description="BASE.GRID.SPLITS_DESC"
         [htmlCode]="basicSplitsHtml"
         defaultExpanded
     >
@@ -75,8 +74,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Gutter Spacing (4px Scale: 8px · 16px · 24px)"
-        description="Horizontal and vertical track gutters aligned strictly to the 4px spacing scale."
+        title="BASE.GRID.GUTTER_TITLE"
+        description="BASE.GRID.GUTTER_DESC"
         [htmlCode]="gutterHtml"
     >
         <div class="space-y-3.5">
@@ -146,8 +145,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Column Offset & Responsive Breakpoints (xs · sm · md · lg · xl)"
-        description="Shift columns with [offset] tracks and adapt spans cleanly across five standard breakpoints."
+        title="BASE.GRID.OFFSET_TITLE"
+        description="BASE.GRID.OFFSET_DESC"
         [htmlCode]="offsetResponsiveHtml"
     >
         <div class="space-y-3.5">

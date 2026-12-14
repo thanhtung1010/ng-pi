@@ -1,17 +1,15 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/avatar</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Avatar</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/data-display/avatar</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'DATA_DISPLAY.AVATAR.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            User and entity representations supporting images with automatic fallback, initials,
-            <code class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-xs text-pi-highlight">pi/icon</code>
-            icons, and stacked groups.
+            {{ 'DATA_DISPLAY.AVATAR.DESC' | translate }}
         </p>
     </header>
 
     <docs-demo-card
-        title="Sizes & Shapes"
-        description="Four sizes (24px, 32px, 40px, 48px) in circle and square shapes."
+        title="DATA_DISPLAY.AVATAR.SIZES_TITLE"
+        description="DATA_DISPLAY.AVATAR.SIZES_DESC"
         [htmlCode]="sizesShapesHtml"
         defaultExpanded
     >
@@ -35,8 +33,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Types & Fallback"
-        description="Initials, default user icon fallback, and automatic image error fallback."
+        title="DATA_DISPLAY.AVATAR.TYPES_TITLE"
+        description="DATA_DISPLAY.AVATAR.TYPES_DESC"
         [htmlCode]="typesHtml"
     >
         <div class="flex flex-wrap items-center gap-4">
@@ -49,8 +47,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Avatar Group"
-        description="Overlapping avatar stack with surface ring and automatic +N overflow counter."
+        title="DATA_DISPLAY.AVATAR.GROUP_TITLE"
+        description="DATA_DISPLAY.AVATAR.GROUP_DESC"
         [htmlCode]="groupHtml"
     >
         <div class="flex flex-wrap items-center gap-8">

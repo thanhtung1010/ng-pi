@@ -1,28 +1,28 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/timeline</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Timeline</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/data-display/timeline</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'DATA_DISPLAY.TIMELINE.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Vertical chronological feed with semantic status dots, timestamps, and custom icon nodes.
+            {{ 'DATA_DISPLAY.TIMELINE.SUBTITLE' | translate }}
         </p>
     </header>
 
-    <docs-demo-card title="Semantic Timeline" description="Status dots and custom icon nodes." [htmlCode]="code" defaultExpanded>
+    <docs-demo-card title="DATA_DISPLAY.TIMELINE.DEMO_SEMANTIC_TITLE" description="DATA_DISPLAY.TIMELINE.DEMO_SEMANTIC_DESC" [htmlCode]="code" defaultExpanded>
         <pi-timeline [items]="items" />
     </docs-demo-card>
 
-    <docs-demo-card title="Status & Jump Animation" description="Jump the active 'process' status between items with a sliding highlight ring." [htmlCode]="statusCode">
+    <docs-demo-card title="DATA_DISPLAY.TIMELINE.DEMO_STATUS_TITLE" description="DATA_DISPLAY.TIMELINE.DEMO_STATUS_DESC" [htmlCode]="statusCode">
         <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2">
                     <button pi-button type="button" size="sm" [disabled]="isFirstStep()" (click)="prevStatus()">
-                        Previous Status
+                        {{ 'DATA_DISPLAY.TIMELINE.BTN_PREV_STATUS' | translate }}
                     </button>
                     <button pi-button type="button" size="sm" variant="primary" [disabled]="isLastStep()" (click)="nextStatus()">
-                        Next Status
+                        {{ 'DATA_DISPLAY.TIMELINE.BTN_NEXT_STATUS' | translate }}
                     </button>
                 </div>
-                <pi-switch [(checked)]="animated" label="Animated" size="sm" />
+                <pi-switch [(checked)]="animated" size="sm">{{ 'DATA_DISPLAY.TIMELINE.LABEL_ANIMATED' | translate }}</pi-switch>
             </div>
 
             <pi-timeline [items]="statusItems()" [animated]="animated()" />

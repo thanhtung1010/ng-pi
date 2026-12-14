@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ColComponent, RowComponent } from '@pi/base/grid';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
@@ -17,7 +18,7 @@ interface IGridDemoTile {
 
 @Component({
     selector: 'docs-grid-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, RowComponent, ColComponent],
+    imports: [TranslatePipe, DemoCardComponent, ApiTableComponent, RowComponent, ColComponent],
     templateUrl: './grid-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -137,42 +138,42 @@ export class GridDemoPageComponent {
             kind: 'input',
             type: 'number | readonly [number, number]',
             defaultValue: '0',
-            description: 'Horizontal & vertical 4px-scale gap.',
+            description: 'BASE.GRID.API.GUTTER',
         },
         {
             name: 'align',
             kind: 'input',
             type: "'top' | 'middle' | 'bottom' | 'stretch'",
             defaultValue: "'top'",
-            description: 'Vertical alignment of columns in row.',
+            description: 'BASE.GRID.API.ALIGN',
         },
         {
             name: 'justify',
             kind: 'input',
             type: "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly'",
             defaultValue: "'start'",
-            description: 'Horizontal justification of columns.',
+            description: 'BASE.GRID.API.JUSTIFY',
         },
         {
             name: 'span',
             kind: 'input',
             type: '1..24',
             defaultValue: '24',
-            description: 'Column width in 24-column grid tracks.',
+            description: 'BASE.GRID.API.SPAN',
         },
         {
             name: 'offset',
             kind: 'input',
             type: '0..23',
             defaultValue: '0',
-            description: 'Leading empty tracks before column.',
+            description: 'BASE.GRID.API.OFFSET',
         },
         {
             name: 'xs / sm / md / lg / xl',
             kind: 'input',
             type: 'number | IPiColBreakpoint',
             defaultValue: 'undefined',
-            description: 'Responsive span/offset per viewport.',
+            description: 'BASE.GRID.API.BREAKPOINTS',
         },
     ];
 }

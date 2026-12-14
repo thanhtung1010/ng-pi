@@ -1,6 +1,5 @@
 {
     "SHELL": {
-        "TAGLINE": "Angular 22 · Signals · CSS Thuần · SSR",
         "TOGGLE_NAV": "Bật/tắt thanh điều hướng",
         "SWITCH_LANGUAGE": "Đổi ngôn ngữ"
     },
@@ -182,6 +181,956 @@
         "GEO": {
             "TITLE": "6. Cấu hình Dữ liệu Hành chính Tải lười (@pi/geo)",
             "DESC": "Cấu hình providePiGeo(...) với đường dẫn JSON tĩnh hoặc hàm tải bất đồng bộ riêng để dữ liệu Việt Nam 2 cấp và bảng ánh xạ 3-sang-2 chỉ tải khi cần, không làm phình bundle khởi tạo."
+        }
+    },
+    "BASE": {
+        "ICON": {
+            "TITLE": "Icon (Biểu tượng)",
+            "DESC": "SVG sprite sheet an toàn SSR, bộ đăng ký inline và trình tải biểu tượng từ URL cấu hình qua",
+            "DEMO_TITLE": "Biểu tượng Sprite, Đăng ký động & Xoay",
+            "DEMO_DESC": "Biểu tượng được tải từ sprite.svg khi khởi tạo và có thể mở rộng lúc chạy qua registerIcon(), registerIcons() hoặc registerSprite().",
+            "SPRITE_SYMBOL": "Biểu tượng Sprite",
+            "ROTATE_BTN": "Xoay",
+            "GALLERY_TITLE": "Thư viện Biểu tượng",
+            "GALLERY_DESC": "Tải từ /assets/svg/sprite.svg — nhấp vào biểu tượng để sao chép",
+            "SEARCH_PLACEHOLDER": "Tìm biểu tượng...",
+            "SHOWN": "hiển thị",
+            "NO_MATCH": "Không có biểu tượng phù hợp với",
+            "LOAD_MORE": "Tải thêm biểu tượng",
+            "API": {
+                "NAME": "Khoá biểu tượng inline hoặc id của sprite symbol.",
+                "SRC": "URL SVG ngoài được phân giải qua baseUrl.",
+                "SIZE": "Chiều rộng & chiều cao đồng nhất (px hoặc đơn vị CSS).",
+                "DIMENSIONS": "Kích thước rộng/cao độc lập không vuông.",
+                "COLOR": "Màu CSS áp dụng lên phần tử host.",
+                "ROTATE": "Góc xoay tĩnh theo độ.",
+                "LABEL": "Nhãn aria-label hỗ trợ trợ năng (đặt role=\"img\")."
+            }
+        },
+        "BUTTON": {
+            "TITLE": "Button (Nút bấm)",
+            "DESC": "Directive <button pi-button> và <a pi-button> thuần theo thang chiều cao 4px",
+            "VARIANTS_TITLE": "Biến thể",
+            "VARIANTS_DESC": "Năm biến thể nút cốt lõi: primary, default, dashed, text và link (chiều cao md 36px).",
+            "SIZES_TITLE": "Kích thước (32px · 36px · 40px) & Hình dáng",
+            "SIZES_DESC": "Thang chiều cao chuẩn 4px (sm: 32px, md: 36px, lg: tối đa 40px) kết hợp bo góc chuẩn, pill và tròn.",
+            "STATES_TITLE": "Biểu tượng, Đang tải, Cảnh báo & Ghost",
+            "STATES_DESC": "Vị trí biểu tượng đầu/cuối, spinner tải qua pi-icon, trạng thái danger, ghost và disabled.",
+            "BLOCK_TITLE": "Nút toàn chiều rộng & Liên kết",
+            "BLOCK_DESC": "Nút block rộng 100% (40px) và liên kết thẻ <a> ngữ nghĩa.",
+            "API": {
+                "VARIANT": "Kiểu hiển thị trực quan của nút.",
+                "SIZE": "Thang 4px: sm 32px, md 36px, lg tối đa 40px.",
+                "SHAPE": "Bo góc chuẩn (8px), viên thuốc (round) hoặc hình tròn (circle).",
+                "DANGER": "Áp dụng bộ token màu cảnh báo nguy hiểm.",
+                "GHOST": "Nền trong suốt với viền và chữ có màu.",
+                "BLOCK": "Mở rộng chiều rộng 100% theo vùng chứa.",
+                "LOADING": "Hiển thị spinner qua pi-icon và khóa tương tác.",
+                "DISABLED": "Vô hiệu hóa lượt nhấp và đặt thuộc tính ARIA."
+            }
+        },
+        "TYPOGRAPHY": {
+            "TITLE": "Typography (Chữ & Kiểu chữ)",
+            "DESC": "Hệ thống phân cấp chữ nhất quán, token màu ngữ nghĩa, định dạng inline, cắt gọn ellipsis và sao chép nhanh.",
+            "SCALE_TITLE": "Tiêu đề & Thang kích thước chữ",
+            "SCALE_DESC": "Các mức tiêu đề (H1–H5), phụ đề, văn bản nội dung và chú thích ánh xạ từ design token.",
+            "FORMAT_TITLE": "Màu ngữ nghĩa & Định dạng Inline",
+            "FORMAT_DESC": "Tám vai trò màu ngữ nghĩa kết hợp in đậm, gạch chân, gạch ngang, mã inline, ellipsis và nút sao chép.",
+            "API": {
+                "VARIANT": "Mẫu thang kiểu chữ ánh xạ từ design token.",
+                "COLOR": "Token màu chữ ngữ nghĩa hỗ trợ Light & Dark mode.",
+                "WEIGHT": "Ghi đè độ đậm nét chữ (400–700).",
+                "DECORATION": "Hiển thị gạch chân hoặc gạch ngang chữ.",
+                "CODE": "Định dạng nội dung dạng khối mã monospace inline.",
+                "ELLIPSIS": "Cắt gọn một dòng (true) hoặc nhiều dòng (số dòng >= 2).",
+                "COPYABLE": "Thêm nút biểu tượng sao chép nhanh hỗ trợ trợ năng."
+            }
+        },
+        "DIVIDER": {
+            "TITLE": "Divider (Đường phân cách)",
+            "DESC": "Đường phân cách ngang và dọc với nét liền, nét đứt hoặc nét chấm cùng nhãn chữ tuỳ chọn.",
+            "VARIANTS_TITLE": "Biến thể ngang (Nét liền, Nét đứt, Nét chấm)",
+            "VARIANTS_DESC": "Phân tách các khối nội dung xếp chồng gọn gàng bằng đường kẻ mảnh.",
+            "LABELS_TITLE": "Đường ngang kèm Nhãn (Trái, Giữa, Phải, Thường)",
+            "LABELS_DESC": "Nhúng tiêu đề mục hoặc nhãn thường căn trái, giữa hoặc phải dọc theo đường phân cách.",
+            "VERTICAL_TITLE": "Đường phân cách dọc Inline",
+            "VERTICAL_DESC": "Dùng type=\"vertical\" để ngăn cách các liên kết chữ inline hoặc nút thanh công cụ.",
+            "API": {
+                "TYPE": "Hướng trục của đường phân cách.",
+                "VARIANT": "Mẫu nét viền của đường phân cách.",
+                "ORIENTATION": "Căn chỉnh nhãn dọc theo đường ngang.",
+                "TEXT": "Văn bản nhãn tuỳ chọn bên trong đường phân cách.",
+                "PLAIN": "Hiển thị nhãn bằng màu chữ phụ thông thường.",
+                "DASHED": "Thuộc tính viết tắt cho variant=\"dashed\"."
+            }
+        },
+        "FLEX": {
+            "TITLE": "Flex (Bố cục Flexbox)",
+            "DESC": "Vùng chứa flexbox khai báo hướng, đảo thứ tự, căn chính, căn phụ, khoảng cách chuẩn 4px và xuống dòng.",
+            "DIRECTION_TITLE": "Hướng (Hàng, Hàng đảo, Cột)",
+            "DIRECTION_DESC": "Chuyển đổi giữa hàng ngang, hàng đảo ngược và cột dọc bằng input vertical và reverse.",
+            "JUSTIFY_TITLE": "Căn chỉnh Justify & Align",
+            "JUSTIFY_DESC": "Điều khiển phân bố trục chính (start, center, end, space-between) và trục phụ (start, center, end).",
+            "GAP_TITLE": "Khoảng cách mẫu (sm: 8px · md: 16px · lg: 24px) & Xuống dòng",
+            "GAP_DESC": "Các mức khoảng cách thang 4px kết hợp nút 40px và tự động xuống dòng.",
+            "API": {
+                "VERTICAL": "Chuyển hướng flex thành cột dọc.",
+                "REVERSE": "Đảo ngược thứ tự phần tử theo trục chính.",
+                "JUSTIFY": "Căn chỉnh nội dung theo trục chính.",
+                "ALIGN": "Căn chỉnh phần tử theo trục phụ.",
+                "GAP": "Thang 4px: sm 8px, md 16px, lg 24px hoặc số px tuỳ chỉnh.",
+                "WRAP": "Cho phép tự động xuống nhiều dòng."
+            }
+        },
+        "GRID": {
+            "TITLE": "Grid (Lưới 24 cột)",
+            "DESC": "Hệ thống lưới CSS 24 cột đáp ứng kích thước màn hình với gutter thang 4px, offset và breakpoint.",
+            "SPLITS_TITLE": "Chia 24 cột cơ bản",
+            "SPLITS_DESC": "Chia hàng thành 24 phần bằng nhau: 24, 12+12, 8+8+8 và 6+6+6+6.",
+            "GUTTER_TITLE": "Khoảng cách Gutter (Thang 4px: 8px · 16px · 24px)",
+            "GUTTER_DESC": "Khoảng cách cột ngang và hàng dọc tuân thủ chặt chẽ thang 4px.",
+            "OFFSET_TITLE": "Độ lệch cột & Breakpoint (xs · sm · md · lg · xl)",
+            "OFFSET_DESC": "Dịch chuyển cột bằng [offset] và thay đổi độ rộng qua năm breakpoint chuẩn.",
+            "API": {
+                "GUTTER": "Khoảng cách ngang và dọc theo thang 4px.",
+                "ALIGN": "Căn chỉnh theo chiều dọc của các cột trong hàng.",
+                "JUSTIFY": "Căn chỉnh theo chiều ngang của các cột.",
+                "SPAN": "Độ rộng cột trên hệ lưới 24 cột.",
+                "OFFSET": "Số cột trống chừa trước cột hiện tại.",
+                "BREAKPOINTS": "Độ rộng/offset đáp ứng theo từng kích thước màn hình."
+            }
+        },
+        "LAYOUT": {
+            "TITLE": "Layout (Bố cục trang)",
+            "DESC": "Các vùng chứa cấu trúc trang ngữ nghĩa (Header, Sider, Content, Footer) cho bố cục cổ điển, thu gọn và lồng nhau.",
+            "CLASSIC_TITLE": "Bố cục Cổ điển (Trên-Dưới & Trên-Thanh bên-Nội dung)",
+            "CLASSIC_DESC": "Kết hợp Header, Sider, Content và Footer thành bố cục một cột hoặc có thanh bên.",
+            "SIDER_TITLE": "Thanh bên trái có thể thu gọn",
+            "SIDER_DESC": "Gắn [(collapsed)] trên pi-sider để chuyển mượt giữa thanh điều hướng đầy đủ và thanh icon 64px.",
+            "NESTED_TITLE": "Bố cục lồng nhau (Header + Sider trái + Nội dung & Thanh kiểm tra phải)",
+            "NESTED_DESC": "Lồng các vùng pi-layout để kết hợp điều hướng chính với bảng chi tiết bên phải.",
+            "API": {
+                "LAYOUT": "Khung flex gốc (tự nhận diện pi-sider con để xếp hàng hay cột).",
+                "HEADER": "Vùng thanh tiêu đề điều hướng trên cùng.",
+                "SIDER": "Vùng thanh bên cố định hoặc thu gọn được.",
+                "COLLAPSED": "Signal trạng thái thu gọn hai chiều trên pi-sider.",
+                "COLLAPSIBLE": "Hiển thị thanh nút thu gọn 40px ở đáy sider.",
+                "BREAKPOINT": "Ngưỡng màn hình tự động thu gọn an toàn SSR.",
+                "CONTENT_FOOTER": "Vùng nội dung làm việc chính và chân trang."
+            }
+        },
+        "SPACE": {
+            "TITLE": "Space (Khoảng cách)",
+            "DESC": "Vùng bọc tạo khoảng cách đều cho các thành phần ngang hoặc dọc kèm căn chỉnh, xuống dòng, vách ngăn và nhóm liền.",
+            "SIZES_TITLE": "Kích thước ngang & dọc (sm: 8px · md: 16px · lg: 24px)",
+            "SIZES_DESC": "Thiết lập khoảng cách thang 4px đồng nhất giữa các phần tử liền kề.",
+            "ALIGN_TITLE": "Căn chỉnh (Start, Center, End, Baseline) & Xuống dòng",
+            "ALIGN_DESC": "Căn chỉnh dọc các phần tử khác chiều cao và tự động xuống dòng khi tràn.",
+            "SPLIT_TITLE": "Vách ngăn & Chế độ Compact (Ghép liền nút 40px)",
+            "SPLIT_DESC": "Chèn vách ngăn tự động giữa các mục hoặc ghép khít nút và ô nhập qua pi-space-compact.",
+            "API": {
+                "DIRECTION": "Trục sắp xếp khoảng cách giữa các phần tử.",
+                "SIZE": "Thang 4px: sm 8, md 16, lg 24px hoặc số px tuỳ chỉnh.",
+                "ALIGN": "Căn chỉnh trục phụ của các phần tử.",
+                "WRAP": "Cho phép các phần tử ngang xuống dòng mới.",
+                "SPLIT": "Ký tự hoặc template ngăn cách giữa các [piSpaceItem].",
+                "ITEM": "Directive cấu trúc (*piSpaceItem) cho phần tử có vách ngăn.",
+                "COMPACT": "Ghép khít các nút & ô nhập 40px liền kề.",
+                "COMPACT_BLOCK": "Mở rộng pi-space-compact rộng 100% vùng chứa."
+            }
+        },
+        "SPLITTER": {
+            "TITLE": "Splitter (Chia khung kéo giãn)",
+            "DESC": "Vùng chia khung thay đổi kích thước hỗ trợ chia ngang, dọc, lồng nhau kèm giới hạn min/max, phím mũi tên và nút thu gọn.",
+            "BASIC_TITLE": "Chia ngang & Chia dọc",
+            "BASIC_DESC": "Kéo thanh ngăn (hoặc focus và dùng phím mũi tên) để phân bổ lại không gian ngang hoặc dọc.",
+            "NESTED_TITLE": "Chia lồng nhau & Giới hạn Min/Max",
+            "NESTED_DESC": "Lồng splitter ngang và dọc trong khi vẫn giữ giới hạn kích thước pixel tối thiểu/tối đa.",
+            "COLLAPSIBLE_TITLE": "Nút thu gọn khung nhanh",
+            "COLLAPSIBLE_DESC": "Bật nút mũi tên thu gọn/khôi phục nhanh ngay trên thanh chia khung.",
+            "API": {
+                "LAYOUT": "Hướng trục chia cho các panel con.",
+                "SIZE": "Kích thước panel theo % hoặc px (model signal hai chiều).",
+                "MIN_MAX": "Giới hạn kéo giãn tối thiểu và tối đa (% hoặc px).",
+                "COLLAPSIBLE": "Hiển thị nút mũi tên thu gọn nhanh trên thanh chia.",
+                "RESIZABLE": "Bật hoặc khóa thao tác kéo và phím mũi tên.",
+                "RESIZE": "Phát ra tỷ lệ % các panel trong và sau khi kéo."
+            }
+        },
+        "LOADING": {
+            "TITLE": "Loading (Trạng thái tải)",
+            "DESC": "Các thành phần hiển thị trạng thái tải chuyên biệt từ",
+            "SPIN_TITLE": "Spin & Biểu tượng tuỳ chỉnh",
+            "SPIN_DESC": "Các kích thước inline chuẩn, biểu tượng xoay tuỳ chỉnh, template riêng và lớp phủ căn giữa.",
+            "SKELETON_TITLE": "Khung xương Skeleton",
+            "SKELETON_DESC": "Hiệu ứng lấp lánh tương phản cao cho Light & Dark mode cùng avatar, button, input skeleton.",
+            "BAR_TITLE": "Thanh tải (Vô định)",
+            "BAR_DESC": "Thanh trượt tải nhẹ nhàng cho các tác vụ mạng hoặc chuyển trang.",
+            "API": {
+                "SPIN_LOADING": "Điều khiển hiển thị spinner và lớp phủ căn giữa.",
+                "SPIN_SIZE": "Kích thước spinner (16 / 24 / 36px) và nhãn tuỳ chọn.",
+                "SPIN_ICON": "Tên <pi-icon> xoay tuỳ chỉnh hoặc TemplateRef riêng.",
+                "SKELETON_LOADING": "Chuyển đổi giữa khung chờ và nội dung thật cùng hiệu ứng shimmer.",
+                "SKELETON_ROWS": "Cấu hình số dòng chờ, ảnh đại diện tròn và thanh tiêu đề.",
+                "BAR": "Hiển thị thanh tải trượt, chiều cao thanh và văn bản gợi ý."
+            }
+        },
+        "RESULT": {
+            "TITLE": "Result (Kết quả)",
+            "DESC": "Trang trạng thái phản hồi đầy đủ cho kết quả thao tác, cảnh báo và các mã lỗi HTTP.",
+            "STATUSES_TITLE": "Trạng thái ngữ nghĩa",
+            "STATUSES_DESC": "Trạng thái thành công, thông tin, cảnh báo và lỗi kèm biểu tượng và vùng nút hành động.",
+            "HTTP_TITLE": "Trạng thái HTTP & Rỗng",
+            "HTTP_DESC": "Biểu tượng mã lỗi 404 và 403 tích hợp sẵn với nút hành động lg (40px).",
+            "EMPTY_TITLE": "Trạng thái Rỗng (Mặc định & Thu gọn)",
+            "EMPTY_DESC": "Dùng status='empty' với size='md' cho vùng lớn hoặc size='sm' bên trong bảng và dropdown.",
+            "API": {
+                "STATUS": "Huy hiệu trạng thái ngữ nghĩa, trạng thái rỗng hoặc mã HTTP.",
+                "SIZE": "Kích thước gọn cho bảng/dropdown so với hiển thị toàn vùng.",
+                "TITLE": "Tiêu đề kết quả chính.",
+                "SUBTITLE": "Văn bản giải thích phụ bên dưới tiêu đề.",
+                "ICON": "Ghi đè biểu tượng trạng thái mặc định qua <pi-icon>.",
+                "EXTRA": "Vùng chứa các nút hành động căn giữa bên dưới phụ đề."
+            }
+        }
+    },
+    "NAV_DEMO": {
+        "COMMON": {
+            "ANIMATED": "Hiệu ứng chuyển"
+        },
+        "ANCHOR": {
+            "TITLE": "Anchor (Neo mục lục)",
+            "DESC": "Điều hướng mục lục dọc và ngang với thanh chỉ báo trượt dạng đường, viên thuốc hoặc chấm tròn.",
+            "OUTLINE_TITLE": "Mục lục Tài liệu",
+            "OUTLINE_DESC": "Nhấp vào các mục để xem thanh chỉ báo trượt theo liên kết con. Bật/tắt Hiệu ứng chuyển để so sánh.",
+            "VARIANTS_TITLE": "Các biến thể hiển thị",
+            "VARIANTS_DESC": "Anchor dọc với kiểu chỉ báo line, pill và dot.",
+            "HORIZONTAL_TITLE": "Anchor ngang",
+            "HORIZONTAL_DESC": "Điều hướng mục cấp cao theo hàng ngang cho thanh tiêu đề phụ dạng line và pill.",
+            "API": {
+                "ITEMS": "Danh sách các mục liên kết neo lồng nhau.",
+                "ACTIVE_KEY": "Khoá mục neo đang được làm nổi bật.",
+                "OFFSET_TOP": "Khoảng bù cuộn theo pixel.",
+                "DIRECTION": "Hướng bố cục của danh sách neo.",
+                "VARIANT": "Kiểu hiển thị thanh chỉ báo đang chọn.",
+                "ANIMATED": "Bật chuyển động trượt mượt mà cho thanh chỉ báo."
+            }
+        },
+        "BREADCRUMB": {
+            "TITLE": "Breadcrumb (Đường dẫn phân cấp)",
+            "DESC": "Chuỗi phân cấp hiển thị vị trí trang hiện tại với dấu gạch chéo/mũi tên, biểu tượng đầu và thu gọn giữa.",
+            "SEPARATORS_TITLE": "Dấu phân cách",
+            "SEPARATORS_DESC": "Dấu phân cách mặc định (/) và mũi tên (>) giữa các cấp phân cấp.",
+            "ICONS_TITLE": "Biểu tượng đầu & Khai báo thẻ con",
+            "ICONS_DESC": "Gắn biểu tượng đầu cho từng mục qua dữ liệu items hoặc thẻ con <pi-breadcrumb-item>.",
+            "OVERFLOW_TITLE": "Thu gọn khi tràn (Dấu ba chấm ở giữa)",
+            "OVERFLOW_DESC": "Đặt maxItems để tự động gộp các mục ở giữa thành nút ba chấm tương tác.",
+            "API": {
+                "ITEMS": "Danh sách mục breadcrumb truyền theo dữ liệu.",
+                "SEPARATOR": "Ký tự phân cách hoặc biểu tượng chevron tích hợp.",
+                "MAX_ITEMS": "Gộp các mục giữa thành dấu ba chấm khi vượt quá số lượng.",
+                "ARIA_LABEL": "Nhãn trợ năng cho vùng điều hướng.",
+                "ITEM_CLICK": "Phát sự kiện khi nhấp vào một mục hợp lệ."
+            }
+        },
+        "DROPDOWN": {
+            "TITLE": "Dropdown (Menu thả xuống)",
+            "DESC": "Menu hành động nổi hỗ trợ biểu tượng, gợi ý phím tắt, đường phân cách, mục vô hiệu hóa và cảnh báo.",
+            "ACTION_TITLE": "Menu Hành động",
+            "ACTION_DESC": "Nhấp vào nút kích hoạt để mở menu nổi.",
+            "ACTIONS_BTN": "Hành động",
+            "SELECTED": "Đã chọn",
+            "API": {
+                "ITEMS": "Các mục menu kèm biểu tượng, phím tắt và cờ danger/disabled.",
+                "PLACEMENT": "Vị trí neo của menu nổi.",
+                "ITEM_SELECT": "Phát ra khi nhấp vào một mục đang bật."
+            }
+        },
+        "FLOAT_BUTTON": {
+            "TITLE": "Float Button (Nút nổi)",
+            "DESC": "Nút hành động nổi, nhóm nút mở rộng speed-dial, huy hiệu đếm và nút cuộn về đầu trang mượt mà.",
+            "BASIC_TITLE": "Cơ bản, Hình dáng, Kích thước & Huy hiệu",
+            "BASIC_DESC": "Nút nổi tròn và vuông với kiểu Primary và Default theo thang 4px (md 40px, sm 36px).",
+            "GROUP_TITLE": "Nhóm nút (Speed Dial) & Về đầu trang",
+            "GROUP_DESC": "Menu thao tác nhanh mở rộng theo chiều dọc kèm tooltip cùng nút BackTop neo góc màn hình.",
+            "API": {
+                "ICON": "Tên biểu tượng qua <pi-icon> (mặc định arrow-up ở chế độ backTop).",
+                "TYPE": "Nền nổi mặc định, màu chính thương hiệu hoặc màu sweet dịu.",
+                "SHAPE": "Hình tròn hoặc hình vuông bo góc 10px.",
+                "SIZE": "Thang 4px chuẩn: md 40px, sm 36px.",
+                "TOOLTIP": "Nhãn gợi ý nổi hỗ trợ trợ năng khi di chuột hoặc focus.",
+                "BADGE": "Huy hiệu số đếm (giới hạn 99+) hoặc chấm trạng thái đỏ.",
+                "BACK_TOP": "Chế độ cuộn lên đầu trang & ngưỡng pixel hiển thị."
+            }
+        },
+        "MENU": {
+            "TITLE": "Menu (Trình đơn điều hướng)",
+            "DESC": "Thanh điều hướng dọc hỗ trợ menu con đóng/mở, thanh icon thu gọn và thanh menu ngang.",
+            "MODES_TITLE": "Menu Ngang & Dọc",
+            "MODES_DESC": "Chuyển đổi giữa thanh bên mở rộng, thanh icon thu gọn và thanh ngang.",
+            "EXPAND": "Mở rộng thanh bên",
+            "COLLAPSE": "Thu gọn thành thanh icon",
+            "API": {
+                "ITEMS": "Cây các mục menu.",
+                "MODE": "Bố cục thanh bên dọc hoặc thanh trên ngang.",
+                "COLLAPSED": "Thu gọn menu dọc thành dải icon.",
+                "SELECTED_KEY": "Khoá của mục đang được chọn."
+            }
+        },
+        "PAGE_HEADER": {
+            "TITLE": "Page Header (Tiêu đề trang)",
+            "DESC": "Phần đầu trang kết hợp nút quay lại tuỳ chọn, thẻ trạng thái, nút hành động phải, breadcrumb và thông tin tóm tắt.",
+            "STANDARD_TITLE": "Tiêu đề chuẩn",
+            "STANDARD_DESC": "Nút quay lại tuỳ chọn, tiêu đề, thẻ trạng thái, phụ đề và các nút hành động căn phải (md 36px & lg 40px).",
+            "COMPOSED_TITLE": "Tiêu đề tổng hợp (Breadcrumb + Metadata)",
+            "COMPOSED_DESC": "Đường dẫn breadcrumb trên cùng, thanh hành động, đường phân cách mảnh và thông tin tóm tắt bên dưới.",
+            "API": {
+                "TITLE": "Văn bản tiêu đề trang chính.",
+                "SUBTITLE": "Mô tả phụ hiển thị bên dưới tiêu đề.",
+                "SHOW_BACK": "Hiển thị nút quay lại ở đầu tiêu đề.",
+                "BORDERED": "Thêm đường viền bao quanh khung tiêu đề.",
+                "BREADCRUMB": "Vùng chứa breadcrumb phía trên hàng tiêu đề.",
+                "TAGS": "Vùng chứa thẻ trạng thái cạnh tiêu đề.",
+                "EXTRA": "Vùng chứa các nút hành động căn phải.",
+                "BACK_CLICK": "Phát sự kiện khi nhấp vào nút quay lại."
+            }
+        },
+        "TABS": {
+            "TITLE": "Tabs (Thẻ chuyển đổi)",
+            "DESC": "Chuyển đổi giữa các góc nhìn liên quan với kiểu thanh gạch chân, thẻ pill và tab dọc.",
+            "LINE_TITLE": "Tab Gạch chân (Line)",
+            "LINE_DESC": "Thanh chỉ báo gạch chân kèm biểu tượng, huy hiệu số và trạng thái vô hiệu hóa.",
+            "CARD_TITLE": "Tab Thẻ (Card) & Tab Dọc",
+            "CARD_DESC": "Thanh pill đóng khung và bố cục thanh bên dọc.",
+            "API": {
+                "ACTIVE_KEY": "Khoá tab đang hoạt động gắn kết hai chiều.",
+                "TYPE": "Kiểu hiển thị thanh tab.",
+                "ORIENTATION": "Hướng sắp xếp danh sách tab.",
+                "SIZE": "Chiều cao nút tab (32/36/40px).",
+                "ANIMATED": "Bật thanh chỉ báo trượt và hiệu ứng chuyển nội dung theo hướng."
+            }
+        }
+    },
+    "DATA_ENTRY": {
+        "INPUT": {
+            "TITLE": "Input (Ô nhập liệu)",
+            "DESC": "Vùng bọc ô nhập chuẩn chiều cao 40px hỗ trợ signal hai chiều model(), ControlValueAccessor và Angular 22 Signal Forms.",
+            "BASIC_TITLE": "Sử dụng Cơ bản & Căn hàng với nút 40px",
+            "BASIC_DESC": "Ô nhập chuẩn 40px căn khít hàng ngang với các nút hành động cỡ lớn 40px.",
+            "VARIANTS_TITLE": "Biến thể, Trạng thái & Xác thực (Cùng 40px)",
+            "VARIANTS_DESC": "Các kiểu outlined, filled, borderless cùng trạng thái error, warning, readonly và disabled đều giữ chiều cao chính xác 40px.",
+            "ADDONS_TITLE": "Biểu tượng, Addon, Mật khẩu & Bộ đếm ký tự",
+            "ADDONS_DESC": "Biểu tượng tích hợp từ @pi/base/icon cho tìm kiếm, xoá nhanh và bật/tắt hiện mật khẩu.",
+            "FORMS_TITLE": "Reactive Forms & Angular 22 Signal Forms",
+            "FORMS_DESC": "Hoạt động mượt mà với cả [formControl] lẫn [formField] của Angular 22.",
+            "API": {
+                "VALUE": "Giá trị signal hai chiều & hỗ trợ Signal Forms FormField.",
+                "TYPE": "Kiểu input HTML gốc.",
+                "HEIGHT": "Chiều cao chuẩn khớp với nút cỡ lg.",
+                "VARIANT": "Kiểu viền và nền bề mặt.",
+                "STATUS": "Trạng thái làm nổi bật kết quả kiểm tra.",
+                "ALLOW_CLEAR": "Hiện nút xoá khi có giá trị và đang cho phép sửa.",
+                "PASSWORD_TOGGLE": "Hiện nút con mắt ẩn/hiện khi type là password.",
+                "SHOW_COUNT": "Hiển thị bộ đếm ký tự trực tiếp bên trong ô nhập.",
+                "ICONS": "Biểu tượng hiển thị qua <pi-icon>.",
+                "ADDONS": "Nhãn chữ ghép liền 40px ở đầu hoặc cuối.",
+                "CLEARED": "Phát sự kiện khi nhấp vào nút xoá."
+            }
+        },
+        "TEXTAREA": {
+            "TITLE": "Textarea (Vùng nhập nhiều dòng)",
+            "DESC": "Ô nhập văn bản nhiều dòng hỗ trợ tự giãn chiều cao, đếm ký tự, điều khiển resize và tích hợp Reactive Forms.",
+            "BASIC_TITLE": "Textarea Cơ bản",
+            "BASIC_DESC": "Ô nhập nhiều dòng chuẩn đồng bộ bề mặt và focus token với @pi/data-entry/input.",
+            "AUTO_TITLE": "Tự giãn & Bộ đếm ký tự",
+            "AUTO_DESC": "Tự động tăng chiều cao theo nội dung và bộ đếm gọn ở góc dưới phải.",
+            "FORM_TITLE": "Bên trong Form Field kèm Xác thực",
+            "FORM_DESC": "Không gây xô lệch bố cục khi đặt trong <pi-form-field>.",
+            "API": {
+                "VALUE": "Giá trị văn bản gắn kết hai chiều.",
+                "PLACEHOLDER": "Văn bản gợi ý khi trống.",
+                "ROWS": "Số dòng hiển thị ban đầu.",
+                "DISABLED": "Vô hiệu hóa textarea.",
+                "READONLY": "Đặt textarea ở chế độ chỉ đọc.",
+                "MAX_LENGTH": "Giới hạn số ký tự tối đa.",
+                "SHOW_COUNT": "Hiển thị bộ đếm ký tự ở góc dưới bên phải.",
+                "AUTO_SIZE": "Tự động giãn chiều cao vừa khít nội dung.",
+                "RESIZE": "Hành vi kéo giãn CSS khi tắt autoSize.",
+                "STATUS": "Trạng thái kiểm tra trực quan."
+            }
+        },
+        "EDITOR": {
+            "TITLE": "Editor (Trình soạn thảo văn bản)",
+            "DESC": "Trình soạn thảo văn bản định dạng có lọc XSS theo danh sách cho phép, hỗ trợ tiêu đề, cỡ chữ, danh sách, trích dẫn và Reactive Forms.",
+            "BASIC_TITLE": "Trình soạn thảo & Lọc XSS an toàn",
+            "BASIC_DESC": "Mọi dữ liệu dán, kéo thả, nhập và writeValue đều đi qua bộ lọc DOMParser. Thử nghiệm lọc XSS bên dưới.",
+            "FORM_TITLE": "Bên trong Form Field với Reactive Forms",
+            "FORM_DESC": "Tích hợp ControlValueAccessor liền mạch với <pi-form-field>.",
+            "API": {
+                "VALUE": "Chuỗi HTML đã được làm sạch gắn kết hai chiều.",
+                "PLACEHOLDER": "Văn bản gợi ý khi trình soạn thảo trống.",
+                "DISABLED": "Vô hiệu hóa thanh công cụ và việc chỉnh sửa.",
+                "READONLY": "Ngăn chỉnh sửa nhưng vẫn cho phép đọc nội dung.",
+                "MIN_HEIGHT": "Chiều cao tối thiểu của vùng soạn thảo.",
+                "MAX_HEIGHT": "Chiều cao tối đa tuỳ chọn trước khi cuộn.",
+                "STATUS": "Trạng thái kiểm tra trực quan."
+            }
+        },
+        "FORM": {
+            "TITLE": "Form & Form Field",
+            "DESC": "Vùng chứa biểu mẫu và bọc trường nhập thống nhất với nhãn căn trên, đồng bộ lỗi NgControl tự động và chừa sẵn chỗ thông báo chống xô lệch.",
+            "CONTAINER_TITLE": "Khung Biểu mẫu (Form Container)",
+            "CONTAINER_DESC": "Cấu trúc <pi-form> kết hợp các mục <pi-form-field>.",
+            "STANDALONE_TITLE": "Form Field Độc lập",
+            "STANDALONE_DESC": "Dùng <pi-form-field> độc lập ngoài <pi-form> với dấu bắt buộc tự động nhận diện.",
+            "REACTIVE_TITLE": "Reactive Forms & Không Xô lệch Bố cục",
+            "REACTIVE_DESC": "Nhấp Kiểm tra để kích hoạt lỗi trên Input, Input Number, Select, Textarea và Editor mà không làm dịch chuyển các trường xung quanh.",
+            "API": {
+                "LAYOUT": "Cách sắp xếp nhãn và ô nhập cho các <pi-form-field> con.",
+                "LABEL_WIDTH": "Chiều rộng nhãn khi ở chế độ nằm ngang.",
+                "SUBMITTED": "Phát ra khi gửi hoặc đặt lại biểu mẫu.",
+                "LABEL": "Văn bản nhãn hiển thị phía trên trường nhập (hoặc qua [piLabel]).",
+                "REQUIRED": "Hiển thị dấu (*); tự nhận diện Validators.required trên NgControl nếu bỏ trống.",
+                "HINT": "Văn bản gợi ý ở vùng đáy khi chưa có lỗi.",
+                "ERROR": "Thông báo lỗi ghi đè; mặc định lấy từ lỗi NgControl khi đã chạm/sửa.",
+                "FOR_ID": "Thuộc tính HTML for tuỳ chọn liên kết nhãn với ID input gốc."
+            }
+        },
+        "INPUT_NUMBER": {
+            "TITLE": "Input Number (Ô nhập số)",
+            "DESC": "Ô nhập số hỗ trợ nút tăng giảm xếp chồng, tách hai bên hoặc ẩn nút, định dạng dấu phân cách hàng nghìn (piNumberSeparator) và ControlValueAccessor.",
+            "SIZES_TITLE": "Kích thước (32px, 36px, 40px)",
+            "SIZES_DESC": "Nhỏ (32px), Trung bình (36px) và Lớn (40px — chiều cao chuẩn).",
+            "STEPPER_TITLE": "Nút tăng giảm (Xếp chồng, Tách đôi & Ẩn)",
+            "STEPPER_DESC": "Chọn giữa nút mũi tên xếp chồng bên phải, nút - / giá trị / + tách hai bên hoặc ẩn nút (controlsMode='none').",
+            "SEPARATOR_TITLE": "Pipe & Directive Phân cách hàng nghìn",
+            "SEPARATOR_DESC": "Định dạng giá trị chỉ đọc bằng pipe piNumberSeparator hoặc gắn [piNumberSeparator] vào <input> gốc mà vẫn giữ giá trị số trong FormControl.",
+            "STATES_TITLE": "Trạng thái & Tiền tố/Hậu tố",
+            "STATES_DESC": "Mặc định, vô hiệu hóa, trạng thái lỗi và tiền tố/hậu tố tiền tệ, phần trăm.",
+            "FORMS_TITLE": "Tích hợp Reactive Forms",
+            "FORMS_DESC": "Tự giới hạn trong khoảng [0, 100] khi blur và đồng bộ với FormControl.",
+            "API": {
+                "VALUE": "Signal giá trị số hỗ trợ ControlValueAccessor.",
+                "SIZE": "Chiều cao ô nhập: 32px (sm), 36px (md) hoặc 40px (lg).",
+                "CONTROLS_MODE": "Nút tăng giảm xếp chồng phải, tách hai bên hoặc ẩn.",
+                "SEPARATOR": "Bật dấu phân cách hàng nghìn (mặc định ',' khi true).",
+                "SEPARATOR_PIPE": "Pipe định dạng hiển thị số và directive định dạng CVA cho <input> gốc.",
+                "MIN_MAX": "Giới hạn biên (ép giá trị khi blur) và bước nhảy.",
+                "PRECISION": "Số chữ số thập phân cố định khi blur và tăng giảm.",
+                "AFFIXES": "Tiền tố hoặc hậu tố đơn vị tuỳ chọn bên trong ô nhập.",
+                "STATUS": "Trạng thái làm nổi bật kết quả kiểm tra."
+            }
+        },
+        "CHECKBOX": {
+            "TITLE": "Checkbox (Hộp kiểm)",
+            "DESC": "Thành phần chọn nhị phân và trạng thái lửng (indeterminate) hỗ trợ signal model(), ControlValueAccessor và PiCheckboxGroup.",
+            "STATES_TITLE": "Trạng thái",
+            "STATES_DESC": "Chưa chọn, đã chọn, lửng (indeterminate), vô hiệu hóa và lỗi.",
+            "SIZES_TITLE": "Kích thước & Mô tả gợi ý",
+            "SIZES_DESC": "Hộp nhỏ (16px) và vừa (20px) căn thẳng hàng nhãn cùng mô tả phụ tuỳ chọn.",
+            "GROUP_TITLE": "CheckboxGroup & Chọn tất cả",
+            "GROUP_DESC": "Bố cục nhóm ngang/dọc và ô Chọn tất cả với trạng thái indeterminate.",
+            "FORMS_TITLE": "Tích hợp Reactive Forms",
+            "FORMS_DESC": "Gắn trực tiếp với FormControl qua ControlValueAccessor.",
+            "API": {
+                "CHECKED": "Signal trạng thái hai chiều cho checkbox đơn lẻ.",
+                "INDETERMINATE": "Hiển thị dấu gạch ngang trạng thái chọn một phần.",
+                "SIZE": "Kích thước hộp: 16px (sm) hoặc 20px (md).",
+                "STATUS": "Làm nổi bật hộp kiểm và nhãn ở trạng thái lỗi.",
+                "DESCRIPTION": "Văn bản gợi ý tuỳ chọn bên dưới nhãn.",
+                "GROUP_VALUE": "Mảng các giá trị đã chọn hỗ trợ ControlValueAccessor.",
+                "GROUP_DIRECTION": "Hướng bố cục cho nhóm checkbox."
+            }
+        },
+        "RADIO": {
+            "TITLE": "Radio (Nút chọn đơn)",
+            "DESC": "Thành phần chọn một giá trị với bố cục ngang, dọc và biến thể nút phân đoạn PiRadioGroup.",
+            "STATES_TITLE": "Trạng thái & Bố cục nhóm",
+            "STATES_DESC": "Bố cục RadioGroup ngang và dọc bao gồm các mục vô hiệu hóa và mô tả.",
+            "BUTTON_TITLE": "RadioGroup Dạng nút / Phân đoạn (40px)",
+            "BUTTON_DESC": "Các nút tùy chọn dạng đặc (solid) và viền (outline) giới hạn chiều cao 40px.",
+            "FORMS_TITLE": "Tích hợp Reactive Forms",
+            "FORMS_DESC": "Hỗ trợ [formControl] qua ControlValueAccessor.",
+            "API": {
+                "GROUP_VALUE": "Giá trị đang chọn hỗ trợ ControlValueAccessor.",
+                "GROUP_DIRECTION": "Hướng bố cục ở chế độ nút tròn mặc định.",
+                "OPTION_TYPE": "Hiển thị nút tròn cổ điển hoặc nút phân đoạn 40px.",
+                "BUTTON_STYLE": "Kiểu hiển thị khi optionType là button.",
+                "ANIMATED": "Bật hiệu ứng trượt thanh chỉ báo khi ở chế độ button.",
+                "VALUE": "Giá trị tùy chọn đối chiếu với PiRadioGroup cha.",
+                "DISABLED": "Vô hiệu hóa từng nút radio riêng lẻ."
+            }
+        },
+        "SWITCH": {
+            "TITLE": "Switch (Công tắc)",
+            "DESC": "Công tắc bật/tắt hỗ trợ trợ năng role=\"switch\" với kích thước sm / md, spinner đang tải và ControlValueAccessor.",
+            "SIZES_TITLE": "Kích thước (20px & 24px)",
+            "SIZES_DESC": "Công tắc nhỏ (cao 20px) và vừa (cao 24px).",
+            "STATES_TITLE": "Trạng thái (Vô hiệu hóa & Đang tải)",
+            "STATES_DESC": "Chưa bật, đã bật, vô hiệu hóa và đang tải với spinner nằm trong nút trượt.",
+            "LABELS_TITLE": "Nhãn, Mô tả & Chỉ báo bên trong",
+            "LABELS_DESC": "Nhãn/mô tả inline và chữ chỉ báo ON/OFF bên trong rãnh công tắc.",
+            "ICONS_TITLE": "Biểu tượng nút trượt",
+            "ICONS_DESC": "Hiển thị một biểu tượng hoặc cặp biểu tượng bật/tắt khác nhau bên trong nút tròn.",
+            "FORMS_TITLE": "Tích hợp Reactive Forms",
+            "FORMS_DESC": "Gắn kết liền mạch với FormControl.",
+            "API": {
+                "CHECKED": "Signal trạng thái hai chiều hỗ trợ ControlValueAccessor.",
+                "SIZE": "Chiều cao công tắc: 20px (sm) hoặc 24px (md).",
+                "DISABLED": "Vô hiệu hóa tương tác.",
+                "LOADING": "Hiển thị spinner bên trong nút trượt và khóa chuyển đổi.",
+                "LABELS": "Chữ chỉ báo ngắn tuỳ chọn (vd. ON / OFF) trong rãnh.",
+                "ICON": "Tên biểu tượng hiển thị trong nút trượt ở cả hai trạng thái.",
+                "ACTIVE_ICONS": "Tên biểu tượng riêng cho trạng thái bật và tắt (ghi đè icon).",
+                "DESCRIPTION": "Mô tả gợi ý tuỳ chọn bên cạnh công tắc."
+            }
+        },
+        "SELECT": {
+            "TITLE": "Select (Hộp chọn)",
+            "DESC": "Danh sách thả xuống chọn đơn và chọn nhiều hỗ trợ tìm kiếm, nút xoá nhanh, đa kích thước và ControlValueAccessor.",
+            "BASIC_TITLE": "Chọn đơn, Chọn nhiều & Trạng thái",
+            "BASIC_DESC": "Chiều cao mặc định 40px, ô tìm kiếm trong menu và thẻ chọn nhiều.",
+            "API": {
+                "OPTIONS": "Danh sách các tùy chọn có thể chọn.",
+                "VALUE": "Giá trị đã chọn hỗ trợ CVA.",
+                "MULTIPLE": "Bật chế độ chọn nhiều hiển thị dạng thẻ.",
+                "SEARCHABLE": "Hiển thị bộ lọc tìm kiếm trong menu thả xuống.",
+                "CLEARABLE": "Hiển thị nút xoá lựa chọn."
+            }
+        },
+        "DATE_PICKER": {
+            "TITLE": "Date Picker (Chọn ngày)",
+            "DESC": "Ô chọn ngày 40px mặc định trống (null), phát chuỗi chuẩn ISO 8601 với chế độ chọn đơn, chỉ chọn và khoảng ngày.",
+            "BASIC_TITLE": "Chọn ngày đơn, Chỉ chọn & Khoảng ngày",
+            "BASIC_DESC": "Nhập trực tiếp YYYY-MM-DD hoặc chọn từ lịch thả xuống.",
+            "API": {
+                "MODE": "Chọn một ngày đơn hoặc khoảng ngày bắt đầu/kết thúc.",
+                "VALUE": "Chuỗi ISO 8601 hoặc khoảng ngày (mặc định null; hỗ trợ CVA).",
+                "FORMAT": "Mẫu định dạng hiển thị (vd. DD/MM/YYYY, MMM D, YYYY); đầu ra vẫn là ISO 8601.",
+                "ALLOW_INPUT": "Cho phép gõ YYYY-MM-DD ở chế độ đơn; đặt false để chỉ chọn từ lịch.",
+                "SIZE": "Chiều cao ô chọn (32px, 36px hoặc 40px).",
+                "DISABLED": "Vô hiệu hóa tương tác."
+            }
+        },
+        "TIME_PICKER": {
+            "TITLE": "Time Picker (Chọn giờ)",
+            "DESC": "Ô chọn giờ 40px mặc định theo giờ hiện tại (ISO 8601), cuộn cột tự động, hỗ trợ gõ phím có mặt nạ và chế độ chỉ chọn.",
+            "BASIC_TITLE": "Chọn giờ 24h, 12h & Chỉ chọn",
+            "BASIC_DESC": "Gõ giờ trực tiếp (tự chèn ':') hoặc đặt [allowInput]='false' để chỉ chọn từ danh sách.",
+            "API": {
+                "VALUE": "Chuỗi thời gian ISO 8601 (mặc định giờ hiện tại khi khởi tạo; hỗ trợ CVA).",
+                "USE_12_HOURS": "Bật cột AM/PM và định dạng 12 giờ.",
+                "ALLOW_INPUT": "Cho phép gõ phím trực tiếp với tự động chèn dấu ':'; đặt false để chỉ chọn.",
+                "SIZE": "Chiều cao ô chọn (32px, 36px hoặc 40px).",
+                "DISABLED": "Vô hiệu hóa tương tác."
+            }
+        },
+        "UPLOAD": {
+            "TITLE": "Upload (Tải tệp lên)",
+            "DESC": "Thành phần tải tệp dạng nút bấm và kéo-thả kèm kiểm tra bằng JS, danh sách text / picture / picture-card và các hook vòng đời.",
+            "BASIC_TITLE": "Tải lên dạng Nút & Vùng kéo-thả",
+            "BASIC_DESC": "Các nút tải lên với kiểm tra accept, maxSize (MB) và maxCount.",
+            "LIST_TITLE": "Danh sách Ảnh & Thẻ ảnh",
+            "LIST_DESC": "Hàng danh sách kèm ảnh thu nhỏ và lưới thẻ ảnh vuông có nút xem trước & xoá.",
+            "LIFECYCLE_TITLE": "Custom Request & Vòng đời Tiến trình",
+            "LIFECYCLE_DESC": "Mô phỏng tiến trình tải lên với tự động huỷ khi xoá tệp đang tải.",
+            "API": {
+                "MODE": "Kiểu hiển thị vùng kích hoạt tải lên.",
+                "FILES": "Danh sách tệp được quản lý (hỗ trợ CVA).",
+                "MULTIPLE": "Cho phép chọn nhiều tệp cùng lúc.",
+                "ACCEPT": "Bộ lọc MIME/wildcard/.ext cách nhau dấu phẩy, kiểm tra bằng JS khi chọn & thả.",
+                "MAX_SIZE": "Dung lượng tối đa mỗi tệp tính bằng MB.",
+                "MAX_COUNT": "Số lượng tệp tối đa (1 sẽ thay thế tệp cũ; > 1 giới hạn số khe).",
+                "DIRECTORY": "Bật chọn thư mục webkitdirectory và lọc tệp hệ thống thừa.",
+                "LIST_TYPE": "Kiểu trình bày cho danh sách tệp đã tải lên.",
+                "SHOW_LIST": "Có hiển thị danh sách tệp hay không.",
+                "TITLE_HINT": "Tiêu đề nút và gợi ý vùng kéo-thả tuỳ chỉnh.",
+                "BEFORE_UPLOAD": "Hook đồng bộ/bất đồng bộ để cho phép hoặc bỏ qua tệp trước khi tải.",
+                "CUSTOM_REQUEST": "Hàm xử lý tải lên tuỳ chỉnh kèm callback tiến trình/thành công/lỗi và hàm huỷ.",
+                "PREVIEW_REMOVE": "Phát ra khi xem trước hoặc xoá một tệp."
+            }
+        },
+        "STEPS": {
+            "TITLE": "Steps (Thanh tiến trình bước)",
+            "DESC": "Thanh chỉ báo tiến trình nhiều bước hỗ trợ trạng thái finish, process, wait và error theo bố cục ngang và dọc.",
+            "INTERACTIVE_TITLE": "Các bước ngang Tương tác",
+            "INTERACTIVE_DESC": "Nhấp vào bất kỳ bước nào hoặc dùng nút bên dưới để chuyển bước đang hoạt động.",
+            "REACTIVE_TITLE": "Đồng bộ Trạng thái với Reactive Forms",
+            "REACTIVE_DESC": "Gắn [form] trên <pi-step> với FormGroup, FormControl hoặc FormArray. Nhấp Tiếp theo để kiểm tra qua markAllAsTouched() và xem trạng thái bước cập nhật trực tiếp.",
+            "ERROR_TITLE": "Trạng thái Lỗi & Cỡ nhỏ (sm)",
+            "ERROR_DESC": "Chỉ báo trạng thái lỗi rõ ràng và vòng tròn bước nhỏ gọn 24px.",
+            "VERTICAL_TITLE": "Các bước theo chiều dọc",
+            "VERTICAL_DESC": "Tiến trình dọc kèm thanh nối và mô tả nhiều dòng.",
+            "API": {
+                "CURRENT": "Chỉ số bắt đầu từ 0 của bước đang hoạt động (hỗ trợ gắn kết hai chiều).",
+                "DIRECTION": "Hướng bố cục của chuỗi các bước.",
+                "SIZE": "Kích thước chỉ báo (24px cho sm, 32px cho md).",
+                "STATUS": "Ghi đè trạng thái tuỳ chọn cho bước hiện tại.",
+                "CLICKABLE": "Cho phép nhấp vào từng bước để nhảy trực tiếp đến bước đó.",
+                "ANIMATED": "Bật hiệu ứng tô thanh nối mượt, đổi màu huy hiệu và pop-in biểu tượng.",
+                "ITEMS": "Mảng bước truyền theo dữ liệu tuỳ chọn; hoặc truyền các thẻ con <pi-step>.",
+                "FORM": "Đồng bộ trạng thái bước (error / process / finish / wait) từ FormGroup, FormControl hoặc FormArray."
+            }
+        }
+    },
+    "DATA_DISPLAY": {
+        "AVATAR": {
+            "TITLE": "Avatar (Ảnh đại diện)",
+            "DESC": "Thẻ nhận diện người dùng hình tròn và bo góc vuông hỗ trợ hình ảnh, chữ viết tắt, biểu tượng, tông màu ngữ nghĩa và nhóm ảnh đại diện xếp chồng.",
+            "SIZES_TITLE": "Kích thước & Hình dạng",
+            "SIZES_DESC": "Bốn kích thước chuẩn (24px, 32px, 40px, 48px) với dạng tròn hoặc vuông.",
+            "TYPES_TITLE": "Loại & Tông màu Ngữ nghĩa",
+            "TYPES_DESC": "Hiển thị URL hình ảnh (tự động dự phòng), chữ viết tắt in hoa hoặc biểu tượng pi-icon trên 6 tông màu.",
+            "GROUP_TITLE": "Nhóm Avatar",
+            "GROUP_DESC": "Chuỗi avatar xếp chồng kèm chỉ báo tràn +N tự động.",
+            "API": {
+                "SRC": "URL hình ảnh; tự động quay về chữ viết tắt hoặc biểu tượng khi lỗi tải.",
+                "ALT": "Văn bản thay thế hỗ trợ tiếp cận cho avatar hình ảnh.",
+                "TEXT": "Chữ viết tắt hoặc văn bản ngắn hiển thị khi không có src.",
+                "ICON": "Tên pi-icon tùy chọn hiển thị bên trong avatar.",
+                "SIZE": "Kích thước avatar (24 / 32 / 40 / 48px).",
+                "SHAPE": "Kiểu bo góc (hình tròn hoặc vuông bo góc).",
+                "TONE": "Bảng màu ngữ nghĩa cho nền và chữ.",
+                "MAX": "Số avatar tối đa hiển thị trong <pi-avatar-group> trước khi hiện +N."
+            }
+        },
+        "BADGE": {
+            "TITLE": "Badge (Huy hiệu)",
+            "DESC": "Bộ đếm số nhỏ gọn, chấm chỉ báo và nhãn trạng thái ngữ nghĩa cho thông báo và trạng thái.",
+            "PILL_TITLE": "Huy hiệu Số & Tràn ngưỡng",
+            "PILL_DESC": "Bọc quanh biểu tượng hoặc nút với bộ đếm số và tự động giới hạn theo overflowCount.",
+            "ATTACHED_TITLE": "Huy hiệu Gắn góc",
+            "ATTACHED_DESC": "Gắn chấm chỉ báo hoặc huy hiệu số ở góc trên bên phải của avatar và thẻ.",
+            "STATUS_TITLE": "Chấm Trạng thái Độc lập",
+            "STATUS_DESC": "Các chấm màu nội tuyến kèm nhãn văn bản trạng thái tùy chọn.",
+            "API": {
+                "COUNT": "Số đếm hoặc chuỗi tùy chỉnh hiển thị bên trong huy hiệu.",
+                "OVERFLOW": "Giá trị tối đa trước khi hiển thị hậu tố '+' (ví dụ: 99+).",
+                "SHOW_ZERO": "Có hiển thị huy hiệu khi giá trị count bằng 0 hay không.",
+                "DOT": "Hiển thị chấm nhỏ gọn 8px thay cho con số.",
+                "STANDALONE": "Hiển thị huy hiệu độc lập không cần bọc phần tử con.",
+                "STATUS": "Màu chấm trạng thái định sẵn (success, processing, warning, error, default).",
+                "TEXT": "Nhãn tùy chọn hiển thị cạnh chấm trạng thái độc lập.",
+                "VARIANT": "Biến thể màu ngữ nghĩa cho huy hiệu số và chấm."
+            }
+        },
+        "CARD": {
+            "TITLE": "Card (Thẻ nội dung)",
+            "DESC": "Khung bề mặt linh hoạt với tiêu đề tùy chọn, khe hành động phụ, kiểu viền hoặc nền nhẹ và hiệu ứng nổi khi di chuột.",
+            "VARIANTS_TITLE": "Biến thể & Hiệu ứng Di chuột",
+            "VARIANTS_DESC": "Bố cục thẻ tiêu chuẩn, nền nhẹ, có viền, thu gọn (sm) và nổi khi di chuột.",
+            "API": {
+                "TITLE": "Tiêu đề phần đầu tùy chọn hiển thị ở phía trên thẻ.",
+                "SIZE": "Thang đệm khoảng cách (sm hoặc md).",
+                "BORDERED": "Thêm viền 1px bao quanh khung thẻ.",
+                "HOVERABLE": "Áp dụng hiệu ứng nổi nhẹ và làm nổi bật viền khi di chuột.",
+                "EXTRA": "Khe hành động phần đầu được chiếu ở góc trên bên phải."
+            }
+        },
+        "COLLAPSE": {
+            "TITLE": "Collapse (Thu gọn / Mở rộng)",
+            "DESC": "Các bảng accordion mở rộng mượt mà theo chiều cao, hỗ trợ chế độ chỉ mở một bảng, kiểu ghost không viền và nút hành động tùy chỉnh.",
+            "ACCORDION_TITLE": "Chế độ Accordion",
+            "ACCORDION_DESC": "Giới hạn chỉ mở một bảng tại một thời điểm bằng chế độ accordion.",
+            "CUSTOM_TITLE": "Kiểu Ghost & Hành động Tiêu đề Tùy chỉnh",
+            "CUSTOM_DESC": "Các bảng ghost không viền kèm biểu tượng đầu dòng và nút hành động cuối dòng.",
+            "API": {
+                "ACTIVE_KEYS": "Mảng khóa các bảng đang mở (hỗ trợ gắn kết hai chiều).",
+                "ACCORDION": "Chỉ cho phép mở tối đa một bảng tại một thời điểm.",
+                "GHOST": "Loại bỏ viền ngoài và nền để hiển thị danh sách gọn nhẹ.",
+                "ANIMATED": "Bật hiệu ứng chuyển đổi chiều cao và xoay mũi tên mượt mà.",
+                "ICON": "Tên pi-icon đầu dòng tùy chọn trên <pi-collapse-panel>.",
+                "ACTIONS": "Khe hành động cuối dòng được chiếu trong tiêu đề bảng."
+            }
+        },
+        "DESCRIPTIONS": {
+            "TITLE": "Descriptions (Mô tả thuộc tính)",
+            "DESC": "Lưới cặp khóa-giá trị có cấu trúc dùng cho tóm tắt thực thể, thông số cấu hình và trang chi tiết.",
+            "BASIC_TITLE": "Bố cục Có viền & Ngang",
+            "BASIC_DESC": "Lưới khóa-giá trị nhiều cột đáp ứng tốt với tiêu đề và biểu tượng đầu dòng tùy chọn.",
+            "API": {
+                "ITEMS": "Mảng các mục mô tả { label, value, span }.",
+                "TITLE": "Tiêu đề phần tùy chọn phía trên danh sách mô tả.",
+                "ICON": "Biểu tượng đầu dòng tùy chọn cạnh tiêu đề.",
+                "COLUMN": "Số cột khóa-giá trị trên mỗi hàng.",
+                "BORDERED": "Hiển thị đường viền dạng bảng quanh các ô.",
+                "LAYOUT": "Sắp xếp nhãn và giá trị theo chiều ngang hoặc dọc."
+            }
+        },
+        "PAGINATION": {
+            "TITLE": "Pagination (Phân trang)",
+            "DESC": "Thanh điều hướng trang kèm tổng số mục, bộ chọn kích thước trang, chế độ đơn giản gọn nhẹ và bố cục đáp ứng.",
+            "BASIC_TITLE": "Cơ bản & Bộ đổi Kích thước Trang",
+            "BASIC_DESC": "Chuyển trang và thay đổi pageSize linh hoạt.",
+            "SIZES_TITLE": "Kích thước & Chế độ Đơn giản",
+            "SIZES_DESC": "Cỡ nhỏ sm (32px), md (36px) và chế độ tối giản trước/sau.",
+            "RESPONSIVE_TITLE": "Hành vi Đáp ứng Khung chứa",
+            "RESPONSIVE_DESC": "Thích ứng gọn gàng trong thanh bên hẹp hoặc màn hình di động.",
+            "API": {
+                "TOTAL": "Tổng số mục trên tất cả các trang.",
+                "PAGE": "Số trang hiện tại tính từ 1 (hỗ trợ gắn kết hai chiều).",
+                "PAGE_SIZE": "Số mục trên mỗi trang (hỗ trợ gắn kết hai chiều).",
+                "SHOW_SIZE_CHANGER": "Hiển thị menu thả chọn pageSize.",
+                "PAGE_SIZE_OPTIONS": "Các tùy chọn kích thước trang có thể chọn.",
+                "SHOW_TOTAL": "Hiển thị tổng số mục và phạm vi hiện tại.",
+                "SIMPLE": "Bố cục trước/hiện tại/sau gọn nhẹ không có nút số trang.",
+                "SIZE": "Chiều cao điều khiển (sm hoặc md).",
+                "DISABLED": "Vô hiệu hóa toàn bộ các nút phân trang."
+            }
+        },
+        "POPOVER": {
+            "TITLE": "Popover (Thẻ nổi ngữ cảnh)",
+            "DESC": "Thẻ nổi neo theo phần tử kích hoạt hỗ trợ click/hover, hành động tùy chỉnh và chế độ xác nhận.",
+            "BASIC_TITLE": "Vị trí & Cách kích hoạt",
+            "BASIC_DESC": "Di chuột hoặc nhấp vào nút kích hoạt để hiển thị nội dung nổi phong phú.",
+            "CONFIRM_TITLE": "Chế độ Xác nhận (Popconfirm)",
+            "CONFIRM_DESC": "Hộp thoại xác nhận nội tuyến với nút Đồng ý/Hủy và chế độ nguy hiểm.",
+            "ACTIONS_TITLE": "Khe Hành động Tùy chỉnh",
+            "ACTIONS_DESC": "Cung cấp các nút chân thẻ tùy chỉnh qua [piPopoverActions].",
+            "API": {
+                "TITLE": "Tiêu đề phần đầu tùy chọn bên trong bảng nổi.",
+                "CONTENT": "Nội dung văn bản chính của popover.",
+                "PLACEMENT": "Vị trí hiển thị ưu tiên so với phần tử kích hoạt.",
+                "OPEN": "Trạng thái hiển thị (hỗ trợ gắn kết hai chiều).",
+                "CONFIRM": "Bật chân thẻ xác nhận Đồng ý / Hủy tích hợp sẵn.",
+                "DANGER": "Tô kiểu nút xác nhận theo màu cảnh báo nguy hiểm.",
+                "OK_CANCEL": "Nhãn tùy chỉnh cho nút xác nhận và nút hủy.",
+                "ACTIONS": "Khe hành động chân thẻ tùy chỉnh được chiếu vào.",
+                "EVENTS": "Phát sự kiện khi nhấp nút xác nhận hoặc hủy."
+            }
+        },
+        "SEGMENTED": {
+            "TITLE": "Segmented (Chuyển đổi phân đoạn)",
+            "SUBTITLE": "Bộ chuyển đổi dạng thanh viên thuốc nhỏ gọn ở các cỡ 32px, 36px và 40px kèm hỗ trợ biểu tượng.",
+            "DEMO_SIZES_TITLE": "Kích thước & Tùy chọn Vô hiệu hóa",
+            "DEMO_SIZES_DESC": "Bộ điều khiển phân đoạn cỡ Nhỏ (32px), Trung bình (36px) và Lớn (40px).",
+            "LABEL_ANIMATED": "Hiệu ứng chuyển động",
+            "API_OPTIONS": "Danh sách các mục tùy chọn phân đoạn.",
+            "API_VALUE": "Giá trị đang chọn (hỗ trợ gắn kết hai chiều).",
+            "API_SIZE": "Chiều cao điều khiển (32 / 36 / 40px).",
+            "API_BLOCK": "Kéo giãn theo toàn bộ chiều rộng khung chứa.",
+            "API_ANIMATED": "Bật hiệu ứng trượt nền viên thuốc mượt mà."
+        },
+        "TABLE": {
+            "TITLE": "Table (Bảng dữ liệu)",
+            "SUBTITLE": "Bảng dữ liệu hỗ trợ sắp xếp, chọn hàng bằng checkbox, trạng thái đang tải/trống và chân trang phân trang.",
+            "DEMO_BASIC_TITLE": "Khung xương, Cột cố định, Sắp xếp nhiều cột & Phân trang",
+            "DEMO_BASIC_DESC": "Cuộn ngang để kiểm tra checkbox ghim + cột trái/phải, bật Sắp xếp nhiều cột hoặc mô phỏng hàng khung xương.",
+            "LABEL_SELECTED_IDS": "ID đã chọn",
+            "LABEL_NONE": "Không có",
+            "LABEL_SORT_STATE": "Trạng thái sắp xếp",
+            "LABEL_SHOW_PAGINATION": "Hiện phân trang",
+            "LABEL_MULTI_SORT": "Sắp xếp nhiều cột",
+            "BTN_STOP_LOADING": "Dừng tải",
+            "BTN_SIMULATE_LOADING": "Mô phỏng tải khung xương",
+            "API_COLUMNS": "Định nghĩa cột hỗ trợ sortable, width và ghim fixed left/right.",
+            "API_DATA": "Bản ghi các hàng trong bảng (hiển thị đúng theo thứ tự truyền vào).",
+            "API_SELECTABLE": "Bật checkbox chọn hàng.",
+            "API_LOADING": "Hiển thị các hàng khung xương khớp với các cột đang hiển thị.",
+            "API_PAGE": "Mô hình phân trang hai chiều đồng bộ với pi-pagination.",
+            "API_SHOW_PAGINATION": "Hiển thị chân trang phân trang và cắt dữ liệu theo page/pageSize.",
+            "API_SORT": "Công tắc chính cho phép sắp xếp cột.",
+            "API_MULTI_SORT": "Cho phép sắp xếp đồng thời theo nhiều cột.",
+            "API_SORT_STATE": "Mảng gắn kết hai chiều chứa các trạng thái { key, direction } đang bật.",
+            "API_SORT_CHANGE": "Phát mảng sắp xếp cập nhật khi nhấp vào tiêu đề cột có thể sắp xếp."
+        },
+        "TAG": {
+            "TITLE": "Tag (Thẻ gắn nhãn)",
+            "SUBTITLE": "Thẻ phân loại, nhãn trạng thái ngữ nghĩa, thẻ có nút đóng và thẻ bật/tắt bộ lọc.",
+            "DEMO_VARIANTS_TITLE": "Biến thể (Nền nhẹ & Có viền)",
+            "DEMO_VARIANTS_DESC": "Sáu bảng màu ngữ nghĩa theo kiểu nền nhẹ và kiểu có viền.",
+            "DEMO_STATES_TITLE": "Trạng thái & Chế độ Tương tác",
+            "DEMO_STATES_DESC": "Biểu tượng đầu dòng, thẻ có thể đóng, thẻ chọn bật/tắt và trạng thái vô hiệu hóa.",
+            "BTN_RESET": "Đặt lại thẻ",
+            "DEMO_SIZES_TITLE": "Kích thước",
+            "DEMO_SIZES_DESC": "Chiều cao nhỏ gọn sm (24px) và tiêu chuẩn md (28px).",
+            "API_VARIANT": "Bảng màu ngữ nghĩa cho thẻ.",
+            "API_APPEARANCE": "Kiểu nền nhẹ (subtle) hoặc đường viền (bordered).",
+            "API_BORDERED": "Thuộc tính viết tắt để bật kiểu có viền.",
+            "API_SIZE": "Chiều cao thẻ (24px hoặc 28px) và cỡ chữ.",
+            "API_ICON": "Tên biểu tượng đầu dòng tùy chọn hiển thị qua <pi-icon>.",
+            "API_CLOSABLE": "Hiển thị nút đóng để ẩn thẻ và phát sự kiện closed.",
+            "API_CHECKABLE": "Bật chế độ chọn bật/tắt tương tác.",
+            "API_CHECKED": "Trạng thái đã chọn hai chiều khi bật checkable.",
+            "API_DISABLED": "Vô hiệu hóa tương tác và áp dụng kiểu làm mờ.",
+            "API_CLOSED": "Phát sự kiện khi nhấp nút đóng."
+        },
+        "TIMELINE": {
+            "TITLE": "Timeline (Dòng thời gian)",
+            "SUBTITLE": "Luồng hoạt động theo thời gian chiều dọc với chấm trạng thái ngữ nghĩa, mốc thời gian và nút biểu tượng tùy chỉnh.",
+            "DEMO_SEMANTIC_TITLE": "Dòng thời gian Ngữ nghĩa",
+            "DEMO_SEMANTIC_DESC": "Chấm trạng thái và các nút biểu tượng tùy chỉnh.",
+            "DEMO_STATUS_TITLE": "Trạng thái & Hiệu ứng Chuyển bước",
+            "DEMO_STATUS_DESC": "Chuyển trạng thái 'process' đang hoạt động giữa các mục với vòng tròn nổi bật trượt mượt mà.",
+            "BTN_PREV_STATUS": "Trạng thái trước",
+            "BTN_NEXT_STATUS": "Trạng thái tiếp",
+            "LABEL_ANIMATED": "Hiệu ứng chuyển động",
+            "API_ITEMS": "Các sự kiện dòng thời gian theo thứ tự (hỗ trợ tone, status, icon).",
+            "API_ANIMATED": "Bật hiệu ứng trượt vòng trạng thái và chuyển đổi chấm/thanh nối.",
+            "API_ITEM_STATUS": "Trạng thái bước ngữ nghĩa cho kiểu nút và vòng tròn tiến trình."
+        },
+        "TOOLTIP": {
+            "TITLE": "Tooltip (Chú giải nổi)",
+            "SUBTITLE": "Bong bóng văn bản nổi độ tương phản cao kích hoạt khi di chuột hoặc tiêu điểm bàn phím.",
+            "DEMO_PLACEMENTS_TITLE": "4 Vị trí hiển thị",
+            "DEMO_PLACEMENTS_DESC": "Di chuột hoặc focus các nút để xem trước vị trí trên, dưới, trái và phải.",
+            "API_TEXT": "Nội dung văn bản của tooltip.",
+            "API_PLACEMENT": "Vị trí nổi ưu tiên."
+        },
+        "TREE": {
+            "TITLE": "Tree (Cây phân cấp)",
+            "SUBTITLE": "Hệ thống phân cấp lồng nhau có thể mở rộng kèm lan truyền trạng thái checkbox bất định và chọn nút.",
+            "DEMO_BASIC_TITLE": "Cây có thể Chọn & Kiểm chọn",
+            "DEMO_BASIC_DESC": "Mở rộng thư mục, bật/tắt checkbox hoặc chọn một nút.",
+            "LABEL_ANIMATED": "Hiệu ứng chuyển động",
+            "LABEL_SELECTED": "Đã chọn",
+            "LABEL_CHECKED": "Đã đánh dấu",
+            "LABEL_NONE": "Không có",
+            "API_NODES": "Dữ liệu cây phân cấp.",
+            "API_CHECKABLE": "Hiển thị checkbox kèm lan truyền trạng thái trung gian.",
+            "API_ANIMATED": "Bật hiệu ứng mở/đóng nhánh con mượt mà và xoay mũi tên.",
+            "API_CONTROLLED": "Trạng thái cây được kiểm soát."
+        },
+        "TREE_SVG": {
+            "TITLE": "Tree SVG (Sơ đồ Cây SVG)",
+            "SUBTITLE": "Khung vẽ SVG phân cấp và sơ đồ tổ chức hỗ trợ kéo-thu phóng tương tác với đường nối vuông bo góc và thẻ nút foreignObject tùy chỉnh.",
+            "DEMO_ORG_TITLE": "Sơ đồ Tổ chức Tương tác",
+            "DEMO_ORG_DESC": "Kéo để di chuyển, cuộn hoặc dùng nút góc để thu phóng, di chuột vào nút để làm nổi bật nhánh và nhấp thẻ để chọn.",
+            "LABEL_SELECTED": "Đã chọn",
+            "LABEL_HOVERED": "Đang trỏ",
+            "LABEL_NONE": "Không có",
+            "API_NODES": "Cây nút phân cấp hỗ trợ badge, status, avatar và data tùy chọn.",
+            "API_NODE_SIZE": "Kích thước của mỗi thẻ nút bên trong foreignObject.",
+            "API_GAP": "Khoảng cách giữa các nút cùng cấp và các tầng cây.",
+            "API_ORIENTATION": "Bố cục phân cấp từ trên xuống hoặc từ trái sang phải.",
+            "API_ZOOM_PAN": "Bật thu phóng bằng con lăn, nút thu phóng ở góc và kéo di chuyển khung vẽ.",
+            "API_NODE_TEMPLATE": "Mẫu thẻ tùy chỉnh nhận { $implicit, hovered, selected }.",
+            "API_SELECTED_ID": "ID nút đang chọn (hỗ trợ gắn kết hai chiều).",
+            "API_EVENTS": "Phát sự kiện khi nhấp vào thẻ nút hoặc thay đổi trạng thái trỏ chuột."
+        }
+    },
+    "FEEDBACK": {
+        "ALERT": {
+            "TITLE": "Alert (Cảnh báo nội tuyến)",
+            "SUBTITLE_PREFIX": "Biểu ngữ phản hồi ngữ nghĩa nội tuyến với biểu tượng trạng thái từ",
+            "SUBTITLE_SUFFIX": ", khe hành động và vai trò ARIA hỗ trợ tiếp cận.",
+            "DEMO_TYPES_TITLE": "Các loại Ngữ nghĩa",
+            "DEMO_TYPES_DESC": "Bốn trạng thái cảnh báo ngữ nghĩa với biểu tượng tích hợp tối ưu kích thước.",
+            "DEMO_DESC_ACTION_TITLE": "Mô tả & Khe Hành động",
+            "DEMO_DESC_ACTION_DESC": "Mô tả chi tiết đi kèm các nút [piAlertAction] ở cuối dòng.",
+            "DEMO_CLOSABLE_TITLE": "Có thể đóng & Chế độ Biểu ngữ",
+            "DEMO_CLOSABLE_DESC": "Cảnh báo có thể tắt bằng biểu tượng hoặc chữ closeText tùy chỉnh, cùng kiểu biểu ngữ tràn chiều rộng.",
+            "BTN_RESTORE": "Khôi phục cảnh báo đã đóng",
+            "LABEL_CLOSED_EVENTS": "Số sự kiện đóng đã phát",
+            "API_TYPE": "Bảng màu trạng thái ngữ nghĩa và biểu tượng mặc định.",
+            "API_TITLE": "Văn bản tiêu đề chính của cảnh báo.",
+            "API_DESCRIPTION": "Chi tiết phụ tùy chọn phía dưới tiêu đề.",
+            "API_SHOW_ICON": "Hiển thị biểu tượng trạng thái qua <pi-icon>.",
+            "API_ICON": "Ghi đè tên biểu tượng trạng thái mặc định.",
+            "API_CLOSABLE": "Cho phép đóng cảnh báo.",
+            "API_CLOSE_TEXT": "Nhãn văn bản tùy chọn thay thế cho biểu tượng đóng.",
+            "API_BANNER": "Kiểu biểu ngữ tràn lề trên cùng với biểu tượng được bật tự động.",
+            "API_ACTION_SLOT": "Khe hành động cuối dòng cho nút hoặc liên kết.",
+            "API_CLOSED": "Phát sự kiện khi người dùng đóng cảnh báo."
+        },
+        "DRAWER": {
+            "TITLE": "Drawer (Ngăn kéo trượt)",
+            "SUBTITLE": "Bảng trượt từ cạnh trái hoặc phải với tiêu đề, phần thân cuộn được và khe chân bảng cố định.",
+            "DEMO_DIRECTIONS_TITLE": "Ngăn kéo Trái & Phải",
+            "DEMO_DIRECTIONS_DESC": "Mở bảng trượt từ một trong hai cạnh màn hình.",
+            "BTN_OPEN_LEFT": "Mở ngăn kéo Trái",
+            "BTN_OPEN_RIGHT": "Mở ngăn kéo Phải",
+            "BTN_CANCEL": "Hủy",
+            "BTN_APPLY": "Áp dụng",
+            "DEMO_CUSTOM_TITLE": "Mẫu Tiêu đề / Nội dung / Chân trang Tùy chỉnh",
+            "DEMO_CUSTOM_DESC": "Truyền TemplateRef tùy chỉnh cho phần đầu, thân cuộn và chân bảng.",
+            "BTN_OPEN_CUSTOM": "Mở ngăn kéo Mẫu Tùy chỉnh",
+            "LABEL_WORKSPACE_INSPECTOR": "Trình kiểm tra Không gian làm việc",
+            "LABEL_SYNCED": "Đã đồng bộ",
+            "BTN_DONE": "Xong",
+            "API_OPEN": "Điều khiển trạng thái hiển thị của ngăn kéo.",
+            "API_PLACEMENT": "Cạnh màn hình nơi ngăn kéo trượt ra.",
+            "API_WIDTH": "Chiều rộng tối đa của ngăn kéo.",
+            "API_TEMPLATES": "Mẫu tùy chỉnh cho phần đầu, thân và chân bảng (hoặc dùng [piDrawerHeader] / [piDrawerFooter])."
+        },
+        "MODAL": {
+            "TITLE": "Modal (Hộp thoại)",
+            "SUBTITLE": "Lớp phủ hộp thoại hỗ trợ tiếp cận với khóa cuộn nền, đóng bằng phím Escape và chế độ xác nhận nguy hiểm.",
+            "DEMO_BASIC_TITLE": "Hộp thoại Tiêu chuẩn & Nguy hiểm",
+            "DEMO_BASIC_DESC": "Nhấp các nút để mở hộp thoại căn giữa.",
+            "BTN_OPEN_STANDARD": "Mở hộp thoại Tiêu chuẩn",
+            "BTN_OPEN_DANGER": "Mở hộp thoại Nguy hiểm",
+            "DEMO_CUSTOM_TITLE": "Mẫu Tiêu đề / Nội dung / Chân trang Tùy chỉnh",
+            "DEMO_CUSTOM_DESC": "Ghi đè bất kỳ khe nào của hộp thoại bằng headerTemplate, contentTemplate và footerTemplate.",
+            "BTN_OPEN_CUSTOM": "Mở hộp thoại Mẫu Tùy chỉnh",
+            "LABEL_CUSTOM_HEADER": "Tóm tắt Phát hành Tùy chỉnh",
+            "LABEL_CUSTOM_FOOTER": "Chân trang mẫu tùy chỉnh",
+            "BTN_DISMISS": "Bỏ qua",
+            "BTN_ACKNOWLEDGE": "Xác nhận đã hiểu",
+            "API_OPEN": "Điều khiển trạng thái hiển thị của hộp thoại.",
+            "API_TITLE": "Tiêu đề phần đầu hộp thoại.",
+            "API_DANGER": "Tô kiểu nút xác nhận và biểu tượng theo màu cảnh báo nguy hiểm.",
+            "API_CENTERED": "Căn giữa hộp thoại theo chiều dọc.",
+            "API_TEMPLATES": "Mẫu tùy chỉnh cho phần đầu, thân và chân hộp thoại (hoặc dùng [piModalHeader] / [piModalFooter]).",
+            "API_CONFIRMED": "Phát sự kiện khi nhấp nút Xác nhận."
+        },
+        "MESSAGE": {
+            "TITLE": "Message (Thông báo nhanh)",
+            "SUBTITLE": "Dịch vụ thông báo nổi toàn cục căn giữa phía trên vận hành bởi Angular Signals.",
+            "DEMO_BASIC_TITLE": "Biến thể & Vị trí Thông báo",
+            "DEMO_BASIC_DESC": "Kích hoạt thông báo info, success, warning, error, loading hoặc tùy chỉnh vị trí và chờ Promise đóng.",
+            "BTN_INFO": "Thông tin",
+            "BTN_SUCCESS": "Thành công",
+            "BTN_WARNING": "Cảnh báo",
+            "BTN_ERROR": "Lỗi",
+            "BTN_LOADING": "Đang tải",
+            "LABEL_PLACEMENT_CLOSABLE": "Vị trí + Có nút đóng",
+            "BTN_TOP_LEFT": "Trên Trái",
+            "BTN_TOP_RIGHT": "Trên Phải",
+            "BTN_BOTTOM": "Dưới",
+            "BTN_BOTTOM_LEFT": "Dưới Trái",
+            "BTN_BOTTOM_RIGHT": "Dưới Phải",
+            "LABEL_CALLBACK": "Phản hồi Close Promise",
+            "API_TYPES": "Hiển thị thông báo nhanh và hoàn tất Promise sau khi đóng.",
+            "API_LOADING": "Hiển thị thông báo kèm vòng xoay đang tải.",
+            "API_PLACEMENT": "top | top-left | top-right | bottom | bottom-left | bottom-right.",
+            "API_CLOSABLE": "Hiển thị nút đóng trên thông báo."
+        },
+        "NOTIFICATION": {
+            "TITLE": "Notification (Thẻ thông báo)",
+            "SUBTITLE": "Thẻ thông báo phong phú ở góc trên phải với biểu tượng trạng thái, mô tả, nút đóng và hành động tùy chọn.",
+            "DEMO_BASIC_TITLE": "Thẻ Thông báo & Vị trí",
+            "DEMO_BASIC_DESC": "Kích hoạt thẻ thông báo ngữ nghĩa ở bất kỳ góc nào và chờ Promise đóng.",
+            "BTN_INFO": "Thông tin",
+            "BTN_SUCCESS_ACTION": "Thành công (kèm Hành động)",
+            "BTN_WARNING": "Cảnh báo",
+            "BTN_ERROR": "Lỗi",
+            "LABEL_PLACEMENT": "Vị trí",
+            "BTN_TOP": "Trên",
+            "BTN_TOP_LEFT": "Trên Trái",
+            "BTN_BOTTOM_LEFT": "Dưới Trái",
+            "BTN_BOTTOM_RIGHT": "Dưới Phải",
+            "LABEL_CALLBACK": "Phản hồi Close Promise",
+            "API_OPEN": "Mở thẻ thông báo và hoàn tất Promise khi thẻ đóng.",
+            "API_SHORTCUTS": "Các hàm rút gọn trả về Promise khi đóng.",
+            "API_PLACEMENT": "top | top-left | top-right | bottom | bottom-left | bottom-right.",
+            "API_CLOSABLE": "Hiển thị hoặc ẩn nút đóng."
+        },
+        "PROGRESS": {
+            "TITLE": "Progress (Tiến trình)",
+            "SUBTITLE": "Thanh tiến trình tuyến tính và vòng tròn SVG hiển thị mức độ hoàn thành xác định và phản hồi trạng thái ngữ nghĩa.",
+            "DEMO_LINEAR_TITLE": "Thanh Tuyến tính — Trạng thái",
+            "DEMO_LINEAR_DESC": "Ánh xạ màu ngữ nghĩa cho các trạng thái default, success, warning và error.",
+            "DEMO_SIZES_TITLE": "Độ dày Thanh & Nhãn Bên trong",
+            "DEMO_SIZES_DESC": "Hỗ trợ cỡ sm (4px), md (8px) và nhãn phần trăm dạng viên thuốc nằm bên trong.",
+            "DEMO_CIRCLE_TITLE": "Vòng tròn Tiến trình",
+            "DEMO_CIRCLE_DESC": "Vòng tròn nhỏ gọn sm (64px) và tiêu chuẩn md (96px) kèm phần trăm hoặc biểu tượng ngữ nghĩa.",
+            "API_TYPE": "Hình dạng chỉ báo tiến trình.",
+            "API_PERCENT": "Phần trăm hoàn thành (tự động giới hạn trong khoảng 0 đến 100).",
+            "API_STATUS": "Màu sắc ngữ nghĩa và biểu tượng trạng thái.",
+            "API_SIZE": "Độ dày rãnh (4px/8px cho dạng thanh) hoặc đường kính vòng (64px/96px cho dạng tròn).",
+            "API_SHOW_INFO": "Hiển thị số phần trăm hoặc biểu tượng trạng thái.",
+            "API_LABEL_POSITION": "Vị trí nhãn phần trăm cho thanh tiến trình tuyến tính."
         }
     }
 }

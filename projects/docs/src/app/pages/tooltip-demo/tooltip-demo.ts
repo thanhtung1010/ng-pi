@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { PiTooltip } from '@pi/data-display/tooltip';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
@@ -6,7 +7,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 @Component({
     selector: 'docs-tooltip-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiTooltip, ButtonComponent],
+    imports: [DemoCardComponent, ApiTableComponent, PiTooltip, ButtonComponent, TranslatePipe],
     templateUrl: './tooltip-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -16,7 +17,7 @@ export class TooltipDemoPageComponent {
 </pi-tooltip>`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'text', kind: 'input', type: 'string', defaultValue: "''", description: 'Tooltip text content.' },
-        { name: 'placement', kind: 'input', type: 'PI_OVERLAY_PLACEMENT', defaultValue: "'top'", description: 'Preferred floating placement.' },
+        { name: 'text', kind: 'input', type: 'string', defaultValue: "''", description: 'DATA_DISPLAY.TOOLTIP.API_TEXT' },
+        { name: 'placement', kind: 'input', type: 'PI_OVERLAY_PLACEMENT', defaultValue: "'top'", description: 'DATA_DISPLAY.TOOLTIP.API_PLACEMENT' },
     ];
 }

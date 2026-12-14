@@ -1,17 +1,15 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">pi/switch</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">Switch</h1>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/data-entry/switch</div>
+        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'DATA_ENTRY.SWITCH.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Accessible <code class="font-mono text-xs">role="switch"</code> toggle controls with
-            <code class="font-mono text-xs">sm</code> / <code class="font-mono text-xs">md</code> sizes,
-            loading spinner, and <code class="font-mono text-xs">ControlValueAccessor</code> support.
+            {{ 'DATA_ENTRY.SWITCH.DESC' | translate }}
         </p>
     </header>
 
     <docs-demo-card
-        title="Sizes (20px &amp; 24px)"
-        description="Small (20px height) and Medium (24px height) switches."
+        title="DATA_ENTRY.SWITCH.SIZES_TITLE"
+        description="DATA_ENTRY.SWITCH.SIZES_DESC"
         [htmlCode]="sizesHtml"
     >
         <div class="flex flex-wrap items-center gap-8">
@@ -29,8 +27,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="States (Disabled &amp; Loading)"
-        description="Unchecked, checked, disabled, and loading states with inline thumb spinner."
+        title="DATA_ENTRY.SWITCH.STATES_TITLE"
+        description="DATA_ENTRY.SWITCH.STATES_DESC"
         [htmlCode]="statesHtml"
     >
         <div class="flex flex-wrap items-center gap-6">
@@ -44,8 +42,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Labels, Descriptions &amp; Inner Indicators"
-        description="Inline label/description and ON/OFF inner track indicators."
+        title="DATA_ENTRY.SWITCH.LABELS_TITLE"
+        description="DATA_ENTRY.SWITCH.LABELS_DESC"
         [htmlCode]="variantsHtml"
     >
         <div class="grid gap-6 md:grid-cols-2">
@@ -78,8 +76,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Thumb Icons"
-        description="Render a single icon or distinct active/inactive icons centered inside the thumb circle."
+        title="DATA_ENTRY.SWITCH.ICONS_TITLE"
+        description="DATA_ENTRY.SWITCH.ICONS_DESC"
         [htmlCode]="iconsHtml"
     >
         <div class="flex flex-wrap items-center gap-8">
@@ -96,8 +94,8 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Reactive Forms Integration"
-        description="Binds seamlessly to FormControl."
+        title="DATA_ENTRY.SWITCH.FORMS_TITLE"
+        description="DATA_ENTRY.SWITCH.FORMS_DESC"
         [htmlCode]="formsHtml"
     >
         <div class="flex items-center justify-between gap-4">
