@@ -11,6 +11,7 @@ import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { providePiIcon } from '@pi/base/icon';
 import { providePiGeo } from '@pi/geo';
 import { routes } from './app.routes';
+import { provideDocsSeo } from './core/seo/seo.service';
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -38,5 +39,6 @@ export const appConfig: ApplicationConfig = {
             vnOldUrl: '/geo/vn-old.json',
             vnMappingUrl: '/geo/vn-mapping.json',
         }),
+        provideDocsSeo(),
     ],
 };

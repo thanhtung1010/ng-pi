@@ -1,0 +1,68 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const rootDir = path.resolve(__dirname, '..');
+
+const routesFile = path.join(rootDir, 'projects/docs/src/app/app.routes.ts');
+const publicDir = path.join(rootDir, 'projects/docs/public');
+
+const rawSiteUrl = process.env.SITE_URL || 'https://ui.example.com';
+const siteUrl = rawSiteUrl.replace(/\/+$/, '');
+const lastmod = new Date().toISOString().slice(0, 10);
+
+const routesContent = fs.readFileSync(routesFile, 'utf8');
+const pathMatches = [...routesContent.matchAll(/path:\s*'([^']+)'/g)]
+    .map((m) => m[1])
+    .filter((routePath) => routePath !== '' && routePath !== '**');
+
+const uniqueRoutes = [...new Set(pathMatches)];
+
+function getPriority(routePath) {
+    if (routePath === 'overview') return '1.0';
+    if (routePath === 'getting-started') return '0.9';
+    return '0.8';
+}
+
+function getChangeFreq(routePath) {
+    if (routePath === 'overview' || routePath === 'getting-started') return 'weekly';
+    return 'monthly';
+}
+
+const urlEntries = uniqueRoutes
+    .map((routePath) => {
+        const loc = `${siteUrl}/${routePath}`;
+        return [
+            '    <url>',
+            `        <loc>${loc}</loc>`,
+            `        <lastmod>${lastmod}</lastmod>`,
+            `        <changefreq>${getChangeFreq(routePath)}</changefreq>`,
+            `        <priority>${getPriority(routePath)}</priority>`,
+            '    </url>',
+        ].join('\n');
+    })
+    .join('\n');
+
+const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    urlEntries,
+    '</urlset>',
+    '',
+].join('\n');
+
+const robotsTxt = [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    `Sitemap: ${siteUrl}/sitemap.xml`,
+    '',
+].join('\n');
+
+fs.mkdirSync(publicDir, { recursive: true });
+fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf8');
+fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf8');
+
+console.log(`Generated sitemap.xml (${uniqueRoutes.length} routes) and robots.txt for ${siteUrl}`);
