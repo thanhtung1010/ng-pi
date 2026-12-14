@@ -46,28 +46,50 @@ export class FloatButtonDemoPageComponent implements AfterViewInit {
         }
     }
 
-    protected readonly basicHtml = `<pi-float-button icon="plus" type="primary" shape="circle" />
-<pi-float-button icon="message-circle" type="default" shape="circle" />
-<pi-float-button icon="sparkles" type="primary" shape="square" />
-<pi-float-button icon="help-circle" type="default" shape="square" />
-<pi-float-button icon="rocket" type="sweet" size="sm" />
-<pi-float-button icon="bell" [badge]="5" tooltip="Notifications" />`;
+    protected readonly basicCode = `import { Component } from '@angular/core';
+import { FloatButtonComponent } from '@pi/navigation/float-button';
 
-    protected readonly groupBackTopHtml = `<pi-float-button-group [(open)]="speedDialOpen" icon="plus" closeIcon="x">
-    <pi-float-button icon="file-text" size="sm" tooltip="Documentation" />
-    <pi-float-button icon="share-2" size="sm" tooltip="Share Link" />
-    <pi-float-button icon="message-square" type="sweet" size="sm" tooltip="Support Chat" />
-</pi-float-button-group>
+@Component({
+    selector: 'app-float-button-basic',
+    standalone: true,
+    imports: [FloatButtonComponent],
+    template: \`
+        <pi-float-button icon="plus" type="primary" shape="circle" />
+        <pi-float-button icon="message-circle" type="default" shape="circle" />
+        <pi-float-button icon="sparkles" type="primary" shape="square" />
+        <pi-float-button icon="help-circle" type="default" shape="square" />
+        <pi-float-button icon="rocket" type="sweet" size="sm" />
+        <pi-float-button icon="bell" [badge]="5" tooltip="Notifications" />
+    \`,
+})
+export class FloatButtonBasicComponent {}`;
 
-<pi-float-button
-    type="primary"
-    icon="arrow-up"
-    tooltip="Back to top"
-    [backTop]="120"
-    [backTopTarget]="scrollContainer"
-/>`;
+    protected readonly groupBackTopCode = `import { Component, signal } from '@angular/core';
+import { FloatButtonComponent, FloatButtonGroupComponent } from '@pi/navigation/float-button';
 
-    protected readonly groupBackTopTs = `protected readonly speedDialOpen = signal(true);`;
+@Component({
+    selector: 'app-float-button-group',
+    standalone: true,
+    imports: [FloatButtonComponent, FloatButtonGroupComponent],
+    template: \`
+        <pi-float-button-group [(open)]="speedDialOpen" icon="plus" closeIcon="x">
+            <pi-float-button icon="file-text" size="sm" tooltip="Documentation" />
+            <pi-float-button icon="share-2" size="sm" tooltip="Share Link" />
+            <pi-float-button icon="message-square" type="sweet" size="sm" tooltip="Support Chat" />
+        </pi-float-button-group>
+
+        <pi-float-button
+            type="primary"
+            icon="arrow-up"
+            tooltip="Back to top"
+            [backTop]="120"
+            [backTopTarget]="scrollContainer"
+        />
+    \`,
+})
+export class FloatButtonGroupExampleComponent {
+    protected readonly speedDialOpen = signal(true);
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

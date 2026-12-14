@@ -64,47 +64,87 @@ export class SpaceDemoPageComponent {
         'Tag 10',
     ];
 
-    protected readonly sizesHtml = `<pi-space size="md">
-    <button pi-button variant="primary" size="lg">Primary</button>
-    <button pi-button size="lg">Default</button>
-    <button pi-button size="lg">Default</button>
-</pi-space>
+    protected readonly sizesCode = `import { Component } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { SpaceComponent } from '@pi/base/space';
 
-<pi-space direction="vertical" [size]="12">
-    <button pi-button variant="primary">Top Action</button>
-    <button pi-button>Middle Action</button>
-    <button pi-button>Bottom Action</button>
-</pi-space>`;
+@Component({
+    selector: 'app-space-sizes',
+    standalone: true,
+    imports: [SpaceComponent, ButtonComponent],
+    template: \`
+        <pi-space size="md">
+            <button pi-button variant="primary" size="lg">Primary</button>
+            <button pi-button size="lg">Default</button>
+            <button pi-button size="lg">Default</button>
+        </pi-space>
 
-    protected readonly alignWrapHtml = `<pi-space align="center" size="sm">
-    <button pi-button variant="primary" size="sm">Primary</button>
-    <span>Label</span>
-    <div class="h-11 w-12">Block</div>
-</pi-space>
+        <pi-space direction="vertical" [size]="12">
+            <button pi-button variant="primary">Top Action</button>
+            <button pi-button>Middle Action</button>
+            <button pi-button>Bottom Action</button>
+        </pi-space>
+    \`,
+})
+export class SpaceSizesComponent {}`;
 
-<pi-space size="sm" wrap>
-    @for (tag of wrapTags; track tag) {
-        <button pi-button size="sm">{{ tag }}</button>
-    }
-</pi-space>`;
+    protected readonly alignWrapCode = `import { Component } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { SpaceComponent } from '@pi/base/space';
 
-    protected readonly splitCompactHtml = `<pi-space [size]="12" split="|">
-    <button *piSpaceItem type="button">Profile</button>
-    <button *piSpaceItem type="button">Security</button>
-    <button *piSpaceItem type="button">Billing</button>
-    <button *piSpaceItem type="button">API Keys</button>
-</pi-space>
+@Component({
+    selector: 'app-space-wrap',
+    standalone: true,
+    imports: [SpaceComponent, ButtonComponent],
+    template: \`
+        <pi-space align="center" size="sm">
+            <button pi-button variant="primary" size="sm">Primary</button>
+            <span>Label</span>
+            <div class="h-11 w-12">Block</div>
+        </pi-space>
 
-<pi-space-compact>
-    <button pi-button size="lg" icon="copy">Copy</button>
-    <button pi-button size="lg" icon="pencil">Edit</button>
-    <button pi-button size="lg" icon="share-2">Share</button>
-</pi-space-compact>
+        <pi-space size="sm" wrap>
+            @for (tag of wrapTags; track tag) {
+                <button pi-button size="sm">{{ tag }}</button>
+            }
+        </pi-space>
+    \`,
+})
+export class SpaceWrapComponent {
+    protected readonly wrapTags = ['Angular', 'Signals', 'Zoneless', 'SSR'];
+}`;
 
-<pi-space-compact block>
-    <pi-input [(value)]="searchQuery" prefixIcon="search" placeholder="Search workspace..." />
-    <button pi-button variant="primary" size="lg">Search</button>
-</pi-space-compact>`;
+    protected readonly splitCompactCode = `import { Component, signal } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { SpaceCompactComponent, SpaceComponent, SpaceItemDirective } from '@pi/base/space';
+import { PiInput } from '@pi/data-entry/input';
+
+@Component({
+    selector: 'app-space-compact',
+    standalone: true,
+    imports: [SpaceComponent, SpaceCompactComponent, SpaceItemDirective, ButtonComponent, PiInput],
+    template: \`
+        <pi-space [size]="12" split="|">
+            <button *piSpaceItem type="button">Profile</button>
+            <button *piSpaceItem type="button">Security</button>
+            <button *piSpaceItem type="button">Billing</button>
+        </pi-space>
+
+        <pi-space-compact>
+            <button pi-button size="lg" icon="copy">Copy</button>
+            <button pi-button size="lg" icon="pencil">Edit</button>
+            <button pi-button size="lg" icon="share-2">Share</button>
+        </pi-space-compact>
+
+        <pi-space-compact block>
+            <pi-input [(value)]="searchQuery" prefixIcon="search" placeholder="Search workspace..." />
+            <button pi-button variant="primary" size="lg">Search</button>
+        </pi-space-compact>
+    \`,
+})
+export class SpaceCompactExampleComponent {
+    protected readonly searchQuery = signal('');
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

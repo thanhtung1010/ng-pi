@@ -41,27 +41,91 @@ export class InputNumberDemoPageComponent {
         initialValue: this.directiveControl.value,
     });
 
-    protected readonly sizesHtml = `<pi-input-number size="sm" [value]="10" />
-<pi-input-number size="md" [value]="25" />
-<pi-input-number size="lg" [value]="100" />`;
+    protected readonly sizesCode = `import { Component } from '@angular/core';
+import { PiInputNumber } from '@pi/data-entry/input-number';
 
-    protected readonly controlsHtml = `<pi-input-number controlsMode="stacked" [(value)]="stackedValue" [min]="0" [max]="100" />
-<pi-input-number controlsMode="split" [(value)]="splitValue" [min]="0" [max]="50" />
-<pi-input-number controlsMode="none" [(value)]="plainNumberValue" separator />`;
+@Component({
+    selector: 'app-input-number-sizes',
+    standalone: true,
+    imports: [PiInputNumber],
+    template: \`
+        <pi-input-number size="sm" [value]="10" />
+        <pi-input-number size="md" [value]="25" />
+        <pi-input-number size="lg" [value]="100" />
+    \`,
+})
+export class InputNumberSizesComponent {}`;
 
-    protected readonly separatorHtml = `<!-- View with piNumberSeparator pipe -->
-<span>{{ currencyValue() | piNumberSeparator:',':'.':2 }}</span>
+    protected readonly controlsCode = `import { Component, signal } from '@angular/core';
+import { PiInputNumber } from '@pi/data-entry/input-number';
 
-<!-- Native <input> with [piNumberSeparator] directive -->
-<input type="text" piNumberSeparator [formControl]="directiveControl" />`;
+@Component({
+    selector: 'app-input-number-controls',
+    standalone: true,
+    imports: [PiInputNumber],
+    template: \`
+        <pi-input-number controlsMode="stacked" [(value)]="stackedValue" [min]="0" [max]="100" />
+        <pi-input-number controlsMode="split" [(value)]="splitValue" [min]="0" [max]="50" />
+        <pi-input-number controlsMode="none" [(value)]="plainNumberValue" separator />
+    \`,
+})
+export class InputNumberControlsComponent {
+    protected readonly stackedValue = signal<number | null>(10);
+    protected readonly splitValue = signal<number | null>(5);
+    protected readonly plainNumberValue = signal<number | null>(12500);
+}`;
 
-    protected readonly statesHtml = `<pi-input-number [value]="12" />
-<pi-input-number [value]="12" disabled />
-<pi-input-number [value]="999" status="error" />
-<pi-input-number [(value)]="currencyValue" prefix="$" [precision]="2" separator [step]="10" />
-<pi-input-number [(value)]="percentValue" suffix="%" [step]="0.5" [min]="0" [max]="100" />`;
+    protected readonly separatorCode = `import { Component, signal } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { PiNumberSeparatorDirective, PiNumberSeparatorPipe } from '@pi/data-entry/input-number';
 
-    protected readonly formsHtml = `<pi-input-number [formControl]="reactiveControl" [min]="0" [max]="100" />`;
+@Component({
+    selector: 'app-input-number-separator',
+    standalone: true,
+    imports: [ReactiveFormsModule, PiNumberSeparatorPipe, PiNumberSeparatorDirective],
+    template: \`
+        <span>{{ currencyValue() | piNumberSeparator:',':'.':2 }}</span>
+        <input type="text" piNumberSeparator [formControl]="directiveControl" />
+    \`,
+})
+export class InputNumberSeparatorComponent {
+    protected readonly currencyValue = signal<number | null>(12500.5);
+    protected readonly directiveControl = new FormControl<number | null>(50000);
+}`;
+
+    protected readonly statesCode = `import { Component, signal } from '@angular/core';
+import { PiInputNumber } from '@pi/data-entry/input-number';
+
+@Component({
+    selector: 'app-input-number-states',
+    standalone: true,
+    imports: [PiInputNumber],
+    template: \`
+        <pi-input-number [value]="12" />
+        <pi-input-number [value]="12" disabled />
+        <pi-input-number [value]="999" status="error" />
+        <pi-input-number [(value)]="currencyValue" prefix="$" [precision]="2" separator [step]="10" />
+        <pi-input-number [(value)]="percentValue" suffix="%" [step]="0.5" [min]="0" [max]="100" />
+    \`,
+})
+export class InputNumberStatesComponent {
+    protected readonly currencyValue = signal<number | null>(1250);
+    protected readonly percentValue = signal<number | null>(25.5);
+}`;
+
+    protected readonly formsCode = `import { Component } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { PiInputNumber } from '@pi/data-entry/input-number';
+
+@Component({
+    selector: 'app-input-number-forms',
+    standalone: true,
+    imports: [ReactiveFormsModule, PiInputNumber],
+    template: \`<pi-input-number [formControl]="reactiveControl" [min]="0" [max]="100" />\`,
+})
+export class InputNumberFormsComponent {
+    protected readonly reactiveControl = new FormControl<number | null>(42);
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

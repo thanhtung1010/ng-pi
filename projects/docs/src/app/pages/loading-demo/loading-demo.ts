@@ -39,23 +39,60 @@ export class LoadingDemoPageComponent {
     protected readonly skeletonActive = signal(true);
     protected readonly barLoading = signal(true);
 
-    protected readonly spinCode = `<pi-spin size="sm" />
-<pi-spin size="md" />
-<pi-spin size="lg" icon="refresh-cw" />
-<pi-spin [iconTemplate]="sparkleLoaderTpl" />
+    protected readonly spinCode = `import { Component, signal } from '@angular/core';
+import { PiSpin } from '@pi/base/loading';
 
-<pi-spin overlay [loading]="overlaySpinning()" tip="Syncing workspace...">
-    <div class="min-h-[140px] p-6">Wrapped content</div>
-</pi-spin>`;
+@Component({
+    selector: 'app-spin-example',
+    standalone: true,
+    imports: [PiSpin],
+    template: \`
+        <pi-spin size="sm" />
+        <pi-spin size="md" />
+        <pi-spin size="lg" icon="refresh-cw" />
 
-    protected readonly skeletonCode = `<pi-skeleton [loading]="skeletonLoading()" [active]="skeletonActive()" avatar [rows]="3">
-    <div>Loaded profile content!</div>
-</pi-skeleton>
-<pi-skeleton-avatar size="md" [active]="skeletonActive()" />
-<pi-skeleton-button size="md" [active]="skeletonActive()" />
-<pi-skeleton-input size="lg" [active]="skeletonActive()" />`;
+        <pi-spin overlay [loading]="overlaySpinning()" tip="Syncing workspace...">
+            <div class="min-h-[140px] p-6">Wrapped content</div>
+        </pi-spin>
+    \`,
+})
+export class SpinExampleComponent {
+    protected readonly overlaySpinning = signal(true);
+}`;
 
-    protected readonly barCode = `<pi-loading-bar [loading]="barLoading()" tip="Connecting to edge cluster..." />`;
+    protected readonly skeletonCode = `import { Component, signal } from '@angular/core';
+import { PiSkeleton, PiSkeletonAvatar, PiSkeletonButton, PiSkeletonInput } from '@pi/base/loading';
+
+@Component({
+    selector: 'app-skeleton-example',
+    standalone: true,
+    imports: [PiSkeleton, PiSkeletonAvatar, PiSkeletonButton, PiSkeletonInput],
+    template: \`
+        <pi-skeleton [loading]="skeletonLoading()" [active]="skeletonActive()" avatar [rows]="3">
+            <div>Loaded profile content!</div>
+        </pi-skeleton>
+        <pi-skeleton-avatar size="md" [active]="skeletonActive()" />
+        <pi-skeleton-button size="md" [active]="skeletonActive()" />
+        <pi-skeleton-input size="lg" [active]="skeletonActive()" />
+    \`,
+})
+export class SkeletonExampleComponent {
+    protected readonly skeletonLoading = signal(true);
+    protected readonly skeletonActive = signal(true);
+}`;
+
+    protected readonly barCode = `import { Component, signal } from '@angular/core';
+import { PiLoadingBar } from '@pi/base/loading';
+
+@Component({
+    selector: 'app-loading-bar-example',
+    standalone: true,
+    imports: [PiLoadingBar],
+    template: \`<pi-loading-bar [loading]="barLoading()" tip="Connecting to edge cluster..." />\`,
+})
+export class LoadingBarExampleComponent {
+    protected readonly barLoading = signal(true);
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'pi-spin: loading / overlay', kind: 'input', type: 'boolean / boolean', defaultValue: 'true / false', description: 'BASE.LOADING.API.SPIN_LOADING' },

@@ -16,8 +16,31 @@ export class MessageDemoPageComponent {
 
     protected readonly lastCallback = signal('None yet');
 
-    protected readonly code = `await this._message.success('Saved!', { placement: 'bottom-right', duration: 2500, closable: true });
-console.log('Message closed!');`;
+    protected readonly code = `import { Component, inject } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { PiMessageContainer, PiMessageService } from '@pi/feedback/message';
+
+@Component({
+    selector: 'app-message-example',
+    standalone: true,
+    imports: [PiMessageContainer, ButtonComponent],
+    template: \`
+        <pi-message-container />
+        <button pi-button variant="primary" (click)="show()">Show Message</button>
+    \`,
+})
+export class MessageExampleComponent {
+    private readonly _message = inject(PiMessageService);
+
+    protected async show(): Promise<void> {
+        await this._message.success('Saved!', {
+            placement: 'bottom-right',
+            duration: 2500,
+            closable: true,
+        });
+        console.log('Message closed!');
+    }
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'info / success / warning / error', kind: 'method', type: '(content: string, args?: number | IPiMessageArgs) => Promise<PiToastCloseReason>', defaultValue: '3000ms', description: 'FEEDBACK.MESSAGE.API_TYPES' },

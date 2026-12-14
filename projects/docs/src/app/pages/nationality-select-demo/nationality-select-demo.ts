@@ -20,15 +20,28 @@ export class NationalitySelectDemoPageComponent {
     protected readonly showFlag = signal(true);
     protected readonly preferredCountries = ['VN', 'SG', 'US'] as const;
 
-    protected readonly htmlCode = `<pi-nationality-select
-    [(value)]="nationalityCode"
-    [locale]="locale()"
-    [preferredCountries]="['VN', 'SG', 'US']"
-    [showFlag]="showFlag()"
-    clearable
-/>`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { PiNationalitySelect } from '@pi/geo/nationality-select';
 
-    protected readonly tsCode = `import { PiNationalitySelect } from '@pi/geo/nationality-select';`;
+@Component({
+    selector: 'app-nationality-select-example',
+    standalone: true,
+    imports: [PiNationalitySelect],
+    template: \`
+        <pi-nationality-select
+            [(value)]="nationalityCode"
+            [locale]="locale()"
+            [preferredCountries]="['VN', 'SG', 'US']"
+            [showFlag]="showFlag()"
+            clearable
+        />
+    \`,
+})
+export class NationalitySelectExampleComponent {
+    protected readonly nationalityCode = signal<string | null>('VN');
+    protected readonly locale = signal<'en' | 'vi'>('en');
+    protected readonly showFlag = signal(true);
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'model', type: 'string | null', defaultValue: 'null', description: 'ISO 3166-1 alpha-2 country code mapped to nationality with CVA support.' },

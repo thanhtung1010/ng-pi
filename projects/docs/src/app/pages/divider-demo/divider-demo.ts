@@ -14,22 +14,55 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
     },
 })
 export class DividerDemoPageComponent {
-    protected readonly variantsHtml = `<pi-divider />
-<pi-divider variant="dashed" />
-<pi-divider variant="dotted" />`;
+    protected readonly variantsCode = `import { Component } from '@angular/core';
+import { DividerComponent } from '@pi/base/divider';
 
-    protected readonly labelsHtml = `<pi-divider text="Left Text" orientation="left" />
-<pi-divider text="Center Text" orientation="center" />
-<pi-divider text="Right Text" orientation="right" />
-<pi-divider text="Plain Text (Secondary)" plain />`;
+@Component({
+    selector: 'app-divider-variants',
+    standalone: true,
+    imports: [DividerComponent],
+    template: \`
+        <pi-divider />
+        <pi-divider variant="dashed" />
+        <pi-divider variant="dotted" />
+    \`,
+})
+export class DividerVariantsComponent {}`;
 
-    protected readonly verticalHtml = `<div class="flex items-center gap-3">
-    <span>Text</span>
-    <pi-divider type="vertical" />
-    <button type="button">Link</button>
-    <pi-divider type="vertical" />
-    <button type="button">Action</button>
-</div>`;
+    protected readonly labelsCode = `import { Component } from '@angular/core';
+import { DividerComponent } from '@pi/base/divider';
+
+@Component({
+    selector: 'app-divider-labels',
+    standalone: true,
+    imports: [DividerComponent],
+    template: \`
+        <pi-divider text="Left Text" orientation="left" />
+        <pi-divider text="Center Text" orientation="center" />
+        <pi-divider text="Right Text" orientation="right" />
+        <pi-divider text="Plain Text (Secondary)" plain />
+    \`,
+})
+export class DividerLabelsComponent {}`;
+
+    protected readonly verticalCode = `import { Component } from '@angular/core';
+import { DividerComponent } from '@pi/base/divider';
+
+@Component({
+    selector: 'app-divider-vertical',
+    standalone: true,
+    imports: [DividerComponent],
+    template: \`
+        <div class="flex items-center gap-3">
+            <span>Text</span>
+            <pi-divider type="vertical" />
+            <button type="button">Link</button>
+            <pi-divider type="vertical" />
+            <button type="button">Action</button>
+        </div>
+    \`,
+})
+export class DividerVerticalComponent {}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

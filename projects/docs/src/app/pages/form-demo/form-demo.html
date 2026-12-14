@@ -7,7 +7,7 @@
         </p>
     </header>
 
-    <docs-demo-card title="DATA_ENTRY.FORM.CONTAINER_TITLE" description="DATA_ENTRY.FORM.CONTAINER_DESC" [htmlCode]="code" defaultExpanded>
+    <docs-demo-card title="DATA_ENTRY.FORM.CONTAINER_TITLE" description="DATA_ENTRY.FORM.CONTAINER_DESC" [code]="code" defaultExpanded>
         <div class="max-w-lg space-y-4">
             <pi-form (submitted)="submittedMsg.set('Form submitted!')">
                 <pi-form-field label="Workspace Name" required hint="Visible in URLs and team invites.">
@@ -27,7 +27,7 @@
         </div>
     </docs-demo-card>
 
-    <docs-demo-card title="DATA_ENTRY.FORM.STANDALONE_TITLE" description="DATA_ENTRY.FORM.STANDALONE_DESC" [htmlCode]="standaloneHtml">
+    <docs-demo-card title="DATA_ENTRY.FORM.STANDALONE_TITLE" description="DATA_ENTRY.FORM.STANDALONE_DESC" [code]="standaloneCode">
         <div class="max-w-sm">
             <pi-form-field label="Email" hint="We'll never share your email.">
                 <pi-input placeholder="ada@acme.dev" [formControl]="standaloneEmail" />
@@ -38,7 +38,7 @@
     <docs-demo-card
         title="DATA_ENTRY.FORM.REACTIVE_TITLE"
         description="DATA_ENTRY.FORM.REACTIVE_DESC"
-        [htmlCode]="reactiveHtml"
+        [code]="reactiveCode"
     >
         <div class="space-y-4">
             <form [formGroup]="profileForm" class="max-w-lg">

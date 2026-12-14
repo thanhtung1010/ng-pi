@@ -23,25 +23,62 @@ export class SplitterDemoPageComponent {
         return `${a}% · ${b}%`;
     });
 
-    protected readonly basicHtml = `<pi-splitter layout="horizontal" (resize)="onHorizontalResize($event)">
-    <pi-splitter-panel [size]="40" [min]="20">Pane A</pi-splitter-panel>
-    <pi-splitter-panel [size]="60" [min]="20">Pane B</pi-splitter-panel>
-</pi-splitter>`;
+    protected readonly basicCode = `import { Component } from '@angular/core';
+import { SplitterComponent, SplitterPanelComponent } from '@pi/base/splitter';
 
-    protected readonly nestedHtml = `<pi-splitter layout="horizontal">
-    <pi-splitter-panel [size]="30" min="160px" max="320px">Explorer</pi-splitter-panel>
-    <pi-splitter-panel [size]="70">
-        <pi-splitter layout="vertical">
-            <pi-splitter-panel [size]="62">Editor</pi-splitter-panel>
-            <pi-splitter-panel [size]="38" min="72px">Terminal</pi-splitter-panel>
+@Component({
+    selector: 'app-splitter-basic',
+    standalone: true,
+    imports: [SplitterComponent, SplitterPanelComponent],
+    template: \`
+        <pi-splitter layout="horizontal" (resize)="onHorizontalResize($event)">
+            <pi-splitter-panel [size]="40" [min]="20">Pane A</pi-splitter-panel>
+            <pi-splitter-panel [size]="60" [min]="20">Pane B</pi-splitter-panel>
         </pi-splitter>
-    </pi-splitter-panel>
-</pi-splitter>`;
+    \`,
+})
+export class SplitterBasicComponent {
+    protected onHorizontalResize(sizes: readonly number[]): void {
+        console.log('Sizes:', sizes);
+    }
+}`;
 
-    protected readonly collapsibleHtml = `<pi-splitter layout="horizontal">
-    <pi-splitter-panel [size]="35" collapsible>Sidebar</pi-splitter-panel>
-    <pi-splitter-panel [size]="65" collapsible>Workspace</pi-splitter-panel>
-</pi-splitter>`;
+    protected readonly nestedCode = `import { Component } from '@angular/core';
+import { SplitterComponent, SplitterPanelComponent } from '@pi/base/splitter';
+
+@Component({
+    selector: 'app-splitter-nested',
+    standalone: true,
+    imports: [SplitterComponent, SplitterPanelComponent],
+    template: \`
+        <pi-splitter layout="horizontal">
+            <pi-splitter-panel [size]="30" min="160px" max="320px">Explorer</pi-splitter-panel>
+            <pi-splitter-panel [size]="70">
+                <pi-splitter layout="vertical">
+                    <pi-splitter-panel [size]="62">Editor</pi-splitter-panel>
+                    <pi-splitter-panel [size]="38" min="72px">Terminal</pi-splitter-panel>
+                </pi-splitter>
+            </pi-splitter-panel>
+        </pi-splitter>
+    \`,
+})
+export class SplitterNestedComponent {}`;
+
+    protected readonly collapsibleCode = `import { Component } from '@angular/core';
+import { SplitterComponent, SplitterPanelComponent } from '@pi/base/splitter';
+
+@Component({
+    selector: 'app-splitter-collapsible',
+    standalone: true,
+    imports: [SplitterComponent, SplitterPanelComponent],
+    template: \`
+        <pi-splitter layout="horizontal">
+            <pi-splitter-panel [size]="35" collapsible>Sidebar</pi-splitter-panel>
+            <pi-splitter-panel [size]="65" collapsible>Workspace</pi-splitter-panel>
+        </pi-splitter>
+    \`,
+})
+export class SplitterCollapsibleComponent {}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

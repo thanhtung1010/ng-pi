@@ -18,7 +18,23 @@ export class DescriptionsDemoPageComponent {
         { label: 'Region', value: 'us-west-2', icon: 'globe', iconPosition: 'suffix' },
     ];
 
-    protected readonly code = `<pi-descriptions title="Service Info" [items]="items" bordered [column]="2" />`;
+    protected readonly code = `import { Component } from '@angular/core';
+import { IPiDescriptionItem, PiDescriptions } from '@pi/data-display/descriptions';
+
+@Component({
+    selector: 'app-descriptions-example',
+    standalone: true,
+    imports: [PiDescriptions],
+    template: \`<pi-descriptions title="Service Info" [items]="items" bordered [column]="2" />\`,
+})
+export class DescriptionsExampleComponent {
+    protected readonly items: readonly IPiDescriptionItem[] = [
+        { label: 'Product', value: 'Antigravity UI', icon: 'package' },
+        { label: 'Version', value: 'v2.4.0', icon: 'tag', iconPosition: 'suffix' },
+        { label: 'License', value: 'MIT', icon: 'shield' },
+        { label: 'Region', value: 'us-west-2', icon: 'globe', iconPosition: 'suffix' },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'title', kind: 'input', type: 'string', defaultValue: "''", description: 'DATA_DISPLAY.DESCRIPTIONS.API.TITLE' },

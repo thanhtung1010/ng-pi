@@ -25,29 +25,70 @@ export class RadioDemoPageComponent {
         initialValue: this.reactiveControl.value,
     });
 
-    protected readonly groupHtml = `<pi-radio-group [(value)]="planValue">
-    <pi-radio value="starter">Starter</pi-radio>
-    <pi-radio value="pro">Pro</pi-radio>
-    <pi-radio value="enterprise">Enterprise</pi-radio>
-</pi-radio-group>`;
+    protected readonly groupCode = `import { Component, signal } from '@angular/core';
+import { PiRadio, PiRadioGroup } from '@pi/data-entry/radio';
 
-    protected readonly buttonHtml = `<pi-radio-group optionType="button" buttonStyle="solid" [(value)]="cadenceValue">
-    <pi-radio value="daily">Daily</pi-radio>
-    <pi-radio value="weekly">Weekly</pi-radio>
-    <pi-radio value="monthly">Monthly</pi-radio>
-</pi-radio-group>
+@Component({
+    selector: 'app-radio-group-example',
+    standalone: true,
+    imports: [PiRadioGroup, PiRadio],
+    template: \`
+        <pi-radio-group [(value)]="planValue">
+            <pi-radio value="starter">Starter</pi-radio>
+            <pi-radio value="pro">Pro</pi-radio>
+            <pi-radio value="enterprise">Enterprise</pi-radio>
+        </pi-radio-group>
+    \`,
+})
+export class RadioGroupExampleComponent {
+    protected readonly planValue = signal<string | number | null>('pro');
+}`;
 
-<pi-radio-group optionType="button" buttonStyle="outline" [(value)]="themeChoice">
-    <pi-radio value="light">Light</pi-radio>
-    <pi-radio value="dark">Dark</pi-radio>
-    <pi-radio value="system">System</pi-radio>
-</pi-radio-group>`;
+    protected readonly buttonCode = `import { Component, signal } from '@angular/core';
+import { PiRadio, PiRadioGroup } from '@pi/data-entry/radio';
 
-    protected readonly formsHtml = `<pi-radio-group [formControl]="reactiveControl">
-    <pi-radio value="free">Free</pi-radio>
-    <pi-radio value="pro">Pro</pi-radio>
-    <pi-radio value="team">Team</pi-radio>
-</pi-radio-group>`;
+@Component({
+    selector: 'app-radio-button-example',
+    standalone: true,
+    imports: [PiRadioGroup, PiRadio],
+    template: \`
+        <pi-radio-group optionType="button" buttonStyle="solid" [(value)]="cadenceValue">
+            <pi-radio value="daily">Daily</pi-radio>
+            <pi-radio value="weekly">Weekly</pi-radio>
+            <pi-radio value="monthly">Monthly</pi-radio>
+        </pi-radio-group>
+
+        <pi-radio-group optionType="button" buttonStyle="outline" [(value)]="themeChoice">
+            <pi-radio value="light">Light</pi-radio>
+            <pi-radio value="dark">Dark</pi-radio>
+            <pi-radio value="system">System</pi-radio>
+        </pi-radio-group>
+    \`,
+})
+export class RadioButtonExampleComponent {
+    protected readonly cadenceValue = signal<string | number | null>('weekly');
+    protected readonly themeChoice = signal<string | number | null>('dark');
+}`;
+
+    protected readonly formsCode = `import { Component } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { PiRadio, PiRadioGroup } from '@pi/data-entry/radio';
+
+@Component({
+    selector: 'app-radio-forms-example',
+    standalone: true,
+    imports: [ReactiveFormsModule, PiRadioGroup, PiRadio],
+    template: \`
+        <pi-radio-group [formControl]="reactiveControl">
+            <pi-radio value="free">Free</pi-radio>
+            <pi-radio value="pro">Pro</pi-radio>
+            <pi-radio value="team">Team</pi-radio>
+        </pi-radio-group>
+    \`,
+})
+export class RadioFormsExampleComponent {
+    protected readonly reactiveControl = new FormControl<string | null>('pro');
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

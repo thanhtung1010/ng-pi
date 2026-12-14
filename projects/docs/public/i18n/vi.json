@@ -29,8 +29,6 @@
         "DESCRIPTION": "Mô tả"
     },
     "DEMO_CARD": {
-        "TEMPLATE": "Mẫu HTML",
-        "TYPESCRIPT": "TypeScript",
         "SHOW_CODE": "Hiện mã",
         "HIDE_CODE": "Ẩn mã",
         "COPY": "Sao chép",

@@ -16,32 +16,85 @@ export class ButtonDemoPageComponent {
         this.loading() ? 'Saving...' : 'Click to Load'
     );
 
-    protected readonly variantsHtml = `<button pi-button variant="primary">Primary</button>
-<button pi-button variant="default">Default</button>
-<button pi-button variant="dashed">Dashed</button>
-<button pi-button variant="text">Text</button>
-<button pi-button variant="link">Link</button>`;
+    protected readonly variantsCode = `import { Component } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
 
-    protected readonly sizesShapesHtml = `<button pi-button variant="primary" size="sm">Small (32px)</button>
-<button pi-button variant="primary" size="md">Medium (36px)</button>
-<button pi-button variant="primary" size="lg">Large (40px)</button>
-<button pi-button variant="primary" shape="round" icon="rocket">Launch</button>
-<button pi-button variant="default" shape="circle" icon="search" aria-label="Search"></button>`;
+@Component({
+    selector: 'app-button-variants',
+    standalone: true,
+    imports: [ButtonComponent],
+    template: \`
+        <button pi-button variant="primary">Primary</button>
+        <button pi-button variant="default">Default</button>
+        <button pi-button variant="dashed">Dashed</button>
+        <button pi-button variant="text">Text</button>
+        <button pi-button variant="link">Link</button>
+    \`,
+})
+export class ButtonVariantsComponent {}`;
 
-    protected readonly iconsLoadingHtml = `<button pi-button variant="primary" icon="rocket">Start Icon</button>
-<button pi-button variant="default" icon="sparkles" iconPosition="end">End Icon</button>
-<button pi-button variant="primary" [loading]="loading()" (click)="onToggleLoading()">
-    {{ loadingLabel() }}
-</button>
-<button pi-button variant="primary" danger>Danger</button>
-<button pi-button variant="default" danger>Danger Default</button>
-<button pi-button variant="primary" ghost>Ghost</button>
-<button pi-button variant="default" disabled>Disabled</button>`;
+    protected readonly sizesShapesCode = `import { Component } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
 
-    protected readonly blockAnchorHtml = `<button pi-button variant="primary" size="lg" block>Block Primary Button (40px)</button>
-<a pi-button variant="link" href="https://angular.dev" target="_blank" rel="noopener">
-    External Link Button
-</a>`;
+@Component({
+    selector: 'app-button-sizes',
+    standalone: true,
+    imports: [ButtonComponent],
+    template: \`
+        <button pi-button variant="primary" size="sm">Small (32px)</button>
+        <button pi-button variant="primary" size="md">Medium (36px)</button>
+        <button pi-button variant="primary" size="lg">Large (40px)</button>
+        <button pi-button variant="primary" shape="round" icon="rocket">Launch</button>
+        <button pi-button variant="default" shape="circle" icon="search" aria-label="Search"></button>
+    \`,
+})
+export class ButtonSizesComponent {}`;
+
+    protected readonly iconsLoadingCode = `import { Component, computed, signal } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+
+@Component({
+    selector: 'app-button-loading',
+    standalone: true,
+    imports: [ButtonComponent],
+    template: \`
+        <button pi-button variant="primary" icon="rocket">Start Icon</button>
+        <button pi-button variant="default" icon="sparkles" iconPosition="end">End Icon</button>
+        <button pi-button variant="primary" [loading]="loading()" (click)="onToggleLoading()">
+            {{ loadingLabel() }}
+        </button>
+        <button pi-button variant="primary" danger>Danger</button>
+        <button pi-button variant="default" danger>Danger Default</button>
+        <button pi-button variant="primary" ghost>Ghost</button>
+        <button pi-button variant="default" disabled>Disabled</button>
+    \`,
+})
+export class ButtonLoadingComponent {
+    protected readonly loading = signal(false);
+    protected readonly loadingLabel = computed(() =>
+        this.loading() ? 'Saving...' : 'Click to Load'
+    );
+
+    protected onToggleLoading(): void {
+        this.loading.update((v) => !v);
+    }
+}`;
+
+    protected readonly blockAnchorCode = `import { Component } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+
+@Component({
+    selector: 'app-button-block',
+    standalone: true,
+    imports: [ButtonComponent],
+    template: \`
+        <button pi-button variant="primary" size="lg" block>Block Primary Button (40px)</button>
+        <a pi-button variant="link" href="https://angular.dev" target="_blank" rel="noopener">
+            External Link Button
+        </a>
+    \`,
+})
+export class ButtonBlockComponent {}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

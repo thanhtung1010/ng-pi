@@ -15,16 +15,41 @@ export class TabsDemoPageComponent {
     protected readonly activeTab = signal('overview');
     protected readonly animated = signal(true);
 
-    protected readonly lineCode = `<pi-tabs [(activeKey)]="activeTab">
-    <pi-tab-pane key="overview" label="Overview" icon="layers">Overview content</pi-tab-pane>
-    <pi-tab-pane key="members" label="Members" badge="12">Members content</pi-tab-pane>
-    <pi-tab-pane key="audit" label="Audit" disabled>Disabled</pi-tab-pane>
-</pi-tabs>`;
+    protected readonly lineCode = `import { Component, signal } from '@angular/core';
+import { PiTabPane, PiTabs } from '@pi/navigation/tabs';
 
-    protected readonly cardVerticalCode = `<pi-tabs type="card">
-    <pi-tab-pane key="general" label="General">General settings</pi-tab-pane>
-    <pi-tab-pane key="billing" label="Billing">Billing details</pi-tab-pane>
-</pi-tabs>`;
+@Component({
+    selector: 'app-tabs-line',
+    standalone: true,
+    imports: [PiTabs, PiTabPane],
+    template: \`
+        <pi-tabs [(activeKey)]="activeTab" [animated]="animated()">
+            <pi-tab-pane key="overview" label="Overview" icon="layers">Overview content</pi-tab-pane>
+            <pi-tab-pane key="members" label="Members" badge="12">Members content</pi-tab-pane>
+            <pi-tab-pane key="audit" label="Audit" disabled>Disabled</pi-tab-pane>
+        </pi-tabs>
+    \`,
+})
+export class TabsLineComponent {
+    protected readonly activeTab = signal('overview');
+    protected readonly animated = signal(true);
+}`;
+
+    protected readonly cardVerticalCode = `import { Component } from '@angular/core';
+import { PiTabPane, PiTabs } from '@pi/navigation/tabs';
+
+@Component({
+    selector: 'app-tabs-card',
+    standalone: true,
+    imports: [PiTabs, PiTabPane],
+    template: \`
+        <pi-tabs type="card" orientation="vertical">
+            <pi-tab-pane key="general" label="General">General settings</pi-tab-pane>
+            <pi-tab-pane key="billing" label="Billing">Billing details</pi-tab-pane>
+        </pi-tabs>
+    \`,
+})
+export class TabsCardComponent {}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'activeKey', kind: 'model', type: 'string', defaultValue: "''", description: 'NAV_DEMO.TABS.API.ACTIVE_KEY' },

@@ -46,8 +46,39 @@ export class TimelineDemoPageComponent {
     protected readonly isFirstStep = computed(() => this.activeIndex() <= 0);
     protected readonly isLastStep = computed(() => this.activeIndex() >= 3);
 
-    protected readonly code = `<pi-timeline [items]="items" />`;
-    protected readonly statusCode = `<pi-timeline [items]="statusItems()" [animated]="animated()" />`;
+    protected readonly code = `import { Component } from '@angular/core';
+import { IPiTimelineItem, PiTimeline } from '@pi/data-display/timeline';
+
+@Component({
+    selector: 'app-timeline-semantic',
+    standalone: true,
+    imports: [PiTimeline],
+    template: \`<pi-timeline [items]="items" />\`,
+})
+export class TimelineSemanticComponent {
+    protected readonly items: readonly IPiTimelineItem[] = [
+        { title: 'Build triggered', timestamp: '10:00 AM', description: 'Started production build.', tone: 'primary', icon: 'sparkles' },
+        { title: 'Unit tests passed', timestamp: '10:04 AM', description: 'All specs passed.', tone: 'success' },
+    ];
+}`;
+
+    protected readonly statusCode = `import { Component, signal } from '@angular/core';
+import { IPiTimelineItem, PiTimeline } from '@pi/data-display/timeline';
+
+@Component({
+    selector: 'app-timeline-status',
+    standalone: true,
+    imports: [PiTimeline],
+    template: \`<pi-timeline [items]="statusItems" [animated]="animated()" />\`,
+})
+export class TimelineStatusComponent {
+    protected readonly animated = signal(true);
+    protected readonly statusItems: readonly IPiTimelineItem[] = [
+        { title: 'Dependencies installed', timestamp: 'Step 1', status: 'finish' },
+        { title: 'Compiling library', timestamp: 'Step 2', status: 'process' },
+        { title: 'Running verification', timestamp: 'Step 3', status: 'wait' },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'items', kind: 'input', type: 'readonly IPiTimelineItem[]', defaultValue: '[]', description: 'DATA_DISPLAY.TIMELINE.API_ITEMS' },

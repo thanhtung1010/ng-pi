@@ -7,7 +7,7 @@
         </p>
     </header>
 
-    <docs-demo-card title="NAV_DEMO.DROPDOWN.ACTION_TITLE" description="NAV_DEMO.DROPDOWN.ACTION_DESC" [htmlCode]="code" defaultExpanded>
+    <docs-demo-card title="NAV_DEMO.DROPDOWN.ACTION_TITLE" description="NAV_DEMO.DROPDOWN.ACTION_DESC" [code]="code" defaultExpanded>
         <div class="flex items-center gap-4">
             <pi-dropdown [items]="items" (itemSelect)="lastSelected.set($event.label)">
                 <button pi-button type="button">{{ 'NAV_DEMO.DROPDOWN.ACTIONS_BTN' | translate }}</button>

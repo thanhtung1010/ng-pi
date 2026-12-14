@@ -29,8 +29,6 @@
         "DESCRIPTION": "Description"
     },
     "DEMO_CARD": {
-        "TEMPLATE": "Template",
-        "TYPESCRIPT": "TypeScript",
         "SHOW_CODE": "Show code",
         "HIDE_CODE": "Hide code",
         "COPY": "Copy",

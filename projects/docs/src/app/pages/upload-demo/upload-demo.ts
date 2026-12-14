@@ -60,19 +60,76 @@ export class UploadDemoPageComponent {
         };
     };
 
-    protected readonly code = `<upload mode="dropzone" multiple accept="image/*,.pdf" [maxSize]="5" [maxCount]="5" [(files)]="files" />`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { IPiUploadFile, PiUpload } from '@pi/data-entry/upload';
 
-    protected readonly listTypesCode = `<upload listType="picture" accept="image/*" [(files)]="pictureFiles" />
-<upload listType="picture-card" accept="image/*" [maxCount]="4" [(files)]="cardFiles" (preview)="onPreview($event)" />`;
+@Component({
+    selector: 'app-upload-basic',
+    standalone: true,
+    imports: [PiUpload],
+    template: \`
+        <upload mode="dropzone" multiple accept="image/*,.pdf" [maxSize]="5" [maxCount]="5" [(files)]="files" />
+    \`,
+})
+export class UploadBasicComponent {
+    protected readonly files = signal<readonly IPiUploadFile[]>([]);
+}`;
 
-    protected readonly lifecycleCode = `<upload
-    mode="dropzone"
-    multiple
-    accept="image/*,.pdf"
-    [maxSize]="2"
-    [customRequest]="simulatedRequest"
-    [(files)]="simulatedFiles"
-/>`;
+    protected readonly listTypesCode = `import { Component, signal } from '@angular/core';
+import { IPiUploadFile, PiUpload } from '@pi/data-entry/upload';
+
+@Component({
+    selector: 'app-upload-list-types',
+    standalone: true,
+    imports: [PiUpload],
+    template: \`
+        <upload listType="picture" accept="image/*" [(files)]="pictureFiles" />
+        <upload listType="picture-card" accept="image/*" [maxCount]="4" [(files)]="cardFiles" (preview)="onPreview(\$event)" />
+    \`,
+})
+export class UploadListTypesComponent {
+    protected readonly pictureFiles = signal<readonly IPiUploadFile[]>([]);
+    protected readonly cardFiles = signal<readonly IPiUploadFile[]>([]);
+
+    protected onPreview(file: IPiUploadFile): void {
+        console.log('Preview:', file);
+    }
+}`;
+
+    protected readonly lifecycleCode = `import { Component, signal } from '@angular/core';
+import { IPiUploadFile, IPiUploadRequest, PiUpload } from '@pi/data-entry/upload';
+
+@Component({
+    selector: 'app-upload-lifecycle',
+    standalone: true,
+    imports: [PiUpload],
+    template: \`
+        <upload
+            mode="dropzone"
+            multiple
+            accept="image/*,.pdf"
+            [maxSize]="2"
+            [customRequest]="simulatedRequest"
+            [(files)]="simulatedFiles"
+        />
+    \`,
+})
+export class UploadLifecycleComponent {
+    protected readonly simulatedFiles = signal<readonly IPiUploadFile[]>([]);
+
+    protected readonly simulatedRequest = (req: IPiUploadRequest): { unsubscribe: () => void } => {
+        let progress = 0;
+        const timer = setInterval(() => {
+            progress += 25;
+            if (progress < 100) req.onProgress(progress);
+            else {
+                clearInterval(timer);
+                req.onSuccess({ ok: true });
+            }
+        }, 300);
+        return { unsubscribe: () => clearInterval(timer) };
+    };
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'mode', kind: 'input', type: "'button' | 'dropzone'", defaultValue: "'button'", description: 'DATA_ENTRY.UPLOAD.API.MODE' },

@@ -134,32 +134,95 @@ export class StepsDemoPageComponent {
         { title: 'Production Rollout', description: 'Deploy SSR bundle and warm edge cache.' },
     ];
 
-    protected readonly interactiveHtml = `<pi-steps [(current)]="currentStep" clickable>
-    <pi-step title="Account" description="Credentials verified" />
-    <pi-step title="Workspace" description="Configure team settings" />
-    <pi-step title="Billing" description="Select a plan" />
-    <pi-step title="Launch" description="Review and deploy" />
-</pi-steps>`;
+    protected readonly interactiveCode = `import { Component, signal } from '@angular/core';
+import { PiStep, PiSteps } from '@pi/data-entry/steps';
 
-    protected readonly formSyncedHtml = `<pi-steps [(current)]="formStep" [animated]="formAnimated()" clickable>
-    <pi-step title="Account" description="FormGroup (name & email)" [form]="accountForm">
-        <!-- Step 1 form fields -->
-    </pi-step>
-    <pi-step title="Workspace" description="FormControl (min 3 chars)" [form]="workspaceControl">
-        <!-- Step 2 form field -->
-    </pi-step>
-    <pi-step title="Team" description="FormArray (member emails)" [form]="membersArray">
-        <!-- Step 3 form array -->
-    </pi-step>
-</pi-steps>`;
+@Component({
+    selector: 'app-steps-interactive',
+    standalone: true,
+    imports: [PiSteps, PiStep],
+    template: \`
+        <pi-steps [(current)]="currentStep" clickable>
+            <pi-step title="Account" description="Credentials verified" />
+            <pi-step title="Workspace" description="Configure team settings" />
+            <pi-step title="Billing" description="Select a plan" />
+            <pi-step title="Launch" description="Review and deploy" />
+        </pi-steps>
+    \`,
+})
+export class StepsInteractiveComponent {
+    protected readonly currentStep = signal(1);
+}`;
 
-    protected readonly statusSizesHtml = `<!-- Error state -->
-<pi-steps [steps]="errorSteps" [current]="1" />
+    protected readonly formSyncedCode = `import { Component, signal } from '@angular/core';
+import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
+import { PiStep, PiSteps } from '@pi/data-entry/steps';
 
-<!-- Compact sm size -->
-<pi-steps [steps]="compactSteps" [current]="2" size="sm" />`;
+@Component({
+    selector: 'app-steps-form-synced',
+    standalone: true,
+    imports: [PiSteps, PiStep],
+    template: \`
+        <pi-steps [(current)]="formStep" [animated]="formAnimated()" clickable>
+            <pi-step title="Account" description="FormGroup (name & email)" [form]="accountForm">
+                <!-- Step 1 form fields -->
+            </pi-step>
+            <pi-step title="Workspace" description="FormControl (min 3 chars)" [form]="workspaceControl">
+                <!-- Step 2 form field -->
+            </pi-step>
+            <pi-step title="Team" description="FormArray (member emails)" [form]="membersArray">
+                <!-- Step 3 form array -->
+            </pi-step>
+        </pi-steps>
+    \`,
+})
+export class StepsFormSyncedComponent {
+    protected readonly formStep = signal(0);
+    protected readonly formAnimated = signal(true);
+    protected readonly accountForm = new FormGroup({ name: new FormControl('', Validators.required) });
+    protected readonly workspaceControl = new FormControl('', [Validators.required, Validators.minLength(3)]);
+    protected readonly membersArray = new FormArray([new FormControl('', [Validators.required, Validators.email])]);
+}`;
 
-    protected readonly verticalHtml = `<pi-steps direction="vertical" [steps]="verticalSteps" [current]="1" clickable />`;
+    protected readonly statusSizesCode = `import { Component } from '@angular/core';
+import { IStepItem, PiSteps } from '@pi/data-entry/steps';
+
+@Component({
+    selector: 'app-steps-status',
+    standalone: true,
+    imports: [PiSteps],
+    template: \`
+        <pi-steps [steps]="errorSteps" [current]="1" />
+        <pi-steps [steps]="compactSteps" [current]="2" size="sm" />
+    \`,
+})
+export class StepsStatusComponent {
+    protected readonly errorSteps: readonly IStepItem[] = [
+        { title: 'Upload', description: 'Archive received' },
+        { title: 'Validate', description: 'Schema check failed', status: 'error' },
+    ];
+    protected readonly compactSteps: readonly IStepItem[] = [
+        { title: 'Select Source' },
+        { title: 'Map Fields' },
+        { title: 'Complete' },
+    ];
+}`;
+
+    protected readonly verticalCode = `import { Component } from '@angular/core';
+import { IStepItem, PiSteps } from '@pi/data-entry/steps';
+
+@Component({
+    selector: 'app-steps-vertical',
+    standalone: true,
+    imports: [PiSteps],
+    template: \`<pi-steps direction="vertical" [steps]="verticalSteps" [current]="1" clickable />\`,
+})
+export class StepsVerticalComponent {
+    protected readonly verticalSteps: readonly IStepItem[] = [
+        { title: 'Repository Connected', description: 'Linked to main branch.' },
+        { title: 'Environment Variables', description: 'Configure SSR runtime secrets.' },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

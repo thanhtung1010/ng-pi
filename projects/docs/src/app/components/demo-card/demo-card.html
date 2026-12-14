@@ -16,18 +16,11 @@
 
     @if (hasCode()) {
         <div class="flex h-11 items-center justify-between border-t border-pi-border bg-pi-bg-subtle px-4">
-            <div class="flex items-center gap-1">
+            <div class="flex items-center gap-2">
                 @if (showCode()) {
-                    @if (hasHtml()) {
-                        <button type="button" [class]="htmlTabClasses()" (click)="onSelectHtml()">
-                            {{ 'DEMO_CARD.TEMPLATE' | translate }}
-                        </button>
-                    }
-                    @if (hasTs()) {
-                        <button type="button" [class]="tsTabClasses()" (click)="onSelectTs()">
-                            {{ 'DEMO_CARD.TYPESCRIPT' | translate }}
-                        </button>
-                    }
+                    <span class="rounded-pi-sm border border-pi-border bg-pi-surface px-2 py-0.5 font-mono text-[11px] font-medium text-pi-text-muted">
+                        Angular · component.ts
+                    </span>
                 }
             </div>
 
@@ -58,7 +51,7 @@
         </div>
 
         @if (showCode()) {
-            <pre class="overflow-x-auto border-t border-pi-border bg-pi-bg-subtle p-4 font-mono text-xs leading-relaxed text-pi-text"><code>{{ displayedCode() }}</code></pre>
+            <pre class="overflow-x-auto whitespace-pre border-t border-pi-border bg-pi-bg-subtle p-4 font-mono text-xs leading-relaxed text-pi-text"><code>{{ displayCode() }}</code></pre>
         }
     }
 </section>

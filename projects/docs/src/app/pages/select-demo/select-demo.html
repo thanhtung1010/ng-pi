@@ -7,7 +7,7 @@
         </p>
     </header>
 
-    <docs-demo-card title="DATA_ENTRY.SELECT.BASIC_TITLE" description="DATA_ENTRY.SELECT.BASIC_DESC" [htmlCode]="code" defaultExpanded>
+    <docs-demo-card title="DATA_ENTRY.SELECT.BASIC_TITLE" description="DATA_ENTRY.SELECT.BASIC_DESC" [code]="code" defaultExpanded>
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <pi-select [options]="options" [(value)]="singleVal" searchable clearable />
             <pi-select [options]="options" [(value)]="multiVal" multiple searchable />

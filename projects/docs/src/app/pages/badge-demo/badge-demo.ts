@@ -12,28 +12,62 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BadgeDemoPageComponent {
-    protected readonly attachedHtml = `<pi-badge [count]="5">
-    <pi-avatar shape="square" size="lg" text="PI" />
-</pi-badge>
-<pi-badge [count]="24">
-    <pi-avatar shape="square" size="lg" text="PI" />
-</pi-badge>
-<pi-badge [count]="128" [overflowCount]="99">
-    <pi-avatar shape="square" size="lg" text="PI" />
-</pi-badge>
-<pi-badge dot>
-    <pi-avatar shape="square" size="lg" text="PI" />
-</pi-badge>`;
+    protected readonly attachedCode = `import { Component } from '@angular/core';
+import { AvatarComponent } from '@pi/data-display/avatar';
+import { BadgeComponent } from '@pi/data-display/badge';
 
-    protected readonly statusHtml = `<pi-badge status="default" text="Default" />
-<pi-badge status="processing" text="Processing" />
-<pi-badge status="success" text="Success" />
-<pi-badge status="warning" text="Warning" />
-<pi-badge status="error" text="Error" />`;
+@Component({
+    selector: 'app-badge-attached',
+    standalone: true,
+    imports: [BadgeComponent, AvatarComponent],
+    template: \`
+        <pi-badge [count]="5">
+            <pi-avatar shape="square" size="lg" text="PI" />
+        </pi-badge>
+        <pi-badge [count]="24">
+            <pi-avatar shape="square" size="lg" text="PI" />
+        </pi-badge>
+        <pi-badge [count]="128" [overflowCount]="99">
+            <pi-avatar shape="square" size="lg" text="PI" />
+        </pi-badge>
+        <pi-badge dot>
+            <pi-avatar shape="square" size="lg" text="PI" />
+        </pi-badge>
+    \`,
+})
+export class BadgeAttachedComponent {}`;
 
-    protected readonly standaloneHtml = `<pi-badge standalone [count]="12" variant="default" />
-<pi-badge standalone [count]="8" variant="primary" />
-<pi-badge standalone [count]="120" [overflowCount]="99" variant="subtle" />`;
+    protected readonly statusCode = `import { Component } from '@angular/core';
+import { BadgeComponent } from '@pi/data-display/badge';
+
+@Component({
+    selector: 'app-badge-status',
+    standalone: true,
+    imports: [BadgeComponent],
+    template: \`
+        <pi-badge status="default" text="Default" />
+        <pi-badge status="processing" text="Processing" />
+        <pi-badge status="success" text="Success" />
+        <pi-badge status="warning" text="Warning" />
+        <pi-badge status="error" text="Error" />
+    \`,
+})
+export class BadgeStatusComponent {}`;
+
+    protected readonly standaloneCode = `import { Component } from '@angular/core';
+import { BadgeComponent } from '@pi/data-display/badge';
+
+@Component({
+    selector: 'app-badge-standalone',
+    standalone: true,
+    imports: [BadgeComponent],
+    template: \`
+        <pi-badge standalone [count]="12" variant="default" />
+        <pi-badge standalone [count]="8" variant="primary" />
+        <pi-badge standalone [count]="120" [overflowCount]="99" variant="subtle" />
+    \`,
+})
+export class BadgeStandaloneComponent {}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

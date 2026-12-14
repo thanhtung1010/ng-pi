@@ -56,37 +56,66 @@ export class FlexDemoPageComponent {
 
     protected readonly wrapActions: readonly number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-    protected readonly directionHtml = `<pi-flex gap="sm">
-    <div class="box">1</div>
-    <div class="box">2</div>
-    <div class="box">3</div>
-    <div class="box">4</div>
-</pi-flex>
-<pi-flex reverse gap="sm">...</pi-flex>
-<pi-flex vertical gap="sm">...</pi-flex>`;
+    protected readonly directionCode = `import { Component } from '@angular/core';
+import { FlexComponent } from '@pi/base/flex';
 
-    protected readonly justifyAlignHtml = `<pi-flex justify="start" align="center" gap="sm">...</pi-flex>
-<pi-flex justify="center" align="center" gap="sm">...</pi-flex>
-<pi-flex justify="end" align="center" gap="sm">...</pi-flex>
-<pi-flex justify="space-between" align="center" gap="sm">...</pi-flex>
+@Component({
+    selector: 'app-flex-direction',
+    standalone: true,
+    imports: [FlexComponent],
+    template: \`
+        <pi-flex gap="sm">
+            <div>1</div>
+            <div>2</div>
+            <div>3</div>
+            <div>4</div>
+        </pi-flex>
+        <pi-flex reverse gap="sm">...</pi-flex>
+        <pi-flex vertical gap="sm">...</pi-flex>
+    \`,
+})
+export class FlexDirectionComponent {}`;
 
-<pi-flex align="start" justify="center" gap="sm">...</pi-flex>
-<pi-flex align="center" justify="center" gap="sm">...</pi-flex>
-<pi-flex align="end" justify="center" gap="sm">...</pi-flex>`;
+    protected readonly justifyAlignCode = `import { Component } from '@angular/core';
+import { FlexComponent } from '@pi/base/flex';
 
-    protected readonly gapWrapHtml = `<pi-flex gap="sm">
-    <button pi-button size="lg" variant="primary" type="button">Primary</button>
-    <button pi-button size="lg" type="button">Default</button>
-    <button pi-button size="lg" type="button">Default</button>
-</pi-flex>
-<pi-flex gap="md">...</pi-flex>
-<pi-flex gap="lg">...</pi-flex>
+@Component({
+    selector: 'app-flex-align',
+    standalone: true,
+    imports: [FlexComponent],
+    template: \`
+        <pi-flex justify="start" align="center" gap="sm">...</pi-flex>
+        <pi-flex justify="center" align="center" gap="sm">...</pi-flex>
+        <pi-flex justify="end" align="center" gap="sm">...</pi-flex>
+        <pi-flex justify="space-between" align="center" gap="sm">...</pi-flex>
+    \`,
+})
+export class FlexAlignComponent {}`;
 
-<pi-flex wrap="wrap" gap="sm">
-    @for (n of wrapActions; track n) {
-        <button pi-button size="sm" type="button">Action {{ n }}</button>
-    }
-</pi-flex>`;
+    protected readonly gapWrapCode = `import { Component } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { FlexComponent } from '@pi/base/flex';
+
+@Component({
+    selector: 'app-flex-wrap',
+    standalone: true,
+    imports: [FlexComponent, ButtonComponent],
+    template: \`
+        <pi-flex gap="sm">
+            <button pi-button size="lg" variant="primary" type="button">Primary</button>
+            <button pi-button size="lg" type="button">Default</button>
+        </pi-flex>
+
+        <pi-flex wrap="wrap" gap="sm">
+            @for (n of wrapActions; track n) {
+                <button pi-button size="sm" type="button">Action {{ n }}</button>
+            }
+        </pi-flex>
+    \`,
+})
+export class FlexWrapComponent {
+    protected readonly wrapActions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

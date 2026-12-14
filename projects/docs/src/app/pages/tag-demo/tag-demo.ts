@@ -16,32 +16,63 @@ export class TagDemoPageComponent {
     protected readonly selectedFilter = signal(true);
     protected readonly unselectedFilter = signal(false);
 
-    protected readonly variantsHtml = `<!-- Subtle -->
-<pi-tag variant="default">Default</pi-tag>
-<pi-tag variant="primary">Primary</pi-tag>
-<pi-tag variant="success">Success</pi-tag>
-<pi-tag variant="warning">Warning</pi-tag>
-<pi-tag variant="error">Error</pi-tag>
-<pi-tag variant="info">Info</pi-tag>
+    protected readonly variantsCode = `import { Component } from '@angular/core';
+import { TagComponent } from '@pi/data-display/tag';
 
-<!-- Bordered -->
-<pi-tag variant="default" bordered>Default</pi-tag>
-<pi-tag variant="primary" bordered>Primary</pi-tag>
-<pi-tag variant="success" bordered>Success</pi-tag>
-<pi-tag variant="warning" bordered>Warning</pi-tag>
-<pi-tag variant="error" bordered>Error</pi-tag>
-<pi-tag variant="info" bordered>Info</pi-tag>`;
+@Component({
+    selector: 'app-tag-variants',
+    standalone: true,
+    imports: [TagComponent],
+    template: \`
+        <pi-tag variant="default">Default</pi-tag>
+        <pi-tag variant="primary">Primary</pi-tag>
+        <pi-tag variant="success">Success</pi-tag>
+        <pi-tag variant="warning">Warning</pi-tag>
+        <pi-tag variant="error">Error</pi-tag>
+        <pi-tag variant="info">Info</pi-tag>
 
-    protected readonly statesHtml = `<pi-tag variant="primary" bordered icon="sparkles">With Icon</pi-tag>
-<pi-tag variant="info" bordered closable (closed)="onRemove(tag)">Closable</pi-tag>
-<pi-tag checkable [(checked)]="selectedFilter">Selected</pi-tag>
-<pi-tag checkable [(checked)]="unselectedFilter">Unchecked</pi-tag>
-<pi-tag bordered disabled>Disabled</pi-tag>`;
+        <pi-tag variant="primary" bordered>Bordered Primary</pi-tag>
+    \`,
+})
+export class TagVariantsComponent {}`;
 
-    protected readonly sizesHtml = `<pi-tag size="sm" variant="primary" bordered>Small (24px)</pi-tag>
-<pi-tag size="md" variant="primary" bordered>Medium (28px)</pi-tag>
-<pi-tag size="sm" variant="default" bordered closable>Remove sm</pi-tag>
-<pi-tag size="md" variant="default" bordered closable>Remove md</pi-tag>`;
+    protected readonly statesCode = `import { Component, signal } from '@angular/core';
+import { TagComponent } from '@pi/data-display/tag';
+
+@Component({
+    selector: 'app-tag-states',
+    standalone: true,
+    imports: [TagComponent],
+    template: \`
+        <pi-tag variant="primary" bordered icon="sparkles">With Icon</pi-tag>
+        <pi-tag variant="info" bordered closable (closed)="onRemove('Angular')">Angular</pi-tag>
+        <pi-tag checkable [(checked)]="selectedFilter">Selected</pi-tag>
+        <pi-tag bordered disabled>Disabled</pi-tag>
+    \`,
+})
+export class TagStatesComponent {
+    protected readonly selectedFilter = signal(true);
+
+    protected onRemove(tag: string): void {
+        console.log('Removed:', tag);
+    }
+}`;
+
+    protected readonly sizesCode = `import { Component } from '@angular/core';
+import { TagComponent } from '@pi/data-display/tag';
+
+@Component({
+    selector: 'app-tag-sizes',
+    standalone: true,
+    imports: [TagComponent],
+    template: \`
+        <pi-tag size="sm" variant="primary" bordered>Small (24px)</pi-tag>
+        <pi-tag size="md" variant="primary" bordered>Medium (28px)</pi-tag>
+        <pi-tag size="sm" variant="default" bordered closable>Remove sm</pi-tag>
+        <pi-tag size="md" variant="default" bordered closable>Remove md</pi-tag>
+    \`,
+})
+export class TagSizesComponent {}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

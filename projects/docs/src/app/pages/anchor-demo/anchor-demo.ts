@@ -42,14 +42,69 @@ export class AnchorDemoPageComponent {
         { key: 'api', title: 'API Reference', href: '#api' },
     ];
 
-    protected readonly code = `<pi-anchor [items]="items" [(activeKey)]="activeKey" [animated]="animated()" />`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { IPiAnchorItem, PiAnchor } from '@pi/navigation/anchor';
 
-    protected readonly variantCode = `<pi-anchor [items]="items" [(activeKey)]="lineKey" variant="line" />
-<pi-anchor [items]="items" [(activeKey)]="pillKey" variant="pill" />
-<pi-anchor [items]="items" [(activeKey)]="dotKey" variant="dot" />`;
+@Component({
+    selector: 'app-anchor-example',
+    standalone: true,
+    imports: [PiAnchor],
+    template: \`<pi-anchor [items]="items" [(activeKey)]="activeKey" [animated]="animated()" />\`,
+})
+export class AnchorExampleComponent {
+    protected readonly activeKey = signal('intro');
+    protected readonly animated = signal(true);
+    protected readonly items: readonly IPiAnchorItem[] = [
+        { key: 'intro', title: 'Introduction', href: '#intro' },
+        { key: 'tokens', title: 'Design Tokens', href: '#tokens' },
+        { key: 'api', title: 'API Reference', href: '#api' },
+    ];
+}`;
 
-    protected readonly horizontalCode = `<pi-anchor [items]="horizontalItems" [(activeKey)]="lineKey" direction="horizontal" variant="line" />
-<pi-anchor [items]="horizontalItems" [(activeKey)]="pillKey" direction="horizontal" variant="pill" />`;
+    protected readonly variantCode = `import { Component, signal } from '@angular/core';
+import { IPiAnchorItem, PiAnchor } from '@pi/navigation/anchor';
+
+@Component({
+    selector: 'app-anchor-variants',
+    standalone: true,
+    imports: [PiAnchor],
+    template: \`
+        <pi-anchor [items]="items" [(activeKey)]="lineKey" variant="line" />
+        <pi-anchor [items]="items" [(activeKey)]="pillKey" variant="pill" />
+        <pi-anchor [items]="items" [(activeKey)]="dotKey" variant="dot" />
+    \`,
+})
+export class AnchorVariantsComponent {
+    protected readonly lineKey = signal('intro');
+    protected readonly pillKey = signal('intro');
+    protected readonly dotKey = signal('intro');
+    protected readonly items: readonly IPiAnchorItem[] = [
+        { key: 'intro', title: 'Introduction', href: '#intro' },
+        { key: 'tokens', title: 'Design Tokens', href: '#tokens' },
+    ];
+}`;
+
+    protected readonly horizontalCode = `import { Component, signal } from '@angular/core';
+import { IPiAnchorItem, PiAnchor } from '@pi/navigation/anchor';
+
+@Component({
+    selector: 'app-anchor-horizontal',
+    standalone: true,
+    imports: [PiAnchor],
+    template: \`
+        <pi-anchor [items]="horizontalItems" [(activeKey)]="lineKey" direction="horizontal" variant="line" />
+        <pi-anchor [items]="horizontalItems" [(activeKey)]="pillKey" direction="horizontal" variant="pill" />
+    \`,
+})
+export class AnchorHorizontalComponent {
+    protected readonly lineKey = signal('overview');
+    protected readonly pillKey = signal('overview');
+    protected readonly horizontalItems: readonly IPiAnchorItem[] = [
+        { key: 'overview', title: 'Overview', href: '#overview' },
+        { key: 'features', title: 'Features', href: '#features' },
+        { key: 'api', title: 'API Reference', href: '#api' },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'items', kind: 'input', type: 'readonly IPiAnchorItem[]', defaultValue: '[]', description: 'NAV_DEMO.ANCHOR.API.ITEMS' },

@@ -17,19 +17,46 @@ export class DrawerDemoPageComponent {
     protected readonly leftOpen = signal(false);
     protected readonly customOpen = signal(false);
 
-    protected readonly code = `<pi-drawer [(open)]="rightOpen" title="Inspect Deployment" placement="right">
-    Scrollable drawer body content.
-    <div piDrawerFooter class="flex justify-end gap-2">
-        <button pi-button (click)="rightOpen.set(false)">Close</button>
-    </div>
-</pi-drawer>`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { PiDrawer, PiDrawerFooterDirective } from '@pi/feedback/drawer';
 
-    protected readonly customCode = `<pi-drawer
-    [(open)]="customOpen"
-    [headerTemplate]="drawerHeaderTpl"
-    [contentTemplate]="drawerBodyTpl"
-    [footerTemplate]="drawerFooterTpl"
-/>`;
+@Component({
+    selector: 'app-drawer-example',
+    standalone: true,
+    imports: [PiDrawer, PiDrawerFooterDirective, ButtonComponent],
+    template: \`
+        <pi-drawer [(open)]="rightOpen" title="Inspect Deployment" placement="right">
+            Scrollable drawer body content.
+            <div piDrawerFooter class="flex justify-end gap-2">
+                <button pi-button (click)="rightOpen.set(false)">Close</button>
+            </div>
+        </pi-drawer>
+    \`,
+})
+export class DrawerExampleComponent {
+    protected readonly rightOpen = signal(false);
+}`;
+
+    protected readonly customCode = `import { Component, signal } from '@angular/core';
+import { PiDrawer } from '@pi/feedback/drawer';
+
+@Component({
+    selector: 'app-drawer-custom',
+    standalone: true,
+    imports: [PiDrawer],
+    template: \`
+        <pi-drawer
+            [(open)]="customOpen"
+            [headerTemplate]="drawerHeaderTpl"
+            [contentTemplate]="drawerBodyTpl"
+            [footerTemplate]="drawerFooterTpl"
+        />
+    \`,
+})
+export class DrawerCustomComponent {
+    protected readonly customOpen = signal(false);
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'open', kind: 'model', type: 'boolean', defaultValue: 'false', description: 'FEEDBACK.DRAWER.API_OPEN' },

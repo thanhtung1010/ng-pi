@@ -31,38 +31,68 @@ export class PageHeaderDemoPageComponent {
         { label: 'Settings' },
     ];
 
-    protected readonly standardHtml = `<pi-page-header
-    showBack
-    title="Design Tokens v2.4"
-    subTitle="Semantic color, spacing, and typography tokens for Pi UI."
-    (backClick)="onBack()"
->
-    <pi-tag piPageHeaderTags color="success">Published</pi-tag>
-    <ng-container piPageHeaderExtra>
-        <button pi-button size="md" type="button">Export</button>
-        <button pi-button size="md" variant="primary" type="button">New Release</button>
-    </ng-container>
-</pi-page-header>`;
+    protected readonly standardCode = `import { Component } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { PiTag } from '@pi/data-display/tag';
+import { PageHeaderComponent } from '@pi/navigation/page-header';
 
-    protected readonly composedHtml = `<pi-page-header
-    showBack
-    title="Workspace Settings"
-    subTitle="Manage billing, member permissions, and deployment environments."
->
-    <pi-breadcrumb piPageHeaderBreadcrumb [items]="breadcrumbItems" separator="chevron" />
-    <pi-tag piPageHeaderTags color="primary">Enterprise</pi-tag>
-    <ng-container piPageHeaderExtra>
-        <button pi-button size="md" type="button">Discard</button>
-        <button pi-button size="md" variant="primary" type="button">Save Changes</button>
-    </ng-container>
+@Component({
+    selector: 'app-page-header-standard',
+    standalone: true,
+    imports: [PageHeaderComponent, ButtonComponent, PiTag],
+    template: \`
+        <pi-page-header
+            showBack
+            title="Design Tokens v2.4"
+            subTitle="Semantic color, spacing, and typography tokens for Pi UI."
+            (backClick)="onBack()"
+        >
+            <pi-tag piPageHeaderTags color="success">Published</pi-tag>
+            <ng-container piPageHeaderExtra>
+                <button pi-button size="md" type="button">Export</button>
+                <button pi-button size="md" variant="primary" type="button">New Release</button>
+            </ng-container>
+        </pi-page-header>
+    \`,
+})
+export class PageHeaderStandardComponent {
+    protected onBack(): void {
+        console.log('Back clicked');
+    }
+}`;
 
-    <div class="flex flex-wrap items-center gap-6 text-[13px]">
-        <div><span class="text-pi-text-muted">Owner:</span> <span class="font-medium text-pi-text">Design Ops</span></div>
-        <div><span class="text-pi-text-muted">Updated:</span> <span class="font-medium text-pi-text">2 hours ago</span></div>
-        <div><span class="text-pi-text-muted">Members:</span> <span class="font-medium text-pi-text">18 active</span></div>
-        <div><span class="text-pi-text-muted">Region:</span> <span class="font-medium text-pi-text">us-west-2</span></div>
-    </div>
-</pi-page-header>`;
+    protected readonly composedCode = `import { Component } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { PiTag } from '@pi/data-display/tag';
+import { BreadcrumbComponent, IBreadcrumbItem } from '@pi/navigation/breadcrumb';
+import { PageHeaderComponent } from '@pi/navigation/page-header';
+
+@Component({
+    selector: 'app-page-header-composed',
+    standalone: true,
+    imports: [PageHeaderComponent, BreadcrumbComponent, ButtonComponent, PiTag],
+    template: \`
+        <pi-page-header
+            showBack
+            title="Workspace Settings"
+            subTitle="Manage billing, member permissions, and deployment environments."
+        >
+            <pi-breadcrumb piPageHeaderBreadcrumb [items]="breadcrumbItems" separator="chevron" />
+            <pi-tag piPageHeaderTags color="primary">Enterprise</pi-tag>
+            <ng-container piPageHeaderExtra>
+                <button pi-button size="md" type="button">Discard</button>
+                <button pi-button size="md" variant="primary" type="button">Save Changes</button>
+            </ng-container>
+        </pi-page-header>
+    \`,
+})
+export class PageHeaderComposedComponent {
+    protected readonly breadcrumbItems: readonly IBreadcrumbItem[] = [
+        { label: 'Home', url: '/' },
+        { label: 'tfe-template' },
+        { label: 'Settings' },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

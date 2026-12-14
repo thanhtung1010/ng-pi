@@ -40,7 +40,40 @@ export class TreeDemoPageComponent {
         { key: 'design', title: 'design' },
     ];
 
-    protected readonly code = `<pi-tree [nodes]="nodes" checkable [animated]="animated()" [(expandedKeys)]="expandedKeys" [(checkedKeys)]="checkedKeys" [(selectedKey)]="selectedKey" />`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { IPiTreeNode, PiTree } from '@pi/data-display/tree';
+
+@Component({
+    selector: 'app-tree-example',
+    standalone: true,
+    imports: [PiTree],
+    template: \`
+        <pi-tree
+            [nodes]="nodes"
+            checkable
+            [animated]="animated()"
+            [(expandedKeys)]="expandedKeys"
+            [(checkedKeys)]="checkedKeys"
+            [(selectedKey)]="selectedKey"
+        />
+    \`,
+})
+export class TreeExampleComponent {
+    protected readonly expandedKeys = signal<readonly string[]>(['projects', 'ui']);
+    protected readonly checkedKeys = signal<readonly string[]>(['button']);
+    protected readonly selectedKey = signal('button');
+    protected readonly animated = signal(true);
+    protected readonly nodes: readonly IPiTreeNode[] = [
+        {
+            key: 'projects',
+            title: 'projects',
+            children: [
+                { key: 'button', title: 'button.ts' },
+                { key: 'tabs', title: 'tabs.ts' },
+            ],
+        },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'nodes', kind: 'input', type: 'readonly IPiTreeNode[]', defaultValue: '[]', description: 'DATA_DISPLAY.TREE.API_NODES' },

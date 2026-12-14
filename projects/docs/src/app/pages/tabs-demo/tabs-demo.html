@@ -11,7 +11,7 @@
         <pi-switch [(checked)]="animated" size="sm">{{ 'NAV_DEMO.COMMON.ANIMATED' | translate }}</pi-switch>
     </div>
 
-    <docs-demo-card title="NAV_DEMO.TABS.LINE_TITLE" description="NAV_DEMO.TABS.LINE_DESC" [htmlCode]="lineCode" defaultExpanded>
+    <docs-demo-card title="NAV_DEMO.TABS.LINE_TITLE" description="NAV_DEMO.TABS.LINE_DESC" [code]="lineCode" defaultExpanded>
         <pi-tabs [(activeKey)]="activeTab" [animated]="animated()">
             <pi-tab-pane key="overview" label="Overview" icon="layers">
                 <div class="rounded-pi-md bg-pi-bg-subtle p-4 text-[13px] text-pi-text-secondary">
@@ -27,7 +27,7 @@
         </pi-tabs>
     </docs-demo-card>
 
-    <docs-demo-card title="NAV_DEMO.TABS.CARD_TITLE" description="NAV_DEMO.TABS.CARD_DESC" [htmlCode]="cardVerticalCode">
+    <docs-demo-card title="NAV_DEMO.TABS.CARD_TITLE" description="NAV_DEMO.TABS.CARD_DESC" [code]="cardVerticalCode">
         <div class="space-y-6">
             <pi-tabs type="card" [animated]="animated()">
                 <pi-tab-pane key="general" label="General">

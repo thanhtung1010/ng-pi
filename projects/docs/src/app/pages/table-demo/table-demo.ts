@@ -88,19 +88,45 @@ export class TableDemoPageComponent {
             : '[]';
     });
 
-    protected readonly code = `<pi-table
-    [columns]="columns"
-    [data]="sortedData()"
-    selectable
-    [(selectedKeys)]="selectedKeys"
-    [loading]="loading()"
-    [showPagination]="showPagination()"
-    [sort]="true"
-    [multiSort]="multiSort()"
-    [(sortState)]="sortState"
-    [(page)]="page"
-    [(pageSize)]="pageSize"
-/>`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { IPiTableColumn, IPiTableSort, PiTable } from '@pi/data-display/table';
+
+@Component({
+    selector: 'app-table-example',
+    standalone: true,
+    imports: [PiTable],
+    template: \`
+        <pi-table
+            [columns]="columns"
+            [data]="data"
+            selectable
+            [(selectedKeys)]="selectedKeys"
+            [loading]="loading()"
+            [showPagination]="true"
+            [sort]="true"
+            [multiSort]="true"
+            [(sortState)]="sortState"
+            [(page)]="page"
+            [(pageSize)]="pageSize"
+        />
+    \`,
+})
+export class TableExampleComponent {
+    protected readonly loading = signal(false);
+    protected readonly selectedKeys = signal<readonly string[]>(['1']);
+    protected readonly page = signal(1);
+    protected readonly pageSize = signal(5);
+    protected readonly sortState = signal<readonly IPiTableSort[]>([]);
+    protected readonly columns: readonly IPiTableColumn[] = [
+        { key: 'name', title: 'Name', sortable: true, fixed: 'left', width: '160px' },
+        { key: 'role', title: 'Role', sortable: true, width: '170px' },
+        { key: 'score', title: 'Score', sortable: true, width: '120px' },
+    ];
+    protected readonly data = [
+        { id: '1', name: 'Ava Chen', role: 'Staff Engineer', score: 98 },
+        { id: '2', name: 'Liam Patel', role: 'Product Designer', score: 92 },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'columns', kind: 'input', type: 'readonly IPiTableColumn[]', defaultValue: '[]', description: 'DATA_DISPLAY.TABLE.API_COLUMNS' },

@@ -96,33 +96,98 @@ export class FormDemoPageComponent {
         });
     }
 
-    protected readonly code = `<pi-form (submitted)="onSubmit()">
-    <pi-form-field label="Workspace Name" required hint="Visible in URLs.">
-        <pi-input placeholder="Acme Corp" />
-    </pi-form-field>
-</pi-form>`;
+    protected readonly code = `import { Component } from '@angular/core';
+import { PiForm, PiFormField } from '@pi/data-entry/form';
+import { PiInput } from '@pi/data-entry/input';
 
-    protected readonly standaloneHtml = `<pi-form-field label="Email" hint="We'll never share your email.">
-    <pi-input placeholder="ada@acme.dev" [formControl]="standaloneEmail" />
-</pi-form-field>`;
+@Component({
+    selector: 'app-form-basic',
+    standalone: true,
+    imports: [PiForm, PiFormField, PiInput],
+    template: \`
+        <pi-form (submitted)="onSubmit()">
+            <pi-form-field label="Workspace Name" required hint="Visible in URLs.">
+                <pi-input placeholder="Acme Corp" />
+            </pi-form-field>
+        </pi-form>
+    \`,
+})
+export class FormBasicComponent {
+    protected onSubmit(): void {
+        console.log('Form submitted');
+    }
+}`;
 
-    protected readonly reactiveHtml = `<form [formGroup]="profileForm">
-    <pi-form-field label="Work Email" hint="Used for workspace notifications.">
-        <pi-input [formControl]="emailControl" />
-    </pi-form-field>
-    <pi-form-field label="Team Seats" hint="Between 1 and 500 seats.">
-        <pi-input-number [formControl]="seatsControl" [min]="1" [max]="500" />
-    </pi-form-field>
-    <pi-form-field label="Default Role" hint="Assigned to invited members.">
-        <pi-select [options]="roleOptions" [formControl]="roleControl" />
-    </pi-form-field>
-    <pi-form-field label="Summary" hint="At least 10 characters.">
-        <pi-textarea [formControl]="bioControl" [rows]="3" />
-    </pi-form-field>
-    <pi-form-field label="Release Notes" hint="Rich text notes.">
-        <pi-editor [formControl]="notesControl" />
-    </pi-form-field>
-</form>`;
+    protected readonly standaloneCode = `import { Component } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { PiFormField } from '@pi/data-entry/form';
+import { PiInput } from '@pi/data-entry/input';
+
+@Component({
+    selector: 'app-form-field-standalone',
+    standalone: true,
+    imports: [ReactiveFormsModule, PiFormField, PiInput],
+    template: \`
+        <pi-form-field label="Email" hint="We'll never share your email.">
+            <pi-input placeholder="ada@acme.dev" [formControl]="standaloneEmail" />
+        </pi-form-field>
+    \`,
+})
+export class FormFieldStandaloneComponent {
+    protected readonly standaloneEmail = new FormControl('');
+}`;
+
+    protected readonly reactiveCode = `import { Component } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { PiEditor } from '@pi/data-entry/editor';
+import { PiFormField } from '@pi/data-entry/form';
+import { PiInput } from '@pi/data-entry/input';
+import { PiInputNumber } from '@pi/data-entry/input-number';
+import { IPiSelectOption, PiSelect } from '@pi/data-entry/select';
+import { PiTextarea } from '@pi/data-entry/textarea';
+
+@Component({
+    selector: 'app-form-reactive',
+    standalone: true,
+    imports: [ReactiveFormsModule, PiFormField, PiInput, PiInputNumber, PiSelect, PiTextarea, PiEditor],
+    template: \`
+        <form [formGroup]="profileForm">
+            <pi-form-field label="Work Email" hint="Used for workspace notifications.">
+                <pi-input [formControl]="emailControl" />
+            </pi-form-field>
+            <pi-form-field label="Team Seats" hint="Between 1 and 500 seats.">
+                <pi-input-number [formControl]="seatsControl" [min]="1" [max]="500" />
+            </pi-form-field>
+            <pi-form-field label="Default Role" hint="Assigned to invited members.">
+                <pi-select [options]="roleOptions" [formControl]="roleControl" />
+            </pi-form-field>
+            <pi-form-field label="Summary" hint="At least 10 characters.">
+                <pi-textarea [formControl]="bioControl" [rows]="3" />
+            </pi-form-field>
+            <pi-form-field label="Release Notes" hint="Rich text notes.">
+                <pi-editor [formControl]="notesControl" />
+            </pi-form-field>
+        </form>
+    \`,
+})
+export class FormReactiveComponent {
+    protected readonly emailControl = new FormControl('', [Validators.required, Validators.email]);
+    protected readonly seatsControl = new FormControl<number | null>(null, [Validators.required]);
+    protected readonly roleControl = new FormControl<string | null>(null, [Validators.required]);
+    protected readonly bioControl = new FormControl('', [Validators.required, Validators.minLength(10)]);
+    protected readonly notesControl = new FormControl('', [Validators.required]);
+    protected readonly roleOptions: readonly IPiSelectOption[] = [
+        { label: 'Administrator', value: 'admin' },
+        { label: 'Editor', value: 'editor' },
+    ];
+    protected readonly profileForm = new FormGroup({
+        email: this.emailControl,
+        seats: this.seatsControl,
+        role: this.roleControl,
+        bio: this.bioControl,
+        notes: this.notesControl,
+    });
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'layout (pi-form)', kind: 'input', type: "'vertical' | 'horizontal'", defaultValue: "'vertical'", description: 'DATA_ENTRY.FORM.API.LAYOUT' },

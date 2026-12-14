@@ -52,11 +52,40 @@ export class EditorDemoPageComponent {
         });
     }
 
-    protected readonly basicHtml = `<pi-editor [(value)]="htmlContent" placeholder="Write rich content..." />`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import { PiEditor } from '@pi/data-entry/editor';
 
-    protected readonly formFieldHtml = `<pi-form-field label="Article Body" hint="Supports bold, lists, headings, and blockquotes.">
-    <pi-editor [formControl]="articleControl" />
-</pi-form-field>`;
+@Component({
+    selector: 'app-editor-basic',
+    standalone: true,
+    imports: [PiEditor],
+    template: \`<pi-editor [(value)]="htmlContent" placeholder="Write rich content..." />\`,
+})
+export class EditorBasicComponent {
+    protected readonly htmlContent = signal('<h2>Release Notes</h2><p>Edit content here.</p>');
+}`;
+
+    protected readonly formFieldCode = `import { Component } from '@angular/core';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { PiEditor } from '@pi/data-entry/editor';
+import { PiFormField } from '@pi/data-entry/form';
+
+@Component({
+    selector: 'app-editor-form',
+    standalone: true,
+    imports: [ReactiveFormsModule, PiFormField, PiEditor],
+    template: \`
+        <pi-form-field label="Article Body" hint="Supports bold, lists, headings, and blockquotes.">
+            <pi-editor [formControl]="articleControl" />
+        </pi-form-field>
+    \`,
+})
+export class EditorFormComponent {
+    protected readonly articleControl = new FormControl('', {
+        nonNullable: true,
+        validators: [Validators.required],
+    });
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'model', type: 'string', defaultValue: "''", description: 'DATA_ENTRY.EDITOR.API.VALUE' },

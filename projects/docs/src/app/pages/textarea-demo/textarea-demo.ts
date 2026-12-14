@@ -49,14 +49,56 @@ export class TextareaDemoPageComponent {
         });
     }
 
-    protected readonly basicHtml = `<pi-textarea [(value)]="notes" placeholder="Write a note..." />`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import { PiTextarea } from '@pi/data-entry/textarea';
 
-    protected readonly autoCountHtml = `<pi-textarea [(value)]="autoGrow" autoSize [rows]="2" placeholder="Auto-growing..." />
-<pi-textarea [maxLength]="120" showCount placeholder="Up to 120 characters..." />`;
+@Component({
+    selector: 'app-textarea-basic',
+    standalone: true,
+    imports: [PiTextarea],
+    template: \`<pi-textarea [(value)]="notes" placeholder="Write a note..." />\`,
+})
+export class TextareaBasicComponent {
+    protected readonly notes = signal('');
+}`;
 
-    protected readonly formFieldHtml = `<pi-form-field label="Bio" hint="Share a short summary (10–160 characters).">
-    <pi-textarea [formControl]="bioControl" [maxLength]="160" showCount />
-</pi-form-field>`;
+    protected readonly autoCountCode = `import { Component, signal } from '@angular/core';
+import { PiTextarea } from '@pi/data-entry/textarea';
+
+@Component({
+    selector: 'app-textarea-auto',
+    standalone: true,
+    imports: [PiTextarea],
+    template: \`
+        <pi-textarea [(value)]="autoGrow" autoSize [rows]="2" placeholder="Auto-growing..." />
+        <pi-textarea [maxLength]="120" showCount placeholder="Up to 120 characters..." />
+    \`,
+})
+export class TextareaAutoComponent {
+    protected readonly autoGrow = signal('');
+}`;
+
+    protected readonly formFieldCode = `import { Component } from '@angular/core';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { PiFormField } from '@pi/data-entry/form';
+import { PiTextarea } from '@pi/data-entry/textarea';
+
+@Component({
+    selector: 'app-textarea-form',
+    standalone: true,
+    imports: [ReactiveFormsModule, PiFormField, PiTextarea],
+    template: \`
+        <pi-form-field label="Bio" hint="Share a short summary (10–160 characters).">
+            <pi-textarea [formControl]="bioControl" [maxLength]="160" showCount />
+        </pi-form-field>
+    \`,
+})
+export class TextareaFormComponent {
+    protected readonly bioControl = new FormControl('', {
+        nonNullable: true,
+        validators: [Validators.required, Validators.minLength(10), Validators.maxLength(160)],
+    });
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'model', type: 'string', defaultValue: "''", description: 'DATA_ENTRY.TEXTAREA.API.VALUE' },

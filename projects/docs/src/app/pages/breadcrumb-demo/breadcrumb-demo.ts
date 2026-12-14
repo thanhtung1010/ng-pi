@@ -43,20 +43,65 @@ export class BreadcrumbDemoPageComponent {
         { label: 'Breadcrumb' },
     ];
 
-    protected readonly separatorsHtml = `<pi-breadcrumb [items]="basicItems" />
-<pi-breadcrumb [items]="chevronItems" separator="chevron" />`;
+    protected readonly separatorsCode = `import { Component } from '@angular/core';
+import { BreadcrumbComponent, IBreadcrumbItem } from '@pi/navigation/breadcrumb';
 
-    protected readonly iconsHtml = `<pi-breadcrumb [items]="iconItems" separator="chevron" />
+@Component({
+    selector: 'app-breadcrumb-separators',
+    standalone: true,
+    imports: [BreadcrumbComponent],
+    template: \`
+        <pi-breadcrumb [items]="basicItems" />
+        <pi-breadcrumb [items]="chevronItems" separator="chevron" />
+    \`,
+})
+export class BreadcrumbSeparatorsComponent {
+    protected readonly basicItems: readonly IBreadcrumbItem[] = [
+        { label: 'Home', url: '/' },
+        { label: 'Components', url: '/components' },
+        { label: 'Breadcrumb' },
+    ];
+    protected readonly chevronItems = this.basicItems;
+}`;
 
-<!-- Declarative composition -->
-<pi-breadcrumb separator="chevron">
-    <pi-breadcrumb-item label="Overview" icon="home" routerLink="/overview" />
-    <span aria-hidden="true" class="text-pi-text-disabled">/</span>
-    <pi-breadcrumb-item label="Breadcrumb" icon="file-text" active />
-</pi-breadcrumb>`;
+    protected readonly iconsCode = `import { Component } from '@angular/core';
+import { BreadcrumbComponent, BreadcrumbItemComponent } from '@pi/navigation/breadcrumb';
 
-    protected readonly overflowHtml = `<pi-breadcrumb [items]="overflowItems" [maxItems]="3" />
-<pi-breadcrumb [items]="overflowItems" [maxItems]="3" separator="chevron" />`;
+@Component({
+    selector: 'app-breadcrumb-icons',
+    standalone: true,
+    imports: [BreadcrumbComponent, BreadcrumbItemComponent],
+    template: \`
+        <pi-breadcrumb separator="chevron">
+            <pi-breadcrumb-item label="Overview" icon="home" routerLink="/overview" />
+            <span aria-hidden="true">/</span>
+            <pi-breadcrumb-item label="Breadcrumb" icon="file-text" active />
+        </pi-breadcrumb>
+    \`,
+})
+export class BreadcrumbIconsComponent {}`;
+
+    protected readonly overflowCode = `import { Component } from '@angular/core';
+import { BreadcrumbComponent, IBreadcrumbItem } from '@pi/navigation/breadcrumb';
+
+@Component({
+    selector: 'app-breadcrumb-overflow',
+    standalone: true,
+    imports: [BreadcrumbComponent],
+    template: \`
+        <pi-breadcrumb [items]="overflowItems" [maxItems]="3" />
+        <pi-breadcrumb [items]="overflowItems" [maxItems]="3" separator="chevron" />
+    \`,
+})
+export class BreadcrumbOverflowComponent {
+    protected readonly overflowItems: readonly IBreadcrumbItem[] = [
+        { label: 'Home', url: '/' },
+        { label: 'Design System' },
+        { label: 'Components' },
+        { label: 'Navigation' },
+        { label: 'Breadcrumb' },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

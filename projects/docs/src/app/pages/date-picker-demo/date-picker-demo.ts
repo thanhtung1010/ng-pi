@@ -16,10 +16,26 @@ export class DatePickerDemoPageComponent {
     protected readonly selectOnlyDate = signal<string | null>(null);
     protected readonly rangeDate = signal<IPiDateRange>({ start: null, end: null });
 
-    protected readonly code = `<pi-date-picker [(value)]="singleDate" />
-<pi-date-picker format="DD/MM/YYYY" [(value)]="formattedDate" />
-<pi-date-picker [allowInput]="false" [(value)]="selectOnlyDate" />
-<pi-date-picker mode="range" [(value)]="rangeDate" />`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { IPiDateRange, PiDatePicker } from '@pi/data-entry/date-picker';
+
+@Component({
+    selector: 'app-date-picker-example',
+    standalone: true,
+    imports: [PiDatePicker],
+    template: \`
+        <pi-date-picker [(value)]="singleDate" />
+        <pi-date-picker format="DD/MM/YYYY" [(value)]="formattedDate" />
+        <pi-date-picker [allowInput]="false" [(value)]="selectOnlyDate" />
+        <pi-date-picker mode="range" [(value)]="rangeDate" />
+    \`,
+})
+export class DatePickerExampleComponent {
+    protected readonly singleDate = signal<string | null>(null);
+    protected readonly formattedDate = signal<string | null>(new Date(2026, 11, 31).toISOString());
+    protected readonly selectOnlyDate = signal<string | null>(null);
+    protected readonly rangeDate = signal<IPiDateRange>({ start: null, end: null });
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'mode', kind: 'input', type: "'single' | 'range'", defaultValue: "'single'", description: 'DATA_ENTRY.DATE_PICKER.API.MODE' },

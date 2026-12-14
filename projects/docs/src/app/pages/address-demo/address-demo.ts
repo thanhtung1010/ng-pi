@@ -37,15 +37,34 @@ export class AddressDemoPageComponent {
         addressLine1: '210 Nguyễn Thị Minh Khai',
     });
 
-    protected readonly htmlCode = `<pi-address
-    [locale]="locale()"
-    [ngModel]="addressValue()"
-    (ngModelChange)="addressValue.set($event)"
-    (formattedAddressChange)="formattedAddress.set($event)"
-/>`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { PiAddressValue } from '@pi/geo';
+import { PiAddress } from '@pi/geo/address';
 
-    protected readonly tsCode = `import { PiAddress } from '@pi/geo/address';
-import { PiAddressValue } from '@pi/geo';`;
+@Component({
+    selector: 'app-address-example',
+    standalone: true,
+    imports: [FormsModule, PiAddress],
+    template: \`
+        <pi-address
+            [locale]="locale()"
+            [ngModel]="addressValue()"
+            (ngModelChange)="addressValue.set(\$event)"
+            (formattedAddressChange)="formattedAddress.set(\$event)"
+        />
+    \`,
+})
+export class AddressExampleComponent {
+    protected readonly locale = signal<'en' | 'vi'>('en');
+    protected readonly formattedAddress = signal('');
+    protected readonly addressValue = signal<PiAddressValue | null>({
+        countryCode: 'VN',
+        provinceCode: '79',
+        wardCode: '25750',
+        addressLine1: '210 Nguyễn Thị Minh Khai',
+    });
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'defaultCountry', kind: 'input', type: 'string', defaultValue: "'VN'", description: 'Initial country code; VN uses 2-tier Province -> Ward mode.' },

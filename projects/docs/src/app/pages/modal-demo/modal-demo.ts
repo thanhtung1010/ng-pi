@@ -17,17 +17,44 @@ export class ModalDemoPageComponent {
     protected readonly dangerOpen = signal(false);
     protected readonly customOpen = signal(false);
 
-    protected readonly code = `<button pi-button variant="primary" (click)="open.set(true)">Open Modal</button>
-<pi-modal [(open)]="open" title="Edit Project Settings" (confirmed)="open.set(false)">
-    Changes take effect immediately for all contributors.
-</pi-modal>`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { PiModal } from '@pi/feedback/modal';
 
-    protected readonly customCode = `<pi-modal
-    [(open)]="customOpen"
-    [headerTemplate]="customHeaderTpl"
-    [contentTemplate]="customBodyTpl"
-    [footerTemplate]="customFooterTpl"
-/>`;
+@Component({
+    selector: 'app-modal-example',
+    standalone: true,
+    imports: [PiModal, ButtonComponent],
+    template: \`
+        <button pi-button variant="primary" (click)="open.set(true)">Open Modal</button>
+        <pi-modal [(open)]="open" title="Edit Project Settings" (confirmed)="open.set(false)">
+            Changes take effect immediately for all contributors.
+        </pi-modal>
+    \`,
+})
+export class ModalExampleComponent {
+    protected readonly open = signal(false);
+}`;
+
+    protected readonly customCode = `import { Component, signal } from '@angular/core';
+import { PiModal } from '@pi/feedback/modal';
+
+@Component({
+    selector: 'app-modal-custom',
+    standalone: true,
+    imports: [PiModal],
+    template: \`
+        <pi-modal
+            [(open)]="customOpen"
+            [headerTemplate]="customHeaderTpl"
+            [contentTemplate]="customBodyTpl"
+            [footerTemplate]="customFooterTpl"
+        />
+    \`,
+})
+export class ModalCustomComponent {
+    protected readonly customOpen = signal(false);
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'open', kind: 'model', type: 'boolean', defaultValue: 'false', description: 'FEEDBACK.MODAL.API_OPEN' },

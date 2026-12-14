@@ -53,35 +53,88 @@ export class InputDemoPageComponent {
         return errors[0]?.message ?? 'Invalid value';
     });
 
-    protected readonly basicHtml = `<div class="flex items-center gap-2.5">
-    <pi-input [(value)]="basicValue" placeholder="Enter text" allowClear />
-    <button pi-button variant="primary" size="lg" icon="search">Search</button>
-</div>`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { PiInput } from '@pi/data-entry/input';
 
-    protected readonly variantsHtml = `<pi-input placeholder="Default outlined (40px)" />
-<pi-input variant="filled" placeholder="Filled variant (40px)" />
-<pi-input variant="borderless" placeholder="Borderless variant (40px)" />
-<pi-input status="error" value="invalid-email@" />
-<pi-input status="warning" placeholder="Warning status (40px)" />
-<pi-input readonly value="Read-only value (40px)" />
-<pi-input disabled placeholder="Disabled input (40px)" />`;
+@Component({
+    selector: 'app-input-basic',
+    standalone: true,
+    imports: [PiInput, ButtonComponent],
+    template: \`
+        <div class="flex items-center gap-2.5">
+            <pi-input [(value)]="basicValue" placeholder="Enter text" allowClear />
+            <button pi-button variant="primary" size="lg" icon="search">Search</button>
+        </div>
+    \`,
+})
+export class InputBasicComponent {
+    protected readonly basicValue = signal('');
+}`;
 
-    protected readonly adornmentsHtml = `<pi-input prefixIcon="search" placeholder="Search components..." allowClear />
-<pi-input suffixIcon="mail" placeholder="you@example.com" />
-<pi-input addonBefore="https://" addonAfter=".dev" placeholder="angular" />
-<pi-input type="password" [(value)]="passwordValue" prefixIcon="lock" />
-<pi-input [(value)]="countValue" showCount [maxLength]="30" />`;
+    protected readonly variantsCode = `import { Component } from '@angular/core';
+import { PiInput } from '@pi/data-entry/input';
 
-    protected readonly formsHtml = `<!-- Reactive Forms (ControlValueAccessor) -->
-<pi-input [formControl]="reactiveControl" allowClear />
+@Component({
+    selector: 'app-input-variants',
+    standalone: true,
+    imports: [PiInput],
+    template: \`
+        <pi-input placeholder="Default outlined (40px)" />
+        <pi-input variant="filled" placeholder="Filled variant (40px)" />
+        <pi-input variant="borderless" placeholder="Borderless variant (40px)" />
+        <pi-input status="error" value="invalid-email@" />
+        <pi-input status="warning" placeholder="Warning status (40px)" />
+        <pi-input readonly value="Read-only value (40px)" />
+        <pi-input disabled placeholder="Disabled input (40px)" />
+    \`,
+})
+export class InputVariantsComponent {}`;
 
-<!-- Angular 22 Signal Forms (FormValueControl<string>) -->
-<pi-input [formField]="profileForm.username" placeholder="Required username" allowClear />`;
+    protected readonly adornmentsCode = `import { Component, signal } from '@angular/core';
+import { PiInput } from '@pi/data-entry/input';
 
-    protected readonly formsTs = `private readonly _signalModel = signal({ username: '' });
-protected readonly profileForm = form(this._signalModel, (path) => {
-    required(path.username, { message: 'Username is required' });
-});`;
+@Component({
+    selector: 'app-input-adornments',
+    standalone: true,
+    imports: [PiInput],
+    template: \`
+        <pi-input prefixIcon="search" placeholder="Search components..." allowClear />
+        <pi-input suffixIcon="mail" placeholder="you@example.com" />
+        <pi-input addonBefore="https://" addonAfter=".dev" placeholder="angular" />
+        <pi-input type="password" [(value)]="passwordValue" prefixIcon="lock" />
+        <pi-input [(value)]="countValue" showCount [maxLength]="30" />
+    \`,
+})
+export class InputAdornmentsComponent {
+    protected readonly passwordValue = signal('');
+    protected readonly countValue = signal('');
+}`;
+
+    protected readonly formsCode = `import { Component, signal } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormField, form, required } from '@angular/forms/signals';
+import { PiInput } from '@pi/data-entry/input';
+
+@Component({
+    selector: 'app-input-forms',
+    standalone: true,
+    imports: [ReactiveFormsModule, FormField, PiInput],
+    template: \`
+        <!-- Reactive Forms (ControlValueAccessor) -->
+        <pi-input [formControl]="reactiveControl" allowClear />
+
+        <!-- Angular 22 Signal Forms (FormValueControl<string>) -->
+        <pi-input [formField]="profileForm.username" placeholder="Required username" allowClear />
+    \`,
+})
+export class InputFormsComponent {
+    protected readonly reactiveControl = new FormControl('');
+    private readonly _signalModel = signal({ username: '' });
+    protected readonly profileForm = form(this._signalModel, (path) => {
+        required(path.username, { message: 'Username is required' });
+    });
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

@@ -21,7 +21,28 @@ export class SelectDemoPageComponent {
         { value: 'legacy', label: 'Legacy Mode', disabled: true },
     ];
 
-    protected readonly code = `<pi-select [options]="options" [(value)]="singleVal" searchable clearable />`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { IPiSelectOption, PiSelect } from '@pi/data-entry/select';
+
+@Component({
+    selector: 'app-select-example',
+    standalone: true,
+    imports: [PiSelect],
+    template: \`
+        <pi-select [options]="options" [(value)]="singleVal" searchable clearable />
+        <pi-select [options]="options" [(value)]="multiVal" multiple searchable clearable />
+    \`,
+})
+export class SelectExampleComponent {
+    protected readonly singleVal = signal<string | null>('ng');
+    protected readonly multiVal = signal<readonly string[]>(['ng', 'tw']);
+    protected readonly options: readonly IPiSelectOption[] = [
+        { value: 'ng', label: 'Angular 22' },
+        { value: 'tw', label: 'Tailwind CSS v4' },
+        { value: 'ts', label: 'TypeScript 5.8' },
+        { value: 'legacy', label: 'Legacy Mode', disabled: true },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'options', kind: 'input', type: 'readonly IPiSelectOption[]', defaultValue: '[]', description: 'DATA_ENTRY.SELECT.API.OPTIONS' },

@@ -7,7 +7,7 @@
         </p>
     </header>
 
-    <docs-demo-card title="FEEDBACK.MODAL.DEMO_BASIC_TITLE" description="FEEDBACK.MODAL.DEMO_BASIC_DESC" [htmlCode]="code" defaultExpanded>
+    <docs-demo-card title="FEEDBACK.MODAL.DEMO_BASIC_TITLE" description="FEEDBACK.MODAL.DEMO_BASIC_DESC" [code]="code" defaultExpanded>
         <div class="flex flex-wrap gap-3">
             <button pi-button variant="primary" type="button" (click)="standardOpen.set(true)">{{ 'FEEDBACK.MODAL.BTN_OPEN_STANDARD' | translate }}</button>
             <button pi-button variant="primary" danger type="button" (click)="dangerOpen.set(true)">{{ 'FEEDBACK.MODAL.BTN_OPEN_DANGER' | translate }}</button>
@@ -22,7 +22,7 @@
         </pi-modal>
     </docs-demo-card>
 
-    <docs-demo-card title="FEEDBACK.MODAL.DEMO_CUSTOM_TITLE" description="FEEDBACK.MODAL.DEMO_CUSTOM_DESC" [htmlCode]="customCode">
+    <docs-demo-card title="FEEDBACK.MODAL.DEMO_CUSTOM_TITLE" description="FEEDBACK.MODAL.DEMO_CUSTOM_DESC" [code]="customCode">
         <button pi-button type="button" (click)="customOpen.set(true)">{{ 'FEEDBACK.MODAL.BTN_OPEN_CUSTOM' | translate }}</button>
 
         <pi-modal

@@ -7,21 +7,21 @@
         </p>
     </header>
 
-    <docs-demo-card title="DATA_ENTRY.TEXTAREA.BASIC_TITLE" description="DATA_ENTRY.TEXTAREA.BASIC_DESC" [htmlCode]="basicHtml" defaultExpanded>
+    <docs-demo-card title="DATA_ENTRY.TEXTAREA.BASIC_TITLE" description="DATA_ENTRY.TEXTAREA.BASIC_DESC" [code]="basicCode" defaultExpanded>
         <div class="max-w-lg space-y-2">
             <pi-textarea [(value)]="basicValue" placeholder="Write project notes..." />
             <p class="text-xs text-pi-text-muted">Characters: {{ basicValue().length }}</p>
         </div>
     </docs-demo-card>
 
-    <docs-demo-card title="DATA_ENTRY.TEXTAREA.AUTO_TITLE" description="DATA_ENTRY.TEXTAREA.AUTO_DESC" [htmlCode]="autoCountHtml">
+    <docs-demo-card title="DATA_ENTRY.TEXTAREA.AUTO_TITLE" description="DATA_ENTRY.TEXTAREA.AUTO_DESC" [code]="autoCountCode">
         <div class="grid max-w-2xl gap-4 sm:grid-cols-2">
             <pi-textarea [(value)]="autoGrowValue" autoSize [rows]="2" placeholder="Auto-growing..." />
             <pi-textarea [maxLength]="120" showCount placeholder="Up to 120 characters..." />
         </div>
     </docs-demo-card>
 
-    <docs-demo-card title="DATA_ENTRY.TEXTAREA.FORM_TITLE" description="DATA_ENTRY.TEXTAREA.FORM_DESC" [htmlCode]="formFieldHtml">
+    <docs-demo-card title="DATA_ENTRY.TEXTAREA.FORM_TITLE" description="DATA_ENTRY.TEXTAREA.FORM_DESC" [code]="formFieldCode">
         <div class="max-w-md space-y-3">
             <form [formGroup]="profileForm">
                 <pi-form-field label="Bio" hint="Share a short summary (10–160 characters).">

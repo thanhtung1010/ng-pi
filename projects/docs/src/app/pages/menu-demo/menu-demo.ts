@@ -29,7 +29,35 @@ export class MenuDemoPageComponent {
         { key: 'files', label: 'Assets', icon: 'folder', badge: '4' },
     ];
 
-    protected readonly code = `<pi-menu [items]="items" [(selectedKey)]="selectedKey" [collapsed]="collapsed()" />`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { IPiMenuItem, PiMenu } from '@pi/navigation/menu';
+
+@Component({
+    selector: 'app-menu-example',
+    standalone: true,
+    imports: [PiMenu],
+    template: \`
+        <pi-menu [items]="items" mode="horizontal" [(selectedKey)]="selectedKey" />
+        <pi-menu [items]="items" [collapsed]="collapsed()" [(selectedKey)]="selectedKey" />
+    \`,
+})
+export class MenuExampleComponent {
+    protected readonly selectedKey = signal('overview');
+    protected readonly collapsed = signal(false);
+    protected readonly items: readonly IPiMenuItem[] = [
+        { key: 'overview', label: 'Overview', icon: 'home' },
+        {
+            key: 'components',
+            label: 'Components',
+            icon: 'layers',
+            children: [
+                { key: 'buttons', label: 'Buttons' },
+                { key: 'navigation', label: 'Navigation' },
+            ],
+        },
+        { key: 'files', label: 'Assets', icon: 'folder', badge: '4' },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'items', kind: 'input', type: 'readonly IPiMenuItem[]', defaultValue: '[]', description: 'NAV_DEMO.MENU.API.ITEMS' },

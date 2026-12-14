@@ -274,22 +274,30 @@ export class IconDemoPageComponent {
         });
     });
 
-    protected readonly inlineHtml = `<pi-icon name="star" [size]="28" class="text-pi-highlight" label="Featured" />
-<pi-icon name="rocket" [size]="28" [rotate]="rotation()" class="text-pi-success" />`;
+    protected readonly inlineCode = `import { Component, inject, signal } from '@angular/core';
+import { IconComponent, IconService } from '@pi/base/icon';
 
-    protected readonly inlineTs = `// 1. Configure default sprite sheet in app.config.ts
-providePiIcon({ spriteUrl: '/assets/svg/sprite.svg' });
+@Component({
+    selector: 'app-icon-example',
+    standalone: true,
+    imports: [IconComponent],
+    template: \`
+        <pi-icon name="star" [size]="28" class="text-pi-highlight" label="Featured" />
+        <pi-icon name="rocket" [size]="28" [rotate]="rotation()" class="text-pi-success" />
+    \`,
+})
+export class IconExampleComponent {
+    private readonly _iconService = inject(IconService);
+    protected readonly rotation = signal(0);
 
-// 2. Dynamically register custom icons or additional sprites (SSR-safe)
-private readonly _iconService = inject(IconService);
-
-async loadCustomIcons(): Promise<void> {
-    await this._iconService.registerIcon('brand-logo', '/assets/svg/brand-logo.svg');
-    await this._iconService.registerIcons({
-        'custom-a': '/assets/svg/custom-a.svg',
-        'custom-b': '/assets/svg/custom-b.svg',
-    });
-    await this._iconService.registerSprite('/assets/svg/extra-sprite.svg');
+    async loadCustomIcons(): Promise<void> {
+        await this._iconService.registerIcon('brand-logo', '/assets/svg/brand-logo.svg');
+        await this._iconService.registerIcons({
+            'custom-a': '/assets/svg/custom-a.svg',
+            'custom-b': '/assets/svg/custom-b.svg',
+        });
+        await this._iconService.registerSprite('/assets/svg/extra-sprite.svg');
+    }
 }`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [

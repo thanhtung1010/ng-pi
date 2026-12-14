@@ -84,14 +84,34 @@ export class TreeSvgDemoPageComponent {
         },
     ];
 
-    protected readonly code = `<pi-tree-svg
-    [nodes]="orgNodes"
-    [orientation]="orientation()"
-    [(selectedId)]="selectedId"
-    [nodeTemplate]="orgCardTpl"
-    (nodeClick)="onNodeClick($event)"
-    (nodeHover)="hoveredNode.set($event)"
-/>`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { IPiTreeSvgNode, PI_TREE_SVG_ORIENTATION, PiTreeSvgComponent } from '@pi/data-display/tree-svg';
+
+@Component({
+    selector: 'app-tree-svg-example',
+    standalone: true,
+    imports: [PiTreeSvgComponent],
+    template: \`
+        <pi-tree-svg
+            [nodes]="orgNodes"
+            [orientation]="orientation()"
+            [(selectedId)]="selectedId"
+            [nodeTemplate]="orgCardTpl"
+            (nodeClick)="onNodeClick(\$event)"
+            (nodeHover)="hoveredNode.set(\$event)"
+        />
+    \`,
+})
+export class TreeSvgExampleComponent {
+    protected readonly orientation = signal<PI_TREE_SVG_ORIENTATION>('vertical');
+    protected readonly selectedId = signal<string | null>('vp-eng');
+    protected readonly hoveredNode = signal<IPiTreeSvgNode | null>(null);
+    protected readonly orgNodes: readonly IPiTreeSvgNode[] = [];
+
+    protected onNodeClick(node: IPiTreeSvgNode): void {
+        console.log('Clicked:', node.label);
+    }
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'nodes', kind: 'input', type: 'readonly IPiTreeSvgNode[]', defaultValue: '[]', description: 'DATA_DISPLAY.TREE_SVG.API_NODES' },

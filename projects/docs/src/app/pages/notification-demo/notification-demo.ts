@@ -20,8 +20,30 @@ export class NotificationDemoPageComponent {
 
     protected readonly lastCallback = signal('None yet');
 
-    protected readonly code = `await this._notification.success('Saved', 'Workspace synced.', { placement: 'bottom-right', duration: 3000 });
-console.log('Notification closed!');`;
+    protected readonly code = `import { Component, inject } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { PiNotificationContainer, PiNotificationService } from '@pi/feedback/notification';
+
+@Component({
+    selector: 'app-notification-example',
+    standalone: true,
+    imports: [PiNotificationContainer, ButtonComponent],
+    template: \`
+        <pi-notification-container />
+        <button pi-button variant="primary" (click)="show()">Show Notification</button>
+    \`,
+})
+export class NotificationExampleComponent {
+    private readonly _notification = inject(PiNotificationService);
+
+    protected async show(): Promise<void> {
+        await this._notification.success('Saved', 'Workspace synced.', {
+            placement: 'bottom-right',
+            duration: 3000,
+        });
+        console.log('Notification closed!');
+    }
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'open', kind: 'method', type: '(options: IPiNotificationOptions, args?: IPiNotificationArgs) => Promise<PiToastCloseReason>', defaultValue: '—', description: 'FEEDBACK.NOTIFICATION.API_OPEN' },

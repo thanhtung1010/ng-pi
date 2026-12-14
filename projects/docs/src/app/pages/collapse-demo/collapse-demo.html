@@ -7,7 +7,7 @@
         </p>
     </header>
 
-    <docs-demo-card title="DATA_DISPLAY.COLLAPSE.ACCORDION_TITLE" description="DATA_DISPLAY.COLLAPSE.ACCORDION_DESC" [htmlCode]="code" defaultExpanded>
+    <docs-demo-card title="DATA_DISPLAY.COLLAPSE.ACCORDION_TITLE" description="DATA_DISPLAY.COLLAPSE.ACCORDION_DESC" [code]="code" defaultExpanded>
         <div class="space-y-6">
             <div class="flex items-center justify-end">
                 <pi-switch [(checked)]="animated" label="Animated" size="sm" />
@@ -36,7 +36,7 @@
         </div>
     </docs-demo-card>
 
-    <docs-demo-card title="DATA_DISPLAY.COLLAPSE.CUSTOM_TITLE" description="DATA_DISPLAY.COLLAPSE.CUSTOM_DESC" [htmlCode]="customCode">
+    <docs-demo-card title="DATA_DISPLAY.COLLAPSE.CUSTOM_TITLE" description="DATA_DISPLAY.COLLAPSE.CUSTOM_DESC" [code]="customCode">
         <div class="space-y-3">
             <pi-collapse [(activeKeys)]="customActiveKeys" [animated]="animated()">
                 <pi-collapse-panel key="c1" header="Project Settings" icon="settings">

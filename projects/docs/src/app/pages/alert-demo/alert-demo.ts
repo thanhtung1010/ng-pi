@@ -16,37 +16,75 @@ export class AlertDemoPageComponent {
     protected readonly showClosableText = signal(true);
     protected readonly closedCount = signal(0);
 
-    protected readonly typesHtml = `<pi-alert type="success" showIcon title="Deployment succeeded" />
-<pi-alert type="info" showIcon title="New Angular 22 build available" />
-<pi-alert type="warning" showIcon title="Disk quota is at 85%" />
-<pi-alert type="error" showIcon title="Build failed with 2 errors" />`;
+    protected readonly typesCode = `import { Component } from '@angular/core';
+import { AlertComponent } from '@pi/feedback/alert';
 
-    protected readonly descriptionActionHtml = `<pi-alert
-    type="info"
-    showIcon
-    title="SSR Hydration Active"
-    description="All components render cleanly on the server and hydrate without layout shift."
->
-    <button piAlertAction pi-button size="sm" variant="primary" type="button">
-        Inspect
-    </button>
-</pi-alert>`;
+@Component({
+    selector: 'app-alert-types',
+    standalone: true,
+    imports: [AlertComponent],
+    template: \`
+        <pi-alert type="success" showIcon title="Deployment succeeded" />
+        <pi-alert type="info" showIcon title="New Angular 22 build available" />
+        <pi-alert type="warning" showIcon title="Disk quota is at 85%" />
+        <pi-alert type="error" showIcon title="Build failed with 2 errors" />
+    \`,
+})
+export class AlertTypesComponent {}`;
 
-    protected readonly closableBannerHtml = `<pi-alert
-    type="warning"
-    showIcon
-    closable
-    title="Closable Warning"
-    description="Click the close icon to dismiss this alert."
-    (closed)="onAlertClosed()"
-/>
-<pi-alert
-    type="error"
-    banner
-    closable
-    closeText="Dismiss"
-    title="System maintenance scheduled at 02:00 UTC."
-/>`;
+    protected readonly descriptionActionCode = `import { Component } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { AlertComponent } from '@pi/feedback/alert';
+
+@Component({
+    selector: 'app-alert-action',
+    standalone: true,
+    imports: [AlertComponent, ButtonComponent],
+    template: \`
+        <pi-alert
+            type="info"
+            showIcon
+            title="SSR Hydration Active"
+            description="All components render cleanly on the server and hydrate without layout shift."
+        >
+            <button piAlertAction pi-button size="sm" variant="primary" type="button">
+                Inspect
+            </button>
+        </pi-alert>
+    \`,
+})
+export class AlertActionComponent {}`;
+
+    protected readonly closableBannerCode = `import { Component } from '@angular/core';
+import { AlertComponent } from '@pi/feedback/alert';
+
+@Component({
+    selector: 'app-alert-closable',
+    standalone: true,
+    imports: [AlertComponent],
+    template: \`
+        <pi-alert
+            type="warning"
+            showIcon
+            closable
+            title="Closable Warning"
+            description="Click the close icon to dismiss this alert."
+            (closed)="onAlertClosed()"
+        />
+        <pi-alert
+            type="error"
+            banner
+            closable
+            closeText="Dismiss"
+            title="System maintenance scheduled at 02:00 UTC."
+        />
+    \`,
+})
+export class AlertClosableComponent {
+    protected onAlertClosed(): void {
+        console.log('Alert closed');
+    }
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

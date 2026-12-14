@@ -12,46 +12,69 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResultDemoPageComponent {
-    protected readonly statusesHtml = `<pi-result
-    status="success"
-    title="Payment Successful"
-    subTitle="Order #48291 has been confirmed. A receipt was sent to your email."
->
-    <button piResultExtra pi-button variant="primary" type="button">View Order</button>
-    <button piResultExtra pi-button type="button">Back to Home</button>
-</pi-result>`;
+    protected readonly statusesCode = `import { Component } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { ResultComponent } from '@pi/base/result';
 
-    protected readonly httpHtml = `<pi-result
-    status="404"
-    title="Page Not Found"
-    subTitle="The requested page could not be found or was moved."
->
-    <button piResultExtra pi-button variant="primary" size="lg" type="button">Go Home</button>
-    <button piResultExtra pi-button size="lg" type="button">Report Issue</button>
-</pi-result>
+@Component({
+    selector: 'app-result-status',
+    standalone: true,
+    imports: [ResultComponent, ButtonComponent],
+    template: \`
+        <pi-result
+            status="success"
+            title="Payment Successful"
+            subTitle="Order #48291 has been confirmed. A receipt was sent to your email."
+        >
+            <button piResultExtra pi-button variant="primary" type="button">View Order</button>
+            <button piResultExtra pi-button type="button">Back to Home</button>
+        </pi-result>
+    \`,
+})
+export class ResultStatusComponent {}`;
 
-<pi-result
-    status="403"
-    title="Access Denied"
-    subTitle="You do not have permission to view this resource."
->
-    <button piResultExtra pi-button variant="primary" size="lg" type="button">Request Access</button>
-    <button piResultExtra pi-button size="lg" type="button">Back to Home</button>
-</pi-result>`;
+    protected readonly httpCode = `import { Component } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { ResultComponent } from '@pi/base/result';
 
-    protected readonly emptyHtml = `<pi-result
-    status="empty"
-    title="No Deployments Yet"
-    subTitle="Create your first project deployment to inspect runtime logs."
->
-    <button piResultExtra pi-button variant="primary" type="button">New Deployment</button>
-</pi-result>
+@Component({
+    selector: 'app-result-http',
+    standalone: true,
+    imports: [ResultComponent, ButtonComponent],
+    template: \`
+        <pi-result
+            status="404"
+            title="Page Not Found"
+            subTitle="The requested page could not be found or was moved."
+        >
+            <button piResultExtra pi-button variant="primary" size="lg" type="button">Go Home</button>
+            <button piResultExtra pi-button size="lg" type="button">Report Issue</button>
+        </pi-result>
+    \`,
+})
+export class ResultHttpComponent {}`;
 
-<pi-result
-    status="empty"
-    size="sm"
-    subTitle="No matching items found"
-/>`;
+    protected readonly emptyCode = `import { Component } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { ResultComponent } from '@pi/base/result';
+
+@Component({
+    selector: 'app-result-empty',
+    standalone: true,
+    imports: [ResultComponent, ButtonComponent],
+    template: \`
+        <pi-result
+            status="empty"
+            title="No Deployments Yet"
+            subTitle="Create your first project deployment to inspect runtime logs."
+        >
+            <button piResultExtra pi-button variant="primary" type="button">New Deployment</button>
+        </pi-result>
+
+        <pi-result status="empty" size="sm" subTitle="No matching items found" />
+    \`,
+})
+export class ResultEmptyComponent {}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

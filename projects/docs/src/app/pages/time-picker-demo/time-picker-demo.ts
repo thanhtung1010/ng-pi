@@ -15,9 +15,24 @@ export class TimePickerDemoPageComponent {
     protected readonly time12 = signal<string | null>(null);
     protected readonly selectOnlyTime = signal<string | null>(null);
 
-    protected readonly code = `<pi-time-picker [(value)]="time24" />
-<pi-time-picker use12Hours [(value)]="time12" />
-<pi-time-picker [allowInput]="false" [(value)]="selectOnlyTime" />`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { PiTimePicker } from '@pi/data-entry/time-picker';
+
+@Component({
+    selector: 'app-time-picker-example',
+    standalone: true,
+    imports: [PiTimePicker],
+    template: \`
+        <pi-time-picker [(value)]="time24" />
+        <pi-time-picker use12Hours [(value)]="time12" />
+        <pi-time-picker [allowInput]="false" [(value)]="selectOnlyTime" />
+    \`,
+})
+export class TimePickerExampleComponent {
+    protected readonly time24 = signal<string | null>(null);
+    protected readonly time12 = signal<string | null>(null);
+    protected readonly selectOnlyTime = signal<string | null>(null);
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'model', type: 'string | null', defaultValue: 'new Date().toISOString()', description: 'DATA_ENTRY.TIME_PICKER.API.VALUE' },

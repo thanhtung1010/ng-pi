@@ -21,16 +21,30 @@ export class CountrySelectDemoPageComponent {
     protected readonly showDialCode = signal(true);
     protected readonly preferredCountries = ['VN', 'SG'] as const;
 
-    protected readonly htmlCode = `<pi-country-select
-    [(value)]="countryCode"
-    [locale]="locale()"
-    [preferredCountries]="['VN', 'SG']"
-    [showFlag]="showFlag()"
-    [showDialCode]="showDialCode()"
-    clearable
-/>`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { PiCountrySelect } from '@pi/geo/country-select';
 
-    protected readonly tsCode = `import { PiCountrySelect } from '@pi/geo/country-select';`;
+@Component({
+    selector: 'app-country-select-example',
+    standalone: true,
+    imports: [PiCountrySelect],
+    template: \`
+        <pi-country-select
+            [(value)]="countryCode"
+            [locale]="locale()"
+            [preferredCountries]="['VN', 'SG']"
+            [showFlag]="showFlag()"
+            [showDialCode]="showDialCode()"
+            clearable
+        />
+    \`,
+})
+export class CountrySelectExampleComponent {
+    protected readonly countryCode = signal<string | null>('VN');
+    protected readonly locale = signal<'en' | 'vi'>('en');
+    protected readonly showFlag = signal(true);
+    protected readonly showDialCode = signal(true);
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'model', type: 'string | null', defaultValue: 'null', description: 'ISO 3166-1 alpha-2 code (e.g. VN, SG) with CVA support.' },

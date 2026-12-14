@@ -28,7 +28,35 @@ export class SegmentedDemoPageComponent {
         { value: 'grid', icon: 'layers' },
     ];
 
-    protected readonly basicCode = `<pi-segmented [options]="periodOptions" [(value)]="period" size="md" [animated]="animated()" />`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import { IPiSegmentedOption, PiSegmented } from '@pi/data-display/segmented';
+
+@Component({
+    selector: 'app-segmented-example',
+    standalone: true,
+    imports: [PiSegmented],
+    template: \`
+        <pi-segmented [options]="periodOptions" [(value)]="period" size="sm" [animated]="animated()" />
+        <pi-segmented [options]="periodOptions" [(value)]="period" size="md" [animated]="animated()" />
+        <pi-segmented [options]="periodOptions" [(value)]="period" size="lg" [animated]="animated()" />
+        <pi-segmented [options]="iconOptions" [(value)]="view" size="md" [animated]="animated()" />
+    \`,
+})
+export class SegmentedExampleComponent {
+    protected readonly period = signal('weekly');
+    protected readonly view = signal('grid');
+    protected readonly animated = signal(true);
+    protected readonly periodOptions: readonly IPiSegmentedOption[] = [
+        { value: 'daily', label: 'Daily' },
+        { value: 'weekly', label: 'Weekly' },
+        { value: 'monthly', label: 'Monthly' },
+        { value: 'yearly', label: 'Yearly', disabled: true },
+    ];
+    protected readonly iconOptions: readonly IPiSegmentedOption[] = [
+        { value: 'list', icon: 'file-text' },
+        { value: 'grid', icon: 'layers' },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'options', kind: 'input', type: 'readonly IPiSegmentedOption[]', defaultValue: '[]', description: 'DATA_DISPLAY.SEGMENTED.API_OPTIONS' },

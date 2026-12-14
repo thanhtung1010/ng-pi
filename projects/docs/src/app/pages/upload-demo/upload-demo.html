@@ -7,7 +7,7 @@
         </p>
     </header>
 
-    <docs-demo-card title="DATA_ENTRY.UPLOAD.BASIC_TITLE" description="DATA_ENTRY.UPLOAD.BASIC_DESC" [htmlCode]="code" defaultExpanded>
+    <docs-demo-card title="DATA_ENTRY.UPLOAD.BASIC_TITLE" description="DATA_ENTRY.UPLOAD.BASIC_DESC" [code]="code" defaultExpanded>
         <div class="space-y-6">
             <upload [(files)]="files" multiple />
             <upload
@@ -22,7 +22,7 @@
         </div>
     </docs-demo-card>
 
-    <docs-demo-card title="DATA_ENTRY.UPLOAD.LIST_TITLE" description="DATA_ENTRY.UPLOAD.LIST_DESC" [htmlCode]="listTypesCode">
+    <docs-demo-card title="DATA_ENTRY.UPLOAD.LIST_TITLE" description="DATA_ENTRY.UPLOAD.LIST_DESC" [code]="listTypesCode">
         <div class="space-y-6">
             <div class="space-y-2">
                 <div class="text-xs font-medium text-pi-text-muted">listType="picture"</div>
@@ -49,7 +49,7 @@
         </div>
     </docs-demo-card>
 
-    <docs-demo-card title="DATA_ENTRY.UPLOAD.LIFECYCLE_TITLE" description="DATA_ENTRY.UPLOAD.LIFECYCLE_DESC" [htmlCode]="lifecycleCode">
+    <docs-demo-card title="DATA_ENTRY.UPLOAD.LIFECYCLE_TITLE" description="DATA_ENTRY.UPLOAD.LIFECYCLE_DESC" [code]="lifecycleCode">
         <upload
             mode="dropzone"
             multiple

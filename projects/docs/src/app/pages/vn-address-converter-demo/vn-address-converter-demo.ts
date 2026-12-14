@@ -30,27 +30,41 @@ export class VnAddressConverterDemoPageComponent {
     protected readonly lastResult = signal<PiVnConvertResult | null>(null);
     protected readonly appliedAddress = signal<PiAddressValue | null>(null);
 
-    protected readonly htmlCode = `<pi-vn-address-converter
-    (converted)="lastResult.set($event)"
-    (applied)="appliedAddress.set($event)"
-/>
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { PiAddressValue, PiVnConvertResult } from '@pi/geo';
+import { PiAddress } from '@pi/geo/address';
+import { PiVnAddressConverter } from '@pi/geo/vn-address-converter';
 
-<pi-address
-    [locale]="locale()"
-    [ngModel]="appliedAddress()"
-    (ngModelChange)="appliedAddress.set($event)"
-/>`;
+// In app.config.ts:
+// providePiGeo({
+//     vnNewUrl: '/geo/vn-new.json',
+//     vnOldUrl: '/geo/vn-old.json',
+//     vnMappingUrl: '/geo/vn-mapping.json',
+// })
 
-    protected readonly providerCode = `// app.config.ts — plug in full production Vietnam administrative JSON datasets
-import { providePiGeo } from '@pi/geo';
+@Component({
+    selector: 'app-vn-converter-example',
+    standalone: true,
+    imports: [FormsModule, PiVnAddressConverter, PiAddress],
+    template: \`
+        <pi-vn-address-converter
+            (converted)="lastResult.set(\$event)"
+            (applied)="appliedAddress.set(\$event)"
+        />
 
-providePiGeo({
-    vnNewUrl: '/assets/geo/vn-new-2tier.json',
-    vnOldUrl: '/assets/geo/vn-old-3tier.json',
-    vnMappingUrl: '/assets/geo/vn-3to2-mapping.json',
-    // Or provide custom async loaders:
-    // loadVnNew: () => import('./data/vn-new.json').then((m) => m.default),
-});`;
+        <pi-address
+            [locale]="locale()"
+            [ngModel]="appliedAddress()"
+            (ngModelChange)="appliedAddress.set(\$event)"
+        />
+    \`,
+})
+export class VnConverterExampleComponent {
+    protected readonly locale = signal<'en' | 'vi'>('en');
+    protected readonly lastResult = signal<PiVnConvertResult | null>(null);
+    protected readonly appliedAddress = signal<PiAddressValue | null>(null);
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'showStreet', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Shows optional street / house number field.' },

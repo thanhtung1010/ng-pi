@@ -49,39 +49,74 @@ export class LayoutDemoPageComponent {
             : 'whitespace-nowrap pr-2.5 transition-opacity duration-200 delay-75 ease-out opacity-100'
     );
 
-    protected readonly classicHtml = `<pi-layout>
-    <pi-header>Header</pi-header>
-    <pi-layout>
-        <pi-sider [width]="240">Sider</pi-sider>
-        <pi-content>Content</pi-content>
-    </pi-layout>
-    <pi-footer>Footer</pi-footer>
-</pi-layout>`;
+    protected readonly classicCode = `import { Component } from '@angular/core';
+import { ContentComponent, FooterComponent, HeaderComponent, LayoutComponent, SiderComponent } from '@pi/base/layout';
 
-    protected readonly collapsibleHtml = `<pi-layout>
-    <pi-sider collapsible [(collapsed)]="siderCollapsed" [width]="200" [collapsedWidth]="64">
-        Navigation Items
-    </pi-sider>
-    <pi-layout>
-        <pi-header>App Header</pi-header>
-        <pi-content>Main Workspace</pi-content>
-        <pi-footer>Footer</pi-footer>
-    </pi-layout>
-</pi-layout>`;
-
-    protected readonly nestedHtml = `<pi-layout>
-    <pi-header>Outer Header</pi-header>
-    <pi-layout>
-        <pi-sider [width]="160">Left Sider</pi-sider>
+@Component({
+    selector: 'app-layout-classic',
+    standalone: true,
+    imports: [LayoutComponent, HeaderComponent, SiderComponent, ContentComponent, FooterComponent],
+    template: \`
         <pi-layout>
+            <pi-header>Header</pi-header>
             <pi-layout>
-                <pi-content>Nested pi-content</pi-content>
-                <pi-sider [width]="160">Right Sider</pi-sider>
+                <pi-sider [width]="240">Sider</pi-sider>
+                <pi-content>Content</pi-content>
             </pi-layout>
-            <pi-footer>Nested pi-footer</pi-footer>
+            <pi-footer>Footer</pi-footer>
         </pi-layout>
-    </pi-layout>
-</pi-layout>`;
+    \`,
+})
+export class LayoutClassicComponent {}`;
+
+    protected readonly collapsibleCode = `import { Component, signal } from '@angular/core';
+import { ContentComponent, FooterComponent, HeaderComponent, LayoutComponent, SiderComponent } from '@pi/base/layout';
+
+@Component({
+    selector: 'app-layout-collapsible',
+    standalone: true,
+    imports: [LayoutComponent, HeaderComponent, SiderComponent, ContentComponent, FooterComponent],
+    template: \`
+        <pi-layout>
+            <pi-sider collapsible [(collapsed)]="siderCollapsed" [width]="200" [collapsedWidth]="64">
+                Navigation Items
+            </pi-sider>
+            <pi-layout>
+                <pi-header>App Header</pi-header>
+                <pi-content>Main Workspace</pi-content>
+                <pi-footer>Footer</pi-footer>
+            </pi-layout>
+        </pi-layout>
+    \`,
+})
+export class LayoutCollapsibleComponent {
+    protected readonly siderCollapsed = signal(false);
+}`;
+
+    protected readonly nestedCode = `import { Component } from '@angular/core';
+import { ContentComponent, FooterComponent, HeaderComponent, LayoutComponent, SiderComponent } from '@pi/base/layout';
+
+@Component({
+    selector: 'app-layout-nested',
+    standalone: true,
+    imports: [LayoutComponent, HeaderComponent, SiderComponent, ContentComponent, FooterComponent],
+    template: \`
+        <pi-layout>
+            <pi-header>Outer Header</pi-header>
+            <pi-layout>
+                <pi-sider [width]="160">Left Sider</pi-sider>
+                <pi-layout>
+                    <pi-layout>
+                        <pi-content>Nested pi-content</pi-content>
+                        <pi-sider [width]="160">Right Sider</pi-sider>
+                    </pi-layout>
+                    <pi-footer>Nested pi-footer</pi-footer>
+                </pi-layout>
+            </pi-layout>
+        </pi-layout>
+    \`,
+})
+export class LayoutNestedComponent {}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

@@ -13,12 +13,24 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardDemoPageComponent {
-    protected readonly code = `<pi-card title="Project Summary" extra="More" hoverable>
-    Unified component library built with Angular 22 Signals.
-    <div piCardFooter class="flex justify-end gap-2">
-        <button pi-button size="sm" variant="primary" type="button">Open</button>
-    </div>
-</pi-card>`;
+    protected readonly code = `import { Component } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { PiCard } from '@pi/data-display/card';
+
+@Component({
+    selector: 'app-card-example',
+    standalone: true,
+    imports: [PiCard, ButtonComponent],
+    template: \`
+        <pi-card title="Project Summary" extra="More" hoverable>
+            Unified component library built with Angular 22 Signals.
+            <div piCardFooter class="flex justify-end gap-2">
+                <button pi-button size="sm" variant="primary" type="button">Open</button>
+            </div>
+        </pi-card>
+    \`,
+})
+export class CardExampleComponent {}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'title', kind: 'input', type: 'string', defaultValue: "''", description: 'DATA_DISPLAY.CARD.API.TITLE' },

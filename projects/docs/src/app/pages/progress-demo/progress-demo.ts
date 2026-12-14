@@ -14,21 +14,53 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 export class ProgressDemoPageComponent {
     protected readonly dynamicPercent = signal(65);
 
-    protected readonly linearHtml = `<pi-progress [percent]="65" />
-<pi-progress [percent]="100" status="success" />
-<pi-progress [percent]="75" status="warning" />
-<pi-progress [percent]="40" status="error" />`;
+    protected readonly linearCode = `import { Component } from '@angular/core';
+import { ProgressComponent } from '@pi/feedback/progress';
 
-    protected readonly sizesHtml = `<pi-progress [percent]="58" size="sm" />
-<pi-progress [percent]="72" size="md" />
-<pi-progress [percent]="68" labelPosition="inside" />`;
+@Component({
+    selector: 'app-progress-linear',
+    standalone: true,
+    imports: [ProgressComponent],
+    template: \`
+        <pi-progress [percent]="65" />
+        <pi-progress [percent]="100" status="success" />
+        <pi-progress [percent]="75" status="warning" />
+        <pi-progress [percent]="40" status="error" />
+    \`,
+})
+export class ProgressLinearComponent {}`;
 
-    protected readonly circleHtml = `<pi-progress type="circle" size="sm" [percent]="65" />
-<pi-progress type="circle" size="sm" [percent]="100" status="success" />
-<pi-progress type="circle" size="sm" [percent]="40" status="error" />
-<pi-progress type="circle" size="md" [percent]="dynamicPercent()" />
-<pi-progress type="circle" size="md" [percent]="100" status="success" />
-<pi-progress type="circle" size="md" [percent]="40" status="error" />`;
+    protected readonly sizesCode = `import { Component } from '@angular/core';
+import { ProgressComponent } from '@pi/feedback/progress';
+
+@Component({
+    selector: 'app-progress-sizes',
+    standalone: true,
+    imports: [ProgressComponent],
+    template: \`
+        <pi-progress [percent]="58" size="sm" />
+        <pi-progress [percent]="72" size="md" />
+        <pi-progress [percent]="68" labelPosition="inside" />
+    \`,
+})
+export class ProgressSizesComponent {}`;
+
+    protected readonly circleCode = `import { Component, signal } from '@angular/core';
+import { ProgressComponent } from '@pi/feedback/progress';
+
+@Component({
+    selector: 'app-progress-circle',
+    standalone: true,
+    imports: [ProgressComponent],
+    template: \`
+        <pi-progress type="circle" size="sm" [percent]="65" />
+        <pi-progress type="circle" size="sm" [percent]="100" status="success" />
+        <pi-progress type="circle" size="md" [percent]="dynamicPercent()" />
+    \`,
+})
+export class ProgressCircleComponent {
+    protected readonly dynamicPercent = signal(65);
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

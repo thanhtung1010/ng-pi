@@ -11,30 +11,63 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarDemoPageComponent {
-    protected readonly sizesShapesHtml = `<pi-avatar size="sm" text="JD" tone="primary" />
-<pi-avatar size="md" text="JD" tone="primary" />
-<pi-avatar size="lg" text="JD" tone="primary" />
-<pi-avatar size="xl" text="JD" tone="primary" />
+    protected readonly sizesShapesCode = `import { Component } from '@angular/core';
+import { AvatarComponent } from '@pi/data-display/avatar';
 
-<pi-avatar size="sm" shape="square" text="AK" tone="info" />
-<pi-avatar size="md" shape="square" text="AK" tone="info" />
-<pi-avatar size="lg" shape="square" text="AK" tone="info" />
-<pi-avatar size="xl" shape="square" text="AK" tone="info" />`;
+@Component({
+    selector: 'app-avatar-sizes',
+    standalone: true,
+    imports: [AvatarComponent],
+    template: \`
+        <pi-avatar size="sm" text="JD" tone="primary" />
+        <pi-avatar size="md" text="JD" tone="primary" />
+        <pi-avatar size="lg" text="JD" tone="primary" />
+        <pi-avatar size="xl" text="JD" tone="primary" />
 
-    protected readonly typesHtml = `<pi-avatar size="lg" text="MR" tone="primary" />
-<pi-avatar size="lg" text="TS" tone="success" />
-<pi-avatar size="lg" tone="default" />
-<pi-avatar size="lg" shape="square" tone="warning" />
-<pi-avatar size="lg" src="/invalid-avatar.png" text="FB" tone="info" alt="Fallback demo" />`;
+        <pi-avatar size="sm" shape="square" text="AK" tone="info" />
+        <pi-avatar size="md" shape="square" text="AK" tone="info" />
+        <pi-avatar size="lg" shape="square" text="AK" tone="info" />
+        <pi-avatar size="xl" shape="square" text="AK" tone="info" />
+    \`,
+})
+export class AvatarSizesComponent {}`;
 
-    protected readonly groupHtml = `<pi-avatar-group [max]="3" size="md">
-    <pi-avatar text="JD" tone="primary" />
-    <pi-avatar text="AK" tone="info" />
-    <pi-avatar text="MR" tone="success" />
-    <pi-avatar text="TS" tone="warning" />
-    <pi-avatar text="LP" tone="error" />
-    <pi-avatar text="NW" />
-</pi-avatar-group>`;
+    protected readonly typesCode = `import { Component } from '@angular/core';
+import { AvatarComponent } from '@pi/data-display/avatar';
+
+@Component({
+    selector: 'app-avatar-types',
+    standalone: true,
+    imports: [AvatarComponent],
+    template: \`
+        <pi-avatar size="lg" text="MR" tone="primary" />
+        <pi-avatar size="lg" text="TS" tone="success" />
+        <pi-avatar size="lg" tone="default" />
+        <pi-avatar size="lg" shape="square" tone="warning" />
+        <pi-avatar size="lg" src="/invalid-avatar.png" text="FB" tone="info" alt="Fallback demo" />
+    \`,
+})
+export class AvatarTypesComponent {}`;
+
+    protected readonly groupCode = `import { Component } from '@angular/core';
+import { AvatarComponent, AvatarGroupComponent } from '@pi/data-display/avatar';
+
+@Component({
+    selector: 'app-avatar-group',
+    standalone: true,
+    imports: [AvatarComponent, AvatarGroupComponent],
+    template: \`
+        <pi-avatar-group [max]="3" size="md">
+            <pi-avatar text="JD" tone="primary" />
+            <pi-avatar text="AK" tone="info" />
+            <pi-avatar text="MR" tone="success" />
+            <pi-avatar text="TS" tone="warning" />
+            <pi-avatar text="LP" tone="error" />
+            <pi-avatar text="NW" />
+        </pi-avatar-group>
+    \`,
+})
+export class AvatarGroupExampleComponent {}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

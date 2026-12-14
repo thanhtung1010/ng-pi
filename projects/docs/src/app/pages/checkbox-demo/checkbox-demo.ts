@@ -31,41 +31,92 @@ export class CheckboxDemoPageComponent {
         initialValue: this.reactiveControl.value,
     });
 
-    protected readonly statesHtml = `<pi-checkbox>Accept terms</pi-checkbox>
-<pi-checkbox [checked]="true">Subscribed</pi-checkbox>
-<pi-checkbox [indeterminate]="true">Partial selection</pi-checkbox>
-<pi-checkbox disabled>Disabled unchecked</pi-checkbox>
-<pi-checkbox disabled [checked]="true">Disabled checked</pi-checkbox>
-<pi-checkbox status="error">Required agreement</pi-checkbox>`;
+    protected readonly statesCode = `import { Component } from '@angular/core';
+import { PiCheckbox } from '@pi/data-entry/checkbox';
 
-    protected readonly sizesHtml = `<pi-checkbox size="sm" [checked]="true">Compact label (16px)</pi-checkbox>
-<pi-checkbox size="md" [checked]="true" description="Require a verification code on sign-in.">
-    Two-factor authentication (20px)
-</pi-checkbox>`;
+@Component({
+    selector: 'app-checkbox-states',
+    standalone: true,
+    imports: [PiCheckbox],
+    template: \`
+        <pi-checkbox>Accept terms</pi-checkbox>
+        <pi-checkbox [checked]="true">Subscribed</pi-checkbox>
+        <pi-checkbox [indeterminate]="true">Partial selection</pi-checkbox>
+        <pi-checkbox disabled>Disabled unchecked</pi-checkbox>
+        <pi-checkbox disabled [checked]="true">Disabled checked</pi-checkbox>
+        <pi-checkbox status="error">Required agreement</pi-checkbox>
+    \`,
+})
+export class CheckboxStatesComponent {}`;
 
-    protected readonly groupHtml = `<pi-checkbox-group [(value)]="groupSelection">
-    <pi-checkbox value="react">React</pi-checkbox>
-    <pi-checkbox value="angular">Angular</pi-checkbox>
-    <pi-checkbox value="vue">Vue</pi-checkbox>
-    <pi-checkbox value="svelte">Svelte</pi-checkbox>
-</pi-checkbox-group>`;
+    protected readonly sizesCode = `import { Component } from '@angular/core';
+import { PiCheckbox } from '@pi/data-entry/checkbox';
 
-    protected readonly selectAllHtml = `<pi-checkbox
-    [checked]="allChecked()"
-    [indeterminate]="isIndeterminate()"
-    (checkedChange)="onToggleAll($event)"
->
-    Select all notifications
-</pi-checkbox>
-<pi-checkbox-group class="pl-7" direction="vertical" size="sm" [(value)]="selectedItems">
-    <pi-checkbox value="direct">Direct messages</pi-checkbox>
-    <pi-checkbox value="mentions">Mentions &amp; replies</pi-checkbox>
-    <pi-checkbox value="weekly">Weekly summary</pi-checkbox>
-</pi-checkbox-group>`;
+@Component({
+    selector: 'app-checkbox-sizes',
+    standalone: true,
+    imports: [PiCheckbox],
+    template: \`
+        <pi-checkbox size="sm" [checked]="true">Compact label (16px)</pi-checkbox>
+        <pi-checkbox size="md" [checked]="true" description="Require a verification code on sign-in.">
+            Two-factor authentication (20px)
+        </pi-checkbox>
+    \`,
+})
+export class CheckboxSizesComponent {}`;
 
-    protected readonly formsHtml = `<pi-checkbox [formControl]="reactiveControl">
-    Enable release notifications
-</pi-checkbox>`;
+    protected readonly selectAllCode = `import { Component, computed, signal } from '@angular/core';
+import { PiCheckbox, PiCheckboxGroup } from '@pi/data-entry/checkbox';
+
+@Component({
+    selector: 'app-checkbox-select-all',
+    standalone: true,
+    imports: [PiCheckbox, PiCheckboxGroup],
+    template: \`
+        <pi-checkbox
+            [checked]="allChecked()"
+            [indeterminate]="isIndeterminate()"
+            (checkedChange)="onToggleAll(\$event)"
+        >
+            Select all notifications
+        </pi-checkbox>
+        <pi-checkbox-group direction="vertical" size="sm" [(value)]="selectedItems">
+            <pi-checkbox value="direct">Direct messages</pi-checkbox>
+            <pi-checkbox value="mentions">Mentions &amp; replies</pi-checkbox>
+            <pi-checkbox value="weekly">Weekly summary</pi-checkbox>
+        </pi-checkbox-group>
+    \`,
+})
+export class CheckboxSelectAllComponent {
+    private readonly _all = ['direct', 'mentions', 'weekly'] as const;
+    protected readonly selectedItems = signal<readonly (string | number)[]>(['direct']);
+    protected readonly allChecked = computed(() => this.selectedItems().length === this._all.length);
+    protected readonly isIndeterminate = computed(
+        () => this.selectedItems().length > 0 && this.selectedItems().length < this._all.length
+    );
+
+    protected onToggleAll(checked: boolean): void {
+        this.selectedItems.set(checked ? [...this._all] : []);
+    }
+}`;
+
+    protected readonly formsCode = `import { Component } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { PiCheckbox } from '@pi/data-entry/checkbox';
+
+@Component({
+    selector: 'app-checkbox-forms',
+    standalone: true,
+    imports: [ReactiveFormsModule, PiCheckbox],
+    template: \`
+        <pi-checkbox [formControl]="reactiveControl">
+            Enable release notifications
+        </pi-checkbox>
+    \`,
+})
+export class CheckboxFormsComponent {
+    protected readonly reactiveControl = new FormControl(true);
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

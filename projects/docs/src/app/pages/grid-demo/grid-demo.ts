@@ -61,76 +61,68 @@ export class GridDemoPageComponent {
         { key: 'xl', spanLabel: 'span 4', viewport: '≥ 1200px' },
     ];
 
-    protected readonly basicSplitsHtml = `<pi-row>
-    <pi-col [span]="24">col-24 (100%)</pi-col>
-</pi-row>
+    protected readonly basicSplitsCode = `import { Component } from '@angular/core';
+import { ColComponent, RowComponent } from '@pi/base/grid';
 
-<pi-row [gutter]="8">
-    <pi-col [span]="12">col-12</pi-col>
-    <pi-col [span]="12">col-12</pi-col>
-</pi-row>
+@Component({
+    selector: 'app-grid-basic',
+    standalone: true,
+    imports: [RowComponent, ColComponent],
+    template: \`
+        <pi-row>
+            <pi-col [span]="24">col-24 (100%)</pi-col>
+        </pi-row>
+        <pi-row [gutter]="8">
+            <pi-col [span]="12">col-12</pi-col>
+            <pi-col [span]="12">col-12</pi-col>
+        </pi-row>
+        <pi-row [gutter]="8">
+            <pi-col [span]="6">col-6</pi-col>
+            <pi-col [span]="6">col-6</pi-col>
+            <pi-col [span]="6">col-6</pi-col>
+            <pi-col [span]="6">col-6</pi-col>
+        </pi-row>
+    \`,
+})
+export class GridBasicComponent {}`;
 
-<pi-row [gutter]="8">
-    <pi-col [span]="8">col-8</pi-col>
-    <pi-col [span]="8">col-8</pi-col>
-    <pi-col [span]="8">col-8</pi-col>
-</pi-row>
+    protected readonly gutterCode = `import { Component } from '@angular/core';
+import { ColComponent, RowComponent } from '@pi/base/grid';
 
-<pi-row [gutter]="8">
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-</pi-row>`;
+@Component({
+    selector: 'app-grid-gutter',
+    standalone: true,
+    imports: [RowComponent, ColComponent],
+    template: \`
+        <pi-row [gutter]="[16, 16]">
+            <pi-col [span]="6">col-6</pi-col>
+            <pi-col [span]="6">col-6</pi-col>
+            <pi-col [span]="6">col-6</pi-col>
+            <pi-col [span]="6">col-6</pi-col>
+        </pi-row>
+    \`,
+})
+export class GridGutterComponent {}`;
 
-    protected readonly gutterHtml = `<!-- 8px horizontal gutter -->
-<pi-row [gutter]="8">
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-</pi-row>
+    protected readonly offsetResponsiveCode = `import { Component } from '@angular/core';
+import { ColComponent, RowComponent } from '@pi/base/grid';
 
-<!-- 16px horizontal + 16px vertical gutter -->
-<pi-row [gutter]="[16, 16]">
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-</pi-row>
-
-<!-- 24px horizontal gutter -->
-<pi-row [gutter]="24">
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-    <pi-col [span]="6">col-6</pi-col>
-</pi-row>`;
-
-    protected readonly offsetResponsiveHtml = `<!-- Column offsets -->
-<pi-row [gutter]="12">
-    <pi-col [span]="8">span: 8</pi-col>
-    <pi-col [span]="8" [offset]="8">span: 8 · offset: 8</pi-col>
-</pi-row>
-
-<pi-row [gutter]="12">
-    <pi-col [span]="6" [offset]="6">span: 6</pi-col>
-    <pi-col [span]="6" [offset]="6">span: 6</pi-col>
-</pi-row>
-
-<!-- Responsive breakpoints -->
-<pi-row [gutter]="[8, 8]">
-    <pi-col [xs]="24" [sm]="12" [md]="8" [lg]="6" [xl]="4">Cell 1</pi-col>
-    <pi-col [xs]="24" [sm]="12" [md]="8" [lg]="6" [xl]="4">Cell 2</pi-col>
-    <pi-col [xs]="24" [sm]="12" [md]="8" [lg]="6" [xl]="4">Cell 3</pi-col>
-    <pi-col [xs]="24" [sm]="12" [md]="8" [lg]="6" [xl]="4">Cell 4</pi-col>
-    <pi-col [xs]="24" [sm]="12" [md]="8" [lg]="6" [xl]="4">Cell 5</pi-col>
-    <pi-col [xs]="24" [sm]="12" [md]="8" [lg]="6" [xl]="4">Cell 6</pi-col>
-</pi-row>`;
+@Component({
+    selector: 'app-grid-responsive',
+    standalone: true,
+    imports: [RowComponent, ColComponent],
+    template: \`
+        <pi-row [gutter]="12">
+            <pi-col [span]="8">span: 8</pi-col>
+            <pi-col [span]="8" [offset]="8">span: 8 · offset: 8</pi-col>
+        </pi-row>
+        <pi-row [gutter]="[8, 8]">
+            <pi-col [xs]="24" [sm]="12" [md]="8" [lg]="6" [xl]="4">Cell 1</pi-col>
+            <pi-col [xs]="24" [sm]="12" [md]="8" [lg]="6" [xl]="4">Cell 2</pi-col>
+        </pi-row>
+    \`,
+})
+export class GridResponsiveComponent {}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         {

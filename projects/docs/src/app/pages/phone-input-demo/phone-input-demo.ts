@@ -22,17 +22,31 @@ export class PhoneInputDemoPageComponent {
     protected readonly phoneMeta = signal<PiPhoneValue | null>(null);
     protected readonly preferredCountries = ['VN', 'SG', 'US'] as const;
 
-    protected readonly htmlCode = `<pi-phone-input
-    defaultCountry="VN"
-    [locale]="locale()"
-    [preferredCountries]="['VN', 'SG', 'US']"
-    [ngModel]="phone()"
-    (ngModelChange)="phone.set($event)"
-    (phoneMetaChange)="phoneMeta.set($event)"
-/>`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { PiPhoneValue } from '@pi/geo';
+import { PiPhoneInput } from '@pi/geo/phone-input';
 
-    protected readonly tsCode = `import { PiPhoneInput } from '@pi/geo/phone-input';
-import { PiPhoneValue } from '@pi/geo';`;
+@Component({
+    selector: 'app-phone-input-example',
+    standalone: true,
+    imports: [FormsModule, PiPhoneInput],
+    template: \`
+        <pi-phone-input
+            defaultCountry="VN"
+            [locale]="locale()"
+            [preferredCountries]="['VN', 'SG', 'US']"
+            [ngModel]="phone()"
+            (ngModelChange)="phone.set(\$event)"
+            (phoneMetaChange)="phoneMeta.set(\$event)"
+        />
+    \`,
+})
+export class PhoneInputExampleComponent {
+    protected readonly locale = signal<'en' | 'vi'>('en');
+    protected readonly phone = signal<string>('+84901234567');
+    protected readonly phoneMeta = signal<PiPhoneValue | null>(null);
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'defaultCountry', kind: 'input', type: 'string', defaultValue: "'VN'", description: 'Initial ISO country code for dial-code prefix and formatting.' },

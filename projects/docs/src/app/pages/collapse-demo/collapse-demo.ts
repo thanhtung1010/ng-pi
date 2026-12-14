@@ -19,17 +19,49 @@ export class CollapseDemoPageComponent {
     protected readonly animated = signal(true);
     protected readonly actionCount = signal(0);
 
-    protected readonly code = `<pi-collapse [(activeKeys)]="activeKeys" accordion [animated]="animated()">
-    <pi-collapse-panel key="1" header="How do I install?">Run npm install -E @tfe/pi</pi-collapse-panel>
-    <pi-collapse-panel key="2" header="Does it support SSR?">Yes, full hydration support.</pi-collapse-panel>
-</pi-collapse>`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { PiCollapse, PiCollapsePanel } from '@pi/data-display/collapse';
 
-    protected readonly customCode = `<pi-collapse [(activeKeys)]="customActiveKeys">
-    <pi-collapse-panel key="c1" header="Project Settings" icon="settings">
-        <button pi-button size="sm" variant="text" piCollapseActions (click)="onHeaderAction()">Action</button>
-        Configure build targets and tokens.
-    </pi-collapse-panel>
-</pi-collapse>`;
+@Component({
+    selector: 'app-collapse-accordion',
+    standalone: true,
+    imports: [PiCollapse, PiCollapsePanel],
+    template: \`
+        <pi-collapse [(activeKeys)]="activeKeys" accordion [animated]="animated()">
+            <pi-collapse-panel key="1" header="How do I install?">Run npm install -E &#64;pi/data-display</pi-collapse-panel>
+            <pi-collapse-panel key="2" header="Does it support SSR?">Yes, full hydration support.</pi-collapse-panel>
+        </pi-collapse>
+    \`,
+})
+export class CollapseAccordionComponent {
+    protected readonly activeKeys = signal<readonly string[]>(['1']);
+    protected readonly animated = signal(true);
+}`;
+
+    protected readonly customCode = `import { Component, signal } from '@angular/core';
+import { ButtonComponent } from '@pi/base/button';
+import { PiCollapse, PiCollapsePanel } from '@pi/data-display/collapse';
+
+@Component({
+    selector: 'app-collapse-custom',
+    standalone: true,
+    imports: [PiCollapse, PiCollapsePanel, ButtonComponent],
+    template: \`
+        <pi-collapse [(activeKeys)]="customActiveKeys">
+            <pi-collapse-panel key="c1" header="Project Settings" icon="settings">
+                <button pi-button size="sm" variant="text" piCollapseActions (click)="onHeaderAction()">Action</button>
+                Configure build targets and tokens.
+            </pi-collapse-panel>
+        </pi-collapse>
+    \`,
+})
+export class CollapseCustomComponent {
+    protected readonly customActiveKeys = signal<readonly string[]>(['c1']);
+
+    protected onHeaderAction(): void {
+        console.log('Header action clicked');
+    }
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'activeKeys', kind: 'model', type: 'readonly string[]', defaultValue: '[]', description: 'DATA_DISPLAY.COLLAPSE.API.ACTIVE_KEYS' },
