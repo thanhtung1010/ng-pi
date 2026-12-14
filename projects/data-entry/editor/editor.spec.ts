@@ -32,6 +32,17 @@ describe('PiEditorComponent & sanitizeEditorHtml', () => {
         expect(clean).toContain('<span class="pi-text-lg">Heading</span>');
     });
 
+    it('should strip javascript: hrefs and iframe/object/embed tags', () => {
+        const dirty =
+            '<iframe src="https://evil.test"></iframe><a href="javascript:alert(1)">Bad</a><a href="https://angular.dev">Good</a>';
+        const clean = sanitizeEditorHtml(dirty, true);
+
+        expect(clean).not.toContain('iframe');
+        expect(clean).not.toContain('javascript:');
+        expect(clean).toContain('<a>Bad</a>');
+        expect(clean).toContain('<a href="https://angular.dev" rel="noopener noreferrer">Good</a>');
+    });
+
     it('should sanitize values passed through writeValue', () => {
         fixture.componentInstance.writeValue('<script>alert(1)</script><p><b>Hello</b></p>');
         fixture.detectChanges();

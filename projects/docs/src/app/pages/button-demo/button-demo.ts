@@ -89,7 +89,7 @@ import { ButtonComponent } from '@pi/base/button';
     imports: [ButtonComponent],
     template: \`
         <button pi-button variant="primary" size="lg" block>Block Primary Button (40px)</button>
-        <a pi-button variant="link" href="https://angular.dev" target="_blank" rel="noopener">
+        <a pi-button variant="link" href="https://angular.dev" target="_blank" rel="noopener noreferrer">
             External Link Button
         </a>
     \`,

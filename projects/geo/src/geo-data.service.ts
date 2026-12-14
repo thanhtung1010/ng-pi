@@ -164,17 +164,38 @@ export class PiGeoDataService {
                 return await customLoader();
             }
             if (url && isPlatformBrowser(this._platformId)) {
+                if (!this._isSafeUrl(url)) {
+                    return fallback;
+                }
                 const res = await fetch(url);
                 if (!res.ok) {
                     throw new Error(`Failed to fetch geo dataset from ${url}: ${res.status}`);
                 }
-                return (await res.json()) as readonly T[];
+                const parsed: unknown = await res.json();
+                if (!Array.isArray(parsed)) {
+                    throw new Error(`Invalid geo dataset payload from ${url}: expected array`);
+                }
+                return parsed as readonly T[];
             }
             return fallback;
         } catch {
             return fallback;
         } finally {
             loadingSignal.set(false);
+        }
+    }
+
+    private _isSafeUrl(url: string): boolean {
+        const trimmed = url.trim();
+        if (!trimmed) return false;
+        if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+            return true;
+        }
+        try {
+            const parsed = new URL(trimmed);
+            return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+        } catch {
+            return false;
         }
     }
 }

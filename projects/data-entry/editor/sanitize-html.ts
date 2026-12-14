@@ -14,6 +14,9 @@ export const PI_EDITOR_ALLOWED_TAGS: ReadonlySet<string> = new Set([
     'h2',
     'h3',
     'blockquote',
+    'code',
+    'pre',
+    'a',
     'span',
     'div',
 ]);
@@ -46,6 +49,22 @@ export const PI_EDITOR_ALLOWED_CLASSES: ReadonlySet<string> = new Set([
 ]);
 
 const VOID_TAGS: ReadonlySet<string> = new Set(['br']);
+
+function isSafeHref(rawHref: string): boolean {
+    const trimmed = rawHref.trim();
+    if (!trimmed) return false;
+    if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
+    try {
+        const parsed = new URL(trimmed);
+        return (
+            parsed.protocol === 'https:' ||
+            parsed.protocol === 'http:' ||
+            parsed.protocol === 'mailto:'
+        );
+    } catch {
+        return false;
+    }
+}
 
 function escapeHtmlSsr(raw: string): string {
     return raw
@@ -85,6 +104,14 @@ function sanitizeNodeInto(node: Node, targetParent: Node, doc: Document): void {
                 .filter((token) => PI_EDITOR_ALLOWED_CLASSES.has(token));
             if (validClasses.length > 0) {
                 cleanEl.setAttribute('class', validClasses.join(' '));
+            }
+        }
+
+        if (tag === 'a') {
+            const href = el.getAttribute('href');
+            if (href && isSafeHref(href)) {
+                cleanEl.setAttribute('href', href.trim());
+                cleanEl.setAttribute('rel', 'noopener noreferrer');
             }
         }
 
