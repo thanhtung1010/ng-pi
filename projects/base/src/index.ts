@@ -6,4 +6,5 @@ export {
     type IPiThemeConfig,
     type PiResolvedTheme,
     type PiThemeMode,
+    type PiThemePreset,
 } from './theme';

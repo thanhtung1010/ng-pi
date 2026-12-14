@@ -389,6 +389,63 @@
 }
 
 /* =========================================================
+   THEME PRESET: PIXEL (Retro 8-Bit / Arcade)
+   ========================================================= */
+:root[data-theme-preset="pixel"] {
+    --pi-font-sans: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+
+    --pi-radius-xs: 0px;
+    --pi-radius-sm: 0px;
+    --pi-radius-md: 0px;
+    --pi-radius-lg: 0px;
+    --pi-radius-xl: 0px;
+    --pi-radius-full: 0px;
+
+    --pi-shadow-sm: 2px 2px 0px #18181b;
+    --pi-shadow-md: 3px 3px 0px #18181b;
+    --pi-shadow-lg: 4px 4px 0px #18181b;
+
+    --pi-primary: #4f46e5;
+    --pi-primary-hover: #4338ca;
+    --pi-primary-active: #3730a3;
+    --pi-primary-subtle: #eef2ff;
+    --pi-sweet: #eef2ff;
+    --pi-sweet-hover: #e0e7ff;
+    --pi-sweet-pressed: #c7d2fe;
+    --pi-sweet-border: #c7d2fe;
+    --pi-on-sweet: #3730a3;
+    --pi-highlight: #4f46e5;
+    --pi-bg-selected: #eef2ff;
+    --pi-border: #18181b;
+    --pi-border-strong: #18181b;
+    --pi-border-hover: #4f46e5;
+    --pi-success: #059669;
+
+    &[data-theme="dark"] {
+        --pi-shadow-sm: 2px 2px 0px #000000;
+        --pi-shadow-md: 3px 3px 0px #000000;
+        --pi-shadow-lg: 4px 4px 0px #000000;
+
+        --pi-primary: #818cf8;
+        --pi-primary-hover: #a5b4fc;
+        --pi-primary-active: #6366f1;
+        --pi-primary-fg: #09090b;
+        --pi-primary-subtle: #1e1b4b;
+        --pi-sweet: #1e1b4b;
+        --pi-sweet-hover: #312e81;
+        --pi-sweet-pressed: #4338ca;
+        --pi-sweet-border: #4338ca;
+        --pi-on-sweet: #c7d2fe;
+        --pi-highlight: #818cf8;
+        --pi-bg-selected: #1e1b4b;
+        --pi-border: #e4e4e7;
+        --pi-border-strong: #e4e4e7;
+        --pi-border-hover: #818cf8;
+        --pi-success: #34d399;
+    }
+}
+
+/* =========================================================
    OVERLAY & MODAL MOTION (Paper Unroll & Click-Origin Zoom)
    ========================================================= */
 @keyframes pi-unroll-down-enter {

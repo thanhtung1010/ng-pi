@@ -139,12 +139,13 @@ export class GettingStartedPageComponent {
 import { providePiTheme } from '@pi/base';
 
 export const appConfig = {
-    providers: [providePiTheme()],
+    providers: [providePiTheme({ defaultTheme: 'system', defaultPreset: 'default' })],
 };
 
 // In any component:
 // private readonly theme = inject(PiThemeService);
-// this.theme.setMode('dark'); // 'light' | 'dark' | 'system' -> sets [data-theme="dark"]`;
+// this.theme.setTheme('dark');    // 'light' | 'dark' | 'system' -> sets [data-theme="dark"]
+// this.theme.setPreset('pixel');  // 'default' | 'pixel' -> sets [data-theme-preset]`;
 
     protected readonly tokensSnippet = `:root {
     --primary: #0284c7;      /* Overrides --pi-primary */

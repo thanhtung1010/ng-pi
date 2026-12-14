@@ -12,20 +12,36 @@
                 (click)="onToggleMobileMenu()"
             ></button>
 
-            <a routerLink="/overview" class="flex items-center gap-2.5 no-underline">
-                <span class="flex size-8 items-center justify-center rounded-pi-md bg-pi-primary text-pi-primary-fg">
-                    <pi-icon name="layers" [size]="18" />
+            <a routerLink="/overview" aria-label="Pi UI" class="flex items-center gap-2.5 no-underline">
+                <img src="/logo.svg" alt="" width="32" height="32" class="size-8 shrink-0" />
+                <span class="rounded-pi-sm border border-pi-sweet-border bg-pi-sweet px-2 py-0.5 font-mono text-[11px] font-semibold text-pi-on-sweet">
+                    v0.0.1
                 </span>
-                <div class="flex items-center gap-2">
-                    <span class="text-[17px] font-bold tracking-tight text-pi-text">pi</span>
-                    <span class="rounded-pi-sm border border-pi-sweet-border bg-pi-sweet px-2 py-0.5 font-mono text-[11px] font-semibold text-pi-on-sweet">
-                        v0.0.1
-                    </span>
-                </div>
             </a>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3">
+            <div
+                role="group"
+                [attr.aria-label]="'SHELL.PRESET_GROUP' | translate"
+                class="hidden items-center gap-0.5 rounded-pi-md border border-pi-border bg-pi-bg-subtle p-0.5 sm:inline-flex"
+            >
+                @for (item of themeService.presets; track item.value) {
+                    <button
+                        type="button"
+                        (click)="onSelectPreset(item.value)"
+                        class="cursor-pointer rounded-pi-sm px-2.5 py-1 text-xs font-medium transition-colors"
+                        [class.bg-pi-surface]="themeService.preset() === item.value"
+                        [class.text-pi-primary]="themeService.preset() === item.value"
+                        [class.font-semibold]="themeService.preset() === item.value"
+                        [class.shadow-pi-sm]="themeService.preset() === item.value"
+                        [class.text-pi-text-secondary]="themeService.preset() !== item.value"
+                    >
+                        {{ item.labelKey | translate }}
+                    </button>
+                }
+            </div>
+
             <button
                 pi-button
                 type="button"

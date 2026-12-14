@@ -16,6 +16,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@pi/base/button';
 import { IconComponent } from '@pi/base/icon';
+import { PiThemePreset } from '@pi/base';
 import { filter } from 'rxjs';
 import { DOCS_NAV_CATEGORIES } from '../../data/nav';
 import { LanguageService } from '../../services/language.service';
@@ -82,6 +83,10 @@ export class DocsShellComponent {
 
     protected onToggleTheme(): void {
         this.themeService.toggle();
+    }
+
+    protected onSelectPreset(preset: PiThemePreset): void {
+        this.themeService.setPreset(preset);
     }
 
     protected onToggleLanguage(): void {

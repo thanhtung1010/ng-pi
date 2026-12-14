@@ -1,5 +1,10 @@
 import { Injectable, computed, inject } from '@angular/core';
-import { PiThemeService } from '@pi/base';
+import { PiThemePreset, PiThemeService } from '@pi/base';
+
+export interface IDocsThemePresetOption {
+    readonly value: PiThemePreset;
+    readonly labelKey: string;
+}
 
 @Injectable({
     providedIn: 'root',
@@ -8,6 +13,11 @@ export class ThemeService {
     private readonly _piTheme = inject(PiThemeService);
 
     readonly isDark = this._piTheme.isDark;
+    readonly preset = this._piTheme.preset;
+    readonly presets: readonly IDocsThemePresetOption[] = [
+        { value: 'default', labelKey: 'SHELL.PRESET_DEFAULT' },
+        { value: 'pixel', labelKey: 'SHELL.PRESET_PIXEL' },
+    ];
     readonly themeIcon = computed(() => (this.isDark() ? 'sun' : 'moon'));
     readonly themeLabel = computed(() =>
         this.isDark() ? 'Switch to light mode' : 'Switch to dark mode'
@@ -15,5 +25,9 @@ export class ThemeService {
 
     toggle(): void {
         this._piTheme.toggle();
+    }
+
+    setPreset(preset: PiThemePreset): void {
+        this._piTheme.setPreset(preset);
     }
 }
