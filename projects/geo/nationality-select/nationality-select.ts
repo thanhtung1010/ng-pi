@@ -1,3 +1,5 @@
+import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox';
+import { Listbox, Option } from '@angular/aria/listbox';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -33,7 +35,7 @@ interface PiNationalityOptionView {
 
 @Component({
     selector: 'pi-nationality-select',
-    imports: [IconComponent, ResultComponent],
+    imports: [IconComponent, ResultComponent, Combobox, ComboboxPopup, ComboboxWidget, Listbox, Option],
     templateUrl: './nationality-select.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -118,6 +120,11 @@ export class PiNationalitySelect implements ControlValueAccessor {
         findCountryByCode(this.countries(), this.value()),
     );
 
+    protected readonly ariaSelectedValues = computed<string[]>(() => {
+        const code = this.selectedCountry()?.code;
+        return code ? [code] : [];
+    });
+
     protected readonly selectedDisplayNationality = computed(() => {
         const selected = this.selectedCountry();
         if (!selected) return '';
@@ -172,13 +179,14 @@ export class PiNationalitySelect implements ControlValueAccessor {
         this._cvaDisabled.set(isDisabled);
     }
 
-    protected toggle(): void {
+    protected onExpandedChange(next: boolean): void {
         if (this.isDisabled()) return;
-        if (this.open()) {
-            this.close();
+        this.open.set(next);
+        if (next) {
+            this.query.set('');
         } else {
             this.query.set('');
-            this.open.set(true);
+            this._onTouched();
         }
     }
 
@@ -189,10 +197,15 @@ export class PiNationalitySelect implements ControlValueAccessor {
         this._onTouched();
     }
 
-    protected selectNationality(country: PiCountry): void {
+    protected onAriaValueChange(values: string[]): void {
         if (this.isDisabled()) return;
-        this.value.set(country.code);
-        this._onChange(country.code);
+        const code = values[0];
+        if (!code) {
+            this.close();
+            return;
+        }
+        this.value.set(code);
+        this._onChange(code);
         this.close();
     }
 

@@ -1,7 +1,9 @@
 <div [class]="wrapperClasses()">
     <!-- Toolbar -->
     <div
-        role="toolbar"
+        ngToolbar
+        orientation="horizontal"
+        [disabled]="!isEditable()"
         [attr.aria-label]="toolbarAriaLabel()"
         class="pi-editor-toolbar"
     >
@@ -9,7 +11,10 @@
         <button
             #sizeTriggerRef
             type="button"
+            ngToolbarWidget
             [disabled]="!isEditable()"
+            [attr.aria-haspopup]="'listbox'"
+            [attr.aria-expanded]="sizeDropdownOpen()"
             [class]="sizeTriggerClasses()"
             (mousedown)="preventToolbarMouseDown($event)"
             (click)="toggleSizeDropdown()"
@@ -23,6 +28,7 @@
         <!-- Inline Formatting -->
         <button
             type="button"
+            ngToolbarWidget
             [attr.aria-label]="boldLabel()"
             [attr.title]="boldLabel()"
             [disabled]="!isEditable()"
@@ -34,6 +40,7 @@
         </button>
         <button
             type="button"
+            ngToolbarWidget
             [attr.aria-label]="italicLabel()"
             [attr.title]="italicLabel()"
             [disabled]="!isEditable()"
@@ -45,6 +52,7 @@
         </button>
         <button
             type="button"
+            ngToolbarWidget
             [attr.aria-label]="underlineLabel()"
             [attr.title]="underlineLabel()"
             [disabled]="!isEditable()"
@@ -56,6 +64,7 @@
         </button>
         <button
             type="button"
+            ngToolbarWidget
             [attr.aria-label]="strikeLabel()"
             [attr.title]="strikeLabel()"
             [disabled]="!isEditable()"
@@ -71,6 +80,7 @@
         <!-- Lists & Structure -->
         <button
             type="button"
+            ngToolbarWidget
             [attr.aria-label]="bulletListLabel()"
             [attr.title]="bulletListLabel()"
             [disabled]="!isEditable()"
@@ -82,6 +92,7 @@
         </button>
         <button
             type="button"
+            ngToolbarWidget
             [attr.aria-label]="orderedListLabel()"
             [attr.title]="orderedListLabel()"
             [disabled]="!isEditable()"
@@ -93,6 +104,7 @@
         </button>
         <button
             type="button"
+            ngToolbarWidget
             [attr.aria-label]="blockquoteLabel()"
             [attr.title]="blockquoteLabel()"
             [disabled]="!isEditable()"
@@ -108,6 +120,7 @@
         <!-- Utilities -->
         <button
             type="button"
+            ngToolbarWidget
             [attr.aria-label]="clearFormattingLabel()"
             [attr.title]="clearFormattingLabel()"
             [disabled]="!isEditable()"
@@ -119,6 +132,7 @@
         </button>
         <button
             type="button"
+            ngToolbarWidget
             [attr.aria-label]="undoLabel()"
             [attr.title]="undoLabel()"
             [disabled]="!isEditable()"
@@ -130,6 +144,7 @@
         </button>
         <button
             type="button"
+            ngToolbarWidget
             [attr.aria-label]="redoLabel()"
             [attr.title]="redoLabel()"
             [disabled]="!isEditable()"
@@ -166,7 +181,9 @@
 @if (sizeDropdownOpen()) {
     <div
         #sizePanelRef
-        role="listbox"
+        ngListbox
+        [value]="ariaSizeValue()"
+        (valueChange)="onAriaSizeChange($event)"
         [attr.aria-label]="textSizeAriaLabel()"
         class="pi-editor-size-panel"
         animate.enter="pi-unroll-down-enter"
@@ -178,12 +195,12 @@
         @for (opt of sizeOptions(); track opt.key) {
             <button
                 type="button"
-                role="option"
-                [attr.aria-selected]="opt.key === currentSizeKey()"
+                ngOption
+                [value]="opt.key"
+                [label]="opt.label"
                 class="pi-editor-size-option"
                 [class.pi-editor-size-option--selected]="opt.key === currentSizeKey()"
                 (mousedown)="preventToolbarMouseDown($event)"
-                (click)="applyTextSize(opt.key)"
             >
                 <span>{{ opt.label }}</span>
                 @if (opt.key === currentSizeKey()) {

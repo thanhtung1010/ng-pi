@@ -1,3 +1,5 @@
+import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox';
+import { Listbox, Option } from '@angular/aria/listbox';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -20,7 +22,7 @@ import { IPiSelectOption, PI_SELECT_SIZE } from './select.types';
 
 @Component({
     selector: 'pi-select',
-    imports: [IconComponent, ResultComponent],
+    imports: [IconComponent, ResultComponent, Combobox, ComboboxPopup, ComboboxWidget, Listbox, Option],
     templateUrl: './select.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -104,6 +106,8 @@ export class PiSelect implements ControlValueAccessor {
         return typeof v === 'string' && v.length > 0 ? [v] : [];
     });
 
+    protected readonly ariaSelectedValues = computed<string[]>(() => [...this.selectedArray()]);
+
     protected readonly selectedLabels = computed(() => {
         const map = new Map(this.options().map((o) => [o.value, o.label]));
         return this.selectedArray().map((val) => ({ value: val, label: map.get(val) ?? val }));
@@ -144,31 +148,35 @@ export class PiSelect implements ControlValueAccessor {
             });
     });
 
-    protected toggle(): void {
+    protected onExpandedChange(next: boolean): void {
         if (this.isDisabled()) return;
-        this.open.update((v) => !v);
-        if (this.open()) this.query.set('');
+        this.open.set(next);
+        if (next) {
+            this.query.set('');
+        } else {
+            this._onTouched();
+        }
     }
 
     protected onSearchInput(event: Event): void {
         this.query.set((event.target as HTMLInputElement).value);
     }
 
-    protected selectOption(opt: IPiSelectOption): void {
-        if (opt.disabled) return;
+    protected onAriaValueChange(values: string[]): void {
+        if (this.isDisabled()) return;
         if (this.multiple()) {
-            const cur = this.selectedArray();
-            const next = cur.includes(opt.value)
-                ? cur.filter((v) => v !== opt.value)
-                : [...cur, opt.value];
-            this._commit(next);
+            this._commit(values);
         } else {
-            this._commit(opt.value);
+            const next = values[0] ?? this.selectedArray()[0] ?? null;
+            if (next !== null) {
+                this._commit(next);
+            }
             this.open.set(false);
         }
     }
 
-    protected removeTag(val: string): void {
+    protected removeTag(val: string, event: Event): void {
+        event.stopPropagation();
         if (this.isDisabled()) return;
         this._commit(this.selectedArray().filter((v) => v !== val));
     }

@@ -18,15 +18,17 @@ import {
     viewChild,
     viewChildren,
 } from '@angular/core';
+import { Tab, TabList, Tabs } from '@angular/aria/tabs';
 import { IconComponent } from '@pi/base/icon';
 import { PI_TABS_PARENT, PiTabPane } from './tab-pane';
 import { PI_TABS_ORIENTATION, PI_TABS_SIZE, PI_TABS_TYPE } from './tabs.types';
 
 @Component({
     selector: 'pi-tabs',
-    imports: [IconComponent],
+    imports: [IconComponent, TabList, Tab],
     templateUrl: './tabs.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    hostDirectives: [Tabs],
     providers: [
         {
             provide: PI_TABS_PARENT,
@@ -214,8 +216,9 @@ export class PiTabs {
         }
     }
 
-    protected selectTab(key: string, disabled: boolean): void {
-        if (disabled) return;
-        this.activeKey.set(key);
+    protected onAriaTabChange(key: string | undefined): void {
+        if (key && key !== this.activeKey()) {
+            this.activeKey.set(key);
+        }
     }
 }

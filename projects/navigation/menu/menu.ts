@@ -1,20 +1,21 @@
+import { MenuBar, MenuItem } from '@angular/aria/menu';
 import {
     ChangeDetectionStrategy,
     Component,
     booleanAttribute,
     computed,
-    inject,
     input,
     model,
     output,
     signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { IconComponent } from '@pi/base/icon';
 import { IPiMenuItem, PI_MENU_MODE } from './menu.types';
 
 @Component({
     selector: 'pi-menu',
-    imports: [IconComponent],
+    imports: [IconComponent, RouterLink, MenuBar, MenuItem],
     templateUrl: './menu.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -111,5 +112,13 @@ export class PiMenu {
         if (child.disabled) return;
         this.selectedKey.set(child.key);
         this.itemSelect.emit(child);
+    }
+
+    protected onAriaMenuBarSelect(key: string | undefined): void {
+        if (!key) return;
+        const item = this.items().find((i) => i.key === key);
+        if (!item || item.disabled) return;
+        this.selectedKey.set(item.key);
+        this.itemSelect.emit(item);
     }
 }

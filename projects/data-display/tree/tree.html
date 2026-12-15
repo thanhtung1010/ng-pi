@@ -1,13 +1,26 @@
-<div role="tree" class="pi-tree">
-    <ng-container [ngTemplateOutlet]="treeNodes" [ngTemplateOutletContext]="{ $implicit: renderedTree() }" />
+<div
+    #ariaTree="ngTree"
+    ngTree
+    [multi]="false"
+    [value]="selectedValueArray()"
+    (valueChange)="onAriaValueChange($event)"
+    class="pi-tree"
+>
+    <ng-container [ngTemplateOutlet]="treeNodes" [ngTemplateOutletContext]="{ $implicit: renderedTree(), parent: ariaTree }" />
 </div>
 
-<ng-template #treeNodes let-list>
+<ng-template #treeNodes let-list let-parent="parent">
     @for (row of list; track row.key) {
         <div
-            role="treeitem"
-            [attr.aria-expanded]="row.hasChildren ? row.isExpanded : null"
-            [attr.aria-selected]="row.isSelected"
+            #treeItem="ngTreeItem"
+            ngTreeItem
+            [parent]="parent"
+            [value]="row.key"
+            [label]="row.title"
+            [disabled]="row.disabled"
+            [selectable]="selectable()"
+            [expanded]="row.isExpanded"
+            (expandedChange)="onAriaExpandedChange(row.key, $event)"
             class="pi-tree-item"
             [class.pi-tree-item--selected]="row.isSelected"
             [style.padding-left.px]="8 + row.indentPx"
@@ -17,7 +30,7 @@
                     type="button"
                     [attr.aria-label]="expandAriaLabel()"
                     class="pi-tree-expander"
-                    (click)="toggleExpand(row.key)"
+                    (click)="toggleExpand(row.key); $event.stopPropagation()"
                 >
                     <pi-icon name="chevron-right" [size]="14" [class]="row.chevronClasses" />
                 </button>
@@ -32,12 +45,14 @@
                     [disabled]="row.disabled"
                     [checked]="row.isChecked"
                     [indeterminate]="row.isIndeterminate"
+                    (click)="$event.stopPropagation()"
                     (checkedChange)="toggleCheck(row.node, row.isChecked)"
                 />
             }
 
             <button
                 type="button"
+                tabindex="-1"
                 [disabled]="row.disabled"
                 class="pi-tree-node-btn"
                 (click)="selectNode(row.node)"
@@ -58,10 +73,11 @@
                 [attr.aria-hidden]="!row.isExpanded"
                 [attr.inert]="!row.isExpanded ? '' : null"
             >
-                <div class="pi-tree-subtree-overflow">
+                <div class="pi-tree-subtree-overflow" role="group">
+                    <ng-template ngTreeItemGroup [ownedBy]="treeItem" #group="ngTreeItemGroup"></ng-template>
                     <ng-container
                         [ngTemplateOutlet]="treeNodes"
-                        [ngTemplateOutletContext]="{ $implicit: row.children }"
+                        [ngTemplateOutletContext]="{ $implicit: row.children, parent: group }"
                     />
                 </div>
             </div>

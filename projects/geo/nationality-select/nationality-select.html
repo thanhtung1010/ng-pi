@@ -1,12 +1,11 @@
 <div
     #triggerRef
-    role="combobox"
-    [attr.aria-expanded]="open()"
-    [attr.aria-disabled]="isDisabled()"
-    [attr.tabindex]="isDisabled() ? -1 : 0"
+    ngCombobox
+    #combobox="ngCombobox"
+    [disabled]="isDisabled()"
+    [expanded]="open()"
+    (expandedChange)="onExpandedChange($event)"
     [class]="triggerClasses()"
-    (click)="toggle()"
-    (keydown.enter)="toggle()"
 >
     <div class="pi-nationality-select-value-wrap">
         @if (selectedCountry(); as selected) {
@@ -34,10 +33,9 @@
     </div>
 </div>
 
-@if (open()) {
+<ng-template ngComboboxPopup [combobox]="combobox">
     <div
         #panelRef
-        role="listbox"
         class="pi-geo-panel"
         [style.top.px]="coords().top"
         [style.left.px]="coords().left"
@@ -51,20 +49,32 @@
                 class="pi-geo-search-input"
                 [placeholder]="searchPlaceholder()"
                 [value]="query()"
+                (focusin)="widgetRef.onFocusin()"
+                (focusout)="widgetRef.onFocusout($event)"
                 (input)="onSearchInput($event)"
                 (click)="$event.stopPropagation()"
             />
         </div>
 
-        <div class="pi-geo-options">
+        <div
+            ngComboboxWidget
+            #widgetRef="ngComboboxWidget"
+            ngListbox
+            #listbox="ngListbox"
+            [activeDescendant]="listbox.activeDescendant()"
+            [disabled]="isDisabled()"
+            [value]="ariaSelectedValues()"
+            (valueChange)="onAriaValueChange($event)"
+            class="pi-geo-options"
+        >
             @for (opt of filteredOptions(); track opt.country.code) {
                 <button
                     type="button"
-                    role="option"
-                    [attr.aria-selected]="opt.selected"
+                    ngOption
+                    [value]="opt.country.code"
+                    [label]="opt.displayNationality"
                     class="pi-geo-option"
                     [class.pi-geo-option--selected]="opt.selected"
-                    (click)="selectNationality(opt.country)"
                 >
                     <span class="pi-geo-option-main">
                         @if (showFlag()) {
@@ -82,4 +92,4 @@
             }
         </div>
     </div>
-}
+</ng-template>

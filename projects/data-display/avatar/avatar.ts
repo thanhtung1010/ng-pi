@@ -10,6 +10,13 @@ import {
 import { IconComponent } from '@pi/base/icon';
 import { PI_AVATAR_SHAPE, PI_AVATAR_SIZE, PI_AVATAR_TONE } from './avatar.types';
 
+const PIXEL_SIZES: Record<PI_AVATAR_SIZE, number> = {
+    sm: 24,
+    md: 32,
+    lg: 40,
+    xl: 48,
+};
+
 const ICON_SIZES: Record<PI_AVATAR_SIZE, number> = {
     sm: 13,
     md: 16,
@@ -59,6 +66,8 @@ export class AvatarComponent {
     protected readonly resolvedIcon = computed(() => this.icon() || 'user');
 
     protected readonly iconSize = computed(() => ICON_SIZES[this.size()]);
+
+    protected readonly pixelSize = computed(() => PIXEL_SIZES[this.size()]);
 
     protected readonly containerClasses = computed(() =>
         [

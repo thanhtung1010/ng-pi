@@ -1,3 +1,4 @@
+import { Tree, TreeItem, TreeItemGroup } from '@angular/aria/tree';
 import { NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
@@ -39,7 +40,7 @@ function collectDescendantKeys(node: IPiTreeNode): string[] {
 
 @Component({
     selector: 'pi-tree',
-    imports: [IconComponent, PiCheckbox, NgTemplateOutlet],
+    imports: [IconComponent, PiCheckbox, NgTemplateOutlet, Tree, TreeItem, TreeItemGroup],
     templateUrl: './tree.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -109,11 +110,31 @@ export class PiTree {
         return mapNodes(this.nodes(), 0);
     });
 
+    protected readonly selectedValueArray = computed<string[]>(() => {
+        const key = this.selectedKey();
+        return key ? [key] : [];
+    });
+
     protected toggleExpand(key: string): void {
         const cur = this.expandedKeys();
         this.expandedKeys.set(
             cur.includes(key) ? cur.filter((k) => k !== key) : [...cur, key]
         );
+    }
+
+    protected onAriaExpandedChange(key: string, expanded: boolean): void {
+        const cur = this.expandedKeys();
+        const isCurrentlyExpanded = cur.includes(key);
+        if (expanded === isCurrentlyExpanded) return;
+        this.expandedKeys.set(expanded ? [...cur, key] : cur.filter((k) => k !== key));
+    }
+
+    protected onAriaValueChange(values: string[]): void {
+        if (!this.selectable()) return;
+        const next = values[0] ?? '';
+        if (next !== this.selectedKey()) {
+            this.selectedKey.set(next);
+        }
     }
 
     protected toggleCheck(node: IPiTreeNode, currentlyChecked: boolean): void {

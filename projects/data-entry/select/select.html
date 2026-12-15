@@ -1,11 +1,11 @@
 <div
     #triggerRef
-    role="combobox"
-    [attr.aria-expanded]="open()"
-    tabindex="0"
+    ngCombobox
+    #combobox="ngCombobox"
+    [disabled]="isDisabled()"
+    [expanded]="open()"
+    (expandedChange)="onExpandedChange($event)"
     [class]="triggerClasses()"
-    (click)="toggle()"
-    (keydown.enter)="toggle()"
 >
     <div class="pi-select-values">
         @if (!hasValue()) {
@@ -19,7 +19,7 @@
                             type="button"
                             class="pi-select-tag-close"
                             [attr.aria-label]="'Remove ' + item.label"
-                            (click)="removeTag(item.value)"
+                            (click)="removeTag(item.value, $event)"
                         >
                             <pi-icon name="x" [size]="12" />
                         </button>
@@ -46,10 +46,9 @@
     </div>
 </div>
 
-@if (open()) {
+<ng-template ngComboboxPopup [combobox]="combobox">
     <div
         #panelRef
-        role="listbox"
         class="pi-select-panel"
         animate.enter="pi-unroll-down-enter"
         animate.leave="pi-unroll-down-leave"
@@ -66,20 +65,34 @@
                     [placeholder]="searchPlaceholder()"
                     class="pi-select-search-input"
                     [value]="query()"
+                    (focusin)="widgetRef.onFocusin()"
+                    (focusout)="widgetRef.onFocusout($event)"
+                    (click)="$event.stopPropagation()"
                     (input)="onSearchInput($event)"
                 />
             </div>
         }
 
-        <div class="pi-select-options">
+        <div
+            ngComboboxWidget
+            #widgetRef="ngComboboxWidget"
+            ngListbox
+            #listbox="ngListbox"
+            [activeDescendant]="listbox.activeDescendant()"
+            [multi]="multiple()"
+            [disabled]="isDisabled()"
+            [value]="ariaSelectedValues()"
+            (valueChange)="onAriaValueChange($event)"
+            class="pi-select-options"
+        >
             @for (opt of filteredOptions(); track opt.value) {
                 <button
                     type="button"
-                    role="option"
-                    [attr.aria-selected]="opt.selected"
-                    [disabled]="opt.disabled"
+                    ngOption
+                    [value]="opt.value"
+                    [label]="opt.label"
+                    [disabled]="opt.disabled ?? false"
                     [class]="opt.classes"
-                    (click)="selectOption(opt)"
                 >
                     <span class="pi-select-option-label">{{ opt.label }}</span>
                     @if (opt.selected) {
@@ -91,4 +104,4 @@
             }
         </div>
     </div>
-}
+</ng-template>

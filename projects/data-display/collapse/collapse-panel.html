@@ -2,10 +2,12 @@
     <div [class]="headerClasses()">
         <button
             type="button"
-            [attr.aria-expanded]="isOpen()"
+            ngAccordionTrigger
+            [panel]="panel"
             [disabled]="disabled()"
+            [expanded]="isOpen()"
+            (expandedChange)="onAriaExpandedChange($event)"
             [class]="triggerClasses()"
-            (click)="onToggle()"
         >
             <span class="pi-collapse-trigger-main">
                 @if (icon()) {
@@ -25,10 +27,12 @@
     </div>
 
     <div
+        #panel="ngAccordionPanel"
+        ngAccordionPanel
+        [preserveContent]="true"
         [class]="bodyContainerClasses()"
-        [attr.aria-hidden]="!isOpen()"
-        [attr.inert]="!isOpen() ? '' : null"
     >
+        <ng-template ngAccordionContent></ng-template>
         <div class="pi-collapse-body-overflow">
             <div [class]="bodyContentClasses()">
                 <ng-content />

@@ -1,3 +1,4 @@
+import { Listbox, Option } from '@angular/aria/listbox';
 import { isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
@@ -27,7 +28,7 @@ const ICON_SIZES: Record<PI_SEGMENTED_SIZE, number> = {
 
 @Component({
     selector: 'pi-segmented',
-    imports: [IconComponent],
+    imports: [IconComponent, Listbox, Option],
     templateUrl: './segmented.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -166,8 +167,18 @@ export class PiSegmented {
         }
     }
 
-    protected selectOption(val: string, isDisabled: boolean): void {
-        if (isDisabled) return;
-        this.value.set(val);
+    protected readonly ariaValue = computed<string[]>(() => {
+        const val = this.resolvedValue();
+        return val ? [val] : [];
+    });
+
+    protected onAriaValueChange(values: string[]): void {
+        if (this.disabled()) return;
+        const next = values[0];
+        if (!next || next === this.value()) return;
+        const opt = this.options().find((o) => o.value === next);
+        if (opt && !opt.disabled) {
+            this.value.set(next);
+        }
     }
 }

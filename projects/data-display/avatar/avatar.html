@@ -3,6 +3,8 @@
         <img
             [src]="src()"
             [alt]="alt()"
+            [attr.width]="pixelSize()"
+            [attr.height]="pixelSize()"
             class="pi-avatar-img"
             (error)="onImageError()"
         />

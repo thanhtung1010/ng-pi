@@ -1,3 +1,5 @@
+import { Listbox, Option } from '@angular/aria/listbox';
+import { Toolbar, ToolbarWidget } from '@angular/aria/toolbar';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
@@ -58,7 +60,7 @@ const DEFAULT_TOOLBAR_STATE: IToolbarState = {
 
 @Component({
     selector: 'pi-editor',
-    imports: [IconComponent],
+    imports: [IconComponent, Toolbar, ToolbarWidget, Listbox, Option],
     templateUrl: './editor.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -139,6 +141,9 @@ export class PiEditorComponent implements ControlValueAccessor {
     });
 
     protected readonly currentSizeKey = computed(() => this._toolbarState().sizeKey);
+    protected readonly ariaSizeValue = computed<PI_EDITOR_TEXT_SIZE_KEY[]>(() => [
+        this.currentSizeKey(),
+    ]);
 
     protected readonly wrapperClasses = computed(() => {
         const classes = ['pi-editor'];
@@ -254,6 +259,13 @@ export class PiEditorComponent implements ControlValueAccessor {
     protected toggleSizeDropdown(): void {
         if (!this.isEditable()) return;
         this.sizeDropdownOpen.update((v) => !v);
+    }
+
+    protected onAriaSizeChange(values: PI_EDITOR_TEXT_SIZE_KEY[]): void {
+        const key = values[0];
+        if (key) {
+            this.applyTextSize(key);
+        }
     }
 
     protected applyTextSize(key: PI_EDITOR_TEXT_SIZE_KEY): void {

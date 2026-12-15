@@ -1,3 +1,4 @@
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '@angular/aria/menu';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -9,6 +10,7 @@ import {
     model,
     output,
     signal,
+    untracked,
     viewChild,
 } from '@angular/core';
 import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@pi/base/internal/overlay';
@@ -17,33 +19,34 @@ import { IPiDropdownItem } from './dropdown.types';
 
 @Component({
     selector: 'pi-dropdown',
-    imports: [IconComponent],
+    imports: [IconComponent, MenuTrigger, Menu, MenuContent, MenuItem],
     template: `
-        <span #triggerRef class="pi-dropdown-trigger" (click)="toggle()">
+        <span #triggerRef ngMenuTrigger [menu]="ariaMenu" class="pi-dropdown-trigger">
             <ng-content />
         </span>
 
-        @if (open()) {
-            <div
-                #panelRef
-                role="menu"
-                class="pi-dropdown-panel"
-                [animate.enter]="enterClass()"
-                [animate.leave]="leaveClass()"
-                [style.top.px]="coords().top"
-                [style.left.px]="coords().left"
-                [style.transform-origin]="coords().transformOrigin"
-            >
+        <div
+            #panelRef
+            #ariaMenu="ngMenu"
+            ngMenu
+            class="pi-dropdown-panel"
+            [hidden]="!ariaMenu.visible()"
+            [style.top.px]="coords().top"
+            [style.left.px]="coords().left"
+            [style.transform-origin]="coords().transformOrigin"
+            (itemSelected)="onAriaItemSelected($event)"
+        >
+            <ng-template ngMenuContent>
                 @for (item of renderedItems(); track item.key) {
                     @if (item.dividerBefore) {
-                        <div class="pi-dropdown-divider"></div>
+                        <div class="pi-dropdown-divider" role="separator"></div>
                     }
                     <button
                         type="button"
-                        role="menuitem"
-                        [disabled]="item.disabled"
+                        ngMenuItem
+                        [value]="item.key"
+                        [disabled]="item.disabled ?? false"
                         [class]="item.classes"
-                        (click)="onSelect(item)"
                     >
                         <span class="pi-dropdown-item-main">
                             @if (item.icon) {
@@ -56,8 +59,8 @@ import { IPiDropdownItem } from './dropdown.types';
                         }
                     </button>
                 }
-            </div>
-        }
+            </ng-template>
+        </div>
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -97,6 +100,8 @@ export class PiDropdown {
         this._axis() === 'x' ? 'pi-unroll-x-leave' : 'pi-unroll-down-leave'
     );
     protected readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerRef');
+    protected readonly menuTrigger = viewChild(MenuTrigger);
+    protected readonly ariaMenu = viewChild<Menu<string>>('ariaMenu');
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
 
     protected readonly renderedItems = computed(() =>
@@ -112,8 +117,29 @@ export class PiDropdown {
     );
 
     constructor() {
+        effect(() => {
+            const visible = this.ariaMenu()?.visible() ?? false;
+            if (untracked(() => this.open()) !== visible) {
+                this.open.set(visible);
+            }
+        });
+
+        effect(() => {
+            const desiredOpen = this.open();
+            const menu = this.ariaMenu();
+            const trigger = this.menuTrigger();
+            if (!menu || !trigger) return;
+            const visible = untracked(() => menu.visible());
+            if (desiredOpen && !visible) {
+                trigger.open();
+            } else if (!desiredOpen && visible) {
+                trigger.close();
+            }
+        });
+
         effect((onCleanup) => {
-            if (!this.open()) return;
+            const visible = this.ariaMenu()?.visible() ?? false;
+            if (!visible) return;
             const trigger = this.triggerRef()?.nativeElement;
             const panel = this.panelRef()?.nativeElement;
             if (!trigger || !panel) return;
@@ -134,19 +160,16 @@ export class PiDropdown {
                 panelEl: panel,
                 triggerEl: trigger,
                 onReposition: updatePosition,
-                onDismiss: () => this.open.set(false),
+                onDismiss: () => this.menuTrigger()?.close(),
             });
             onCleanup(unbind);
         });
     }
 
-    protected toggle(): void {
-        this.open.update((v) => !v);
-    }
-
-    protected onSelect(item: IPiDropdownItem): void {
-        if (item.disabled) return;
-        this.open.set(false);
+    protected onAriaItemSelected(key: string | undefined): void {
+        if (!key) return;
+        const item = this.items().find((i) => i.key === key);
+        if (!item || item.disabled) return;
         this.itemSelect.emit(item);
     }
 }

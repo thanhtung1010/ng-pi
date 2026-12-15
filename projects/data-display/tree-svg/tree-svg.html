@@ -62,6 +62,8 @@
                                                 <img
                                                     [src]="item.raw.avatar"
                                                     [alt]="item.raw.label"
+                                                    width="32"
+                                                    height="32"
                                                     class="pi-tree-svg-avatar-img"
                                                 />
                                             } @else {
@@ -108,10 +110,17 @@
     </div>
 
     @if (zoomable() || pannable()) {
-        <div data-tree-controls class="pi-tree-svg-controls">
+        <div
+            data-tree-controls
+            ngToolbar
+            orientation="horizontal"
+            aria-label="Tree diagram controls"
+            class="pi-tree-svg-controls"
+        >
             @if (zoomable()) {
                 <button
                     type="button"
+                    ngToolbarWidget
                     [attr.aria-label]="zoomOutAriaLabel()"
                     [disabled]="!canZoomOut()"
                     class="pi-tree-svg-ctrl-btn"
@@ -124,6 +133,7 @@
                 </span>
                 <button
                     type="button"
+                    ngToolbarWidget
                     [attr.aria-label]="zoomInAriaLabel()"
                     [disabled]="!canZoomIn()"
                     class="pi-tree-svg-ctrl-btn"
@@ -134,6 +144,7 @@
             }
             <button
                 type="button"
+                ngToolbarWidget
                 [attr.aria-label]="fitViewAriaLabel()"
                 class="pi-tree-svg-ctrl-btn"
                 (click)="fitToView()"

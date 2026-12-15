@@ -1,3 +1,5 @@
+import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox';
+import { Listbox, Option } from '@angular/aria/listbox';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -35,7 +37,7 @@ interface PiPhoneCountryOptionView {
 
 @Component({
     selector: 'pi-phone-input',
-    imports: [IconComponent, ResultComponent],
+    imports: [IconComponent, ResultComponent, Combobox, ComboboxPopup, ComboboxWidget, Listbox, Option],
     templateUrl: './phone-input.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -133,6 +135,8 @@ export class PiPhoneInput implements ControlValueAccessor {
         );
     });
 
+    protected readonly ariaSelectedValues = computed<string[]>(() => [this.activeCountry().code]);
+
     protected readonly orderedCountries = computed(() =>
         sortCountriesWithPreferred(this.countries(), this.preferredCountries()),
     );
@@ -201,20 +205,30 @@ export class PiPhoneInput implements ControlValueAccessor {
         this._cvaDisabled.set(isDisabled);
     }
 
-    protected toggleDropdown(): void {
+    protected onExpandedChange(next: boolean): void {
         if (this.isDisabled() || this.readonly()) return;
-        if (this.open()) {
-            this.close();
-        } else {
-            this.query.set('');
-            this.open.set(true);
-        }
+        this.open.set(next);
+        this.query.set('');
     }
 
     protected close(): void {
         if (!this.open()) return;
         this.open.set(false);
         this.query.set('');
+    }
+
+    protected onAriaCountryChange(values: string[]): void {
+        const code = values[0];
+        if (!code) {
+            this.close();
+            return;
+        }
+        const country = findCountryByCode(this.countries(), code);
+        if (country) {
+            this.selectCountry(country);
+        } else {
+            this.close();
+        }
     }
 
     protected selectCountry(country: PiCountry): void {

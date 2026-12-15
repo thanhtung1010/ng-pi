@@ -1,3 +1,4 @@
+import { TabContent, TabPanel } from '@angular/aria/tabs';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -18,17 +19,16 @@ export const PI_TABS_PARENT = new InjectionToken<IPiTabsParent>('PI_TABS_PARENT'
 
 @Component({
     selector: 'pi-tab-pane',
+    imports: [TabPanel, TabContent],
     template: `
-        @if (isActive()) {
-            <div
-                role="tabpanel"
-                [attr.aria-labelledby]="'pi-tab-' + key()"
-                [animate.enter]="panelEnterClass()"
-                class="pi-tab-pane"
-            >
-                <ng-content />
-            </div>
-        }
+        <div ngTabPanel [value]="key()" [preserveContent]="true" class="pi-tab-pane-wrapper">
+            <ng-template ngTabContent></ng-template>
+            @if (isActive()) {
+                <div [animate.enter]="panelEnterClass()" class="pi-tab-pane">
+                    <ng-content />
+                </div>
+            }
+        </div>
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {

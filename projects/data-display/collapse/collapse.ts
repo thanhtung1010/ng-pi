@@ -1,3 +1,4 @@
+import { AccordionGroup } from '@angular/aria/accordion';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -16,6 +17,7 @@ import { IPiCollapseParent, PI_COLLAPSE_PARENT } from './collapse-panel';
         </div>
     `,
     changeDetection: ChangeDetectionStrategy.OnPush,
+    hostDirectives: [AccordionGroup],
     providers: [
         {
             provide: PI_COLLAPSE_PARENT,
@@ -45,6 +47,19 @@ export class PiCollapse implements IPiCollapseParent {
         }
         this.activeKeys.set(
             exists ? current.filter((k) => k !== key) : [...current, key]
+        );
+    }
+
+    setPanelOpen(key: string, open: boolean): void {
+        const current = this.activeKeys();
+        const exists = current.includes(key);
+        if (open === exists) return;
+        if (this.accordion()) {
+            this.activeKeys.set(open ? [key] : []);
+            return;
+        }
+        this.activeKeys.set(
+            open ? [...current, key] : current.filter((k) => k !== key)
         );
     }
 }

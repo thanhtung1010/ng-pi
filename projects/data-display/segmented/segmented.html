@@ -1,4 +1,13 @@
-<div #trackRef role="radiogroup" [class]="trackClasses()">
+<div
+    #trackRef
+    ngListbox
+    orientation="horizontal"
+    selectionMode="follow"
+    [disabled]="disabled()"
+    [value]="ariaValue()"
+    (valueChange)="onAriaValueChange($event)"
+    [class]="trackClasses()"
+>
     @if (indicatorRect().ready) {
         <span
             aria-hidden="true"
@@ -13,12 +22,12 @@
         <button
             #optionBtn
             type="button"
-            role="radio"
-            [attr.aria-checked]="opt.selected"
-            [attr.aria-label]="opt.label || opt.value"
+            ngOption
+            [value]="opt.value"
+            [label]="opt.label || opt.value"
             [disabled]="opt.isDisabled"
+            [attr.aria-label]="opt.label || opt.value"
             [class]="opt.classes"
-            (click)="selectOption(opt.value, opt.isDisabled)"
         >
             @if (opt.icon) {
                 <pi-icon [name]="opt.icon" [size]="iconSize()" />

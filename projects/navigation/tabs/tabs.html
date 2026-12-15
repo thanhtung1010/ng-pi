@@ -1,8 +1,11 @@
 <div [class]="rootClasses()">
     <div
         #tabListRef
-        role="tablist"
-        [attr.aria-orientation]="orientation()"
+        ngTabList
+        [orientation]="orientation()"
+        selectionMode="follow"
+        [selectedTab]="resolvedActiveKey()"
+        (selectedTabChange)="onAriaTabChange($event)"
         [class]="tabListClasses()"
     >
         <span
@@ -17,12 +20,10 @@
             <button
                 #tabBtn
                 type="button"
-                role="tab"
-                [id]="'pi-tab-' + item.key"
-                [attr.aria-selected]="item.selected"
+                ngTab
+                [value]="item.key"
                 [disabled]="item.disabled"
                 [class]="item.classes"
-                (click)="selectTab(item.key, item.disabled)"
             >
                 @if (item.icon) {
                     <pi-icon [name]="item.icon" [size]="15" />

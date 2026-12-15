@@ -68,7 +68,7 @@
 <pi-modal [(open)]="previewModalOpen" [title]="previewFile()?.name || 'Preview'" [showFooter]="false" width="420px">
     @if (previewFile(); as f) {
         @if (f.thumbUrl || f.url) {
-            <img [src]="f.thumbUrl || f.url" [alt]="f.name" class="mx-auto max-h-72 rounded-pi-md object-contain" />
+            <img [src]="f.thumbUrl || f.url" [alt]="f.name" width="400" height="288" class="mx-auto h-auto max-h-72 w-auto max-w-full rounded-pi-md object-contain" />
         }
     }
 </pi-modal>

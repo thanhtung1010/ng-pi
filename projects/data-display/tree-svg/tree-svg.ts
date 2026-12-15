@@ -1,3 +1,4 @@
+import { Toolbar, ToolbarWidget } from '@angular/aria/toolbar';
 import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
@@ -104,7 +105,7 @@ function buildRoundedElbowPath(
 
 @Component({
     selector: 'pi-tree-svg',
-    imports: [IconComponent, NgTemplateOutlet],
+    imports: [IconComponent, NgTemplateOutlet, Toolbar, ToolbarWidget],
     templateUrl: './tree-svg.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {

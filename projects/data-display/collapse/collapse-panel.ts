@@ -1,3 +1,4 @@
+import { AccordionContent, AccordionPanel, AccordionTrigger } from '@angular/aria/accordion';
 import { NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
@@ -17,13 +18,14 @@ export interface IPiCollapseParent {
     readonly ghost: Signal<boolean>;
     readonly animated: Signal<boolean>;
     togglePanel(key: string): void;
+    setPanelOpen(key: string, open: boolean): void;
 }
 
 export const PI_COLLAPSE_PARENT = new InjectionToken<IPiCollapseParent>('PI_COLLAPSE_PARENT');
 
 @Component({
     selector: 'pi-collapse-panel',
-    imports: [IconComponent, NgTemplateOutlet],
+    imports: [IconComponent, NgTemplateOutlet, AccordionTrigger, AccordionPanel, AccordionContent],
     templateUrl: './collapse-panel.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -67,8 +69,8 @@ export class PiCollapsePanel {
 
     protected readonly bodyContentClasses = computed(() => 'pi-collapse-body-content');
 
-    protected onToggle(): void {
+    protected onAriaExpandedChange(open: boolean): void {
         if (this.disabled()) return;
-        this._parent?.togglePanel(this.key());
+        this._parent?.setPanelOpen(this.key(), open);
     }
 }
