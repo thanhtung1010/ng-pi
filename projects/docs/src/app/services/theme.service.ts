@@ -1,5 +1,5 @@
 import { Injectable, computed, inject } from '@angular/core';
-import { PiThemePreset, PiThemeService } from '@pi/base';
+import { PiThemePreset, PiThemeService } from '@ng-pi/base';
 
 export interface IDocsThemePresetOption {
     readonly value: PiThemePreset;

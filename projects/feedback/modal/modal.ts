@@ -16,9 +16,9 @@ import {
     signal,
     viewChild,
 } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiOverlayService } from '@pi/base/internal/overlay';
-import { IconComponent } from '@pi/base/icon';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiOverlayService } from '@ng-pi/base/internal/overlay';
+import { IconComponent } from '@ng-pi/base/icon';
 
 @Directive({ selector: '[piModalHeader]' })
 export class PiModalHeaderDirective {}

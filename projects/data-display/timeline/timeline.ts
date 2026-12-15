@@ -14,7 +14,7 @@ import {
     viewChild,
     viewChildren,
 } from '@angular/core';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 import { IPiTimelineItem, PI_TIMELINE_STATUS, PI_TIMELINE_TONE } from './timeline.types';
 
 @Component({

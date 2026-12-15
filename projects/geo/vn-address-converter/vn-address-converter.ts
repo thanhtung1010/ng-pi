@@ -11,16 +11,16 @@ import {
     output,
     signal,
 } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { IconComponent } from '@pi/base/icon';
-import { InputComponent } from '@pi/data-entry/input';
-import { IPiSelectOption, PiSelect } from '@pi/data-entry/select';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { IconComponent } from '@ng-pi/base/icon';
+import { InputComponent } from '@ng-pi/data-entry/input';
+import { IPiSelectOption, PiSelect } from '@ng-pi/data-entry/select';
 import {
     PiAddressValue,
     PiGeoDataService,
     PiVnConvertResult,
     PiVnOldProvince,
-} from '@pi/geo';
+} from '@ng-pi/geo';
 
 @Component({
     selector: 'pi-vn-address-converter',

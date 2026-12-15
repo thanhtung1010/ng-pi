@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiMessageContainer, PiMessageService, PiToastPlacement } from '@pi/feedback/message';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiMessageContainer, PiMessageService, PiToastPlacement } from '@ng-pi/feedback/message';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -17,8 +17,8 @@ export class MessageDemoPageComponent {
     protected readonly lastCallback = signal('None yet');
 
     protected readonly code = `import { Component, inject } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiMessageContainer, PiMessageService } from '@pi/feedback/message';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiMessageContainer, PiMessageService } from '@ng-pi/feedback/message';
 
 @Component({
     selector: 'app-message-example',

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { ResultComponent } from '@pi/base/result';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { ResultComponent } from '@ng-pi/base/result';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -13,8 +13,8 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 })
 export class ResultDemoPageComponent {
     protected readonly statusesCode = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { ResultComponent } from '@pi/base/result';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { ResultComponent } from '@ng-pi/base/result';
 
 @Component({
     selector: 'app-result-status',
@@ -34,8 +34,8 @@ import { ResultComponent } from '@pi/base/result';
 export class ResultStatusComponent {}`;
 
     protected readonly httpCode = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { ResultComponent } from '@pi/base/result';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { ResultComponent } from '@ng-pi/base/result';
 
 @Component({
     selector: 'app-result-http',
@@ -55,8 +55,8 @@ import { ResultComponent } from '@pi/base/result';
 export class ResultHttpComponent {}`;
 
     protected readonly emptyCode = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { ResultComponent } from '@pi/base/result';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { ResultComponent } from '@ng-pi/base/result';
 
 @Component({
     selector: 'app-result-empty',

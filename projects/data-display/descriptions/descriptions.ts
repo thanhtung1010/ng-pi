@@ -5,7 +5,7 @@ import {
     computed,
     input,
 } from '@angular/core';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 import {
     IPiDescriptionItem,
     PI_DESCRIPTIONS_COLUMN,

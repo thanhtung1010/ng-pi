@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { IconComponent } from '@pi/base/icon';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { IconComponent } from '@ng-pi/base/icon';
 import { PiNotificationService } from './notification.service';
 import {
     IPiNotificationItem,

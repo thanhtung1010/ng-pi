@@ -15,9 +15,9 @@ import {
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { PiOverlayService } from '@pi/base/internal/overlay';
-import { IconComponent } from '@pi/base/icon';
-import { ResultComponent } from '@pi/base/result';
+import { PiOverlayService } from '@ng-pi/base/internal/overlay';
+import { IconComponent } from '@ng-pi/base/icon';
+import { ResultComponent } from '@ng-pi/base/result';
 import { IPiSelectOption, PI_SELECT_SIZE } from './select.types';
 
 @Component({

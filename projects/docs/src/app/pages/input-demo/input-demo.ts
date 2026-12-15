@@ -3,8 +3,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FormField, form, required } from '@angular/forms/signals';
-import { ButtonComponent } from '@pi/base/button';
-import { InputComponent } from '@pi/data-entry/input';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { InputComponent } from '@ng-pi/data-entry/input';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -54,8 +54,8 @@ export class InputDemoPageComponent {
     });
 
     protected readonly basicCode = `import { Component, signal } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiInput } from '@pi/data-entry/input';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiInput } from '@ng-pi/data-entry/input';
 
 @Component({
     selector: 'app-input-basic',
@@ -73,7 +73,7 @@ export class InputBasicComponent {
 }`;
 
     protected readonly variantsCode = `import { Component } from '@angular/core';
-import { PiInput } from '@pi/data-entry/input';
+import { PiInput } from '@ng-pi/data-entry/input';
 
 @Component({
     selector: 'app-input-variants',
@@ -92,7 +92,7 @@ import { PiInput } from '@pi/data-entry/input';
 export class InputVariantsComponent {}`;
 
     protected readonly adornmentsCode = `import { Component, signal } from '@angular/core';
-import { PiInput } from '@pi/data-entry/input';
+import { PiInput } from '@ng-pi/data-entry/input';
 
 @Component({
     selector: 'app-input-adornments',
@@ -114,7 +114,7 @@ export class InputAdornmentsComponent {
     protected readonly formsCode = `import { Component, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FormField, form, required } from '@angular/forms/signals';
-import { PiInput } from '@pi/data-entry/input';
+import { PiInput } from '@ng-pi/data-entry/input';
 
 @Component({
     selector: 'app-input-forms',

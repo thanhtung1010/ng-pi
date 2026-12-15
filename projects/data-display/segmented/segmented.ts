@@ -17,7 +17,7 @@ import {
     viewChild,
     viewChildren,
 } from '@angular/core';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 import { IPiSegmentedOption, PI_SEGMENTED_SIZE } from './segmented.types';
 
 const ICON_SIZES: Record<PI_SEGMENTED_SIZE, number> = {

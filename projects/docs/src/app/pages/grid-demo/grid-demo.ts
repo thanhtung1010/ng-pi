@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ColComponent, RowComponent } from '@pi/base/grid';
+import { ColComponent, RowComponent } from '@ng-pi/base/grid';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -62,7 +62,7 @@ export class GridDemoPageComponent {
     ];
 
     protected readonly basicSplitsCode = `import { Component } from '@angular/core';
-import { ColComponent, RowComponent } from '@pi/base/grid';
+import { ColComponent, RowComponent } from '@ng-pi/base/grid';
 
 @Component({
     selector: 'app-grid-basic',
@@ -87,7 +87,7 @@ import { ColComponent, RowComponent } from '@pi/base/grid';
 export class GridBasicComponent {}`;
 
     protected readonly gutterCode = `import { Component } from '@angular/core';
-import { ColComponent, RowComponent } from '@pi/base/grid';
+import { ColComponent, RowComponent } from '@ng-pi/base/grid';
 
 @Component({
     selector: 'app-grid-gutter',
@@ -105,7 +105,7 @@ import { ColComponent, RowComponent } from '@pi/base/grid';
 export class GridGutterComponent {}`;
 
     protected readonly offsetResponsiveCode = `import { Component } from '@angular/core';
-import { ColComponent, RowComponent } from '@pi/base/grid';
+import { ColComponent, RowComponent } from '@ng-pi/base/grid';
 
 @Component({
     selector: 'app-grid-responsive',

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
+import { ButtonComponent } from '@ng-pi/base/button';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -17,7 +17,7 @@ export class ButtonDemoPageComponent {
     );
 
     protected readonly variantsCode = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
+import { ButtonComponent } from '@ng-pi/base/button';
 
 @Component({
     selector: 'app-button-variants',
@@ -34,7 +34,7 @@ import { ButtonComponent } from '@pi/base/button';
 export class ButtonVariantsComponent {}`;
 
     protected readonly sizesShapesCode = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
+import { ButtonComponent } from '@ng-pi/base/button';
 
 @Component({
     selector: 'app-button-sizes',
@@ -51,7 +51,7 @@ import { ButtonComponent } from '@pi/base/button';
 export class ButtonSizesComponent {}`;
 
     protected readonly iconsLoadingCode = `import { Component, computed, signal } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
+import { ButtonComponent } from '@ng-pi/base/button';
 
 @Component({
     selector: 'app-button-loading',
@@ -81,7 +81,7 @@ export class ButtonLoadingComponent {
 }`;
 
     protected readonly blockAnchorCode = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
+import { ButtonComponent } from '@ng-pi/base/button';
 
 @Component({
     selector: 'app-button-block',

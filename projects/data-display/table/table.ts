@@ -16,10 +16,10 @@ import {
     viewChild,
     viewChildren,
 } from '@angular/core';
-import { PiCheckbox } from '@pi/data-entry/checkbox';
-import { IconComponent } from '@pi/base/icon';
-import { PaginationComponent } from '@pi/data-display/pagination';
-import { ResultComponent } from '@pi/base/result';
+import { PiCheckbox } from '@ng-pi/data-entry/checkbox';
+import { IconComponent } from '@ng-pi/base/icon';
+import { PaginationComponent } from '@ng-pi/data-display/pagination';
+import { ResultComponent } from '@ng-pi/base/result';
 import { IPiTableColumn, IPiTableSort, PI_TABLE_SORT_DIRECTION } from './table.types';
 
 const DEFAULT_FIXED_COL_WIDTH_PX = 140;

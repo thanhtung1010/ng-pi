@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { IPiSelectOption, PiSelect } from '@pi/data-entry/select';
+import { IPiSelectOption, PiSelect } from '@ng-pi/data-entry/select';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -22,7 +22,7 @@ export class SelectDemoPageComponent {
     ];
 
     protected readonly code = `import { Component, signal } from '@angular/core';
-import { IPiSelectOption, PiSelect } from '@pi/data-entry/select';
+import { IPiSelectOption, PiSelect } from '@ng-pi/data-entry/select';
 
 @Component({
     selector: 'app-select-example',

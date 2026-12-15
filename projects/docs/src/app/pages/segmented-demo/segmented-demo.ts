@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { IPiSegmentedOption, PiSegmented } from '@pi/data-display/segmented';
-import { PiSwitch } from '@pi/data-entry/switch';
+import { IPiSegmentedOption, PiSegmented } from '@ng-pi/data-display/segmented';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -29,7 +29,7 @@ export class SegmentedDemoPageComponent {
     ];
 
     protected readonly basicCode = `import { Component, signal } from '@angular/core';
-import { IPiSegmentedOption, PiSegmented } from '@pi/data-display/segmented';
+import { IPiSegmentedOption, PiSegmented } from '@ng-pi/data-display/segmented';
 
 @Component({
     selector: 'app-segmented-example',

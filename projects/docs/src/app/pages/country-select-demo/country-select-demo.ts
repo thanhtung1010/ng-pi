@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PiSwitch } from '@pi/data-entry/switch';
-import { PiCountrySelect } from '@pi/geo/country-select';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
+import { PiCountrySelect } from '@ng-pi/geo/country-select';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 import { LanguageService } from '../../services/language.service';
@@ -22,7 +22,7 @@ export class CountrySelectDemoPageComponent {
     protected readonly preferredCountries = ['VN', 'SG'] as const;
 
     protected readonly code = `import { Component, signal } from '@angular/core';
-import { PiCountrySelect } from '@pi/geo/country-select';
+import { PiCountrySelect } from '@ng-pi/geo/country-select';
 
 @Component({
     selector: 'app-country-select-example',

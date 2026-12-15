@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PiTimePicker } from '@pi/data-entry/time-picker';
+import { PiTimePicker } from '@ng-pi/data-entry/time-picker';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -16,7 +16,7 @@ export class TimePickerDemoPageComponent {
     protected readonly selectOnlyTime = signal<string | null>(null);
 
     protected readonly code = `import { Component, signal } from '@angular/core';
-import { PiTimePicker } from '@pi/data-entry/time-picker';
+import { PiTimePicker } from '@ng-pi/data-entry/time-picker';
 
 @Component({
     selector: 'app-time-picker-example',

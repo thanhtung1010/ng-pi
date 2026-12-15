@@ -8,8 +8,8 @@ import {
     output,
     signal,
 } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { IconComponent } from '@pi/base/icon';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { IconComponent } from '@ng-pi/base/icon';
 import { PI_ALERT_TYPE } from './alert.types';
 
 const TYPE_DEFAULT_ICONS: Record<PI_ALERT_TYPE, string> = {

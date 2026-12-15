@@ -2,9 +2,9 @@ import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiAddressValue } from '@pi/geo';
-import { PiAddress } from '@pi/geo/address';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiAddressValue } from '@ng-pi/geo';
+import { PiAddress } from '@ng-pi/geo/address';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 import { LanguageService } from '../../services/language.service';
@@ -39,8 +39,8 @@ export class AddressDemoPageComponent {
 
     protected readonly code = `import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { PiAddressValue } from '@pi/geo';
-import { PiAddress } from '@pi/geo/address';
+import { PiAddressValue } from '@ng-pi/geo';
+import { PiAddress } from '@ng-pi/geo/address';
 
 @Component({
     selector: 'app-address-example',

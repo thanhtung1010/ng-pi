@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiCollapse, PiCollapsePanel } from '@pi/data-display/collapse';
-import { IconComponent } from '@pi/base/icon';
-import { PiSwitch } from '@pi/data-entry/switch';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiCollapse, PiCollapsePanel } from '@ng-pi/data-display/collapse';
+import { IconComponent } from '@ng-pi/base/icon';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -20,7 +20,7 @@ export class CollapseDemoPageComponent {
     protected readonly actionCount = signal(0);
 
     protected readonly code = `import { Component, signal } from '@angular/core';
-import { PiCollapse, PiCollapsePanel } from '@pi/data-display/collapse';
+import { PiCollapse, PiCollapsePanel } from '@ng-pi/data-display/collapse';
 
 @Component({
     selector: 'app-collapse-accordion',
@@ -39,8 +39,8 @@ export class CollapseAccordionComponent {
 }`;
 
     protected readonly customCode = `import { Component, signal } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiCollapse, PiCollapsePanel } from '@pi/data-display/collapse';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiCollapse, PiCollapsePanel } from '@ng-pi/data-display/collapse';
 
 @Component({
     selector: 'app-collapse-custom',

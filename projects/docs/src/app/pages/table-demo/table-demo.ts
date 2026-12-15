@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiSwitch } from '@pi/data-entry/switch';
-import { IPiTableColumn, IPiTableSort, PiTable } from '@pi/data-display/table';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
+import { IPiTableColumn, IPiTableSort, PiTable } from '@ng-pi/data-display/table';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -89,7 +89,7 @@ export class TableDemoPageComponent {
     });
 
     protected readonly code = `import { Component, signal } from '@angular/core';
-import { IPiTableColumn, IPiTableSort, PiTable } from '@pi/data-display/table';
+import { IPiTableColumn, IPiTableSort, PiTable } from '@ng-pi/data-display/table';
 
 @Component({
     selector: 'app-table-example',

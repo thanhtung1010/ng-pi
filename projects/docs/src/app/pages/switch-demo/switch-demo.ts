@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PiSwitch } from '@pi/data-entry/switch';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -26,7 +26,7 @@ export class SwitchDemoPageComponent {
     });
 
     protected readonly sizesCode = `import { Component } from '@angular/core';
-import { PiSwitch } from '@pi/data-entry/switch';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
 
 @Component({
     selector: 'app-switch-sizes',
@@ -42,7 +42,7 @@ import { PiSwitch } from '@pi/data-entry/switch';
 export class SwitchSizesComponent {}`;
 
     protected readonly statesCode = `import { Component } from '@angular/core';
-import { PiSwitch } from '@pi/data-entry/switch';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
 
 @Component({
     selector: 'app-switch-states',
@@ -60,7 +60,7 @@ import { PiSwitch } from '@pi/data-entry/switch';
 export class SwitchStatesComponent {}`;
 
     protected readonly variantsCode = `import { Component, signal } from '@angular/core';
-import { PiSwitch } from '@pi/data-entry/switch';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
 
 @Component({
     selector: 'app-switch-variants',
@@ -79,7 +79,7 @@ export class SwitchVariantsComponent {
 }`;
 
     protected readonly iconsCode = `import { Component, signal } from '@angular/core';
-import { PiSwitch } from '@pi/data-entry/switch';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
 
 @Component({
     selector: 'app-switch-icons',
@@ -99,7 +99,7 @@ export class SwitchIconsComponent {
 
     protected readonly formsCode = `import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { PiSwitch } from '@pi/data-entry/switch';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
 
 @Component({
     selector: 'app-switch-forms',

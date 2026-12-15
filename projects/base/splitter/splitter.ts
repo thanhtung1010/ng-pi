@@ -16,7 +16,7 @@ import {
     untracked,
     viewChild,
 } from '@angular/core';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 import { SplitterPanelComponent } from './splitter-panel';
 import { PI_SPLITTER_LAYOUT } from './splitter.types';
 

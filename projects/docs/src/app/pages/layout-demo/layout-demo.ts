@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
+import { ButtonComponent } from '@ng-pi/base/button';
 import {
     ContentComponent,
     FooterComponent,
     HeaderComponent,
     LayoutComponent,
     SiderComponent,
-} from '@pi/base/layout';
-import { IconComponent } from '@pi/base/icon';
+} from '@ng-pi/base/layout';
+import { IconComponent } from '@ng-pi/base/icon';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -50,7 +50,7 @@ export class LayoutDemoPageComponent {
     );
 
     protected readonly classicCode = `import { Component } from '@angular/core';
-import { ContentComponent, FooterComponent, HeaderComponent, LayoutComponent, SiderComponent } from '@pi/base/layout';
+import { ContentComponent, FooterComponent, HeaderComponent, LayoutComponent, SiderComponent } from '@ng-pi/base/layout';
 
 @Component({
     selector: 'app-layout-classic',
@@ -70,7 +70,7 @@ import { ContentComponent, FooterComponent, HeaderComponent, LayoutComponent, Si
 export class LayoutClassicComponent {}`;
 
     protected readonly collapsibleCode = `import { Component, signal } from '@angular/core';
-import { ContentComponent, FooterComponent, HeaderComponent, LayoutComponent, SiderComponent } from '@pi/base/layout';
+import { ContentComponent, FooterComponent, HeaderComponent, LayoutComponent, SiderComponent } from '@ng-pi/base/layout';
 
 @Component({
     selector: 'app-layout-collapsible',
@@ -94,7 +94,7 @@ export class LayoutCollapsibleComponent {
 }`;
 
     protected readonly nestedCode = `import { Component } from '@angular/core';
-import { ContentComponent, FooterComponent, HeaderComponent, LayoutComponent, SiderComponent } from '@pi/base/layout';
+import { ContentComponent, FooterComponent, HeaderComponent, LayoutComponent, SiderComponent } from '@ng-pi/base/layout';
 
 @Component({
     selector: 'app-layout-nested',

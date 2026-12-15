@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PaginationComponent } from '@pi/data-display/pagination';
+import { PaginationComponent } from '@ng-pi/data-display/pagination';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -18,7 +18,7 @@ export class PaginationDemoPageComponent {
     protected readonly simplePage = signal(2);
 
     protected readonly basicCode = `import { Component, signal } from '@angular/core';
-import { PaginationComponent } from '@pi/data-display/pagination';
+import { PaginationComponent } from '@ng-pi/data-display/pagination';
 
 @Component({
     selector: 'app-pagination-basic',
@@ -39,7 +39,7 @@ export class PaginationBasicComponent {
 }`;
 
     protected readonly sizesCode = `import { Component } from '@angular/core';
-import { PaginationComponent } from '@pi/data-display/pagination';
+import { PaginationComponent } from '@ng-pi/data-display/pagination';
 
 @Component({
     selector: 'app-pagination-sizes',
@@ -53,7 +53,7 @@ import { PaginationComponent } from '@pi/data-display/pagination';
 export class PaginationSizesComponent {}`;
 
     protected readonly responsiveSimpleCode = `import { Component, signal } from '@angular/core';
-import { PaginationComponent } from '@pi/data-display/pagination';
+import { PaginationComponent } from '@ng-pi/data-display/pagination';
 
 @Component({
     selector: 'app-pagination-responsive',

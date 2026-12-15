@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, effect, signal } from '@angular/core';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { InputComponent } from '@pi/data-entry/input';
-import { IStepItem, StepComponent, StepsComponent } from '@pi/data-entry/steps';
-import { PiSwitch } from '@pi/data-entry/switch';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { InputComponent } from '@ng-pi/data-entry/input';
+import { IStepItem, StepComponent, StepsComponent } from '@ng-pi/data-entry/steps';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -135,7 +135,7 @@ export class StepsDemoPageComponent {
     ];
 
     protected readonly interactiveCode = `import { Component, signal } from '@angular/core';
-import { PiStep, PiSteps } from '@pi/data-entry/steps';
+import { PiStep, PiSteps } from '@ng-pi/data-entry/steps';
 
 @Component({
     selector: 'app-steps-interactive',
@@ -156,7 +156,7 @@ export class StepsInteractiveComponent {
 
     protected readonly formSyncedCode = `import { Component, signal } from '@angular/core';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
-import { PiStep, PiSteps } from '@pi/data-entry/steps';
+import { PiStep, PiSteps } from '@ng-pi/data-entry/steps';
 
 @Component({
     selector: 'app-steps-form-synced',
@@ -185,7 +185,7 @@ export class StepsFormSyncedComponent {
 }`;
 
     protected readonly statusSizesCode = `import { Component } from '@angular/core';
-import { IStepItem, PiSteps } from '@pi/data-entry/steps';
+import { IStepItem, PiSteps } from '@ng-pi/data-entry/steps';
 
 @Component({
     selector: 'app-steps-status',
@@ -209,7 +209,7 @@ export class StepsStatusComponent {
 }`;
 
     protected readonly verticalCode = `import { Component } from '@angular/core';
-import { IStepItem, PiSteps } from '@pi/data-entry/steps';
+import { IStepItem, PiSteps } from '@ng-pi/data-entry/steps';
 
 @Component({
     selector: 'app-steps-vertical',

@@ -7,7 +7,7 @@ import {
     linkedSignal,
     signal,
 } from '@angular/core';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 import { PI_AVATAR_SHAPE, PI_AVATAR_SIZE, PI_AVATAR_TONE } from './avatar.types';
 
 const PIXEL_SIZES: Record<PI_AVATAR_SIZE, number> = {

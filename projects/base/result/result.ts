@@ -4,7 +4,7 @@ import {
     computed,
     input,
 } from '@angular/core';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 import { PI_RESULT_SIZE, PI_RESULT_STATUS } from './result.types';
 
 type ICON_RESULT_STATUS = 'empty' | 'success' | 'info' | 'warning' | 'error';

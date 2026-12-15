@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { BreadcrumbComponent, BreadcrumbItemComponent, IBreadcrumbItem } from '@pi/navigation/breadcrumb';
+import { BreadcrumbComponent, BreadcrumbItemComponent, IBreadcrumbItem } from '@ng-pi/navigation/breadcrumb';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -44,7 +44,7 @@ export class BreadcrumbDemoPageComponent {
     ];
 
     protected readonly separatorsCode = `import { Component } from '@angular/core';
-import { BreadcrumbComponent, IBreadcrumbItem } from '@pi/navigation/breadcrumb';
+import { BreadcrumbComponent, IBreadcrumbItem } from '@ng-pi/navigation/breadcrumb';
 
 @Component({
     selector: 'app-breadcrumb-separators',
@@ -65,7 +65,7 @@ export class BreadcrumbSeparatorsComponent {
 }`;
 
     protected readonly iconsCode = `import { Component } from '@angular/core';
-import { BreadcrumbComponent, BreadcrumbItemComponent } from '@pi/navigation/breadcrumb';
+import { BreadcrumbComponent, BreadcrumbItemComponent } from '@ng-pi/navigation/breadcrumb';
 
 @Component({
     selector: 'app-breadcrumb-icons',
@@ -82,7 +82,7 @@ import { BreadcrumbComponent, BreadcrumbItemComponent } from '@pi/navigation/bre
 export class BreadcrumbIconsComponent {}`;
 
     protected readonly overflowCode = `import { Component } from '@angular/core';
-import { BreadcrumbComponent, IBreadcrumbItem } from '@pi/navigation/breadcrumb';
+import { BreadcrumbComponent, IBreadcrumbItem } from '@ng-pi/navigation/breadcrumb';
 
 @Component({
     selector: 'app-breadcrumb-overflow',

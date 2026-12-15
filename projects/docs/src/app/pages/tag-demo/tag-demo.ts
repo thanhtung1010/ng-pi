@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { TagComponent } from '@pi/data-display/tag';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { TagComponent } from '@ng-pi/data-display/tag';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -17,7 +17,7 @@ export class TagDemoPageComponent {
     protected readonly unselectedFilter = signal(false);
 
     protected readonly variantsCode = `import { Component } from '@angular/core';
-import { TagComponent } from '@pi/data-display/tag';
+import { TagComponent } from '@ng-pi/data-display/tag';
 
 @Component({
     selector: 'app-tag-variants',
@@ -37,7 +37,7 @@ import { TagComponent } from '@pi/data-display/tag';
 export class TagVariantsComponent {}`;
 
     protected readonly statesCode = `import { Component, signal } from '@angular/core';
-import { TagComponent } from '@pi/data-display/tag';
+import { TagComponent } from '@ng-pi/data-display/tag';
 
 @Component({
     selector: 'app-tag-states',
@@ -59,7 +59,7 @@ export class TagStatesComponent {
 }`;
 
     protected readonly sizesCode = `import { Component } from '@angular/core';
-import { TagComponent } from '@pi/data-display/tag';
+import { TagComponent } from '@ng-pi/data-display/tag';
 
 @Component({
     selector: 'app-tag-sizes',

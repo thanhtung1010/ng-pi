@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { IPiDateRange, PiDatePicker } from '@pi/data-entry/date-picker';
+import { IPiDateRange, PiDatePicker } from '@ng-pi/data-entry/date-picker';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -17,7 +17,7 @@ export class DatePickerDemoPageComponent {
     protected readonly rangeDate = signal<IPiDateRange>({ start: null, end: null });
 
     protected readonly code = `import { Component, signal } from '@angular/core';
-import { IPiDateRange, PiDatePicker } from '@pi/data-entry/date-picker';
+import { IPiDateRange, PiDatePicker } from '@ng-pi/data-entry/date-picker';
 
 @Component({
     selector: 'app-date-picker-example',

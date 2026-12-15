@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, effect, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiEditorComponent } from '@pi/data-entry/editor';
-import { PiFormFieldComponent } from '@pi/data-entry/form';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiEditorComponent } from '@ng-pi/data-entry/editor';
+import { PiFormFieldComponent } from '@ng-pi/data-entry/form';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -53,7 +53,7 @@ export class EditorDemoPageComponent {
     }
 
     protected readonly basicCode = `import { Component, signal } from '@angular/core';
-import { PiEditor } from '@pi/data-entry/editor';
+import { PiEditor } from '@ng-pi/data-entry/editor';
 
 @Component({
     selector: 'app-editor-basic',
@@ -67,8 +67,8 @@ export class EditorBasicComponent {
 
     protected readonly formFieldCode = `import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { PiEditor } from '@pi/data-entry/editor';
-import { PiFormField } from '@pi/data-entry/form';
+import { PiEditor } from '@ng-pi/data-entry/editor';
+import { PiFormField } from '@ng-pi/data-entry/form';
 
 @Component({
     selector: 'app-editor-form',

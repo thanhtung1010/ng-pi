@@ -12,7 +12,7 @@ import {
     viewChild,
 } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 import { PI_STEPS_CONTEXT, PI_STEP_STATUS } from './steps.types';
 
 @Component({

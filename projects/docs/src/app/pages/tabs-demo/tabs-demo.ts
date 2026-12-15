@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PiSwitch } from '@pi/data-entry/switch';
-import { PiTabPane, PiTabs } from '@pi/navigation/tabs';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
+import { PiTabPane, PiTabs } from '@ng-pi/navigation/tabs';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -16,7 +16,7 @@ export class TabsDemoPageComponent {
     protected readonly animated = signal(true);
 
     protected readonly lineCode = `import { Component, signal } from '@angular/core';
-import { PiTabPane, PiTabs } from '@pi/navigation/tabs';
+import { PiTabPane, PiTabs } from '@ng-pi/navigation/tabs';
 
 @Component({
     selector: 'app-tabs-line',
@@ -36,7 +36,7 @@ export class TabsLineComponent {
 }`;
 
     protected readonly cardVerticalCode = `import { Component } from '@angular/core';
-import { PiTabPane, PiTabs } from '@pi/navigation/tabs';
+import { PiTabPane, PiTabs } from '@ng-pi/navigation/tabs';
 
 @Component({
     selector: 'app-tabs-card',

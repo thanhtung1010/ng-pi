@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { SplitterComponent, SplitterPanelComponent } from '@pi/base/splitter';
+import { SplitterComponent, SplitterPanelComponent } from '@ng-pi/base/splitter';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -24,7 +24,7 @@ export class SplitterDemoPageComponent {
     });
 
     protected readonly basicCode = `import { Component } from '@angular/core';
-import { SplitterComponent, SplitterPanelComponent } from '@pi/base/splitter';
+import { SplitterComponent, SplitterPanelComponent } from '@ng-pi/base/splitter';
 
 @Component({
     selector: 'app-splitter-basic',
@@ -44,7 +44,7 @@ export class SplitterBasicComponent {
 }`;
 
     protected readonly nestedCode = `import { Component } from '@angular/core';
-import { SplitterComponent, SplitterPanelComponent } from '@pi/base/splitter';
+import { SplitterComponent, SplitterPanelComponent } from '@ng-pi/base/splitter';
 
 @Component({
     selector: 'app-splitter-nested',
@@ -65,7 +65,7 @@ import { SplitterComponent, SplitterPanelComponent } from '@pi/base/splitter';
 export class SplitterNestedComponent {}`;
 
     protected readonly collapsibleCode = `import { Component } from '@angular/core';
-import { SplitterComponent, SplitterPanelComponent } from '@pi/base/splitter';
+import { SplitterComponent, SplitterPanelComponent } from '@ng-pi/base/splitter';
 
 @Component({
     selector: 'app-splitter-collapsible',

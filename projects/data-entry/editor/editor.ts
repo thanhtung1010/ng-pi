@@ -18,8 +18,8 @@ import {
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { IconComponent } from '@pi/base/icon';
-import { PiOverlayService } from '@pi/base/internal/overlay';
+import { IconComponent } from '@ng-pi/base/icon';
+import { PiOverlayService } from '@ng-pi/base/internal/overlay';
 import {
     IPiEditorTextSizeOption,
     PI_EDITOR_STATUS,

@@ -8,9 +8,9 @@ import {
     signal,
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { InputComponent } from '@pi/data-entry/input';
-import { IconComponent, IconService } from '@pi/base/icon';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { InputComponent } from '@ng-pi/data-entry/input';
+import { IconComponent, IconService } from '@ng-pi/base/icon';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -275,7 +275,7 @@ export class IconDemoPageComponent {
     });
 
     protected readonly inlineCode = `import { Component, inject, signal } from '@angular/core';
-import { IconComponent, IconService } from '@pi/base/icon';
+import { IconComponent, IconService } from '@ng-pi/base/icon';
 
 @Component({
     selector: 'app-icon-example',

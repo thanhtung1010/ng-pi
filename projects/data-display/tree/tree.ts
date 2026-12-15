@@ -8,8 +8,8 @@ import {
     input,
     model,
 } from '@angular/core';
-import { PiCheckbox } from '@pi/data-entry/checkbox';
-import { IconComponent } from '@pi/base/icon';
+import { PiCheckbox } from '@ng-pi/data-entry/checkbox';
+import { IconComponent } from '@ng-pi/base/icon';
 import { IPiTreeNode } from './tree.types';
 
 export interface IPiRenderedTreeNode {

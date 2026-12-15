@@ -14,9 +14,9 @@ import {
     signal,
     viewChild,
 } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { IconComponent } from '@pi/base/icon';
-import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@pi/base/internal/overlay';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { IconComponent } from '@ng-pi/base/icon';
+import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@ng-pi/base/internal/overlay';
 
 @Component({
     selector: 'pi-popover',

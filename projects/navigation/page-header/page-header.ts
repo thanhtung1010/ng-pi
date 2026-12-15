@@ -7,7 +7,7 @@ import {
     input,
     output,
 } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
+import { ButtonComponent } from '@ng-pi/base/button';
 
 @Component({
     selector: 'pi-page-header',

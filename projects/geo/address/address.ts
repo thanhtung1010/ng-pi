@@ -14,9 +14,9 @@ import {
     signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { IconComponent } from '@pi/base/icon';
-import { InputComponent } from '@pi/data-entry/input';
-import { IPiSelectOption, PiSelect } from '@pi/data-entry/select';
+import { IconComponent } from '@ng-pi/base/icon';
+import { InputComponent } from '@ng-pi/data-entry/input';
+import { IPiSelectOption, PiSelect } from '@ng-pi/data-entry/select';
 import {
     PiAddressValue,
     PiCountry,
@@ -25,8 +25,8 @@ import {
     PiGeoStatus,
     PiVnProvince,
     findCountryByCode,
-} from '@pi/geo';
-import { PiCountrySelect } from '@pi/geo/country-select';
+} from '@ng-pi/geo';
+import { PiCountrySelect } from '@ng-pi/geo/country-select';
 
 @Component({
     selector: 'pi-address',

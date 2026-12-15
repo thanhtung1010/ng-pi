@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { IconComponent } from '@pi/base/icon';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { IconComponent } from '@ng-pi/base/icon';
 import {
     PiLoadingBarComponent,
     PiSkeletonAvatar,
@@ -9,8 +9,8 @@ import {
     PiSkeletonComponent,
     PiSkeletonInput,
     PiSpinComponent,
-} from '@pi/base/loading';
-import { PiSwitch } from '@pi/data-entry/switch';
+} from '@ng-pi/base/loading';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -40,7 +40,7 @@ export class LoadingDemoPageComponent {
     protected readonly barLoading = signal(true);
 
     protected readonly spinCode = `import { Component, signal } from '@angular/core';
-import { PiSpin } from '@pi/base/loading';
+import { PiSpin } from '@ng-pi/base/loading';
 
 @Component({
     selector: 'app-spin-example',
@@ -61,7 +61,7 @@ export class SpinExampleComponent {
 }`;
 
     protected readonly skeletonCode = `import { Component, signal } from '@angular/core';
-import { PiSkeleton, PiSkeletonAvatar, PiSkeletonButton, PiSkeletonInput } from '@pi/base/loading';
+import { PiSkeleton, PiSkeletonAvatar, PiSkeletonButton, PiSkeletonInput } from '@ng-pi/base/loading';
 
 @Component({
     selector: 'app-skeleton-example',
@@ -82,7 +82,7 @@ export class SkeletonExampleComponent {
 }`;
 
     protected readonly barCode = `import { Component, signal } from '@angular/core';
-import { PiLoadingBar } from '@pi/base/loading';
+import { PiLoadingBar } from '@ng-pi/base/loading';
 
 @Component({
     selector: 'app-loading-bar-example',

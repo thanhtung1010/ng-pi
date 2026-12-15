@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiPopover } from '@pi/data-display/popover';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiPopover } from '@ng-pi/data-display/popover';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -17,8 +17,8 @@ export class PopoverDemoPageComponent {
     protected readonly confirmStatus = signal('Pending');
 
     protected readonly code = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiPopover } from '@pi/data-display/popover';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiPopover } from '@ng-pi/data-display/popover';
 
 @Component({
     selector: 'app-popover-basic',
@@ -33,8 +33,8 @@ import { PiPopover } from '@pi/data-display/popover';
 export class PopoverBasicComponent {}`;
 
     protected readonly actionsCode = `import { Component, signal } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiPopover, PiPopoverActionsDirective } from '@pi/data-display/popover';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiPopover, PiPopoverActionsDirective } from '@ng-pi/data-display/popover';
 
 @Component({
     selector: 'app-popover-actions',
@@ -63,8 +63,8 @@ export class PopoverActionsComponent {
 }`;
 
     protected readonly confirmCode = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiPopover } from '@pi/data-display/popover';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiPopover } from '@ng-pi/data-display/popover';
 
 @Component({
     selector: 'app-popover-confirm',

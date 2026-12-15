@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AlertComponent } from '@pi/feedback/alert';
-import { ButtonComponent } from '@pi/base/button';
+import { AlertComponent } from '@ng-pi/feedback/alert';
+import { ButtonComponent } from '@ng-pi/base/button';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -17,7 +17,7 @@ export class AlertDemoPageComponent {
     protected readonly closedCount = signal(0);
 
     protected readonly typesCode = `import { Component } from '@angular/core';
-import { AlertComponent } from '@pi/feedback/alert';
+import { AlertComponent } from '@ng-pi/feedback/alert';
 
 @Component({
     selector: 'app-alert-types',
@@ -33,8 +33,8 @@ import { AlertComponent } from '@pi/feedback/alert';
 export class AlertTypesComponent {}`;
 
     protected readonly descriptionActionCode = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { AlertComponent } from '@pi/feedback/alert';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { AlertComponent } from '@ng-pi/feedback/alert';
 
 @Component({
     selector: 'app-alert-action',
@@ -56,7 +56,7 @@ import { AlertComponent } from '@pi/feedback/alert';
 export class AlertActionComponent {}`;
 
     protected readonly closableBannerCode = `import { Component } from '@angular/core';
-import { AlertComponent } from '@pi/feedback/alert';
+import { AlertComponent } from '@ng-pi/feedback/alert';
 
 @Component({
     selector: 'app-alert-closable',

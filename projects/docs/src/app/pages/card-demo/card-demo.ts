@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiCard, PiCardCoverDirective, PiCardFooterDirective } from '@pi/data-display/card';
-import { TagComponent } from '@pi/data-display/tag';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiCard, PiCardCoverDirective, PiCardFooterDirective } from '@ng-pi/data-display/card';
+import { TagComponent } from '@ng-pi/data-display/tag';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -14,8 +14,8 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 })
 export class CardDemoPageComponent {
     protected readonly code = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiCard } from '@pi/data-display/card';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiCard } from '@ng-pi/data-display/card';
 
 @Component({
     selector: 'app-card-example',

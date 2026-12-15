@@ -7,7 +7,7 @@ import {
     output,
     signal,
 } from '@angular/core';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 import { BreadcrumbItemComponent } from './breadcrumb-item';
 import { IBreadcrumbItem, PI_BREADCRUMB_SEPARATOR } from './breadcrumb.types';
 

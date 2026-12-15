@@ -2,8 +2,8 @@ import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PiPhoneValue } from '@pi/geo';
-import { PiPhoneInput } from '@pi/geo/phone-input';
+import { PiPhoneValue } from '@ng-pi/geo';
+import { PiPhoneInput } from '@ng-pi/geo/phone-input';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 import { LanguageService } from '../../services/language.service';
@@ -24,8 +24,8 @@ export class PhoneInputDemoPageComponent {
 
     protected readonly code = `import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { PiPhoneValue } from '@pi/geo';
-import { PiPhoneInput } from '@pi/geo/phone-input';
+import { PiPhoneValue } from '@ng-pi/geo';
+import { PiPhoneInput } from '@ng-pi/geo/phone-input';
 
 @Component({
     selector: 'app-phone-input-example',

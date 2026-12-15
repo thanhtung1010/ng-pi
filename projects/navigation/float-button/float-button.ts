@@ -11,7 +11,7 @@ import {
     output,
     signal,
 } from '@angular/core';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 import {
     PI_FLOAT_BUTTON_SHAPE,
     PI_FLOAT_BUTTON_SIZE,

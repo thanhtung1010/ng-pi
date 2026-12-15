@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { DividerComponent } from '@pi/base/divider';
+import { DividerComponent } from '@ng-pi/base/divider';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -15,7 +15,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 })
 export class DividerDemoPageComponent {
     protected readonly variantsCode = `import { Component } from '@angular/core';
-import { DividerComponent } from '@pi/base/divider';
+import { DividerComponent } from '@ng-pi/base/divider';
 
 @Component({
     selector: 'app-divider-variants',
@@ -30,7 +30,7 @@ import { DividerComponent } from '@pi/base/divider';
 export class DividerVariantsComponent {}`;
 
     protected readonly labelsCode = `import { Component } from '@angular/core';
-import { DividerComponent } from '@pi/base/divider';
+import { DividerComponent } from '@ng-pi/base/divider';
 
 @Component({
     selector: 'app-divider-labels',
@@ -46,7 +46,7 @@ import { DividerComponent } from '@pi/base/divider';
 export class DividerLabelsComponent {}`;
 
     protected readonly verticalCode = `import { Component } from '@angular/core';
-import { DividerComponent } from '@pi/base/divider';
+import { DividerComponent } from '@ng-pi/base/divider';
 
 @Component({
     selector: 'app-divider-vertical',

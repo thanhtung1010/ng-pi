@@ -18,9 +18,9 @@ import {
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { IconComponent } from '@pi/base/icon';
-import { PiOverlayService } from '@pi/base/internal/overlay';
-import { ResultComponent } from '@pi/base/result';
+import { IconComponent } from '@ng-pi/base/icon';
+import { PiOverlayService } from '@ng-pi/base/internal/overlay';
+import { ResultComponent } from '@ng-pi/base/result';
 import {
     PiCountry,
     PiGeoDataService,
@@ -28,7 +28,7 @@ import {
     PiGeoStatus,
     findCountryByCode,
     sortCountriesWithPreferred,
-} from '@pi/geo';
+} from '@ng-pi/geo';
 
 interface PiCountryOptionView {
     readonly country: PiCountry;

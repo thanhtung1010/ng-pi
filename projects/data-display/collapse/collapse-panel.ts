@@ -11,7 +11,7 @@ import {
     inject,
     input,
 } from '@angular/core';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 
 export interface IPiCollapseParent {
     readonly activeKeys: Signal<readonly string[]>;

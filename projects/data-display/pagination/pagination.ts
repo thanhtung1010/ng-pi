@@ -13,8 +13,8 @@ import {
     signal,
     viewChild,
 } from '@angular/core';
-import { IconComponent } from '@pi/base/icon';
-import { PiOverlayService } from '@pi/base/internal/overlay';
+import { IconComponent } from '@ng-pi/base/icon';
+import { PiOverlayService } from '@ng-pi/base/internal/overlay';
 import { PI_PAGINATION_SIZE } from './pagination.types';
 
 interface IPaginationToken {

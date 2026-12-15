@@ -9,7 +9,7 @@ import {
     signal,
     viewChild,
 } from '@angular/core';
-import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@pi/base/internal/overlay';
+import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@ng-pi/base/internal/overlay';
 
 @Component({
     selector: 'pi-tooltip',

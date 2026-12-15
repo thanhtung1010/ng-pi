@@ -10,7 +10,7 @@ import {
     viewChild,
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { FloatButtonComponent, FloatButtonGroupComponent } from '@pi/navigation/float-button';
+import { FloatButtonComponent, FloatButtonGroupComponent } from '@ng-pi/navigation/float-button';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -47,7 +47,7 @@ export class FloatButtonDemoPageComponent implements AfterViewInit {
     }
 
     protected readonly basicCode = `import { Component } from '@angular/core';
-import { FloatButtonComponent } from '@pi/navigation/float-button';
+import { FloatButtonComponent } from '@ng-pi/navigation/float-button';
 
 @Component({
     selector: 'app-float-button-basic',
@@ -65,7 +65,7 @@ import { FloatButtonComponent } from '@pi/navigation/float-button';
 export class FloatButtonBasicComponent {}`;
 
     protected readonly groupBackTopCode = `import { Component, signal } from '@angular/core';
-import { FloatButtonComponent, FloatButtonGroupComponent } from '@pi/navigation/float-button';
+import { FloatButtonComponent, FloatButtonGroupComponent } from '@ng-pi/navigation/float-button';
 
 @Component({
     selector: 'app-float-button-group',

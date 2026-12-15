@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { IPiMenuItem, PiMenu } from '@pi/navigation/menu';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { IPiMenuItem, PiMenu } from '@ng-pi/navigation/menu';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -30,7 +30,7 @@ export class MenuDemoPageComponent {
     ];
 
     protected readonly code = `import { Component, signal } from '@angular/core';
-import { IPiMenuItem, PiMenu } from '@pi/navigation/menu';
+import { IPiMenuItem, PiMenu } from '@ng-pi/navigation/menu';
 
 @Component({
     selector: 'app-menu-example',

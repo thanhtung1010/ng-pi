@@ -12,7 +12,7 @@ import {
     signal,
     viewChild,
 } from '@angular/core';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 import {
     PI_TYPOGRAPHY_COLOR,
     PI_TYPOGRAPHY_VARIANT,

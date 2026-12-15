@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { IPiSegmentedOption, PiSegmented } from '@pi/data-display/segmented';
-import { IPiTreeSvgNode, PI_TREE_SVG_ORIENTATION, PiTreeSvgComponent } from '@pi/data-display/tree-svg';
+import { IPiSegmentedOption, PiSegmented } from '@ng-pi/data-display/segmented';
+import { IPiTreeSvgNode, PI_TREE_SVG_ORIENTATION, PiTreeSvgComponent } from '@ng-pi/data-display/tree-svg';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -85,7 +85,7 @@ export class TreeSvgDemoPageComponent {
     ];
 
     protected readonly code = `import { Component, signal } from '@angular/core';
-import { IPiTreeSvgNode, PI_TREE_SVG_ORIENTATION, PiTreeSvgComponent } from '@pi/data-display/tree-svg';
+import { IPiTreeSvgNode, PI_TREE_SVG_ORIENTATION, PiTreeSvgComponent } from '@ng-pi/data-display/tree-svg';
 
 @Component({
     selector: 'app-tree-svg-example',

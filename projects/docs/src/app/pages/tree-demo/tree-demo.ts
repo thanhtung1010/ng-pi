@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PiSwitch } from '@pi/data-entry/switch';
-import { IPiTreeNode, PiTree } from '@pi/data-display/tree';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
+import { IPiTreeNode, PiTree } from '@ng-pi/data-display/tree';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -41,7 +41,7 @@ export class TreeDemoPageComponent {
     ];
 
     protected readonly code = `import { Component, signal } from '@angular/core';
-import { IPiTreeNode, PiTree } from '@pi/data-display/tree';
+import { IPiTreeNode, PiTree } from '@ng-pi/data-display/tree';
 
 @Component({
     selector: 'app-tree-example',

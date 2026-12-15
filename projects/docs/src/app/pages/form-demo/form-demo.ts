@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, effect, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiEditorComponent } from '@pi/data-entry/editor';
-import { PiForm, PiFormFieldComponent } from '@pi/data-entry/form';
-import { InputComponent } from '@pi/data-entry/input';
-import { PiInputNumber } from '@pi/data-entry/input-number';
-import { IPiSelectOption, PiSelect } from '@pi/data-entry/select';
-import { PiTextareaComponent } from '@pi/data-entry/textarea';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiEditorComponent } from '@ng-pi/data-entry/editor';
+import { PiForm, PiFormFieldComponent } from '@ng-pi/data-entry/form';
+import { InputComponent } from '@ng-pi/data-entry/input';
+import { PiInputNumber } from '@ng-pi/data-entry/input-number';
+import { IPiSelectOption, PiSelect } from '@ng-pi/data-entry/select';
+import { PiTextareaComponent } from '@ng-pi/data-entry/textarea';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -97,8 +97,8 @@ export class FormDemoPageComponent {
     }
 
     protected readonly code = `import { Component } from '@angular/core';
-import { PiForm, PiFormField } from '@pi/data-entry/form';
-import { PiInput } from '@pi/data-entry/input';
+import { PiForm, PiFormField } from '@ng-pi/data-entry/form';
+import { PiInput } from '@ng-pi/data-entry/input';
 
 @Component({
     selector: 'app-form-basic',
@@ -120,8 +120,8 @@ export class FormBasicComponent {
 
     protected readonly standaloneCode = `import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { PiFormField } from '@pi/data-entry/form';
-import { PiInput } from '@pi/data-entry/input';
+import { PiFormField } from '@ng-pi/data-entry/form';
+import { PiInput } from '@ng-pi/data-entry/input';
 
 @Component({
     selector: 'app-form-field-standalone',
@@ -139,12 +139,12 @@ export class FormFieldStandaloneComponent {
 
     protected readonly reactiveCode = `import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { PiEditor } from '@pi/data-entry/editor';
-import { PiFormField } from '@pi/data-entry/form';
-import { PiInput } from '@pi/data-entry/input';
-import { PiInputNumber } from '@pi/data-entry/input-number';
-import { IPiSelectOption, PiSelect } from '@pi/data-entry/select';
-import { PiTextarea } from '@pi/data-entry/textarea';
+import { PiEditor } from '@ng-pi/data-entry/editor';
+import { PiFormField } from '@ng-pi/data-entry/form';
+import { PiInput } from '@ng-pi/data-entry/input';
+import { PiInputNumber } from '@ng-pi/data-entry/input-number';
+import { IPiSelectOption, PiSelect } from '@ng-pi/data-entry/select';
+import { PiTextarea } from '@ng-pi/data-entry/textarea';
 
 @Component({
     selector: 'app-form-reactive',

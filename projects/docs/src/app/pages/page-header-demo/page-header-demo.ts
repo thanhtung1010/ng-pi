@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { BreadcrumbComponent, IBreadcrumbItem } from '@pi/navigation/breadcrumb';
-import { ButtonComponent } from '@pi/base/button';
-import { PageHeaderComponent } from '@pi/navigation/page-header';
-import { TagComponent } from '@pi/data-display/tag';
+import { BreadcrumbComponent, IBreadcrumbItem } from '@ng-pi/navigation/breadcrumb';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PageHeaderComponent } from '@ng-pi/navigation/page-header';
+import { TagComponent } from '@ng-pi/data-display/tag';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -32,9 +32,9 @@ export class PageHeaderDemoPageComponent {
     ];
 
     protected readonly standardCode = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiTag } from '@pi/data-display/tag';
-import { PageHeaderComponent } from '@pi/navigation/page-header';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiTag } from '@ng-pi/data-display/tag';
+import { PageHeaderComponent } from '@ng-pi/navigation/page-header';
 
 @Component({
     selector: 'app-page-header-standard',
@@ -62,10 +62,10 @@ export class PageHeaderStandardComponent {
 }`;
 
     protected readonly composedCode = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiTag } from '@pi/data-display/tag';
-import { BreadcrumbComponent, IBreadcrumbItem } from '@pi/navigation/breadcrumb';
-import { PageHeaderComponent } from '@pi/navigation/page-header';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiTag } from '@ng-pi/data-display/tag';
+import { BreadcrumbComponent, IBreadcrumbItem } from '@ng-pi/navigation/breadcrumb';
+import { PageHeaderComponent } from '@ng-pi/navigation/page-header';
 
 @Component({
     selector: 'app-page-header-composed',

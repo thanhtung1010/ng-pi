@@ -60,7 +60,7 @@ jobs:
       - name: Build libraries and docs
         run: npm run build:libs && npm run build:docs
 
-      - name: Sync bumped version across built @pi/* packages
+      - name: Sync bumped version across built @ng-pi/* packages
         run: |
           node -e "
             const fs = require('node:fs');

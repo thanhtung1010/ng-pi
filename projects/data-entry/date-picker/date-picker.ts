@@ -13,8 +13,8 @@ import {
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { IconComponent } from '@pi/base/icon';
-import { PiOverlayService } from '@pi/base/internal/overlay';
+import { IconComponent } from '@ng-pi/base/icon';
+import { PiOverlayService } from '@ng-pi/base/internal/overlay';
 import { IPiDateRange, PI_DATE_PICKER_MODE, PI_DATE_PICKER_SIZE } from './date-picker.types';
 
 const SIZE_CLASSES: Record<PI_DATE_PICKER_SIZE, string> = {

@@ -11,7 +11,7 @@ import {
     model,
     output,
 } from '@angular/core';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 import { PI_LAYOUT_BREAKPOINT_WIDTHS, PI_LAYOUT_SIDER_BREAKPOINT } from './layout.types';
 
 @Component({

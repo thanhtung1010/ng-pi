@@ -19,7 +19,7 @@ import {
     viewChildren,
 } from '@angular/core';
 import { Tab, TabList, Tabs } from '@angular/aria/tabs';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 import { PI_TABS_PARENT, PiTabPane } from './tab-pane';
 import { PI_TABS_ORIENTATION, PI_TABS_SIZE, PI_TABS_TYPE } from './tabs.types';
 

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { IPiAnchorItem, PiAnchor } from '@pi/navigation/anchor';
-import { PiSwitch } from '@pi/data-entry/switch';
+import { IPiAnchorItem, PiAnchor } from '@ng-pi/navigation/anchor';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -43,7 +43,7 @@ export class AnchorDemoPageComponent {
     ];
 
     protected readonly code = `import { Component, signal } from '@angular/core';
-import { IPiAnchorItem, PiAnchor } from '@pi/navigation/anchor';
+import { IPiAnchorItem, PiAnchor } from '@ng-pi/navigation/anchor';
 
 @Component({
     selector: 'app-anchor-example',
@@ -62,7 +62,7 @@ export class AnchorExampleComponent {
 }`;
 
     protected readonly variantCode = `import { Component, signal } from '@angular/core';
-import { IPiAnchorItem, PiAnchor } from '@pi/navigation/anchor';
+import { IPiAnchorItem, PiAnchor } from '@ng-pi/navigation/anchor';
 
 @Component({
     selector: 'app-anchor-variants',
@@ -85,7 +85,7 @@ export class AnchorVariantsComponent {
 }`;
 
     protected readonly horizontalCode = `import { Component, signal } from '@angular/core';
-import { IPiAnchorItem, PiAnchor } from '@pi/navigation/anchor';
+import { IPiAnchorItem, PiAnchor } from '@ng-pi/navigation/anchor';
 
 @Component({
     selector: 'app-anchor-horizontal',

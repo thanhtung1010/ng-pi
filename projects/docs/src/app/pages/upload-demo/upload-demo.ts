@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PiModal } from '@pi/feedback/modal';
-import { IPiUploadFile, IPiUploadRequest, PiUpload } from '@pi/data-entry/upload';
+import { PiModal } from '@ng-pi/feedback/modal';
+import { IPiUploadFile, IPiUploadRequest, PiUpload } from '@ng-pi/data-entry/upload';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -61,7 +61,7 @@ export class UploadDemoPageComponent {
     };
 
     protected readonly code = `import { Component, signal } from '@angular/core';
-import { IPiUploadFile, PiUpload } from '@pi/data-entry/upload';
+import { IPiUploadFile, PiUpload } from '@ng-pi/data-entry/upload';
 
 @Component({
     selector: 'app-upload-basic',
@@ -76,7 +76,7 @@ export class UploadBasicComponent {
 }`;
 
     protected readonly listTypesCode = `import { Component, signal } from '@angular/core';
-import { IPiUploadFile, PiUpload } from '@pi/data-entry/upload';
+import { IPiUploadFile, PiUpload } from '@ng-pi/data-entry/upload';
 
 @Component({
     selector: 'app-upload-list-types',
@@ -97,7 +97,7 @@ export class UploadListTypesComponent {
 }`;
 
     protected readonly lifecycleCode = `import { Component, signal } from '@angular/core';
-import { IPiUploadFile, IPiUploadRequest, PiUpload } from '@pi/data-entry/upload';
+import { IPiUploadFile, IPiUploadRequest, PiUpload } from '@ng-pi/data-entry/upload';
 
 @Component({
     selector: 'app-upload-lifecycle',

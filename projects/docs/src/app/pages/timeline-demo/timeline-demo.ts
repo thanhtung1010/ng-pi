@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiSwitch } from '@pi/data-entry/switch';
-import { IPiTimelineItem, PI_TIMELINE_STATUS, PiTimeline } from '@pi/data-display/timeline';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
+import { IPiTimelineItem, PI_TIMELINE_STATUS, PiTimeline } from '@ng-pi/data-display/timeline';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -47,7 +47,7 @@ export class TimelineDemoPageComponent {
     protected readonly isLastStep = computed(() => this.activeIndex() >= 3);
 
     protected readonly code = `import { Component } from '@angular/core';
-import { IPiTimelineItem, PiTimeline } from '@pi/data-display/timeline';
+import { IPiTimelineItem, PiTimeline } from '@ng-pi/data-display/timeline';
 
 @Component({
     selector: 'app-timeline-semantic',
@@ -63,7 +63,7 @@ export class TimelineSemanticComponent {
 }`;
 
     protected readonly statusCode = `import { Component, signal } from '@angular/core';
-import { IPiTimelineItem, PiTimeline } from '@pi/data-display/timeline';
+import { IPiTimelineItem, PiTimeline } from '@ng-pi/data-display/timeline';
 
 @Component({
     selector: 'app-timeline-status',

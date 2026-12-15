@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { InputComponent } from '@pi/data-entry/input';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { InputComponent } from '@ng-pi/data-entry/input';
 import {
     PI_SPACE_ALIGN,
     PI_SPACE_PRESET_SIZE,
     SpaceCompactComponent,
     SpaceComponent,
     SpaceItemDirective,
-} from '@pi/base/space';
+} from '@ng-pi/base/space';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -65,8 +65,8 @@ export class SpaceDemoPageComponent {
     ];
 
     protected readonly sizesCode = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { SpaceComponent } from '@pi/base/space';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { SpaceComponent } from '@ng-pi/base/space';
 
 @Component({
     selector: 'app-space-sizes',
@@ -89,8 +89,8 @@ import { SpaceComponent } from '@pi/base/space';
 export class SpaceSizesComponent {}`;
 
     protected readonly alignWrapCode = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { SpaceComponent } from '@pi/base/space';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { SpaceComponent } from '@ng-pi/base/space';
 
 @Component({
     selector: 'app-space-wrap',
@@ -115,9 +115,9 @@ export class SpaceWrapComponent {
 }`;
 
     protected readonly splitCompactCode = `import { Component, signal } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { SpaceCompactComponent, SpaceComponent, SpaceItemDirective } from '@pi/base/space';
-import { PiInput } from '@pi/data-entry/input';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { SpaceCompactComponent, SpaceComponent, SpaceItemDirective } from '@ng-pi/base/space';
+import { PiInput } from '@ng-pi/data-entry/input';
 
 @Component({
     selector: 'app-space-compact',

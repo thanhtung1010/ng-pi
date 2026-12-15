@@ -6,7 +6,7 @@ import {
     PiInputNumber,
     PiNumberSeparatorDirective,
     PiNumberSeparatorPipe,
-} from '@pi/data-entry/input-number';
+} from '@ng-pi/data-entry/input-number';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -42,7 +42,7 @@ export class InputNumberDemoPageComponent {
     });
 
     protected readonly sizesCode = `import { Component } from '@angular/core';
-import { PiInputNumber } from '@pi/data-entry/input-number';
+import { PiInputNumber } from '@ng-pi/data-entry/input-number';
 
 @Component({
     selector: 'app-input-number-sizes',
@@ -57,7 +57,7 @@ import { PiInputNumber } from '@pi/data-entry/input-number';
 export class InputNumberSizesComponent {}`;
 
     protected readonly controlsCode = `import { Component, signal } from '@angular/core';
-import { PiInputNumber } from '@pi/data-entry/input-number';
+import { PiInputNumber } from '@ng-pi/data-entry/input-number';
 
 @Component({
     selector: 'app-input-number-controls',
@@ -77,7 +77,7 @@ export class InputNumberControlsComponent {
 
     protected readonly separatorCode = `import { Component, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { PiNumberSeparatorDirective, PiNumberSeparatorPipe } from '@pi/data-entry/input-number';
+import { PiNumberSeparatorDirective, PiNumberSeparatorPipe } from '@ng-pi/data-entry/input-number';
 
 @Component({
     selector: 'app-input-number-separator',
@@ -94,7 +94,7 @@ export class InputNumberSeparatorComponent {
 }`;
 
     protected readonly statesCode = `import { Component, signal } from '@angular/core';
-import { PiInputNumber } from '@pi/data-entry/input-number';
+import { PiInputNumber } from '@ng-pi/data-entry/input-number';
 
 @Component({
     selector: 'app-input-number-states',
@@ -115,7 +115,7 @@ export class InputNumberStatesComponent {
 
     protected readonly formsCode = `import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { PiInputNumber } from '@pi/data-entry/input-number';
+import { PiInputNumber } from '@ng-pi/data-entry/input-number';
 
 @Component({
     selector: 'app-input-number-forms',

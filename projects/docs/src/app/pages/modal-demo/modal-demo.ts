@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { IconComponent } from '@pi/base/icon';
-import { PiModal } from '@pi/feedback/modal';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { IconComponent } from '@ng-pi/base/icon';
+import { PiModal } from '@ng-pi/feedback/modal';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -18,8 +18,8 @@ export class ModalDemoPageComponent {
     protected readonly customOpen = signal(false);
 
     protected readonly code = `import { Component, signal } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiModal } from '@pi/feedback/modal';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiModal } from '@ng-pi/feedback/modal';
 
 @Component({
     selector: 'app-modal-example',
@@ -37,7 +37,7 @@ export class ModalExampleComponent {
 }`;
 
     protected readonly customCode = `import { Component, signal } from '@angular/core';
-import { PiModal } from '@pi/feedback/modal';
+import { PiModal } from '@ng-pi/feedback/modal';
 
 @Component({
     selector: 'app-modal-custom',

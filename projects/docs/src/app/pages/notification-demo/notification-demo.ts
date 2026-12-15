@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
+import { ButtonComponent } from '@ng-pi/base/button';
 import {
     PiNotificationContainer,
     PiNotificationService,
     PiToastPlacement,
-} from '@pi/feedback/notification';
+} from '@ng-pi/feedback/notification';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -21,8 +21,8 @@ export class NotificationDemoPageComponent {
     protected readonly lastCallback = signal('None yet');
 
     protected readonly code = `import { Component, inject } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiNotificationContainer, PiNotificationService } from '@pi/feedback/notification';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiNotificationContainer, PiNotificationService } from '@ng-pi/feedback/notification';
 
 @Component({
     selector: 'app-notification-example',

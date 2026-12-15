@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, effect, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiFormFieldComponent } from '@pi/data-entry/form';
-import { PiTextareaComponent } from '@pi/data-entry/textarea';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiFormFieldComponent } from '@ng-pi/data-entry/form';
+import { PiTextareaComponent } from '@ng-pi/data-entry/textarea';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -50,7 +50,7 @@ export class TextareaDemoPageComponent {
     }
 
     protected readonly basicCode = `import { Component, signal } from '@angular/core';
-import { PiTextarea } from '@pi/data-entry/textarea';
+import { PiTextarea } from '@ng-pi/data-entry/textarea';
 
 @Component({
     selector: 'app-textarea-basic',
@@ -63,7 +63,7 @@ export class TextareaBasicComponent {
 }`;
 
     protected readonly autoCountCode = `import { Component, signal } from '@angular/core';
-import { PiTextarea } from '@pi/data-entry/textarea';
+import { PiTextarea } from '@ng-pi/data-entry/textarea';
 
 @Component({
     selector: 'app-textarea-auto',
@@ -80,8 +80,8 @@ export class TextareaAutoComponent {
 
     protected readonly formFieldCode = `import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { PiFormField } from '@pi/data-entry/form';
-import { PiTextarea } from '@pi/data-entry/textarea';
+import { PiFormField } from '@ng-pi/data-entry/form';
+import { PiTextarea } from '@ng-pi/data-entry/textarea';
 
 @Component({
     selector: 'app-textarea-form',

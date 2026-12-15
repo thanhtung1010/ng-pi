@@ -13,8 +13,8 @@ import {
     untracked,
     viewChild,
 } from '@angular/core';
-import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@pi/base/internal/overlay';
-import { IconComponent } from '@pi/base/icon';
+import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@ng-pi/base/internal/overlay';
+import { IconComponent } from '@ng-pi/base/icon';
 import { IPiDropdownItem } from './dropdown.types';
 
 @Component({

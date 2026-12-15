@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { ProgressComponent } from '@pi/feedback/progress';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { ProgressComponent } from '@ng-pi/feedback/progress';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -15,7 +15,7 @@ export class ProgressDemoPageComponent {
     protected readonly dynamicPercent = signal(65);
 
     protected readonly linearCode = `import { Component } from '@angular/core';
-import { ProgressComponent } from '@pi/feedback/progress';
+import { ProgressComponent } from '@ng-pi/feedback/progress';
 
 @Component({
     selector: 'app-progress-linear',
@@ -31,7 +31,7 @@ import { ProgressComponent } from '@pi/feedback/progress';
 export class ProgressLinearComponent {}`;
 
     protected readonly sizesCode = `import { Component } from '@angular/core';
-import { ProgressComponent } from '@pi/feedback/progress';
+import { ProgressComponent } from '@ng-pi/feedback/progress';
 
 @Component({
     selector: 'app-progress-sizes',
@@ -46,7 +46,7 @@ import { ProgressComponent } from '@pi/feedback/progress';
 export class ProgressSizesComponent {}`;
 
     protected readonly circleCode = `import { Component, signal } from '@angular/core';
-import { ProgressComponent } from '@pi/feedback/progress';
+import { ProgressComponent } from '@ng-pi/feedback/progress';
 
 @Component({
     selector: 'app-progress-circle',

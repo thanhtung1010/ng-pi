@@ -137,7 +137,7 @@ export class SeoService {
                 pageTitle: this.translateOrFallback('NAV.OVERVIEW', 'Overview'),
                 description: this.translateOrFallback(
                     'OVERVIEW.SUBTITLE',
-                    'A lightweight, tree-shakable, zoneless-compatible Angular 22 UI library split into 6 category packages (@pi/base, @pi/navigation, @pi/data-entry, @pi/data-display, @pi/feedback, @pi/geo) with pure native CSS tokens.'
+                    'A lightweight, tree-shakable, zoneless-compatible Angular 22 UI library split into 6 category packages (@ng-pi/base, @ng-pi/navigation, @ng-pi/data-entry, @ng-pi/data-display, @ng-pi/feedback, @ng-pi/geo) with pure native CSS tokens.'
                 ),
                 isComponentPage: false,
             };
@@ -168,8 +168,8 @@ export class SeoService {
                 ? this.translateOrFallback(titleKey, item.title)
                 : item.title;
             const fallbackDesc = item.subtitle
-                ? `${item.title} — ${item.subtitle}. Angular 22 standalone component in ${item.entryPoint ?? '@pi/base'}.`
-                : `${item.title} Angular 22 standalone component in ${item.entryPoint ?? '@pi/base'}.`;
+                ? `${item.title} — ${item.subtitle}. Angular 22 standalone component in ${item.entryPoint ?? '@ng-pi/base'}.`
+                : `${item.title} Angular 22 standalone component in ${item.entryPoint ?? '@ng-pi/base'}.`;
             const translatedDesc = descKey
                 ? this.translateOrFallback(descKey, fallbackDesc)
                 : fallbackDesc;

@@ -15,7 +15,7 @@ import {
     signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 import {
     PI_INPUT_NUMBER_CONTROLS_MODE,
     PI_INPUT_NUMBER_SIZE,

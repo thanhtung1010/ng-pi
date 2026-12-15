@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { IPiDescriptionItem, PiDescriptions } from '@pi/data-display/descriptions';
+import { IPiDescriptionItem, PiDescriptions } from '@ng-pi/data-display/descriptions';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -19,7 +19,7 @@ export class DescriptionsDemoPageComponent {
     ];
 
     protected readonly code = `import { Component } from '@angular/core';
-import { IPiDescriptionItem, PiDescriptions } from '@pi/data-display/descriptions';
+import { IPiDescriptionItem, PiDescriptions } from '@ng-pi/data-display/descriptions';
 
 @Component({
     selector: 'app-descriptions-example',

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiTooltip } from '@pi/data-display/tooltip';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiTooltip } from '@ng-pi/data-display/tooltip';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -13,8 +13,8 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 })
 export class TooltipDemoPageComponent {
     protected readonly code = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiTooltip } from '@pi/data-display/tooltip';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiTooltip } from '@ng-pi/data-display/tooltip';
 
 @Component({
     selector: 'app-tooltip-example',

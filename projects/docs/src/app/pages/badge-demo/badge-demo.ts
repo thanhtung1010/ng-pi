@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AvatarComponent } from '@pi/data-display/avatar';
-import { BadgeComponent } from '@pi/data-display/badge';
+import { AvatarComponent } from '@ng-pi/data-display/avatar';
+import { BadgeComponent } from '@ng-pi/data-display/badge';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -13,8 +13,8 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 })
 export class BadgeDemoPageComponent {
     protected readonly attachedCode = `import { Component } from '@angular/core';
-import { AvatarComponent } from '@pi/data-display/avatar';
-import { BadgeComponent } from '@pi/data-display/badge';
+import { AvatarComponent } from '@ng-pi/data-display/avatar';
+import { BadgeComponent } from '@ng-pi/data-display/badge';
 
 @Component({
     selector: 'app-badge-attached',
@@ -38,7 +38,7 @@ import { BadgeComponent } from '@pi/data-display/badge';
 export class BadgeAttachedComponent {}`;
 
     protected readonly statusCode = `import { Component } from '@angular/core';
-import { BadgeComponent } from '@pi/data-display/badge';
+import { BadgeComponent } from '@ng-pi/data-display/badge';
 
 @Component({
     selector: 'app-badge-status',
@@ -55,7 +55,7 @@ import { BadgeComponent } from '@pi/data-display/badge';
 export class BadgeStatusComponent {}`;
 
     protected readonly standaloneCode = `import { Component } from '@angular/core';
-import { BadgeComponent } from '@pi/data-display/badge';
+import { BadgeComponent } from '@ng-pi/data-display/badge';
 
 @Component({
     selector: 'app-badge-standalone',

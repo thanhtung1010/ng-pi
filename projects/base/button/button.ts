@@ -7,7 +7,7 @@ import {
     inject,
     input,
 } from '@angular/core';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 import {
     PI_BUTTON_ICON_POSITION,
     PI_BUTTON_SHAPE,

@@ -8,7 +8,7 @@ import {
     output,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IconComponent } from '@pi/base/icon';
+import { IconComponent } from '@ng-pi/base/icon';
 
 @Component({
     selector: 'pi-breadcrumb-item',

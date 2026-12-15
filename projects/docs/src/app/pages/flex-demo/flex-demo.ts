@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
+import { ButtonComponent } from '@ng-pi/base/button';
 import {
     FlexComponent,
     PI_FLEX_ALIGN,
     PI_FLEX_GAP_PRESET,
     PI_FLEX_JUSTIFY,
-} from '@pi/base/flex';
+} from '@ng-pi/base/flex';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -57,7 +57,7 @@ export class FlexDemoPageComponent {
     protected readonly wrapActions: readonly number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
     protected readonly directionCode = `import { Component } from '@angular/core';
-import { FlexComponent } from '@pi/base/flex';
+import { FlexComponent } from '@ng-pi/base/flex';
 
 @Component({
     selector: 'app-flex-direction',
@@ -77,7 +77,7 @@ import { FlexComponent } from '@pi/base/flex';
 export class FlexDirectionComponent {}`;
 
     protected readonly justifyAlignCode = `import { Component } from '@angular/core';
-import { FlexComponent } from '@pi/base/flex';
+import { FlexComponent } from '@ng-pi/base/flex';
 
 @Component({
     selector: 'app-flex-align',
@@ -93,8 +93,8 @@ import { FlexComponent } from '@pi/base/flex';
 export class FlexAlignComponent {}`;
 
     protected readonly gapWrapCode = `import { Component } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { FlexComponent } from '@pi/base/flex';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { FlexComponent } from '@ng-pi/base/flex';
 
 @Component({
     selector: 'app-flex-wrap',

@@ -40,15 +40,15 @@
     "OVERVIEW": {
         "BADGE": "Angular 22 · Signals · 6 Gói Mô-đun · Hỗ trợ SSR",
         "TITLE": "Thư viện giao diện Pi UI",
-        "SUBTITLE": "Thư viện giao diện Angular 22 nhẹ, hỗ trợ tree-shaking và zoneless, được tách thành 6 gói theo danh mục (@pi/base, @pi/navigation, @pi/data-entry, @pi/data-display, @pi/feedback, @pi/geo) với CSS thuần và design token.",
+        "SUBTITLE": "Thư viện giao diện Angular 22 nhẹ, hỗ trợ tree-shaking và zoneless, được tách thành 6 gói theo danh mục (@ng-pi/base, @ng-pi/navigation, @ng-pi/data-entry, @ng-pi/data-display, @ng-pi/feedback, @ng-pi/geo) với CSS thuần và design token.",
         "EXPLORE_BTN": "Khám phá thành phần",
         "ICONS_BTN": "Cấu hình SVG Icons",
-        "ALERT_TITLE": "Tất cả 6 gói @pi/* đã sẵn sàng",
-        "ALERT_DESC": "Các entry point thuộc @pi/base, @pi/navigation, @pi/data-entry, @pi/data-display, @pi/feedback và @pi/geo đã hoạt động với SSR hydration, chế độ tối và CSS thuần.",
+        "ALERT_TITLE": "Tất cả 6 gói @ng-pi/* đã sẵn sàng",
+        "ALERT_DESC": "Các entry point thuộc @ng-pi/base, @ng-pi/navigation, @ng-pi/data-entry, @ng-pi/data-display, @ng-pi/feedback và @ng-pi/geo đã hoạt động với SSR hydration, chế độ tối và CSS thuần.",
         "STEP1_TITLE": "1. Cài đặt gói theo danh mục",
-        "STEP1_DESC": "Chỉ cài đặt các gói @pi/* và entry point phụ mà ứng dụng của bạn sử dụng.",
+        "STEP1_DESC": "Chỉ cài đặt các gói @ng-pi/* và entry point phụ mà ứng dụng của bạn sử dụng.",
         "STEP2_TITLE": "2. Import CSS Thuần",
-        "STEP2_DESC": "Import @pi/base/styles/theme.css và base.css trước, sau đó import stylesheet của từng danh mục.",
+        "STEP2_DESC": "Import @ng-pi/base/styles/theme.css và base.css trước, sau đó import stylesheet của từng danh mục.",
         "STEP3_TITLE": "3. Cấu hình Sprite Sheets (Tuỳ chọn)",
         "STEP3_DESC": "Đăng ký toàn cục một hoặc nhiều URL SVG sprite bằng providePiIcon(...).",
         "ROADMAP_TITLE": "Lộ trình thành phần"
@@ -148,16 +148,16 @@
         "SUBTITLE": "Chỉ cài đặt những gói bạn cần, import CSS thuần theo đúng thứ tự phụ thuộc và tùy biến design token hoặc đa ngôn ngữ linh hoạt.",
         "PACKAGES": {
             "TITLE": "1. Kiến trúc & Danh sách Gói",
-            "DESC": "Đồ thị phụ thuộc một chiều chặt chẽ: @pi/data-display và @pi/geo phụ thuộc vào @pi/data-entry và @pi/base; @pi/navigation và @pi/feedback chỉ phụ thuộc vào @pi/base.",
+            "DESC": "Đồ thị phụ thuộc một chiều chặt chẽ: @ng-pi/data-display và @ng-pi/geo phụ thuộc vào @ng-pi/data-entry và @ng-pi/base; @ng-pi/navigation và @ng-pi/feedback chỉ phụ thuộc vào @ng-pi/base.",
             "COL_PKG": "Gói",
             "COL_PEERS": "Peer Dependencies",
             "COL_INSTALL": "Lệnh cài đặt"
         },
         "STYLES": {
             "TITLE": "2. Thứ tự Import Stylesheet",
-            "DESC": "Mỗi gói @pi/* chỉ sử dụng CSS thuần (không phụ thuộc Tailwind, không reset toàn cục ngoài @layer). Hãy import theme.css và base.css trước, sau đó chỉ import CSS của các nhóm thành phần bạn sử dụng.",
+            "DESC": "Mỗi gói @ng-pi/* chỉ sử dụng CSS thuần (không phụ thuộc Tailwind, không reset toàn cục ngoài @layer). Hãy import theme.css và base.css trước, sau đó chỉ import CSS của các nhóm thành phần bạn sử dụng.",
             "TAILWIND_NOTE_TITLE": "Ứng dụng của bạn có dùng Tailwind CSS v4?",
-            "TAILWIND_NOTE_DESC": "Đặt stylesheet của @pi/* cùng với @import \"tailwindcss\"; và tránh khai báo lại --spacing, --font-sans hoặc --font-mono trong @theme inline để token truyền một chiều vào --pi-* không gây vòng lặp CSS."
+            "TAILWIND_NOTE_DESC": "Đặt stylesheet của @ng-pi/* cùng với @import \"tailwindcss\"; và tránh khai báo lại --spacing, --font-sans hoặc --font-mono trong @theme inline để token truyền một chiều vào --pi-* không gây vòng lặp CSS."
         },
         "THEME": {
             "TITLE": "3. Giao diện & Chế độ tối (Dark Mode)",
@@ -165,7 +165,7 @@
         },
         "TOKENS": {
             "TITLE": "4. Ghi đè Biến CSS & Xem trước Trực tiếp",
-            "DESC": "Ghi đè các biến CSS không tiền tố (--primary, --purple-500, --spacing, --font-sans, --font-mono, --radius-*) trong :root của ứng dụng để toàn bộ thành phần @pi/* tự động đồng bộ.",
+            "DESC": "Ghi đè các biến CSS không tiền tố (--primary, --purple-500, --spacing, --font-sans, --font-mono, --radius-*) trong :root của ứng dụng để toàn bộ thành phần @ng-pi/* tự động đồng bộ.",
             "PREVIEW_TITLE": "Xem trước Token Phạm vi cục bộ",
             "ACCENT": "Màu nhấn",
             "SPACING": "Khoảng cách",
@@ -177,10 +177,10 @@
         },
         "I18N": {
             "TITLE": "5. Đa ngôn ngữ (@ngx-translate/core)",
-            "DESC": "Các thành phần @pi/* không phụ thuộc vào thư viện i18n nào. Mọi nhãn, placeholder và thông báo rỗng đều là input() có thể ghi đè qua TranslatePipe (cùng [locale] trên @pi/geo)."
+            "DESC": "Các thành phần @ng-pi/* không phụ thuộc vào thư viện i18n nào. Mọi nhãn, placeholder và thông báo rỗng đều là input() có thể ghi đè qua TranslatePipe (cùng [locale] trên @ng-pi/geo)."
         },
         "GEO": {
-            "TITLE": "6. Cấu hình Dữ liệu Hành chính Tải lười (@pi/geo)",
+            "TITLE": "6. Cấu hình Dữ liệu Hành chính Tải lười (@ng-pi/geo)",
             "DESC": "Cấu hình providePiGeo(...) với đường dẫn JSON tĩnh hoặc hàm tải bất đồng bộ riêng để dữ liệu Việt Nam 2 cấp và bảng ánh xạ 3-sang-2 chỉ tải khi cần, không làm phình bundle khởi tạo."
         }
     },
@@ -521,7 +521,7 @@
             "VARIANTS_TITLE": "Biến thể, Trạng thái & Xác thực (Cùng 40px)",
             "VARIANTS_DESC": "Các kiểu outlined, filled, borderless cùng trạng thái error, warning, readonly và disabled đều giữ chiều cao chính xác 40px.",
             "ADDONS_TITLE": "Biểu tượng, Addon, Mật khẩu & Bộ đếm ký tự",
-            "ADDONS_DESC": "Biểu tượng tích hợp từ @pi/base/icon cho tìm kiếm, xoá nhanh và bật/tắt hiện mật khẩu.",
+            "ADDONS_DESC": "Biểu tượng tích hợp từ @ng-pi/base/icon cho tìm kiếm, xoá nhanh và bật/tắt hiện mật khẩu.",
             "FORMS_TITLE": "Reactive Forms & Angular 22 Signal Forms",
             "FORMS_DESC": "Hoạt động mượt mà với cả [formControl] lẫn [formField] của Angular 22.",
             "API": {
@@ -542,7 +542,7 @@
             "TITLE": "Textarea (Vùng nhập nhiều dòng)",
             "DESC": "Ô nhập văn bản nhiều dòng hỗ trợ tự giãn chiều cao, đếm ký tự, điều khiển resize và tích hợp Reactive Forms.",
             "BASIC_TITLE": "Textarea Cơ bản",
-            "BASIC_DESC": "Ô nhập nhiều dòng chuẩn đồng bộ bề mặt và focus token với @pi/data-entry/input.",
+            "BASIC_DESC": "Ô nhập nhiều dòng chuẩn đồng bộ bề mặt và focus token với @ng-pi/data-entry/input.",
             "AUTO_TITLE": "Tự giãn & Bộ đếm ký tự",
             "AUTO_DESC": "Tự động tăng chiều cao theo nội dung và bộ đếm gọn ở góc dưới phải.",
             "FORM_TITLE": "Bên trong Form Field kèm Xác thực",

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PiCheckbox, PiCheckboxGroup } from '@pi/data-entry/checkbox';
+import { PiCheckbox, PiCheckboxGroup } from '@ng-pi/data-entry/checkbox';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -32,7 +32,7 @@ export class CheckboxDemoPageComponent {
     });
 
     protected readonly statesCode = `import { Component } from '@angular/core';
-import { PiCheckbox } from '@pi/data-entry/checkbox';
+import { PiCheckbox } from '@ng-pi/data-entry/checkbox';
 
 @Component({
     selector: 'app-checkbox-states',
@@ -50,7 +50,7 @@ import { PiCheckbox } from '@pi/data-entry/checkbox';
 export class CheckboxStatesComponent {}`;
 
     protected readonly sizesCode = `import { Component } from '@angular/core';
-import { PiCheckbox } from '@pi/data-entry/checkbox';
+import { PiCheckbox } from '@ng-pi/data-entry/checkbox';
 
 @Component({
     selector: 'app-checkbox-sizes',
@@ -66,7 +66,7 @@ import { PiCheckbox } from '@pi/data-entry/checkbox';
 export class CheckboxSizesComponent {}`;
 
     protected readonly selectAllCode = `import { Component, computed, signal } from '@angular/core';
-import { PiCheckbox, PiCheckboxGroup } from '@pi/data-entry/checkbox';
+import { PiCheckbox, PiCheckboxGroup } from '@ng-pi/data-entry/checkbox';
 
 @Component({
     selector: 'app-checkbox-select-all',
@@ -102,7 +102,7 @@ export class CheckboxSelectAllComponent {
 
     protected readonly formsCode = `import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { PiCheckbox } from '@pi/data-entry/checkbox';
+import { PiCheckbox } from '@ng-pi/data-entry/checkbox';
 
 @Component({
     selector: 'app-checkbox-forms',

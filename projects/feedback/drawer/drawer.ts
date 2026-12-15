@@ -15,8 +15,8 @@ import {
     output,
     viewChild,
 } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiOverlayService } from '@pi/base/internal/overlay';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiOverlayService } from '@ng-pi/base/internal/overlay';
 
 @Directive({ selector: '[piDrawerHeader]' })
 export class PiDrawerHeaderDirective {}

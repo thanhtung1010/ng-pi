@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AvatarComponent, AvatarGroupComponent } from '@pi/data-display/avatar';
+import { AvatarComponent, AvatarGroupComponent } from '@ng-pi/data-display/avatar';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -12,7 +12,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 })
 export class AvatarDemoPageComponent {
     protected readonly sizesShapesCode = `import { Component } from '@angular/core';
-import { AvatarComponent } from '@pi/data-display/avatar';
+import { AvatarComponent } from '@ng-pi/data-display/avatar';
 
 @Component({
     selector: 'app-avatar-sizes',
@@ -33,7 +33,7 @@ import { AvatarComponent } from '@pi/data-display/avatar';
 export class AvatarSizesComponent {}`;
 
     protected readonly typesCode = `import { Component } from '@angular/core';
-import { AvatarComponent } from '@pi/data-display/avatar';
+import { AvatarComponent } from '@ng-pi/data-display/avatar';
 
 @Component({
     selector: 'app-avatar-types',
@@ -50,7 +50,7 @@ import { AvatarComponent } from '@pi/data-display/avatar';
 export class AvatarTypesComponent {}`;
 
     protected readonly groupCode = `import { Component } from '@angular/core';
-import { AvatarComponent, AvatarGroupComponent } from '@pi/data-display/avatar';
+import { AvatarComponent, AvatarGroupComponent } from '@ng-pi/data-display/avatar';
 
 @Component({
     selector: 'app-avatar-group',

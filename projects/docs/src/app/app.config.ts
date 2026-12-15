@@ -14,8 +14,8 @@ import {
 } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
-import { providePiIcon } from '@pi/base/icon';
-import { providePiGeo } from '@pi/geo';
+import { providePiIcon } from '@ng-pi/base/icon';
+import { providePiGeo } from '@ng-pi/geo';
 import { routes } from './app.routes';
 import { provideDocsSeo } from './core/seo/seo.service';
 

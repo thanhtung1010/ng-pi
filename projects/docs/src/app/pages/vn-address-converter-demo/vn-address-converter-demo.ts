@@ -2,9 +2,9 @@ import { JsonPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PiAddressValue, PiVnConvertResult } from '@pi/geo';
-import { PiAddress } from '@pi/geo/address';
-import { PiVnAddressConverter } from '@pi/geo/vn-address-converter';
+import { PiAddressValue, PiVnConvertResult } from '@ng-pi/geo';
+import { PiAddress } from '@ng-pi/geo/address';
+import { PiVnAddressConverter } from '@ng-pi/geo/vn-address-converter';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 import { LanguageService } from '../../services/language.service';
@@ -32,9 +32,9 @@ export class VnAddressConverterDemoPageComponent {
 
     protected readonly code = `import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { PiAddressValue, PiVnConvertResult } from '@pi/geo';
-import { PiAddress } from '@pi/geo/address';
-import { PiVnAddressConverter } from '@pi/geo/vn-address-converter';
+import { PiAddressValue, PiVnConvertResult } from '@ng-pi/geo';
+import { PiAddress } from '@ng-pi/geo/address';
+import { PiVnAddressConverter } from '@ng-pi/geo/vn-address-converter';
 
 // In app.config.ts:
 // providePiGeo({

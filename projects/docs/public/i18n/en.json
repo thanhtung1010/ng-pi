@@ -40,15 +40,15 @@
     "OVERVIEW": {
         "BADGE": "Angular 22 · Signals · 6 Modular Packages · SSR Ready",
         "TITLE": "Pi UI Component Library",
-        "SUBTITLE": "A lightweight, tree-shakable, zoneless-compatible Angular 22 UI library split into 6 category packages (@pi/base, @pi/navigation, @pi/data-entry, @pi/data-display, @pi/feedback, @pi/geo) with pure native CSS tokens.",
+        "SUBTITLE": "A lightweight, tree-shakable, zoneless-compatible Angular 22 UI library split into 6 category packages (@ng-pi/base, @ng-pi/navigation, @ng-pi/data-entry, @ng-pi/data-display, @ng-pi/feedback, @ng-pi/geo) with pure native CSS tokens.",
         "EXPLORE_BTN": "Explore Components",
         "ICONS_BTN": "Configure SVG Icons",
-        "ALERT_TITLE": "All 6 @pi/* Category Packages Ready",
-        "ALERT_DESC": "Entry points across @pi/base, @pi/navigation, @pi/data-entry, @pi/data-display, @pi/feedback, and @pi/geo are live with SSR hydration, dark mode, and pure native CSS.",
+        "ALERT_TITLE": "All 6 @ng-pi/* Category Packages Ready",
+        "ALERT_DESC": "Entry points across @ng-pi/base, @ng-pi/navigation, @ng-pi/data-entry, @ng-pi/data-display, @ng-pi/feedback, and @ng-pi/geo are live with SSR hydration, dark mode, and pure native CSS.",
         "STEP1_TITLE": "1. Install Category Packages",
-        "STEP1_DESC": "Install only the @pi/* packages and secondary entry points you use.",
+        "STEP1_DESC": "Install only the @ng-pi/* packages and secondary entry points you use.",
         "STEP2_TITLE": "2. Import Pure Native CSS",
-        "STEP2_DESC": "Import @pi/base/styles/theme.css and base.css, followed by each category stylesheet.",
+        "STEP2_DESC": "Import @ng-pi/base/styles/theme.css and base.css, followed by each category stylesheet.",
         "STEP3_TITLE": "3. Configure Sprite Sheets (Optional)",
         "STEP3_DESC": "Register one or more SVG sprite URLs globally using providePiIcon(...).",
         "ROADMAP_TITLE": "Component Roadmap"
@@ -148,16 +148,16 @@
         "SUBTITLE": "Install only the category packages you need, load pure native stylesheets in dependency order, and customize theme tokens or translations with zero lock-in.",
         "PACKAGES": {
             "TITLE": "1. Architecture & Package Matrix",
-            "DESC": "Strict one-way dependency graph: @pi/data-display and @pi/geo depend on @pi/data-entry and @pi/base; @pi/navigation and @pi/feedback depend only on @pi/base.",
+            "DESC": "Strict one-way dependency graph: @ng-pi/data-display and @ng-pi/geo depend on @ng-pi/data-entry and @ng-pi/base; @ng-pi/navigation and @ng-pi/feedback depend only on @ng-pi/base.",
             "COL_PKG": "Package",
             "COL_PEERS": "Peer Dependencies",
             "COL_INSTALL": "Install Command"
         },
         "STYLES": {
             "TITLE": "2. Stylesheet Import Order",
-            "DESC": "Every @pi/* package ships pure native nested CSS with zero Tailwind dependency and no unlayered global resets. Import theme.css and base.css first, followed by only the category stylesheets your app uses.",
+            "DESC": "Every @ng-pi/* package ships pure native nested CSS with zero Tailwind dependency and no unlayered global resets. Import theme.css and base.css first, followed by only the category stylesheets your app uses.",
             "TAILWIND_NOTE_TITLE": "Using Tailwind CSS v4 in your host app?",
-            "TAILWIND_NOTE_DESC": "Keep @pi/* stylesheets alongside @import \"tailwindcss\"; and avoid re-declaring --spacing, --font-sans, or --font-mono inside @theme inline so host tokens flow one-way into --pi-* without CSS variable cycles."
+            "TAILWIND_NOTE_DESC": "Keep @ng-pi/* stylesheets alongside @import \"tailwindcss\"; and avoid re-declaring --spacing, --font-sans, or --font-mono inside @theme inline so host tokens flow one-way into --pi-* without CSS variable cycles."
         },
         "THEME": {
             "TITLE": "3. Theme & Dark Mode",
@@ -165,7 +165,7 @@
         },
         "TOKENS": {
             "TITLE": "4. Host CSS Variable Overrides & Live Preview",
-            "DESC": "Override unprefixed host CSS variables (--primary, --purple-500, --spacing, --font-sans, --font-mono, --radius-*) in your app's :root and all @pi/* components adapt automatically.",
+            "DESC": "Override unprefixed host CSS variables (--primary, --purple-500, --spacing, --font-sans, --font-mono, --radius-*) in your app's :root and all @ng-pi/* components adapt automatically.",
             "PREVIEW_TITLE": "Scoped Live Token Preview",
             "ACCENT": "Accent",
             "SPACING": "Spacing",
@@ -177,10 +177,10 @@
         },
         "I18N": {
             "TITLE": "5. Internationalization (@ngx-translate/core)",
-            "DESC": "@pi/* components have zero dependency on any i18n library. Every built-in label, placeholder, and empty-state string is exposed as an overridable input() you can bind with TranslatePipe (plus [locale] on @pi/geo)."
+            "DESC": "@ng-pi/* components have zero dependency on any i18n library. Every built-in label, placeholder, and empty-state string is exposed as an overridable input() you can bind with TranslatePipe (plus [locale] on @ng-pi/geo)."
         },
         "GEO": {
-            "TITLE": "6. @pi/geo Lazy Administrative Data Setup",
+            "TITLE": "6. @ng-pi/geo Lazy Administrative Data Setup",
             "DESC": "Configure providePiGeo(...) with static JSON URLs or custom async loaders so full Vietnam 2-tier and 3-to-2 mapping datasets load lazily on demand without bloating your initial bundle."
         }
     },
@@ -521,7 +521,7 @@
             "VARIANTS_TITLE": "Variants, States & Validation Status (All 40px)",
             "VARIANTS_DESC": "Outlined, filled, borderless, error, warning, readonly, and disabled states all share an exact 40px height.",
             "ADDONS_TITLE": "Icons, Addons, Password & Character Count",
-            "ADDONS_DESC": "Built-in icons powered by @pi/base/icon for search, clear, and password visibility toggle at 40px height.",
+            "ADDONS_DESC": "Built-in icons powered by @ng-pi/base/icon for search, clear, and password visibility toggle at 40px height.",
             "FORMS_TITLE": "Reactive Forms & Angular 22 Signal Forms",
             "FORMS_DESC": "Works seamlessly with both [formControl] and Angular 22 [formField].",
             "API": {
@@ -542,7 +542,7 @@
             "TITLE": "Textarea",
             "DESC": "Multi-line text input with auto-grow sizing, character counter, resize control, and Reactive Forms integration.",
             "BASIC_TITLE": "Basic Textarea",
-            "BASIC_DESC": "Standard multi-line input matching @pi/data-entry/input surface and focus tokens.",
+            "BASIC_DESC": "Standard multi-line input matching @ng-pi/data-entry/input surface and focus tokens.",
             "AUTO_TITLE": "Auto-Size & Character Count",
             "AUTO_DESC": "Automatic vertical growth and subtle bottom-right counter.",
             "FORM_TITLE": "Inside Form Field with Validation",

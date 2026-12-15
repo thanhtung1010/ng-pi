@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PiRadio, PiRadioGroup } from '@pi/data-entry/radio';
-import { PiSwitch } from '@pi/data-entry/switch';
+import { PiRadio, PiRadioGroup } from '@ng-pi/data-entry/radio';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -26,7 +26,7 @@ export class RadioDemoPageComponent {
     });
 
     protected readonly groupCode = `import { Component, signal } from '@angular/core';
-import { PiRadio, PiRadioGroup } from '@pi/data-entry/radio';
+import { PiRadio, PiRadioGroup } from '@ng-pi/data-entry/radio';
 
 @Component({
     selector: 'app-radio-group-example',
@@ -45,7 +45,7 @@ export class RadioGroupExampleComponent {
 }`;
 
     protected readonly buttonCode = `import { Component, signal } from '@angular/core';
-import { PiRadio, PiRadioGroup } from '@pi/data-entry/radio';
+import { PiRadio, PiRadioGroup } from '@ng-pi/data-entry/radio';
 
 @Component({
     selector: 'app-radio-button-example',
@@ -72,7 +72,7 @@ export class RadioButtonExampleComponent {
 
     protected readonly formsCode = `import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { PiRadio, PiRadioGroup } from '@pi/data-entry/radio';
+import { PiRadio, PiRadioGroup } from '@ng-pi/data-entry/radio';
 
 @Component({
     selector: 'app-radio-forms-example',

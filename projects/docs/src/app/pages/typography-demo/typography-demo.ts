@@ -3,7 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import {
     PI_TYPOGRAPHY_COLOR,
     TypographyComponent,
-} from '@pi/base/typography';
+} from '@ng-pi/base/typography';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -32,7 +32,7 @@ export class TypographyDemoPageComponent {
     ];
 
     protected readonly scaleCode = `import { Component } from '@angular/core';
-import { TextDirective, TypographyDirective } from '@pi/base/typography';
+import { TextDirective, TypographyDirective } from '@ng-pi/base/typography';
 
 @Component({
     selector: 'app-typography-scale',
@@ -57,7 +57,7 @@ import { TextDirective, TypographyDirective } from '@pi/base/typography';
 export class TypographyScaleComponent {}`;
 
     protected readonly formattingCode = `import { Component } from '@angular/core';
-import { TextDirective } from '@pi/base/typography';
+import { TextDirective } from '@ng-pi/base/typography';
 
 @Component({
     selector: 'app-typography-formatting',

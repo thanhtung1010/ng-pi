@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { IconComponent } from '@pi/base/icon';
-import { PiPopover } from '@pi/data-display/popover';
-import { PiTooltip } from '@pi/data-display/tooltip';
-import { IPiSelectOption, PiSelect } from '@pi/data-entry/select';
-import { PiDrawer, PiDrawerFooterDirective } from '@pi/feedback/drawer';
-import { PiModal } from '@pi/feedback/modal';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { IconComponent } from '@ng-pi/base/icon';
+import { PiPopover } from '@ng-pi/data-display/popover';
+import { PiTooltip } from '@ng-pi/data-display/tooltip';
+import { IPiSelectOption, PiSelect } from '@ng-pi/data-entry/select';
+import { PiDrawer, PiDrawerFooterDirective } from '@ng-pi/feedback/drawer';
+import { PiModal } from '@ng-pi/feedback/modal';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -43,8 +43,8 @@ export class DrawerDemoPageComponent {
     ];
 
     protected readonly code = `import { Component, signal } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiDrawer, PiDrawerFooterDirective } from '@pi/feedback/drawer';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiDrawer, PiDrawerFooterDirective } from '@ng-pi/feedback/drawer';
 
 @Component({
     selector: 'app-drawer-example',
@@ -64,7 +64,7 @@ export class DrawerExampleComponent {
 }`;
 
     protected readonly customCode = `import { Component, signal } from '@angular/core';
-import { PiDrawer } from '@pi/feedback/drawer';
+import { PiDrawer } from '@ng-pi/feedback/drawer';
 
 @Component({
     selector: 'app-drawer-custom',
@@ -93,12 +93,12 @@ export class DrawerCustomComponent {
 }`;
 
     protected readonly nestedCode = `import { Component, signal } from '@angular/core';
-import { ButtonComponent } from '@pi/base/button';
-import { PiPopover } from '@pi/data-display/popover';
-import { PiTooltip } from '@pi/data-display/tooltip';
-import { IPiSelectOption, PiSelect } from '@pi/data-entry/select';
-import { PiDrawer } from '@pi/feedback/drawer';
-import { PiModal } from '@pi/feedback/modal';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiPopover } from '@ng-pi/data-display/popover';
+import { PiTooltip } from '@ng-pi/data-display/tooltip';
+import { IPiSelectOption, PiSelect } from '@ng-pi/data-entry/select';
+import { PiDrawer } from '@ng-pi/feedback/drawer';
+import { PiModal } from '@ng-pi/feedback/modal';
 
 @Component({
     selector: 'app-nested-overlays',
