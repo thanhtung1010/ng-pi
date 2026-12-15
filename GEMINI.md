@@ -71,9 +71,10 @@ dev_server_and_verify:
   verify_only: stop after editing files; user runs npm run build:libs && ng build docs manually after completing batches
 
 deploy:
-  target: Cloudflare Workers Static Assets (wrangler.jsonc -> ./dist/docs/browser)
+  target: Cloudflare Workers Static Assets (wrangler.jsonc -> ./dist/docs/browser, workers_dev: false, preview_urls: false)
+  docs_output: static prerendering (angular.json docs build sets outputMode: "static" so dist/docs/browser/index.html and per-route index.html are emitted without a server runtime)
   workflow: .github/workflows/deploy-cloudflare.yml (push to master, cloudflare/wrangler-action@v4, wranglerVersion: '4', command: deploy)
-  forbid: NEVER re-introduce Vercel configs or switch back to wrangler pages deploy
+  forbid: NEVER re-introduce Vercel configs, switch back to wrangler pages deploy, or enable outputMode server / workers_dev on docs
 
 swarm_roles:
   note: Default to single-agent for 1-2 components; use /swarm only for 3+ independent folders. Call swarm{action:"models"} to verify IDs.

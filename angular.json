@@ -201,7 +201,7 @@
                         ],
                         "styles": ["projects/docs/src/styles.css"],
                         "server": "projects/docs/src/main.server.ts",
-                        "outputMode": "server",
+                        "outputMode": "static",
                         "ssr": {
                             "entry": "projects/docs/src/server.ts"
                         }
