@@ -189,6 +189,8 @@ providePiGeo({
     // loadVnNew: () => import('./data/vn-new.json').then((m) => m.default),
 });`;
 
+    protected readonly skillInstallSnippet = `npx skills add thanhtung1010/ng-pi-skills`;
+
     protected async copyCode(id: string, code: string): Promise<void> {
         if (!isPlatformBrowser(this._platformId)) return;
         try {

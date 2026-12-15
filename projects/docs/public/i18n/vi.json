@@ -182,6 +182,14 @@
         "GEO": {
             "TITLE": "6. Cấu hình Dữ liệu Hành chính Tải lười (@ng-pi/geo)",
             "DESC": "Cấu hình providePiGeo(...) với đường dẫn JSON tĩnh hoặc hàm tải bất đồng bộ riêng để dữ liệu Việt Nam 2 cấp và bảng ánh xạ 3-sang-2 chỉ tải khi cần, không làm phình bundle khởi tạo."
+        },
+        "AI_SKILL": {
+            "TITLE": "7. AI Agent Skill & Tài liệu cho LLM",
+            "DESC": "Trang bị cho Antigravity, Gemini CLI, Claude Code hoặc Cursor đầy đủ selector, input, output và design token 4px của @ng-pi/* thông qua Agent Skill chính thức hoặc các tệp llms.txt.",
+            "MANUAL_PATHS": "Đường dẫn cài thủ công: Antigravity / Gemini CLI (.agents/skills/ng-pi/), Claude Code (.claude/skills/ng-pi/), Cursor (.cursor/skills/ng-pi/).",
+            "LINK_SKILL_REPO": "ng-pi-skills trên GitHub",
+            "LINK_LLMS": "llms.txt (Mục lục)",
+            "LINK_LLMS_FULL": "llms-full.txt (Đầy đủ API)"
         }
     },
     "BASE": {

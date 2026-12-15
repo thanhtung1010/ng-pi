@@ -1,0 +1,90 @@
+# ng-pi
+
+> Angular 21+ 6-package standalone UI component library (`@ng-pi/*`) built on a strict `4px` design system with `--pi-*` CSS custom properties, signal-based `input()`/`output()`/`model()` APIs, `ControlValueAccessor` form controls, and zero-Tailwind native nested CSS.
+
+Install exact versions with `npm install -E @ng-pi/base` and add only the category packages you need (`@ng-pi/navigation`, `@ng-pi/data-entry`, `@ng-pi/data-display`, `@ng-pi/feedback`, `@ng-pi/geo`). Import `@ng-pi/base/styles/theme.css`, `@ng-pi/base/styles/base.css`, and the corresponding package stylesheets in `src/styles.css`.
+
+- Full LLM reference: [llms-full.txt](https://pi.tfe.id.vn/llms-full.txt)
+- AI Agent Skill (`npx skills add thanhtung1010/ng-pi-skills`): [ng-pi-skills](https://github.com/thanhtung1010/ng-pi-skills)
+
+## Docs
+
+- [Overview](https://pi.tfe.id.vn/overview): Architecture overview, quick setup snippets, and component readiness matrix.
+- [Getting Started](https://pi.tfe.id.vn/getting-started): Package matrix, stylesheet import order, Tailwind v4 bridge, theme tokens, i18n, `@ng-pi/geo` setup, and AI Agent Skill installation.
+
+## General
+
+- [Icon](https://pi.tfe.id.vn/components/icon): SVG sprite icon component (`pi-icon`), `providePiIcon()`, and `IconService` (`@ng-pi/base/icon`).
+- [Button](https://pi.tfe.id.vn/components/button): Action button directive (`button[pi-button], a[pi-button]`) with `primary`, `default`, `dashed`, `text`, and `link` variants (`@ng-pi/base/button`).
+- [Typography](https://pi.tfe.id.vn/components/typography): 4px-grid typography (`pi-typography`, `[pi-text]`) with `h1`–`h5`, `s1`–`s3`, `b1`–`b3`, `c1`–`c2`, ellipsis, and copyable support (`@ng-pi/base/typography`).
+- [Float Button](https://pi.tfe.id.vn/components/float-button): Floating action button (`pi-float-button`) and expandable group (`pi-float-button-group`) with back-to-top support (`@ng-pi/navigation/float-button`).
+
+## Layout
+
+- [Divider](https://pi.tfe.id.vn/components/divider): Horizontal and vertical section dividers (`pi-divider`) with solid, dashed, or dotted variants and optional text (`@ng-pi/base/divider`).
+- [Flex](https://pi.tfe.id.vn/components/flex): Flexbox layout container (`pi-flex`) with `4px`-scale gap presets and alignment controls (`@ng-pi/base/flex`).
+- [Grid](https://pi.tfe.id.vn/components/grid): 24-column responsive grid (`pi-row`, `pi-col`) with breakpoint spans and gutters (`@ng-pi/base/grid`).
+- [Layout](https://pi.tfe.id.vn/components/layout): App shell primitives (`pi-layout`, `pi-header`, `pi-sider`, `pi-content`, `pi-footer`) with collapsible sidebar (`@ng-pi/base/layout`).
+- [Space](https://pi.tfe.id.vn/components/space): Inline/vertical spacing wrapper (`pi-space`) and compact control group (`pi-space-compact`) (`@ng-pi/base/space`).
+- [Splitter](https://pi.tfe.id.vn/components/splitter): Resizable split panes (`pi-splitter`, `pi-splitter-panel`) supporting horizontal and vertical layouts (`@ng-pi/base/splitter`).
+
+## Navigation
+
+- [Breadcrumb](https://pi.tfe.id.vn/components/breadcrumb): Hierarchical breadcrumb trail (`pi-breadcrumb`, `pi-breadcrumb-item`) with router links and overflow collapsing (`@ng-pi/navigation/breadcrumb`).
+- [Dropdown](https://pi.tfe.id.vn/components/dropdown): Overlay action menu (`pi-dropdown`) anchored to a trigger element (`@ng-pi/navigation/dropdown`).
+- [Menu](https://pi.tfe.id.vn/components/menu): Vertical or horizontal navigation menu (`pi-menu`) with collapsible mode (`@ng-pi/navigation/menu`).
+- [Pagination](https://pi.tfe.id.vn/components/pagination): Page and page-size navigator (`pi-pagination`) with simple mode and total display (`@ng-pi/data-display/pagination`).
+- [Steps](https://pi.tfe.id.vn/components/steps): Multi-step progress and wizard navigation (`pi-steps`, `pi-step`) with optional `AbstractControl` binding (`@ng-pi/data-entry/steps`).
+- [Tabs](https://pi.tfe.id.vn/components/tabs): Tabbed container (`pi-tabs`, `pi-tab-pane`) with `line` and `card` types (`@ng-pi/navigation/tabs`).
+- [Anchor](https://pi.tfe.id.vn/components/anchor): Scroll-spy anchor navigation (`pi-anchor`) in `line`, `pill`, or `dot` variants (`@ng-pi/navigation/anchor`).
+- [Page Header](https://pi.tfe.id.vn/components/page-header): Page title bar (`pi-page-header`) with optional back button and subtitle (`@ng-pi/navigation/page-header`).
+
+## Data Entry
+
+- [Input](https://pi.tfe.id.vn/components/input): Text, password, search, and addon input (`pi-input`) implementing `ControlValueAccessor` and `FormValueControl` (`@ng-pi/data-entry/input`).
+- [Textarea](https://pi.tfe.id.vn/components/textarea): Multi-line text input (`pi-textarea`) with auto-size and character count (`@ng-pi/data-entry/textarea`).
+- [Editor](https://pi.tfe.id.vn/components/editor): Sanitized rich text editor (`pi-editor`) with formatting toolbar and prose styles (`@ng-pi/data-entry/editor`).
+- [Form](https://pi.tfe.id.vn/components/form): Vertical/horizontal form wrapper (`pi-form`) and validation field (`pi-form-field`) with automatic `NgControl` error display (`@ng-pi/data-entry/form`).
+- [Input Number](https://pi.tfe.id.vn/components/input-number): Numeric input (`pi-input-number`) with steppers, precision, thousand separators, and `input[piNumberSeparator]` (`@ng-pi/data-entry/input-number`).
+- [Checkbox](https://pi.tfe.id.vn/components/checkbox): Checkbox (`pi-checkbox`) and group (`pi-checkbox-group`) with indeterminate state (`@ng-pi/data-entry/checkbox`).
+- [Radio](https://pi.tfe.id.vn/components/radio): Radio (`pi-radio`) and group (`pi-radio-group`) with default or button styles (`@ng-pi/data-entry/radio`).
+- [Switch](https://pi.tfe.id.vn/components/switch): Toggle switch (`pi-switch`) with loading state and custom labels/icons (`@ng-pi/data-entry/switch`).
+- [Select](https://pi.tfe.id.vn/components/select): Single and multiple select dropdown (`pi-select`) with search and clearable options (`@ng-pi/data-entry/select`).
+- [Date Picker](https://pi.tfe.id.vn/components/date-picker): Single and date-range calendar picker (`pi-date-picker`) (`@ng-pi/data-entry/date-picker`).
+- [Time Picker](https://pi.tfe.id.vn/components/time-picker): 12h/24h time picker (`pi-time-picker`) (`@ng-pi/data-entry/time-picker`).
+- [Upload](https://pi.tfe.id.vn/components/upload): File upload button and drag-and-drop zone (`pi-upload`) with custom request hooks (`@ng-pi/data-entry/upload`).
+
+## Data Display
+
+- [Avatar](https://pi.tfe.id.vn/components/avatar): User avatar (`pi-avatar`) and stacked group (`pi-avatar-group`) (`@ng-pi/data-display/avatar`).
+- [Badge](https://pi.tfe.id.vn/components/badge): Numeric badge, status dot, and standalone pill (`pi-badge`) (`@ng-pi/data-display/badge`).
+- [Card](https://pi.tfe.id.vn/components/card): Content card (`pi-card`) with `[piCardExtra]`, `[piCardCover]`, and `[piCardFooter]` slots (`@ng-pi/data-display/card`).
+- [Collapse](https://pi.tfe.id.vn/components/collapse): Accordion and collapsible panels (`pi-collapse`, `pi-collapse-panel`) (`@ng-pi/data-display/collapse`).
+- [Descriptions](https://pi.tfe.id.vn/components/descriptions): Key-value summary grid (`pi-descriptions`) (`@ng-pi/data-display/descriptions`).
+- [Popover](https://pi.tfe.id.vn/components/popover): Interactive overlay popover and confirmation popup (`pi-popover`) (`@ng-pi/data-display/popover`).
+- [Tooltip](https://pi.tfe.id.vn/components/tooltip): Hover/focus tooltip (`pi-tooltip`) (`@ng-pi/data-display/tooltip`).
+- [Segmented](https://pi.tfe.id.vn/components/segmented): Animated segmented control (`pi-segmented`) (`@ng-pi/data-display/segmented`).
+- [Table](https://pi.tfe.id.vn/components/table): Data table (`pi-table`) with sorting, multi-sort, row selection, fixed columns, and pagination (`@ng-pi/data-display/table`).
+- [Tag](https://pi.tfe.id.vn/components/tag): Status, closable, and checkable tags (`pi-tag`) (`@ng-pi/data-display/tag`).
+- [Timeline](https://pi.tfe.id.vn/components/timeline): Vertical event timeline (`pi-timeline`) (`@ng-pi/data-display/timeline`).
+- [Tree](https://pi.tfe.id.vn/components/tree): Expandable and checkable hierarchical tree (`pi-tree`) (`@ng-pi/data-display/tree`).
+- [Tree SVG](https://pi.tfe.id.vn/components/tree-svg): Zoomable/pannable SVG org-chart tree (`pi-tree-svg`) (`@ng-pi/data-display/tree-svg`).
+
+## Feedback
+
+- [Alert](https://pi.tfe.id.vn/components/alert): Inline alert banner (`pi-alert`) with `info`, `success`, `warning`, and `error` types (`@ng-pi/feedback/alert`).
+- [Drawer](https://pi.tfe.id.vn/components/drawer): Slide-over drawer (`pi-drawer`) with left/right placement and custom header/footer slots (`@ng-pi/feedback/drawer`).
+- [Modal](https://pi.tfe.id.vn/components/modal): Dialog modal (`pi-modal`) with confirm/cancel outputs and danger mode (`@ng-pi/feedback/modal`).
+- [Message](https://pi.tfe.id.vn/components/message): Global toast messages via `PiMessageService` and `pi-message-container` (`@ng-pi/feedback/message`).
+- [Loading](https://pi.tfe.id.vn/components/loading): Spinner (`pi-spin`), skeleton loaders (`pi-skeleton`, `pi-skeleton-avatar`, `pi-skeleton-button`, `pi-skeleton-input`), and `pi-loading-bar` (`@ng-pi/base/loading`).
+- [Notification](https://pi.tfe.id.vn/components/notification): Rich toast notifications via `PiNotificationService` and `pi-notification-container` (`@ng-pi/feedback/notification`).
+- [Progress](https://pi.tfe.id.vn/components/progress): Line and circle progress indicators (`pi-progress`) (`@ng-pi/feedback/progress`).
+- [Result](https://pi.tfe.id.vn/components/result): Status and HTTP error result views (`pi-result`) (`@ng-pi/base/result`).
+
+## Geo
+
+- [Country Select](https://pi.tfe.id.vn/geo/country-select): Searchable country dropdown (`pi-country-select`) with flags and dial codes (`@ng-pi/geo/country-select`).
+- [Nationality Select](https://pi.tfe.id.vn/geo/nationality-select): Searchable nationality selector (`pi-nationality-select`) (`@ng-pi/geo/nationality-select`).
+- [Phone Input](https://pi.tfe.id.vn/geo/phone-input): International phone input (`pi-phone-input`) powered by `google-libphonenumber` (`@ng-pi/geo/phone-input`).
+- [Address](https://pi.tfe.id.vn/geo/address): Country-aware structured address form (`pi-address`) with Vietnam 2-tier province/ward support (`@ng-pi/geo/address`).
+- [VN Address Converter](https://pi.tfe.id.vn/geo/vn-address-converter): Legacy Vietnam 3-tier to 2-tier administrative unit converter (`pi-vn-address-converter`) (`@ng-pi/geo/vn-address-converter`).

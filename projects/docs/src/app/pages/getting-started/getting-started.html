@@ -207,4 +207,42 @@
 
         <pi-docs-code-block [code]="geoSnippet" language="typescript" filename="app.config.ts" showToolbar />
     </section>
+
+    <!-- 7. AI Agent Skill & LLM Reference -->
+    <section class="space-y-3 rounded-pi-xl border border-pi-border bg-pi-surface p-5">
+        <div class="space-y-1">
+            <h2 class="text-base font-semibold text-pi-text">
+                {{ 'GETTING_STARTED.AI_SKILL.TITLE' | translate }}
+            </h2>
+            <p class="text-xs leading-relaxed text-pi-text-secondary">
+                {{ 'GETTING_STARTED.AI_SKILL.DESC' | translate }}
+            </p>
+        </div>
+
+        <pi-docs-code-block [code]="skillInstallSnippet" language="bash" showToolbar />
+
+        <p class="text-xs text-pi-text-muted">
+            {{ 'GETTING_STARTED.AI_SKILL.MANUAL_PATHS' | translate }}
+        </p>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+            <a
+                pi-button
+                variant="default"
+                size="sm"
+                icon="sparkles"
+                href="https://github.com/thanhtung1010/ng-pi-skills"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                {{ 'GETTING_STARTED.AI_SKILL.LINK_SKILL_REPO' | translate }}
+            </a>
+            <a pi-button variant="default" size="sm" icon="file-text" href="/llms.txt" target="_blank">
+                {{ 'GETTING_STARTED.AI_SKILL.LINK_LLMS' | translate }}
+            </a>
+            <a pi-button variant="default" size="sm" icon="book-open" href="/llms-full.txt" target="_blank">
+                {{ 'GETTING_STARTED.AI_SKILL.LINK_LLMS_FULL' | translate }}
+            </a>
+        </div>
+    </section>
 </div>

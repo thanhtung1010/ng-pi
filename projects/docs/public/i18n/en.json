@@ -182,6 +182,14 @@
         "GEO": {
             "TITLE": "6. @ng-pi/geo Lazy Administrative Data Setup",
             "DESC": "Configure providePiGeo(...) with static JSON URLs or custom async loaders so full Vietnam 2-tier and 3-to-2 mapping datasets load lazily on demand without bloating your initial bundle."
+        },
+        "AI_SKILL": {
+            "TITLE": "7. AI Agent Skill & LLM Reference",
+            "DESC": "Equip Antigravity, Gemini CLI, Claude Code, or Cursor with accurate @ng-pi/* selectors, inputs, outputs, and 4px design tokens via the official Agent Skill or llms.txt endpoints.",
+            "MANUAL_PATHS": "Manual skill paths: Antigravity / Gemini CLI (.agents/skills/ng-pi/), Claude Code (.claude/skills/ng-pi/), Cursor (.cursor/skills/ng-pi/).",
+            "LINK_SKILL_REPO": "ng-pi-skills on GitHub",
+            "LINK_LLMS": "llms.txt (Index)",
+            "LINK_LLMS_FULL": "llms-full.txt (Full API)"
         }
     },
     "BASE": {
