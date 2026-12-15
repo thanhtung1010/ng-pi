@@ -70,6 +70,11 @@ dev_server_and_verify:
   forbid: NEVER run npm start, ng serve, ng build, background dev servers, or browser verification unless explicitly requested
   verify_only: stop after editing files; user runs npm run build:libs && ng build docs manually after completing batches
 
+deploy:
+  target: Cloudflare Workers Static Assets (wrangler.jsonc -> ./dist/docs/browser)
+  workflow: .github/workflows/deploy-cloudflare.yml (push to master, cloudflare/wrangler-action@v4, wranglerVersion: '4', command: deploy)
+  forbid: NEVER re-introduce Vercel configs or switch back to wrangler pages deploy
+
 swarm_roles:
   note: Default to single-agent for 1-2 components; use /swarm only for 3+ independent folders. Call swarm{action:"models"} to verify IDs.
   architect:
