@@ -79,6 +79,7 @@ deploy:
   target: Cloudflare Workers Static Assets (wrangler.jsonc -> ./dist/docs/browser, workers_dev: false, preview_urls: false)
   docs_output: static prerendering (angular.json docs build sets outputMode: "static" so dist/docs/browser/index.html and per-route index.html are emitted without a server runtime)
   workflow: .github/workflows/deploy-cloudflare.yml (push to master, Conventional Commit semver bump major/minor/patch, builds libs+docs, syncs dist/* versions & publishes @ng-pi/* to npmjs when NPM_TOKEN is set, commits bump [skip ci], deploys via cloudflare/wrangler-action@v4 wranglerVersion '4')
+  ci_if_rule: GitHub Actions step if: conditions must read job-level env.* flags without ${{ }} rather than referencing secrets.* directly
   forbid: NEVER re-introduce Vercel configs, switch back to wrangler pages deploy, or enable outputMode server / workers_dev on docs
 
 swarm_roles:
