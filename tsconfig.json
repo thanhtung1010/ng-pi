@@ -16,18 +16,18 @@
         "module": "preserve",
         "moduleResolution": "bundler",
         "paths": {
-            "@pi/base": ["./dist/base"],
-            "@pi/base/*": ["./dist/base/*"],
-            "@pi/navigation": ["./dist/navigation"],
-            "@pi/navigation/*": ["./dist/navigation/*"],
-            "@pi/data-entry": ["./dist/data-entry"],
-            "@pi/data-entry/*": ["./dist/data-entry/*"],
-            "@pi/data-display": ["./dist/data-display"],
-            "@pi/data-display/*": ["./dist/data-display/*"],
-            "@pi/feedback": ["./dist/feedback"],
-            "@pi/feedback/*": ["./dist/feedback/*"],
-            "@pi/geo": ["./dist/geo"],
-            "@pi/geo/*": ["./dist/geo/*"]
+            "@ng-pi/base": ["./dist/base"],
+            "@ng-pi/base/*": ["./dist/base/*"],
+            "@ng-pi/navigation": ["./dist/navigation"],
+            "@ng-pi/navigation/*": ["./dist/navigation/*"],
+            "@ng-pi/data-entry": ["./dist/data-entry"],
+            "@ng-pi/data-entry/*": ["./dist/data-entry/*"],
+            "@ng-pi/data-display": ["./dist/data-display"],
+            "@ng-pi/data-display/*": ["./dist/data-display/*"],
+            "@ng-pi/feedback": ["./dist/feedback"],
+            "@ng-pi/feedback/*": ["./dist/feedback/*"],
+            "@ng-pi/geo": ["./dist/geo"],
+            "@ng-pi/geo/*": ["./dist/geo/*"]
         }
     },
     "angularCompilerOptions": {

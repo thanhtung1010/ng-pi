@@ -1,16 +1,17 @@
-# GEMINI.md — System Rules (tfe-template)
+# GEMINI.md — System Rules (ng-pi)
 
 project:
-  name: tfe-template
-  type: Angular v22+ 6-package UI library (@pi/base, @pi/navigation, @pi/data-entry, @pi/data-display, @pi/feedback, @pi/geo) & SSR docs site (projects/docs)
+  name: ng-pi
+  repository: https://github.com/thanhtung1010/ng-pi
+  type: Angular v22+ 6-package UI library (@ng-pi/base, @ng-pi/navigation, @ng-pi/data-entry, @ng-pi/data-display, @ng-pi/feedback, @ng-pi/geo) & SSR docs site (projects/docs)
   packages:
     layout:
-      - projects/base (@pi/base): deps = none (theme, internal/overlay, icon, button, typography, divider, flex, grid, layout, space, splitter, loading, result)
-      - projects/navigation (@pi/navigation): deps = @pi/base
-      - projects/data-entry (@pi/data-entry): deps = @pi/base
-      - projects/data-display (@pi/data-display): deps = @pi/base, @pi/data-entry
-      - projects/feedback (@pi/feedback): deps = @pi/base
-      - projects/geo (@pi/geo): deps = @pi/base, @pi/data-entry (country-select, nationality-select, phone-input)
+      - projects/base (@ng-pi/base): deps = none (theme, internal/overlay, icon, button, typography, divider, flex, grid, layout, space, splitter, loading, result)
+      - projects/navigation (@ng-pi/navigation): deps = @ng-pi/base
+      - projects/data-entry (@ng-pi/data-entry): deps = @ng-pi/base
+      - projects/data-display (@ng-pi/data-display): deps = @ng-pi/base, @ng-pi/data-entry
+      - projects/feedback (@ng-pi/feedback): deps = @ng-pi/base
+      - projects/geo (@ng-pi/geo): deps = @ng-pi/base, @ng-pi/data-entry (country-select, nationality-select, phone-input)
     build_cmd: npm run build:libs
   data: static/frontend-only (no backend; local JSON or Signals)
   design_truth:
@@ -77,7 +78,7 @@ docs_features:
 deploy:
   target: Cloudflare Workers Static Assets (wrangler.jsonc -> ./dist/docs/browser, workers_dev: false, preview_urls: false)
   docs_output: static prerendering (angular.json docs build sets outputMode: "static" so dist/docs/browser/index.html and per-route index.html are emitted without a server runtime)
-  workflow: .github/workflows/deploy-cloudflare.yml (push to master, Conventional Commit semver bump major/minor/patch, builds libs+docs, syncs dist/* versions & publishes @pi/* to npmjs when NPM_TOKEN is set, commits bump [skip ci], deploys via cloudflare/wrangler-action@v4 wranglerVersion '4')
+  workflow: .github/workflows/deploy-cloudflare.yml (push to master, Conventional Commit semver bump major/minor/patch, builds libs+docs, syncs dist/* versions & publishes @ng-pi/* to npmjs when NPM_TOKEN is set, commits bump [skip ci], deploys via cloudflare/wrangler-action@v4 wranglerVersion '4')
   forbid: NEVER re-introduce Vercel configs, switch back to wrangler pages deploy, or enable outputMode server / workers_dev on docs
 
 swarm_roles:

@@ -73,7 +73,7 @@ jobs:
               for (const section of ['dependencies', 'peerDependencies']) {
                 if (!pkg[section]) continue;
                 for (const dep of Object.keys(pkg[section])) {
-                  if (dep.startsWith('@pi/')) {
+                  if (dep.startsWith('@ng-pi/')) {
                     pkg[section][dep] = '^' + version;
                   }
                 }
@@ -89,7 +89,7 @@ jobs:
           node-version: '22'
           registry-url: 'https://registry.npmjs.org'
 
-      - name: Publish @pi/* packages to npmjs
+      - name: Publish @ng-pi/* packages to npmjs
         if: ${{ secrets.NPM_TOKEN != '' }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

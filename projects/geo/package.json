@@ -1,8 +1,17 @@
 {
-    "name": "@pi/geo",
+    "name": "@ng-pi/geo",
     "version": "0.0.1",
-    "description": "Geographic, country, nationality, and international phone input components for @pi.",
+    "description": "Geographic, country, nationality, and international phone input components for @ng-pi.",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/thanhtung1010/ng-pi.git",
+        "directory": "projects/geo"
+    },
+    "homepage": "https://github.com/thanhtung1010/ng-pi#readme",
+    "bugs": {
+        "url": "https://github.com/thanhtung1010/ng-pi/issues"
+    },
     "sideEffects": [
         "*.css"
     ],
@@ -11,8 +20,8 @@
         "@angular/common": ">=22.0.0",
         "@angular/core": ">=22.0.0",
         "@angular/forms": ">=22.0.0",
-        "@pi/base": "^0.0.1",
-        "@pi/data-entry": "^0.0.1",
+        "@ng-pi/base": "^0.0.1",
+        "@ng-pi/data-entry": "^0.0.1",
         "google-libphonenumber": ">=3.2.0"
     },
     "dependencies": {

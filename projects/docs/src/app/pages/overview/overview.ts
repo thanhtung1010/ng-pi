@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AlertComponent } from '@pi/feedback/alert';
-import { ButtonComponent } from '@pi/base/button';
-import { IconComponent } from '@pi/base/icon';
+import { AlertComponent } from '@ng-pi/feedback/alert';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { IconComponent } from '@ng-pi/base/icon';
 import { DOCS_NAV_CATEGORIES } from '../../data/nav';
 import { PiDocsCodeBlock } from '../../shared/code-block/docs-code-block';
 
@@ -16,20 +16,20 @@ import { PiDocsCodeBlock } from '../../shared/code-block/docs-code-block';
 export class OverviewPageComponent {
     protected readonly categories = DOCS_NAV_CATEGORIES;
 
-    protected readonly installSnippet = `npm install @pi/base @pi/navigation @pi/data-entry @pi/data-display @pi/feedback -E
+    protected readonly installSnippet = `npm install @ng-pi/base @ng-pi/navigation @ng-pi/data-entry @ng-pi/data-display @ng-pi/feedback -E
 # Optional Geo package:
-npm install @pi/geo google-libphonenumber -E`;
+npm install @ng-pi/geo google-libphonenumber -E`;
 
     protected readonly stylesSnippet = `/* src/styles.css */
-@import "@pi/base/styles/theme.css";
-@import "@pi/base/styles/base.css";
-@import "@pi/navigation/styles/navigation.css";
-@import "@pi/data-entry/styles/data-entry.css";
-@import "@pi/data-display/styles/data-display.css";
-@import "@pi/feedback/styles/feedback.css";
-@import "@pi/geo/styles/geo.css";`;
+@import "@ng-pi/base/styles/theme.css";
+@import "@ng-pi/base/styles/base.css";
+@import "@ng-pi/navigation/styles/navigation.css";
+@import "@ng-pi/data-entry/styles/data-entry.css";
+@import "@ng-pi/data-display/styles/data-display.css";
+@import "@ng-pi/feedback/styles/feedback.css";
+@import "@ng-pi/geo/styles/geo.css";`;
 
-    protected readonly providerSnippet = `import { providePiIcon } from '@pi/base/icon';
+    protected readonly providerSnippet = `import { providePiIcon } from '@ng-pi/base/icon';
 
 providePiIcon({ spriteUrl: '/assets/svg/sprite.svg' });`;
 }

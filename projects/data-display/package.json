@@ -1,8 +1,17 @@
 {
-    "name": "@pi/data-display",
+    "name": "@ng-pi/data-display",
     "version": "0.0.1",
-    "description": "Data display components (avatar, badge, card, collapse, descriptions, pagination, popover, segmented, table, tag, timeline, tooltip, tree, tree-svg) for @pi.",
+    "description": "Data display components (avatar, badge, card, collapse, descriptions, pagination, popover, segmented, table, tag, timeline, tooltip, tree, tree-svg) for @ng-pi.",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/thanhtung1010/ng-pi.git",
+        "directory": "projects/data-display"
+    },
+    "homepage": "https://github.com/thanhtung1010/ng-pi#readme",
+    "bugs": {
+        "url": "https://github.com/thanhtung1010/ng-pi/issues"
+    },
     "sideEffects": [
         "*.css"
     ],
@@ -11,8 +20,8 @@
         "@angular/common": ">=22.0.0",
         "@angular/core": ">=22.0.0",
         "@angular/forms": ">=22.0.0",
-        "@pi/base": "^0.0.1",
-        "@pi/data-entry": "^0.0.1"
+        "@ng-pi/base": "^0.0.1",
+        "@ng-pi/data-entry": "^0.0.1"
     },
     "dependencies": {
         "tslib": "^2.3.0"

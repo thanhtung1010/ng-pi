@@ -1,11 +1,11 @@
 import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '@pi/base/button';
-import { IconComponent } from '@pi/base/icon';
-import { InputComponent } from '@pi/data-entry/input';
-import { PiSwitch } from '@pi/data-entry/switch';
-import { AlertComponent } from '@pi/feedback/alert';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { IconComponent } from '@ng-pi/base/icon';
+import { InputComponent } from '@ng-pi/data-entry/input';
+import { PiSwitch } from '@ng-pi/data-entry/switch';
+import { AlertComponent } from '@ng-pi/feedback/alert';
 import { PiDocsCodeBlock } from '../../shared/code-block/docs-code-block';
 
 interface IPackageRow {
@@ -81,52 +81,52 @@ export class GettingStartedPageComponent {
 
     protected readonly packages: readonly IPackageRow[] = [
         {
-            name: '@pi/base',
+            name: '@ng-pi/base',
             peers: '@angular/core, @angular/common, rxjs',
-            installCmd: 'npm install -E @pi/base',
+            installCmd: 'npm install -E @ng-pi/base',
         },
         {
-            name: '@pi/navigation',
-            peers: '@pi/base',
-            installCmd: 'npm install -E @pi/base @pi/navigation',
+            name: '@ng-pi/navigation',
+            peers: '@ng-pi/base',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/navigation',
         },
         {
-            name: '@pi/data-entry',
-            peers: '@pi/base, @angular/forms',
-            installCmd: 'npm install -E @pi/base @pi/data-entry',
+            name: '@ng-pi/data-entry',
+            peers: '@ng-pi/base, @angular/forms',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/data-entry',
         },
         {
-            name: '@pi/data-display',
-            peers: '@pi/base, @pi/data-entry, @angular/forms',
-            installCmd: 'npm install -E @pi/base @pi/data-entry @pi/data-display',
+            name: '@ng-pi/data-display',
+            peers: '@ng-pi/base, @ng-pi/data-entry, @angular/forms',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/data-display',
         },
         {
-            name: '@pi/feedback',
-            peers: '@pi/base',
-            installCmd: 'npm install -E @pi/base @pi/feedback',
+            name: '@ng-pi/feedback',
+            peers: '@ng-pi/base',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/feedback',
         },
         {
-            name: '@pi/geo',
-            peers: '@pi/base, @pi/data-entry, google-libphonenumber',
-            installCmd: 'npm install -E @pi/base @pi/data-entry @pi/geo google-libphonenumber',
+            name: '@ng-pi/geo',
+            peers: '@ng-pi/base, @ng-pi/data-entry, google-libphonenumber',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/geo google-libphonenumber',
         },
     ];
 
     protected readonly stylesSnippet = `/* src/styles.css */
-@import "@pi/base/styles/theme.css";
-@import "@pi/base/styles/base.css";
+@import "@ng-pi/base/styles/theme.css";
+@import "@ng-pi/base/styles/base.css";
 
 /* Import only the category stylesheets your app uses */
-@import "@pi/navigation/styles/navigation.css";
-@import "@pi/data-entry/styles/data-entry.css";
-@import "@pi/data-display/styles/data-display.css";
-@import "@pi/feedback/styles/feedback.css";
-@import "@pi/geo/styles/geo.css";`;
+@import "@ng-pi/navigation/styles/navigation.css";
+@import "@ng-pi/data-entry/styles/data-entry.css";
+@import "@ng-pi/data-display/styles/data-display.css";
+@import "@ng-pi/feedback/styles/feedback.css";
+@import "@ng-pi/geo/styles/geo.css";`;
 
     protected readonly tailwindBridgeSnippet = `/* src/styles.css (Tailwind v4 host app) */
 @import "tailwindcss";
-@import "@pi/base/styles/theme.css";
-@import "@pi/base/styles/base.css";
+@import "@ng-pi/base/styles/theme.css";
+@import "@ng-pi/base/styles/base.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -138,7 +138,7 @@ export class GettingStartedPageComponent {
 }`;
 
     protected readonly themeSnippet = `// app.config.ts
-import { providePiTheme } from '@pi/base';
+import { providePiTheme } from '@ng-pi/base';
 
 export const appConfig = {
     providers: [providePiTheme({ defaultTheme: 'system', defaultPreset: 'modern' })],
@@ -177,7 +177,7 @@ provideTranslateService({
 />`;
 
     protected readonly geoSnippet = `// app.config.ts
-import { providePiGeo } from '@pi/geo';
+import { providePiGeo } from '@ng-pi/geo';
 
 providePiGeo({
     countriesUrl: '/geo/countries.json',

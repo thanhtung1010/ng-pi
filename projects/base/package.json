@@ -1,8 +1,17 @@
 {
-    "name": "@pi/base",
+    "name": "@ng-pi/base",
     "version": "0.0.1",
-    "description": "Core theme, overlay, layout, typography, icon, and button primitives for the @pi Angular UI library.",
+    "description": "Core theme, overlay, layout, typography, icon, and button primitives for the @ng-pi Angular UI library.",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/thanhtung1010/ng-pi.git",
+        "directory": "projects/base"
+    },
+    "homepage": "https://github.com/thanhtung1010/ng-pi#readme",
+    "bugs": {
+        "url": "https://github.com/thanhtung1010/ng-pi/issues"
+    },
     "sideEffects": [
         "*.css"
     ],
