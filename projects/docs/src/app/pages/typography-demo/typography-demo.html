@@ -52,29 +52,74 @@
             </div>
 
             <div class="flex flex-wrap items-baseline justify-between gap-4 py-3">
-                <p pi-text variant="subtitle1">
-                    Subtitle 1 — Lead summary introducing a module or workflow.
+                <p pi-text variant="s1">
+                    s1 · Subtitle 1 — Lead section summary introducing a module or workflow.
                 </p>
                 <span class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-2 py-0.5 font-mono text-[11px] text-pi-text-muted">
-                    subtitle1 · 17px / 24px
+                    s1 · 16px / 24px · 600
                 </span>
             </div>
 
             <div class="flex flex-wrap items-baseline justify-between gap-4 py-3">
-                <p pi-text variant="body2" color="secondary">
-                    Body 2 — Default reading copy styled with secondary ink for calm readability.
+                <p pi-text variant="s2">
+                    s2 · Subtitle 2 — Card heading or secondary group label.
                 </p>
                 <span class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-2 py-0.5 font-mono text-[11px] text-pi-text-muted">
-                    body2 · 15px / 22px
+                    s2 · 14px / 20px · 600
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-baseline justify-between gap-4 py-3">
+                <p pi-text variant="s3">
+                    s3 · Subtitle 3 — Compact panel header or dense table subheader.
+                </p>
+                <span class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-2 py-0.5 font-mono text-[11px] text-pi-text-muted">
+                    s3 · 12px / 16px · 600
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-baseline justify-between gap-4 py-3">
+                <p pi-text variant="b1" color="secondary">
+                    b1 · Body 1 — Comfortable long-form reading copy on spacious layouts.
+                </p>
+                <span class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-2 py-0.5 font-mono text-[11px] text-pi-text-muted">
+                    b1 · 16px / 24px · 400
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-baseline justify-between gap-4 py-3">
+                <p pi-text variant="b2" color="secondary">
+                    b2 · Body 2 — Default reading copy styled with secondary ink for calm readability.
+                </p>
+                <span class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-2 py-0.5 font-mono text-[11px] text-pi-text-muted">
+                    b2 · 14px / 20px · 400
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-baseline justify-between gap-4 py-3">
+                <p pi-text variant="b3" color="secondary">
+                    b3 · Body 3 — Compact body copy for helper descriptions and dense cells.
+                </p>
+                <span class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-2 py-0.5 font-mono text-[11px] text-pi-text-muted">
+                    b3 · 12px / 16px · 400
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-baseline justify-between gap-4 py-3">
+                <span pi-text variant="c1" color="tertiary">
+                    c1 · Caption 1 — Helper metadata, timestamps, and badge labels.
+                </span>
+                <span class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-2 py-0.5 font-mono text-[11px] text-pi-text-muted">
+                    c1 · 12px / 16px · 500
                 </span>
             </div>
 
             <div class="flex flex-wrap items-baseline justify-between gap-4 pt-3">
-                <span pi-text variant="caption1" color="tertiary">
-                    Caption 1 — Helper metadata, timestamps, and secondary annotations.
+                <span pi-text variant="c2" color="tertiary">
+                    c2 · Caption 2 — Micro annotations, counters, and secondary badges.
                 </span>
                 <span class="rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-2 py-0.5 font-mono text-[11px] text-pi-text-muted">
-                    caption1 · 12px / 16px
+                    c2 · 10px / 14px · 400
                 </span>
             </div>
         </div>
@@ -89,7 +134,7 @@
             <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                 @for (sample of colorSamples; track sample.color) {
                     <div class="flex flex-col gap-1 rounded-pi-lg border border-pi-border bg-pi-surface px-3.5 py-2.5">
-                        <span pi-text variant="body3" weight="semibold" [color]="sample.color">
+                        <span pi-text variant="b3" weight="semibold" [color]="sample.color">
                             {{ sample.label }}
                         </span>
                         <span class="font-mono text-[10.5px] text-pi-text-muted">
@@ -117,7 +162,7 @@
 
             <div class="border-t border-pi-border pt-3.5">
                 <div class="max-w-md rounded-pi-md border border-pi-border bg-pi-surface px-3 py-2">
-                    <p pi-text variant="body3" color="secondary" [ellipsis]="true">
+                    <p pi-text variant="b3" color="secondary" [ellipsis]="true">
                         Single-line ellipsis truncation preserves the complete accessible DOM text for screen readers, copy, and find-in-page.
                     </p>
                 </div>

@@ -2567,6 +2567,12 @@
         flex-direction: column;
         align-items: stretch;
     }
+
+    @media (max-width: 639px) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: calc(var(--pi-spacing) * 1.5);
+    }
 }
 
 .pi-steps-panel {
@@ -2785,6 +2791,46 @@
             transform: scaleX(1);
         }
         .pi-step-connector-fill--vertical {
+            transform: scaleY(1);
+        }
+    }
+
+    @media (max-width: 639px) {
+        flex: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+
+        .pi-step-trigger {
+            width: 100%;
+        }
+
+        .pi-step-title,
+        .pi-step-description {
+            white-space: normal;
+        }
+
+        .pi-step-connector.pi-step-connector--horizontal {
+            flex: none;
+            width: 2px;
+            min-width: 2px;
+            height: calc(var(--pi-spacing) * 5);
+            min-height: calc(var(--pi-spacing) * 5);
+            margin-inline: 0;
+            margin-left: calc(var(--pi-spacing) * 4 - 1px);
+            margin-block: calc(var(--pi-spacing) * 1.5);
+        }
+
+        &.pi-step--sm .pi-step-connector.pi-step-connector--horizontal {
+            margin-left: calc(var(--pi-spacing) * 3 - 1px);
+        }
+
+        .pi-step-connector-fill--horizontal {
+            transform-origin: top center;
+            transform: scaleY(0);
+        }
+
+        &.pi-step--finish .pi-step-connector-fill--horizontal {
             transform: scaleY(1);
         }
     }

@@ -234,11 +234,11 @@
             "TITLE": "Typography",
             "DESC": "Consistent text hierarchy, semantic color tokens, inline formatting, ellipsis truncation, and copyable text utilities.",
             "SCALE_TITLE": "Headings & Text Scale",
-            "SCALE_DESC": "Display headings (H1–H5), subtitles, body copy, and captions mapped directly from our Inter design tokens.",
+            "SCALE_DESC": "Display headings (H1–H5), 4px-aligned subtitles (s1–s3), body copy (b1–b3), and captions (c1–c2).",
             "FORMAT_TITLE": "Semantic Colors & Inline Formatting",
             "FORMAT_DESC": "Eight semantic color roles paired with strong, underline, strikethrough, inline code, ellipsis, and click-to-copy actions.",
             "API": {
-                "VARIANT": "Typography scale preset mapped from Inter design tokens.",
+                "VARIANT": "Typography scale preset aligned to the 4px spacing grid (s1–s3, b1–b3, c1–c2; deprecated subtitle*/body*/caption* aliases supported).",
                 "COLOR": "Semantic text color token role for Light & Dark modes.",
                 "WEIGHT": "Font weight override (400–700).",
                 "DECORATION": "Renders underline or strikethrough text decoration.",

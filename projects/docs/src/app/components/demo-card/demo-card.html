@@ -9,7 +9,7 @@
             </div>
         </div>
 
-        <div class="mt-4 rounded-pi-lg border border-pi-border bg-pi-bg p-5">
+        <div class="mt-4 overflow-x-auto rounded-pi-lg border border-pi-border bg-pi-bg p-4 sm:p-5">
             <ng-content />
         </div>
     </div>
@@ -51,7 +51,7 @@
         </div>
 
         @if (showCode()) {
-            <pre class="overflow-x-auto whitespace-pre border-t border-pi-border bg-pi-bg-subtle p-4 font-mono text-xs leading-relaxed text-pi-text"><code>{{ displayCode() }}</code></pre>
+            <pi-docs-code-block borderless [code]="displayCode()" language="typescript" />
         }
     }
 </section>

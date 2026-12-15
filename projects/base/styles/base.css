@@ -402,46 +402,46 @@
         letter-spacing: -0.01em;
     }
 
-    &.pi-typography--subtitle1 {
-        font-size: 17px;
-        line-height: 24px;
+    &.pi-typography--s1 {
+        font-size: var(--pi-s1-size, 16px);
+        line-height: var(--pi-s1-lh, 24px);
     }
 
-    &.pi-typography--subtitle2 {
-        font-size: 15px;
-        line-height: 22px;
+    &.pi-typography--s2 {
+        font-size: var(--pi-s2-size, 14px);
+        line-height: var(--pi-s2-lh, 20px);
     }
 
-    &.pi-typography--subtitle3 {
-        font-size: 13px;
-        line-height: 18px;
+    &.pi-typography--s3 {
+        font-size: var(--pi-s3-size, 12px);
+        line-height: var(--pi-s3-lh, 16px);
     }
 
-    &.pi-typography--body1 {
-        font-size: 17px;
-        line-height: 26px;
+    &.pi-typography--b1 {
+        font-size: var(--pi-b1-size, 16px);
+        line-height: var(--pi-b1-lh, 24px);
     }
 
-    &.pi-typography--body2 {
-        font-size: 15px;
-        line-height: 22px;
+    &.pi-typography--b2 {
+        font-size: var(--pi-b2-size, 14px);
+        line-height: var(--pi-b2-lh, 20px);
     }
 
-    &.pi-typography--body3 {
-        font-size: 13px;
-        line-height: 20px;
+    &.pi-typography--b3 {
+        font-size: var(--pi-b3-size, 12px);
+        line-height: var(--pi-b3-lh, 16px);
     }
 
-    &.pi-typography--caption1 {
-        font-size: 12px;
-        line-height: 16px;
-        letter-spacing: 0.01em;
+    &.pi-typography--c1 {
+        font-size: var(--pi-c1-size, 12px);
+        line-height: var(--pi-c1-lh, 16px);
+        letter-spacing: var(--pi-c1-ls, 0.01em);
     }
 
-    &.pi-typography--caption2 {
-        font-size: 11px;
-        line-height: 14px;
-        letter-spacing: 0.01em;
+    &.pi-typography--c2 {
+        font-size: var(--pi-c2-size, 10px);
+        line-height: var(--pi-c2-lh, 14px);
+        letter-spacing: var(--pi-c2-ls, 0.01em);
     }
 
     /* Weights */

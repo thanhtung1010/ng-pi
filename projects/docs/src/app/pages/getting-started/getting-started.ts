@@ -6,6 +6,7 @@ import { IconComponent } from '@pi/base/icon';
 import { InputComponent } from '@pi/data-entry/input';
 import { PiSwitch } from '@pi/data-entry/switch';
 import { AlertComponent } from '@pi/feedback/alert';
+import { PiDocsCodeBlock } from '../../shared/code-block/docs-code-block';
 
 interface IPackageRow {
     readonly name: string;
@@ -31,6 +32,7 @@ interface IAccentPreset {
         IconComponent,
         InputComponent,
         PiSwitch,
+        PiDocsCodeBlock,
     ],
     templateUrl: './getting-started.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -139,13 +141,13 @@ export class GettingStartedPageComponent {
 import { providePiTheme } from '@pi/base';
 
 export const appConfig = {
-    providers: [providePiTheme({ defaultTheme: 'system', defaultPreset: 'default' })],
+    providers: [providePiTheme({ defaultTheme: 'system', defaultPreset: 'modern' })],
 };
 
 // In any component:
 // private readonly theme = inject(PiThemeService);
 // this.theme.setTheme('dark');    // 'light' | 'dark' | 'system' -> sets [data-theme="dark"]
-// this.theme.setPreset('pixel');  // 'default' | 'pixel' -> sets [data-theme-preset]`;
+// this.theme.setPreset('pixel');  // 'modern' | 'pixel' -> sets [data-theme-preset]`;
 
     protected readonly tokensSnippet = `:root {
     --primary: #0284c7;      /* Overrides --pi-primary */
@@ -178,7 +180,7 @@ provideTranslateService({
 import { providePiGeo } from '@pi/geo';
 
 providePiGeo({
-    countriesUrl: '/assets/geo/countries.json',
+    countriesUrl: '/geo/countries.json',
     vnNewUrl: '/assets/geo/vn-new-2tier.json',
     vnOldUrl: '/assets/geo/vn-old-3tier.json',
     vnMappingUrl: '/assets/geo/vn-3to2-mapping.json',

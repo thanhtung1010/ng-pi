@@ -1,6 +1,6 @@
 <div class="flex min-h-dvh flex-col bg-pi-bg text-pi-text">
-    <header class="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-pi-border bg-pi-surface/95 px-4 backdrop-blur-md lg:px-6">
-        <div class="flex items-center gap-3">
+    <header class="docs-header sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-pi-border bg-pi-surface/95 px-3 backdrop-blur-md sm:px-4 lg:px-6">
+        <div class="flex items-center gap-2 sm:gap-3">
             <button
                 pi-button
                 type="button"
@@ -8,19 +8,19 @@
                 size="sm"
                 icon="menu"
                 [attr.aria-label]="'SHELL.TOGGLE_NAV' | translate"
-                class="lg:hidden"
-                (click)="onToggleMobileMenu()"
+                [attr.aria-expanded]="mobileMenuOpen() || !desktopSidebarCollapsed()"
+                (click)="onToggleMenu()"
             ></button>
 
-            <a routerLink="/overview" aria-label="Pi UI" class="flex items-center gap-2.5 no-underline">
+            <a routerLink="/overview" aria-label="Pi UI" class="flex items-center gap-2 no-underline sm:gap-2.5">
                 <img src="/logo.svg" alt="" width="32" height="32" class="size-8 shrink-0" />
-                <span class="rounded-pi-sm border border-pi-sweet-border bg-pi-sweet px-2 py-0.5 font-mono text-[11px] font-semibold text-pi-on-sweet">
+                <span class="hidden rounded-pi-sm border border-pi-sweet-border bg-pi-sweet px-2 py-0.5 font-mono text-[11px] font-semibold text-pi-on-sweet sm:inline-flex">
                     {{ appVersion }}
                 </span>
             </a>
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 sm:gap-3">
             <div
                 role="group"
                 [attr.aria-label]="'SHELL.PRESET_GROUP' | translate"
@@ -66,13 +66,11 @@
         </div>
     </header>
 
-    @if (mobileMenuOpen()) {
-        <div
-            class="fixed inset-x-0 top-14 bottom-0 z-30 bg-black/40 lg:hidden"
-            aria-hidden="true"
-            (click)="onCloseMobileMenu()"
-        ></div>
-    }
+    <div
+        [class]="backdropClasses()"
+        aria-hidden="true"
+        (click)="onCloseMobileMenu()"
+    ></div>
 
     <div class="mx-auto flex w-full max-w-360 flex-1 items-start">
         <aside #sidebarRef [class]="sidebarClasses()">
@@ -137,10 +135,17 @@
                     </div>
                 }
             </nav>
+
+            <div class="mt-5 flex items-center justify-between border-t border-pi-border pt-3 sm:hidden">
+                <span class="text-xs font-medium text-pi-text-muted">Pi UI</span>
+                <span class="rounded-pi-sm border border-pi-sweet-border bg-pi-sweet px-2 py-0.5 font-mono text-[11px] font-semibold text-pi-on-sweet">
+                    {{ appVersion }}
+                </span>
+            </div>
         </aside>
 
-        <main class="min-w-0 flex-1 px-5 py-6 lg:px-9 lg:py-8">
-            <div class="mx-auto max-w-243">
+        <main class="docs-main min-w-0 flex-1 px-4 py-5 sm:px-5 sm:py-6 lg:px-9 lg:py-8">
+            <div class="mx-auto max-w-243 min-w-0">
                 <router-outlet />
             </div>
         </main>

@@ -40,6 +40,7 @@
         "@ngx-translate/http-loader": "18.1.0",
         "express": "5.1.0",
         "google-libphonenumber": "3.2.49",
+        "highlight.js": "11.13.0",
         "rxjs": "7.8.0",
         "tslib": "2.3.0"
     },

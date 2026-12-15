@@ -217,26 +217,48 @@
     --pi-h5-lh: var(--h5-lh, 28px);
     --pi-h5-ls: var(--h5-ls, -0.01em);
 
-    --pi-subtitle1-size: var(--subtitle1-size, 17px);
-    --pi-subtitle1-lh: var(--subtitle1-lh, 24px);
-    --pi-subtitle2-size: var(--subtitle2-size, 15px);
-    --pi-subtitle2-lh: var(--subtitle2-lh, 22px);
-    --pi-subtitle3-size: var(--subtitle3-size, 13px);
-    --pi-subtitle3-lh: var(--subtitle3-lh, 18px);
+    --pi-s1-size: var(--s1-size, 16px);
+    --pi-s1-lh: var(--s1-lh, 24px);
+    --pi-s2-size: var(--s2-size, 14px);
+    --pi-s2-lh: var(--s2-lh, 20px);
+    --pi-s3-size: var(--s3-size, 12px);
+    --pi-s3-lh: var(--s3-lh, 16px);
 
-    --pi-body1-size: var(--body1-size, 17px);
-    --pi-body1-lh: var(--body1-lh, 26px);
-    --pi-body2-size: var(--body2-size, 15px);
-    --pi-body2-lh: var(--body2-lh, 22px);
-    --pi-body3-size: var(--body3-size, 13px);
-    --pi-body3-lh: var(--body3-lh, 20px);
+    --pi-b1-size: var(--b1-size, 16px);
+    --pi-b1-lh: var(--b1-lh, 24px);
+    --pi-b2-size: var(--b2-size, 14px);
+    --pi-b2-lh: var(--b2-lh, 20px);
+    --pi-b3-size: var(--b3-size, 12px);
+    --pi-b3-lh: var(--b3-lh, 16px);
 
-    --pi-caption1-size: var(--caption1-size, 12px);
-    --pi-caption1-lh: var(--caption1-lh, 16px);
-    --pi-caption1-ls: var(--caption1-ls, 0.01em);
-    --pi-caption2-size: var(--caption2-size, 11px);
-    --pi-caption2-lh: var(--caption2-lh, 14px);
-    --pi-caption2-ls: var(--caption2-ls, 0.01em);
+    --pi-c1-size: var(--c1-size, 12px);
+    --pi-c1-lh: var(--c1-lh, 16px);
+    --pi-c1-ls: var(--c1-ls, 0.01em);
+    --pi-c2-size: var(--c2-size, 10px);
+    --pi-c2-lh: var(--c2-lh, 14px);
+    --pi-c2-ls: var(--c2-ls, 0.01em);
+
+    /* Deprecated typography token aliases */
+    --pi-subtitle1-size: var(--pi-s1-size);
+    --pi-subtitle1-lh: var(--pi-s1-lh);
+    --pi-subtitle2-size: var(--pi-s2-size);
+    --pi-subtitle2-lh: var(--pi-s2-lh);
+    --pi-subtitle3-size: var(--pi-s3-size);
+    --pi-subtitle3-lh: var(--pi-s3-lh);
+
+    --pi-body1-size: var(--pi-b1-size);
+    --pi-body1-lh: var(--pi-b1-lh);
+    --pi-body2-size: var(--pi-b2-size);
+    --pi-body2-lh: var(--pi-b2-lh);
+    --pi-body3-size: var(--pi-b3-size);
+    --pi-body3-lh: var(--pi-b3-lh);
+
+    --pi-caption1-size: var(--pi-c1-size);
+    --pi-caption1-lh: var(--pi-c1-lh);
+    --pi-caption1-ls: var(--pi-c1-ls);
+    --pi-caption2-size: var(--pi-c2-size);
+    --pi-caption2-lh: var(--pi-c2-lh);
+    --pi-caption2-ls: var(--pi-c2-ls);
 
     --pi-radius-sm: var(--radius-sm, 6px);
     --pi-radius-md: var(--radius-md, 8px);

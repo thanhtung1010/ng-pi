@@ -22,7 +22,7 @@ project:
         - New .pen files: always clone root variables/themes from pen_tokens_source; never invent new tokens.
         - NEVER read unrelated .pen files or modify any .pen file unless explicitly requested.
         - .pen showcase boards: use desktop width (>=1200px), vertical layout with fit_content height (never fixed height that clips content), and >=32px outer padding.
-  sizing: 4px scale; buttons max 40px (lg 40, md 36, sm 32); standard inputs 40px
+  sizing: 4px scale; buttons max 40px (lg 40, md 36, sm 32); standard inputs 40px; typography 4px grid with 2px step (s1 16/24 600, s2 14/20 600, s3 12/16 600; b1 16/24 400, b2 14/20 400, b3 12/16 400; c1 12/16 500, c2 10/14 400; deprecated aliases subtitle*/body*/caption* kept)
   ssr:
     enabled: true
     seo: meta tags, Title service, semantic HTML required
@@ -70,10 +70,14 @@ dev_server_and_verify:
   forbid: NEVER run npm start, ng serve, ng build, background dev servers, or browser verification unless explicitly requested
   verify_only: stop after editing files; user runs npm run build:libs && ng build docs manually after completing batches
 
+docs_features:
+  code_block: pi-docs-code-block (projects/docs/src/app/shared/code-block/) using highlight.js with ng-zorro-inspired light/dark tokens synced to [data-theme]
+  routing: withPreloading(PreloadAllModules) + withViewTransitions (docs-header and docs-sidebar fixed; docs-main cross-fades with reduced-motion support)
+
 deploy:
   target: Cloudflare Workers Static Assets (wrangler.jsonc -> ./dist/docs/browser, workers_dev: false, preview_urls: false)
   docs_output: static prerendering (angular.json docs build sets outputMode: "static" so dist/docs/browser/index.html and per-route index.html are emitted without a server runtime)
-  workflow: .github/workflows/deploy-cloudflare.yml (push to master, cloudflare/wrangler-action@v4, wranglerVersion: '4', command: deploy)
+  workflow: .github/workflows/deploy-cloudflare.yml (push to master, Conventional Commit semver bump major/minor/patch, builds libs+docs, syncs dist/* versions & publishes @pi/* to npmjs when NPM_TOKEN is set, commits bump [skip ci], deploys via cloudflare/wrangler-action@v4 wranglerVersion '4')
   forbid: NEVER re-introduce Vercel configs, switch back to wrangler pages deploy, or enable outputMode server / workers_dev on docs
 
 swarm_roles:

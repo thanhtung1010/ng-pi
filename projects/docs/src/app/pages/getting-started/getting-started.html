@@ -78,20 +78,7 @@
             </p>
         </div>
 
-        <div class="relative">
-            <button
-                pi-button
-                type="button"
-                variant="default"
-                size="sm"
-                class="absolute top-2.5 right-2.5"
-                [icon]="copiedId() === 'styles' ? 'check' : 'copy'"
-                (click)="copyCode('styles', stylesSnippet)"
-            >
-                {{ (copiedId() === 'styles' ? 'DEMO_CARD.COPIED' : 'DEMO_CARD.COPY') | translate }}
-            </button>
-            <pre class="overflow-x-auto rounded-pi-md border border-pi-border bg-pi-bg-subtle p-3.5 font-mono text-xs text-pi-text"><code>{{ stylesSnippet }}</code></pre>
-        </div>
+        <pi-docs-code-block [code]="stylesSnippet" language="css" filename="src/styles.css" showToolbar />
 
         <pi-alert
             type="info"
@@ -100,20 +87,7 @@
             [description]="'GETTING_STARTED.STYLES.TAILWIND_NOTE_DESC' | translate"
         />
 
-        <div class="relative">
-            <button
-                pi-button
-                type="button"
-                variant="default"
-                size="sm"
-                class="absolute top-2.5 right-2.5"
-                [icon]="copiedId() === 'tw-bridge' ? 'check' : 'copy'"
-                (click)="copyCode('tw-bridge', tailwindBridgeSnippet)"
-            >
-                {{ (copiedId() === 'tw-bridge' ? 'DEMO_CARD.COPIED' : 'DEMO_CARD.COPY') | translate }}
-            </button>
-            <pre class="overflow-x-auto rounded-pi-md border border-pi-border bg-pi-bg-subtle p-3.5 font-mono text-xs text-pi-text"><code>{{ tailwindBridgeSnippet }}</code></pre>
-        </div>
+        <pi-docs-code-block [code]="tailwindBridgeSnippet" language="css" filename="src/styles.css" showToolbar />
     </section>
 
     <!-- 3. Theme & Dark Mode -->
@@ -127,20 +101,7 @@
             </p>
         </div>
 
-        <div class="relative">
-            <button
-                pi-button
-                type="button"
-                variant="default"
-                size="sm"
-                class="absolute top-2.5 right-2.5"
-                [icon]="copiedId() === 'theme' ? 'check' : 'copy'"
-                (click)="copyCode('theme', themeSnippet)"
-            >
-                {{ (copiedId() === 'theme' ? 'DEMO_CARD.COPIED' : 'DEMO_CARD.COPY') | translate }}
-            </button>
-            <pre class="overflow-x-auto rounded-pi-md border border-pi-border bg-pi-bg-subtle p-3.5 font-mono text-xs text-pi-text"><code>{{ themeSnippet }}</code></pre>
-        </div>
+        <pi-docs-code-block [code]="themeSnippet" language="typescript" filename="app.config.ts" showToolbar />
     </section>
 
     <!-- 4. Host CSS Variable Overrides + Live Scoped Preview -->
@@ -154,20 +115,7 @@
             </p>
         </div>
 
-        <div class="relative">
-            <button
-                pi-button
-                type="button"
-                variant="default"
-                size="sm"
-                class="absolute top-2.5 right-2.5"
-                [icon]="copiedId() === 'tokens' ? 'check' : 'copy'"
-                (click)="copyCode('tokens', tokensSnippet)"
-            >
-                {{ (copiedId() === 'tokens' ? 'DEMO_CARD.COPIED' : 'DEMO_CARD.COPY') | translate }}
-            </button>
-            <pre class="overflow-x-auto rounded-pi-md border border-pi-border bg-pi-bg-subtle p-3.5 font-mono text-xs text-pi-text"><code>{{ tokensSnippet }}</code></pre>
-        </div>
+        <pi-docs-code-block [code]="tokensSnippet" language="css" filename="src/styles.css" showToolbar />
 
         <div class="space-y-3 rounded-pi-lg border border-pi-border bg-pi-bg-subtle p-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -243,20 +191,7 @@
             </p>
         </div>
 
-        <div class="relative">
-            <button
-                pi-button
-                type="button"
-                variant="default"
-                size="sm"
-                class="absolute top-2.5 right-2.5"
-                [icon]="copiedId() === 'i18n' ? 'check' : 'copy'"
-                (click)="copyCode('i18n', i18nSnippet)"
-            >
-                {{ (copiedId() === 'i18n' ? 'DEMO_CARD.COPIED' : 'DEMO_CARD.COPY') | translate }}
-            </button>
-            <pre class="overflow-x-auto rounded-pi-md border border-pi-border bg-pi-bg-subtle p-3.5 font-mono text-xs text-pi-text"><code>{{ i18nSnippet }}</code></pre>
-        </div>
+        <pi-docs-code-block [code]="i18nSnippet" language="typescript" filename="app.config.ts" showToolbar />
     </section>
 
     <!-- 6. @pi/geo Lazy Administrative Data Setup -->
@@ -270,19 +205,6 @@
             </p>
         </div>
 
-        <div class="relative">
-            <button
-                pi-button
-                type="button"
-                variant="default"
-                size="sm"
-                class="absolute top-2.5 right-2.5"
-                [icon]="copiedId() === 'geo' ? 'check' : 'copy'"
-                (click)="copyCode('geo', geoSnippet)"
-            >
-                {{ (copiedId() === 'geo' ? 'DEMO_CARD.COPIED' : 'DEMO_CARD.COPY') | translate }}
-            </button>
-            <pre class="overflow-x-auto rounded-pi-md border border-pi-border bg-pi-bg-subtle p-3.5 font-mono text-xs text-pi-text"><code>{{ geoSnippet }}</code></pre>
-        </div>
+        <pi-docs-code-block [code]="geoSnippet" language="typescript" filename="app.config.ts" showToolbar />
     </section>
 </div>

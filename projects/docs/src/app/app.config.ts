@@ -5,7 +5,13 @@ import {
     provideZonelessChangeDetection,
 } from '@angular/core';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
-import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import {
+    PreloadAllModules,
+    provideRouter,
+    withInMemoryScrolling,
+    withPreloading,
+    withViewTransitions,
+} from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { providePiIcon } from '@pi/base/icon';
@@ -19,7 +25,21 @@ export const appConfig: ApplicationConfig = {
         provideZonelessChangeDetection(),
         provideRouter(
             routes,
-            withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })
+            withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
+            withPreloading(PreloadAllModules),
+            withViewTransitions({
+                onViewTransitionCreated: ({ transition, from, to }) => {
+                    const fromPath = from.pathFromRoot
+                        .flatMap((r) => r.url.map((s) => s.path))
+                        .join('/');
+                    const toPath = to.pathFromRoot
+                        .flatMap((r) => r.url.map((s) => s.path))
+                        .join('/');
+                    if (fromPath === toPath) {
+                        transition.skipTransition();
+                    }
+                },
+            })
         ),
         provideClientHydration(withEventReplay()),
         provideHttpClient(withFetch()),

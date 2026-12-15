@@ -234,11 +234,11 @@
             "TITLE": "Typography (Chữ & Kiểu chữ)",
             "DESC": "Hệ thống phân cấp chữ nhất quán, token màu ngữ nghĩa, định dạng inline, cắt gọn ellipsis và sao chép nhanh.",
             "SCALE_TITLE": "Tiêu đề & Thang kích thước chữ",
-            "SCALE_DESC": "Các mức tiêu đề (H1–H5), phụ đề, văn bản nội dung và chú thích ánh xạ từ design token.",
+            "SCALE_DESC": "Các mức tiêu đề (H1–H5), phụ đề (s1–s3), văn bản nội dung (b1–b3) và chú thích (c1–c2) theo lưới 4px.",
             "FORMAT_TITLE": "Màu ngữ nghĩa & Định dạng Inline",
             "FORMAT_DESC": "Tám vai trò màu ngữ nghĩa kết hợp in đậm, gạch chân, gạch ngang, mã inline, ellipsis và nút sao chép.",
             "API": {
-                "VARIANT": "Mẫu thang kiểu chữ ánh xạ từ design token.",
+                "VARIANT": "Mẫu thang kiểu chữ theo lưới 4px (s1–s3, b1–b3, c1–c2; vẫn hỗ trợ bí danh subtitle*/body*/caption*).",
                 "COLOR": "Token màu chữ ngữ nghĩa hỗ trợ Light & Dark mode.",
                 "WEIGHT": "Ghi đè độ đậm nét chữ (400–700).",
                 "DECORATION": "Hiển thị gạch chân hoặc gạch ngang chữ.",

@@ -191,6 +191,8 @@
 
     .pi-breadcrumb-entry {
         display: inline-flex;
+        min-width: 0;
+        max-width: 100%;
         align-items: center;
         gap: calc(var(--pi-spacing) * 1.5);
     }

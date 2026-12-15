@@ -1317,6 +1317,10 @@
             @container (min-width: 28rem) {
                 display: flex;
             }
+
+            @media (max-width: 639px) {
+                display: none;
+            }
         }
 
         &.pi-pagination-controls--medium {
@@ -1330,6 +1334,10 @@
             @container (min-width: 28rem) {
                 display: none;
             }
+
+            @media (max-width: 639px) {
+                display: none;
+            }
         }
 
         &.pi-pagination-controls--compact {
@@ -1338,6 +1346,18 @@
             @container (min-width: 24rem) {
                 display: none;
             }
+
+            @media (max-width: 639px) {
+                display: flex;
+            }
+        }
+    }
+
+    @media (max-width: 639px) {
+        justify-content: center;
+
+        .pi-pagination-info {
+            display: none;
         }
     }
 

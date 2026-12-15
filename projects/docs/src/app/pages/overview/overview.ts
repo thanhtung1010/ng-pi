@@ -5,10 +5,11 @@ import { AlertComponent } from '@pi/feedback/alert';
 import { ButtonComponent } from '@pi/base/button';
 import { IconComponent } from '@pi/base/icon';
 import { DOCS_NAV_CATEGORIES } from '../../data/nav';
+import { PiDocsCodeBlock } from '../../shared/code-block/docs-code-block';
 
 @Component({
     selector: 'docs-overview-page',
-    imports: [RouterLink, TranslatePipe, AlertComponent, ButtonComponent, IconComponent],
+    imports: [RouterLink, TranslatePipe, AlertComponent, ButtonComponent, IconComponent, PiDocsCodeBlock],
     templateUrl: './overview.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })

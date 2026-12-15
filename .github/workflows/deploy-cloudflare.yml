@@ -1,4 +1,4 @@
-name: Deploy Docs to Cloudflare Pages
+name: Deploy Docs to Cloudflare Workers & Publish Packages
 
 on:
   push:
@@ -29,11 +29,74 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Bump patch version
-        run: npm version patch --no-git-tag-version
+      - name: Bump version from commit history
+        run: |
+          node -e "
+            const { execFileSync } = require('node:child_process');
+            const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+            const lastBump = execFileSync('git', ['log', '--grep=^chore: bump version to ', '-n', '1', '--format=%H'], { encoding: 'utf8' }).trim();
+            const rangeArgs = lastBump && lastBump !== head ? [lastBump + '..HEAD'] : ['-n', '1'];
+            const rawLog = execFileSync('git', ['log', ...rangeArgs, '--format=%B%x1e'], { encoding: 'utf8' });
+            const commits = rawLog.split('\x1e').map((s) => s.trim()).filter(Boolean);
+
+            let bump = 'patch';
+            for (const msg of commits) {
+              const subject = msg.split(/\r?\n/, 1)[0] || '';
+              if (/BREAKING CHANGE/.test(msg) || /^[a-z]+(\([^)]+\))?!:/.test(subject) || /\[major\]/i.test(msg)) {
+                bump = 'major';
+                break;
+              }
+              if (/^feat(\([^)]+\))?:/.test(subject) || /\[minor\]/i.test(msg)) {
+                bump = 'minor';
+              }
+            }
+
+            console.log('Detected semantic bump:', bump);
+            execFileSync('npm', ['version', bump, '--no-git-tag-version'], { stdio: 'inherit' });
+          "
 
       - name: Build libraries and docs
         run: npm run build:libs && npm run build:docs
+
+      - name: Sync bumped version across built @pi/* packages
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const version = JSON.parse(fs.readFileSync('package.json', 'utf8')).version;
+            const pkgs = ['base', 'navigation', 'data-entry', 'data-display', 'feedback', 'geo'];
+
+            for (const name of pkgs) {
+              const pkgPath = path.join('dist', name, 'package.json');
+              const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+              pkg.version = version;
+              for (const section of ['dependencies', 'peerDependencies']) {
+                if (!pkg[section]) continue;
+                for (const dep of Object.keys(pkg[section])) {
+                  if (dep.startsWith('@pi/')) {
+                    pkg[section][dep] = '^' + version;
+                  }
+                }
+              }
+              fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n');
+            }
+          "
+
+      - name: Setup npmjs registry auth
+        if: ${{ secrets.NPM_TOKEN != '' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Publish @pi/* packages to npmjs
+        if: ${{ secrets.NPM_TOKEN != '' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          for pkg in base navigation data-entry data-display feedback geo; do
+            npm publish "dist/${pkg}" --access public
+          done
 
       - name: Commit bumped version
         run: |

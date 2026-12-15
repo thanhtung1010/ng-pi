@@ -44,9 +44,14 @@ import { TextDirective, TypographyDirective } from '@pi/base/typography';
         <h3 pi-typography variant="h3">Heading 3 — Section Title</h3>
         <h4 pi-typography variant="h4">Heading 4 — Feature Group</h4>
         <h5 pi-typography variant="h5">Heading 5 — Card Heading</h5>
-        <p pi-text variant="subtitle1">Subtitle 1 — Lead summary introducing a module or workflow.</p>
-        <p pi-text variant="body2" color="secondary">Body 2 — Default reading copy styled with secondary ink.</p>
-        <span pi-text variant="caption1" color="tertiary">Caption 1 — Helper metadata and timestamps.</span>
+        <p pi-text variant="s1">s1 · Subtitle 1 — Lead summary introducing a module or workflow.</p>
+        <p pi-text variant="s2">s2 · Subtitle 2 — Card heading or group label.</p>
+        <p pi-text variant="s3">s3 · Subtitle 3 — Compact section subheader.</p>
+        <p pi-text variant="b1" color="secondary">b1 · Body 1 — Comfortable long-form reading copy.</p>
+        <p pi-text variant="b2" color="secondary">b2 · Body 2 — Default reading copy styled with secondary ink.</p>
+        <p pi-text variant="b3" color="secondary">b3 · Body 3 — Compact body copy for dense regions.</p>
+        <span pi-text variant="c1" color="tertiary">c1 · Caption 1 — Helper metadata and timestamps.</span>
+        <span pi-text variant="c2" color="tertiary">c2 · Caption 2 — Micro annotations and counters.</span>
     \`,
 })
 export class TypographyScaleComponent {}`;
@@ -74,8 +79,8 @@ export class TypographyFormattingComponent {}`;
         {
             name: 'variant',
             kind: 'input',
-            type: "'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'subtitle1' | 'body1' | 'body2' | 'caption1'...",
-            defaultValue: "'body2'",
+            type: "'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 's1' | 's2' | 's3' | 'b1' | 'b2' | 'b3' | 'c1' | 'c2'",
+            defaultValue: "'b2'",
             description: 'BASE.TYPOGRAPHY.API.VARIANT',
         },
         {
