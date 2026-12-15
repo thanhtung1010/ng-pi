@@ -9,12 +9,15 @@ permissions:
   contents: write
   deployments: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  deploy:
-    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+  build:
+    name: Build & Version
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
     runs-on: ubuntu-latest
-    env:
-      HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
 
     steps:
       - name: Checkout repository
@@ -84,6 +87,50 @@ jobs:
             }
           "
 
+      - name: Commit bumped version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json projects/docs/public/sitemap.xml
+          git commit -m "chore: bump version to $(node -p "require('./package.json').version") [skip ci]"
+          git push origin HEAD:master
+
+      - name: Upload @ng-pi/* library artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ng-pi-libs
+          retention-days: 1
+          path: |
+            dist/base
+            dist/navigation
+            dist/data-entry
+            dist/data-display
+            dist/feedback
+            dist/geo
+
+      - name: Upload docs artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ng-pi-docs
+          retention-days: 1
+          path: |
+            dist/docs/browser
+            wrangler.jsonc
+
+  publish-npm:
+    name: Publish @ng-pi/* to npmjs
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
+
+    steps:
+      - name: Download @ng-pi/* library artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: ng-pi-libs
+          path: dist
+
       - name: Setup npmjs registry auth
         if: env.HAS_NPM_TOKEN == 'true'
         uses: actions/setup-node@v4
@@ -97,16 +144,20 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           for pkg in base navigation data-entry data-display feedback geo; do
-            npm publish "dist/${pkg}" --access public
+            (cd "dist/${pkg}" && npm publish --access public)
           done
 
-      - name: Commit bumped version
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json package-lock.json projects/docs/public/sitemap.xml
-          git commit -m "chore: bump version to $(node -p "require('./package.json').version") [skip ci]"
-          git push origin HEAD:master
+  deploy-docs:
+    name: Deploy Docs to Cloudflare
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download docs artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ng-pi-docs
+          path: .
 
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v4
