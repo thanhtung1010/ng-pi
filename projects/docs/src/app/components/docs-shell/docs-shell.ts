@@ -21,6 +21,7 @@ import { filter } from 'rxjs';
 import { DOCS_NAV_CATEGORIES } from '../../data/nav';
 import { LanguageService } from '../../services/language.service';
 import { ThemeService } from '../../services/theme.service';
+import pkg from '../../../../../../package.json';
 
 @Component({
     selector: 'docs-shell',
@@ -33,6 +34,7 @@ import { ThemeService } from '../../services/theme.service';
 })
 export class DocsShellComponent {
     private readonly _platformId = inject(PLATFORM_ID);
+    protected readonly appVersion = `v${pkg.version}`;
     private readonly _router = inject(Router);
     private readonly _destroyRef = inject(DestroyRef);
 
