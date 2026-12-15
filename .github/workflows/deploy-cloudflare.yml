@@ -18,12 +18,45 @@ jobs:
     name: Build & Version
     if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
     runs-on: ubuntu-latest
+    outputs:
+      libs_changed: ${{ steps.changes.outputs.libs_changed }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Detect library changes
+        id: changes
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          if echo "$HEAD_MSG" | grep -qF '[publish]'; then
+            echo "libs_changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          BASE="$BEFORE_SHA"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            BASE="HEAD~1"
+          fi
+
+          if git diff --name-only "$BASE" HEAD -- \
+            'projects/base/**' \
+            'projects/navigation/**' \
+            'projects/data-entry/**' \
+            'projects/data-display/**' \
+            'projects/feedback/**' \
+            'projects/geo/**' \
+            'package.json' \
+            'angular.json' \
+            'tsconfig*.json' | grep -q .; then
+            echo "libs_changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "libs_changed=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -34,7 +67,21 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Cache built @ng-pi/* libraries
+        id: lib-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            dist/base
+            dist/navigation
+            dist/data-entry
+            dist/data-display
+            dist/feedback
+            dist/geo
+          key: ${{ runner.os }}-ng-pi-libs-${{ hashFiles('projects/base/**', 'projects/navigation/**', 'projects/data-entry/**', 'projects/data-display/**', 'projects/feedback/**', 'projects/geo/**', 'package-lock.json', 'tsconfig*.json', 'angular.json') }}
+
       - name: Bump version from commit history
+        if: steps.changes.outputs.libs_changed == 'true'
         run: |
           node -e "
             const { execFileSync } = require('node:child_process');
@@ -60,10 +107,15 @@ jobs:
             execFileSync('npm', ['version', bump, '--no-git-tag-version'], { stdio: 'inherit' });
           "
 
-      - name: Build libraries and docs
-        run: npm run build:libs && npm run build:docs
+      - name: Build libraries
+        if: steps.changes.outputs.libs_changed == 'true' || steps.lib-cache.outputs.cache-hit != 'true'
+        run: npm run build:libs
+
+      - name: Build docs
+        run: npm run build:docs
 
       - name: Sync bumped version across built @ng-pi/* packages
+        if: steps.changes.outputs.libs_changed == 'true'
         run: |
           node -e "
             const fs = require('node:fs');
@@ -88,6 +140,7 @@ jobs:
           "
 
       - name: Commit bumped version
+        if: steps.changes.outputs.libs_changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -96,6 +149,7 @@ jobs:
           git push origin HEAD:master
 
       - name: Upload @ng-pi/* library artifacts
+        if: steps.changes.outputs.libs_changed == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ng-pi-libs
@@ -120,6 +174,7 @@ jobs:
   publish-npm:
     name: Publish @ng-pi/* to npmjs
     needs: build
+    if: needs.build.outputs.libs_changed == 'true'
     runs-on: ubuntu-latest
     env:
       HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
