@@ -52,7 +52,7 @@ export class CountrySelectExampleComponent {
         { name: 'showFlag', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Displays country flag emoji.' },
         { name: 'showDialCode', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Displays international dial code.' },
         { name: 'preferredCountries', kind: 'input', type: 'readonly string[]', defaultValue: "['VN', 'SG']", description: 'Pinned country codes shown at the top.' },
-        { name: 'countries', kind: 'input', type: 'readonly PiCountry[]', defaultValue: 'PI_COUNTRIES', description: 'Custom or extended country metadata list.' },
+        { name: 'countries', kind: 'input', type: 'readonly PiCountry[] | undefined', defaultValue: 'PiGeoDataService', description: 'Optional custom country metadata list overriding PiGeoDataService.' },
         { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Disables the control.' },
     ];
 }

@@ -178,10 +178,12 @@ provideTranslateService({
 import { providePiGeo } from '@pi/geo';
 
 providePiGeo({
+    countriesUrl: '/assets/geo/countries.json',
     vnNewUrl: '/assets/geo/vn-new-2tier.json',
     vnOldUrl: '/assets/geo/vn-old-3tier.json',
     vnMappingUrl: '/assets/geo/vn-3to2-mapping.json',
     // Or custom async loaders:
+    // loadCountries: () => import('./data/countries.json').then((m) => m.default),
     // loadVnNew: () => import('./data/vn-new.json').then((m) => m.default),
 });`;
 

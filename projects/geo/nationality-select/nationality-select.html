@@ -71,7 +71,7 @@
                 <button
                     type="button"
                     ngOption
-                    [value]="opt.country.code"
+                    [value]="opt.optionValue"
                     [label]="opt.displayNationality"
                     class="pi-geo-option"
                     [class.pi-geo-option--selected]="opt.selected"
@@ -81,7 +81,7 @@
                             <span class="pi-geo-option-flag" aria-hidden="true">{{ opt.country.flag }}</span>
                         }
                         <span class="pi-geo-option-label">{{ opt.displayNationality }}</span>
-                        <span class="pi-geo-option-code">{{ opt.country.code }}</span>
+                        <span class="pi-geo-option-code">{{ opt.optionValue }}</span>
                     </span>
                     @if (opt.selected) {
                         <pi-icon name="check" [size]="14" class="pi-geo-option-check" />

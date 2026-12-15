@@ -1,9 +1,12 @@
 import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox';
 import { Listbox, Option } from '@angular/aria/listbox';
+import { isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
     ElementRef,
+    PLATFORM_ID,
+    afterNextRender,
     booleanAttribute,
     computed,
     effect,
@@ -19,8 +22,8 @@ import { IconComponent } from '@pi/base/icon';
 import { PiOverlayService } from '@pi/base/internal/overlay';
 import { ResultComponent } from '@pi/base/result';
 import {
-    PI_COUNTRIES,
     PiCountry,
+    PiGeoDataService,
     PiGeoLocale,
     PiGeoStatus,
     PiPhoneValue,
@@ -53,12 +56,14 @@ interface PiPhoneCountryOptionView {
 })
 export class PiPhoneInput implements ControlValueAccessor {
     private readonly _overlay = inject(PiOverlayService);
+    private readonly _geoData = inject(PiGeoDataService);
+    private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
     private readonly _phoneUtil = PhoneNumberUtil.getInstance();
 
     readonly defaultCountry = input<string>('VN');
     readonly locale = input<PiGeoLocale>('en');
     readonly preferredCountries = input<readonly string[]>(['VN', 'SG']);
-    readonly countries = input<readonly PiCountry[]>(PI_COUNTRIES);
+    readonly countries = input<readonly PiCountry[] | undefined>(undefined);
     readonly showFlag = input(true, { transform: booleanAttribute });
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly readonly = input(false, { transform: booleanAttribute });
@@ -91,6 +96,12 @@ export class PiPhoneInput implements ControlValueAccessor {
     private _onTouched: () => void = () => undefined;
 
     constructor() {
+        afterNextRender(() => {
+            if (this._isBrowser && this.countries() === undefined) {
+                void this._geoData.getCountries();
+            }
+        });
+
         effect((onCleanup) => {
             if (!this.open()) return;
             const anchor = this.rootRef()?.nativeElement ?? this.triggerRef()?.nativeElement;
@@ -122,23 +133,35 @@ export class PiPhoneInput implements ControlValueAccessor {
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
 
+    protected readonly resolvedCountries = computed<readonly PiCountry[]>(
+        () => this.countries() ?? this._geoData.countries(),
+    );
+
     protected readonly activeCountryCode = computed(
         () => (this.selectedCountryCode() ?? this.defaultCountry() ?? 'VN').toUpperCase(),
     );
 
     protected readonly activeCountry = computed<PiCountry>(() => {
-        const list = this.countries();
-        return (
-            findCountryByCode(list, this.activeCountryCode()) ??
-            findCountryByCode(list, 'VN') ??
-            list[0]
-        );
+        const list = this.resolvedCountries();
+        const code = this.activeCountryCode();
+        const found = findCountryByCode(list, code) ?? findCountryByCode(list, 'VN') ?? list[0];
+        if (found) return found;
+        const dialNum = this._phoneUtil.getCountryCodeForRegion(code);
+        return {
+            code,
+            name: code,
+            nameVi: code,
+            nationality: code,
+            nationalityVi: code,
+            dialCode: dialNum > 0 ? `+${dialNum}` : '+84',
+            flag: '🇻🇳',
+        };
     });
 
     protected readonly ariaSelectedValues = computed<string[]>(() => [this.activeCountry().code]);
 
     protected readonly orderedCountries = computed(() =>
-        sortCountriesWithPreferred(this.countries(), this.preferredCountries()),
+        sortCountriesWithPreferred(this.resolvedCountries(), this.preferredCountries()),
     );
 
     protected readonly filteredOptions = computed<readonly PiPhoneCountryOptionView[]>(() => {
@@ -150,15 +173,16 @@ export class PiPhoneInput implements ControlValueAccessor {
             .filter((country) => {
                 if (!q) return true;
                 return (
-                    country.nameEn.toLowerCase().includes(q) ||
+                    country.name.toLowerCase().includes(q) ||
                     country.nameVi.toLowerCase().includes(q) ||
                     country.code.toLowerCase().includes(q) ||
+                    (country.alpha3?.toLowerCase().includes(q) ?? false) ||
                     country.dialCode.toLowerCase().includes(q)
                 );
             })
             .map((country) => ({
                 country,
-                displayName: isVi ? country.nameVi : country.nameEn,
+                displayName: isVi ? country.nameVi : country.name,
                 selected: country.code.toUpperCase() === current,
             }));
     });
@@ -183,7 +207,7 @@ export class PiPhoneInput implements ControlValueAccessor {
         try {
             const parsed = this._phoneUtil.parseAndKeepRawInput(raw, region);
             const detectedRegion = this._phoneUtil.getRegionCodeForNumber(parsed);
-            if (detectedRegion && findCountryByCode(this.countries(), detectedRegion)) {
+            if (detectedRegion && findCountryByCode(this.resolvedCountries(), detectedRegion)) {
                 this.selectedCountryCode.set(detectedRegion.toUpperCase());
             }
             const formatted = this._phoneUtil.format(parsed, PhoneNumberFormat.NATIONAL);
@@ -223,7 +247,7 @@ export class PiPhoneInput implements ControlValueAccessor {
             this.close();
             return;
         }
-        const country = findCountryByCode(this.countries(), code);
+        const country = findCountryByCode(this.resolvedCountries(), code);
         if (country) {
             this.selectCountry(country);
         } else {

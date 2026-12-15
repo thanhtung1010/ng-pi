@@ -4,12 +4,14 @@ export type PiGeoStatus = 'default' | 'error' | 'warning';
 
 export interface PiCountry {
     readonly code: string;
-    readonly nameEn: string;
+    readonly alpha3?: string;
+    readonly name: string;
     readonly nameVi: string;
-    readonly nationalityEn: string;
+    readonly nationality: string;
     readonly nationalityVi: string;
     readonly dialCode: string;
     readonly flag: string;
+    readonly isNationality?: boolean;
 }
 
 export interface PiPhoneValue {
@@ -97,6 +99,10 @@ export interface PiAddressValue {
 }
 
 export interface PiGeoConfig {
+    readonly countriesUrl?: string;
+    readonly nationalitiesUrl?: string;
+    readonly loadCountries?: () => Promise<readonly PiCountry[]>;
+    readonly loadNationalities?: () => Promise<readonly PiCountry[]>;
     readonly vnNewUrl?: string;
     readonly vnOldUrl?: string;
     readonly vnMappingUrl?: string;

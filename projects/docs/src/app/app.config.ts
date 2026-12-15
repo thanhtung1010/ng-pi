@@ -35,6 +35,7 @@ export const appConfig: ApplicationConfig = {
             spriteUrl: '/assets/svg/sprite.svg',
         }),
         providePiGeo({
+            countriesUrl: '/geo/countries.json',
             vnNewUrl: '/geo/vn-new.json',
             vnOldUrl: '/geo/vn-old.json',
             vnMappingUrl: '/geo/vn-mapping.json',

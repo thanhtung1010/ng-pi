@@ -1,6 +1,9 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    PLATFORM_ID,
+    afterNextRender,
     booleanAttribute,
     computed,
     effect,
@@ -15,8 +18,8 @@ import { IconComponent } from '@pi/base/icon';
 import { InputComponent } from '@pi/data-entry/input';
 import { IPiSelectOption, PiSelect } from '@pi/data-entry/select';
 import {
-    PI_COUNTRIES,
     PiAddressValue,
+    PiCountry,
     PiGeoDataService,
     PiGeoLocale,
     PiGeoStatus,
@@ -43,12 +46,14 @@ import { PiCountrySelect } from '@pi/geo/country-select';
 })
 export class PiAddress implements ControlValueAccessor {
     private readonly _geoData = inject(PiGeoDataService);
+    private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
     readonly defaultCountry = input<string>('VN');
     readonly locale = input<PiGeoLocale>('en');
     readonly showCountry = input(true, { transform: booleanAttribute });
     readonly showAddressLine2 = input(true, { transform: booleanAttribute });
     readonly preferredCountries = input<readonly string[]>(['VN', 'SG']);
+    readonly countries = input<readonly PiCountry[] | undefined>(undefined);
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly readonly = input(false, { transform: booleanAttribute });
     readonly status = input<PiGeoStatus>('default');
@@ -96,6 +101,12 @@ export class PiAddress implements ControlValueAccessor {
     private _onTouched: () => void = () => undefined;
 
     constructor() {
+        afterNextRender(() => {
+            if (this._isBrowser && this.countries() === undefined) {
+                void this._geoData.getCountries();
+            }
+        });
+
         effect(() => {
             const def = this.defaultCountry().toUpperCase() || 'VN';
             if (!this._initializedCountry) {
@@ -296,9 +307,10 @@ export class PiAddress implements ControlValueAccessor {
             if (postalVal) parts.push(postalVal);
         }
 
-        const country = findCountryByCode(PI_COUNTRIES, cc);
+        const countryList = this.countries() ?? this._geoData.countries();
+        const country = findCountryByCode(countryList, cc);
         if (country) {
-            parts.push(isVi ? country.nameVi : country.nameEn);
+            parts.push(isVi ? country.nameVi : country.name);
         }
 
         this._onChange(value);

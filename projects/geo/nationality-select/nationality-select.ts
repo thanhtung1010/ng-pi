@@ -1,9 +1,12 @@
 import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox';
 import { Listbox, Option } from '@angular/aria/listbox';
+import { isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
     ElementRef,
+    PLATFORM_ID,
+    afterNextRender,
     booleanAttribute,
     computed,
     effect,
@@ -19,8 +22,8 @@ import { IconComponent } from '@pi/base/icon';
 import { PiOverlayService } from '@pi/base/internal/overlay';
 import { ResultComponent } from '@pi/base/result';
 import {
-    PI_COUNTRIES,
     PiCountry,
+    PiGeoDataService,
     PiGeoLocale,
     PiGeoStatus,
     findCountryByCode,
@@ -29,6 +32,7 @@ import {
 
 interface PiNationalityOptionView {
     readonly country: PiCountry;
+    readonly optionValue: string;
     readonly displayNationality: string;
     readonly selected: boolean;
 }
@@ -51,12 +55,16 @@ interface PiNationalityOptionView {
 })
 export class PiNationalitySelect implements ControlValueAccessor {
     private readonly _overlay = inject(PiOverlayService);
+    private readonly _geoData = inject(PiGeoDataService);
+    private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
     readonly value = model<string | null>(null);
     readonly locale = input<PiGeoLocale>('en');
+    readonly codeField = input<'code' | 'alpha3'>('code');
     readonly showFlag = input(true, { transform: booleanAttribute });
     readonly preferredCountries = input<readonly string[]>(['VN', 'SG']);
-    readonly countries = input<readonly PiCountry[]>(PI_COUNTRIES);
+    readonly countries = input<readonly PiCountry[] | undefined>(undefined);
+    readonly nationalities = input<readonly PiCountry[] | undefined>(undefined);
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly clearable = input(false, { transform: booleanAttribute });
     readonly status = input<PiGeoStatus>('default');
@@ -82,6 +90,12 @@ export class PiNationalitySelect implements ControlValueAccessor {
     private _onTouched: () => void = () => undefined;
 
     constructor() {
+        afterNextRender(() => {
+            if (this._isBrowser && this.nationalities() === undefined && this.countries() === undefined) {
+                void this._geoData.getNationalities();
+            }
+        });
+
         effect((onCleanup) => {
             if (!this.open()) return;
             const trigger = this.triggerRef()?.nativeElement;
@@ -112,46 +126,59 @@ export class PiNationalitySelect implements ControlValueAccessor {
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
 
+    protected readonly resolvedNationalities = computed<readonly PiCountry[]>(() => {
+        const list = this.nationalities() ?? this.countries() ?? this._geoData.nationalities();
+        return list.filter((c) => c.isNationality !== false);
+    });
+
     protected readonly orderedCountries = computed(() =>
-        sortCountriesWithPreferred(this.countries(), this.preferredCountries()),
+        sortCountriesWithPreferred(this.resolvedNationalities(), this.preferredCountries()),
     );
 
     protected readonly selectedCountry = computed(() =>
-        findCountryByCode(this.countries(), this.value()),
+        findCountryByCode(this.resolvedNationalities(), this.value(), this.codeField()),
     );
 
     protected readonly ariaSelectedValues = computed<string[]>(() => {
-        const code = this.selectedCountry()?.code;
-        return code ? [code] : [];
+        const selected = this.selectedCountry();
+        if (!selected) return [];
+        const val = this.codeField() === 'alpha3' ? (selected.alpha3 ?? selected.code) : selected.code;
+        return val ? [val] : [];
     });
 
     protected readonly selectedDisplayNationality = computed(() => {
         const selected = this.selectedCountry();
         if (!selected) return '';
-        return this.locale() === 'vi' ? selected.nationalityVi : selected.nationalityEn;
+        return this.locale() === 'vi' ? selected.nationalityVi : selected.nationality;
     });
 
     protected readonly filteredOptions = computed<readonly PiNationalityOptionView[]>(() => {
         const q = this.query().trim().toLowerCase();
         const current = this.value()?.toUpperCase() ?? '';
         const isVi = this.locale() === 'vi';
+        const useAlpha3 = this.codeField() === 'alpha3';
 
         return this.orderedCountries()
             .filter((country) => {
                 if (!q) return true;
                 return (
-                    country.nationalityEn.toLowerCase().includes(q) ||
+                    country.nationality.toLowerCase().includes(q) ||
                     country.nationalityVi.toLowerCase().includes(q) ||
-                    country.nameEn.toLowerCase().includes(q) ||
+                    country.name.toLowerCase().includes(q) ||
                     country.nameVi.toLowerCase().includes(q) ||
-                    country.code.toLowerCase().includes(q)
+                    country.code.toLowerCase().includes(q) ||
+                    (country.alpha3?.toLowerCase().includes(q) ?? false)
                 );
             })
-            .map((country) => ({
-                country,
-                displayNationality: isVi ? country.nationalityVi : country.nationalityEn,
-                selected: country.code.toUpperCase() === current,
-            }));
+            .map((country) => {
+                const optionValue = useAlpha3 ? (country.alpha3 ?? country.code) : country.code;
+                return {
+                    country,
+                    optionValue,
+                    displayNationality: isVi ? country.nationalityVi : country.nationality,
+                    selected: optionValue.toUpperCase() === current,
+                };
+            });
     });
 
     protected readonly triggerClasses = computed(() => {

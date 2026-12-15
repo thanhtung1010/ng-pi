@@ -9,6 +9,7 @@ import {
     signal,
 } from '@angular/core';
 import {
+    PiCountry,
     PiGeoConfig,
     PiVnAddressMapping,
     PiVnConvertResult,
@@ -37,13 +38,64 @@ export class PiGeoDataService {
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _config = inject(PI_GEO_CONFIG, { optional: true }) ?? {};
 
+    private _countriesPromise: Promise<readonly PiCountry[]> | null = null;
+    private _nationalitiesPromise: Promise<readonly PiCountry[]> | null = null;
     private _newProvincesPromise: Promise<readonly PiVnProvince[]> | null = null;
     private _oldProvincesPromise: Promise<readonly PiVnOldProvince[]> | null = null;
     private _mappingsPromise: Promise<readonly PiVnAddressMapping[]> | null = null;
 
+    readonly countries = signal<readonly PiCountry[]>([]);
+    readonly nationalities = signal<readonly PiCountry[]>([]);
+    readonly countriesLoading = signal(false);
+    readonly nationalitiesLoading = signal(false);
     readonly newProvincesLoading = signal(false);
     readonly oldProvincesLoading = signal(false);
     readonly mappingsLoading = signal(false);
+
+    getCountries(): Promise<readonly PiCountry[]> {
+        if (!isPlatformBrowser(this._platformId)) {
+            return Promise.resolve([]);
+        }
+        if (!this._countriesPromise) {
+            this._countriesPromise = this._loadDataset(
+                this.countriesLoading,
+                this._config.loadCountries,
+                this._config.countriesUrl,
+                [],
+            ).then((data) => {
+                this.countries.set(data);
+                return data;
+            });
+        }
+        return this._countriesPromise;
+    }
+
+    getNationalities(): Promise<readonly PiCountry[]> {
+        if (!isPlatformBrowser(this._platformId)) {
+            return Promise.resolve([]);
+        }
+        if (!this._nationalitiesPromise) {
+            if (this._config.loadNationalities || this._config.nationalitiesUrl) {
+                this._nationalitiesPromise = this._loadDataset(
+                    this.nationalitiesLoading,
+                    this._config.loadNationalities,
+                    this._config.nationalitiesUrl,
+                    [],
+                ).then((data) => {
+                    const filtered = data.filter((c) => c.isNationality !== false);
+                    this.nationalities.set(filtered);
+                    return filtered;
+                });
+            } else {
+                this._nationalitiesPromise = this.getCountries().then((list) => {
+                    const filtered = list.filter((c) => c.isNationality !== false);
+                    this.nationalities.set(filtered);
+                    return filtered;
+                });
+            }
+        }
+        return this._nationalitiesPromise;
+    }
 
     getVnNewProvinces(): Promise<readonly PiVnProvince[]> {
         if (!isPlatformBrowser(this._platformId)) {

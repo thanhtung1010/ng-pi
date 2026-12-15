@@ -1,9 +1,12 @@
 import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox';
 import { Listbox, Option } from '@angular/aria/listbox';
+import { isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
     ElementRef,
+    PLATFORM_ID,
+    afterNextRender,
     booleanAttribute,
     computed,
     effect,
@@ -19,8 +22,8 @@ import { IconComponent } from '@pi/base/icon';
 import { PiOverlayService } from '@pi/base/internal/overlay';
 import { ResultComponent } from '@pi/base/result';
 import {
-    PI_COUNTRIES,
     PiCountry,
+    PiGeoDataService,
     PiGeoLocale,
     PiGeoStatus,
     findCountryByCode,
@@ -51,13 +54,15 @@ interface PiCountryOptionView {
 })
 export class PiCountrySelect implements ControlValueAccessor {
     private readonly _overlay = inject(PiOverlayService);
+    private readonly _geoData = inject(PiGeoDataService);
+    private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
     readonly value = model<string | null>(null);
     readonly locale = input<PiGeoLocale>('en');
     readonly showFlag = input(true, { transform: booleanAttribute });
     readonly showDialCode = input(false, { transform: booleanAttribute });
     readonly preferredCountries = input<readonly string[]>(['VN', 'SG']);
-    readonly countries = input<readonly PiCountry[]>(PI_COUNTRIES);
+    readonly countries = input<readonly PiCountry[] | undefined>(undefined);
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly clearable = input(false, { transform: booleanAttribute });
     readonly status = input<PiGeoStatus>('default');
@@ -83,6 +88,12 @@ export class PiCountrySelect implements ControlValueAccessor {
     private _onTouched: () => void = () => undefined;
 
     constructor() {
+        afterNextRender(() => {
+            if (this._isBrowser && this.countries() === undefined) {
+                void this._geoData.getCountries();
+            }
+        });
+
         effect((onCleanup) => {
             if (!this.open()) return;
             const trigger = this.triggerRef()?.nativeElement;
@@ -113,12 +124,16 @@ export class PiCountrySelect implements ControlValueAccessor {
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
 
+    protected readonly resolvedCountries = computed<readonly PiCountry[]>(
+        () => this.countries() ?? this._geoData.countries(),
+    );
+
     protected readonly orderedCountries = computed(() =>
-        sortCountriesWithPreferred(this.countries(), this.preferredCountries()),
+        sortCountriesWithPreferred(this.resolvedCountries(), this.preferredCountries()),
     );
 
     protected readonly selectedCountry = computed(() =>
-        findCountryByCode(this.countries(), this.value()),
+        findCountryByCode(this.resolvedCountries(), this.value()),
     );
 
     protected readonly ariaSelectedValues = computed<string[]>(() => {
@@ -129,7 +144,7 @@ export class PiCountrySelect implements ControlValueAccessor {
     protected readonly selectedDisplayName = computed(() => {
         const selected = this.selectedCountry();
         if (!selected) return '';
-        return this.locale() === 'vi' ? selected.nameVi : selected.nameEn;
+        return this.locale() === 'vi' ? selected.nameVi : selected.name;
     });
 
     protected readonly filteredOptions = computed<readonly PiCountryOptionView[]>(() => {
@@ -141,15 +156,16 @@ export class PiCountrySelect implements ControlValueAccessor {
             .filter((country) => {
                 if (!q) return true;
                 return (
-                    country.nameEn.toLowerCase().includes(q) ||
+                    country.name.toLowerCase().includes(q) ||
                     country.nameVi.toLowerCase().includes(q) ||
                     country.code.toLowerCase().includes(q) ||
+                    (country.alpha3?.toLowerCase().includes(q) ?? false) ||
                     country.dialCode.toLowerCase().includes(q)
                 );
             })
             .map((country) => ({
                 country,
-                displayName: isVi ? country.nameVi : country.nameEn,
+                displayName: isVi ? country.nameVi : country.name,
                 selected: country.code.toUpperCase() === current,
             }));
     });
