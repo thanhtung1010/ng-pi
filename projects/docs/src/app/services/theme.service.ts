@@ -15,7 +15,7 @@ export class ThemeService {
     readonly isDark = this._piTheme.isDark;
     readonly preset = this._piTheme.preset;
     readonly presets: readonly IDocsThemePresetOption[] = [
-        { value: 'default', labelKey: 'SHELL.PRESET_DEFAULT' },
+        { value: 'modern', labelKey: 'SHELL.PRESET_MODERN' },
         { value: 'pixel', labelKey: 'SHELL.PRESET_PIXEL' },
     ];
     readonly themeIcon = computed(() => (this.isDark() ? 'sun' : 'moon'));

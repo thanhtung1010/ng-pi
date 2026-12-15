@@ -14,7 +14,7 @@ import {
 
 export type PiThemeMode = 'light' | 'dark' | 'system';
 export type PiResolvedTheme = 'light' | 'dark';
-export type PiThemePreset = 'default' | 'pixel';
+export type PiThemePreset = 'modern' | 'pixel';
 
 export interface IPiThemeConfig {
     readonly storageKey?: string;
@@ -43,7 +43,7 @@ export class PiThemeService {
         this._config?.presetStorageKey ?? DEFAULT_PRESET_STORAGE_KEY;
     private readonly _defaultMode: PiThemeMode =
         this._config?.defaultMode ?? this._config?.defaultTheme ?? 'system';
-    private readonly _defaultPreset: PiThemePreset = this._config?.defaultPreset ?? 'default';
+    private readonly _defaultPreset: PiThemePreset = this._config?.defaultPreset ?? 'modern';
     private readonly _systemDark = signal(false);
 
     readonly mode = signal<PiThemeMode>(this._defaultMode);
@@ -130,7 +130,7 @@ export class PiThemeService {
         }
 
         try {
-            if (preset === 'default') {
+            if (preset === 'modern') {
                 localStorage.removeItem(this._presetStorageKey);
             } else {
                 localStorage.setItem(this._presetStorageKey, preset);
@@ -143,7 +143,7 @@ export class PiThemeService {
     }
 
     cyclePreset(): void {
-        this.setPreset(this.preset() === 'default' ? 'pixel' : 'default');
+        this.setPreset(this.preset() === 'modern' ? 'pixel' : 'modern');
     }
 
     private _readStoredMode(): PiThemeMode | null {
@@ -161,7 +161,7 @@ export class PiThemeService {
     private _readStoredPreset(): PiThemePreset | null {
         try {
             const stored = localStorage.getItem(this._presetStorageKey);
-            if (stored === 'default' || stored === 'pixel') {
+            if (stored === 'modern' || stored === 'pixel') {
                 return stored;
             }
             return null;
@@ -175,7 +175,7 @@ export class PiThemeService {
         const preset = this.preset();
         const root = this._document.documentElement;
         root.setAttribute('data-theme', resolved);
-        if (preset === 'default') {
+        if (preset === 'modern') {
             root.removeAttribute('data-theme-preset');
         } else {
             root.setAttribute('data-theme-preset', preset);
