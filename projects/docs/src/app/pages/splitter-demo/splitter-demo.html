@@ -1,7 +1,7 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
         <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/base/splitter</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">
             {{ 'BASE.SPLITTER.TITLE' | translate }}
         </h1>
         <p class="text-[14.5px] text-pi-text-secondary">
@@ -23,7 +23,7 @@
                         {{ horizontalReadout() }}
                     </span>
                 </div>
-                <div class="h-[190px] p-3.5">
+                <div class="h-47.5 p-3.5">
                     <div class="h-full overflow-hidden rounded-pi-md border border-pi-border">
                         <pi-splitter layout="horizontal" (resize)="onHorizontalResize($event)">
                             <pi-splitter-panel [size]="40" [min]="15">
@@ -48,7 +48,7 @@
                     <span class="text-xs font-semibold text-pi-text-secondary">Vertical Split</span>
                     <span class="font-mono text-[10.5px] text-pi-text-muted">layout="vertical"</span>
                 </div>
-                <div class="h-[190px] p-3.5">
+                <div class="h-47.5 p-3.5">
                     <div class="h-full overflow-hidden rounded-pi-md border border-pi-border">
                         <pi-splitter layout="vertical">
                             <pi-splitter-panel [size]="45" [min]="20">
@@ -73,7 +73,7 @@
         description="BASE.SPLITTER.NESTED_DESC"
         [code]="nestedCode"
     >
-        <div class="h-[240px] overflow-hidden rounded-pi-lg border border-pi-border">
+        <div class="h-60 overflow-hidden rounded-pi-lg border border-pi-border">
             <pi-splitter layout="horizontal">
                 <pi-splitter-panel [size]="30" min="160px" max="320px">
                     <div class="flex h-full flex-col items-center justify-center gap-1.5 bg-pi-sweet p-4 text-center">
@@ -108,7 +108,7 @@
         description="BASE.SPLITTER.COLLAPSIBLE_DESC"
         [code]="collapsibleCode"
     >
-        <div class="h-[184px] overflow-hidden rounded-pi-lg border border-pi-border">
+        <div class="h-46 overflow-hidden rounded-pi-lg border border-pi-border">
             <pi-splitter layout="horizontal">
                 <pi-splitter-panel [size]="35" collapsible>
                     <div class="flex h-full flex-col items-center justify-center bg-pi-sweet p-4 text-center">

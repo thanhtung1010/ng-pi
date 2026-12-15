@@ -52,7 +52,7 @@ import { PiSpin } from '@pi/base/loading';
         <pi-spin size="lg" icon="refresh-cw" />
 
         <pi-spin overlay [loading]="overlaySpinning()" tip="Syncing workspace...">
-            <div class="min-h-[140px] p-6">Wrapped content</div>
+            <div class="min-h-35 p-6">Wrapped content</div>
         </pi-spin>
     \`,
 })

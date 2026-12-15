@@ -74,7 +74,7 @@
         ></div>
     }
 
-    <div class="mx-auto flex w-full max-w-[1440px] flex-1 items-start">
+    <div class="mx-auto flex w-full max-w-360 flex-1 items-start">
         <aside #sidebarRef [class]="sidebarClasses()">
             <nav aria-label="Component navigation" class="space-y-4">
                 <div class="space-y-0.5">
@@ -126,7 +126,7 @@
                                     } @else {
                                         <div class="flex items-center justify-between rounded-pi-md px-3 py-1.5 text-[13px] text-pi-text-disabled">
                                             <span>{{ item.title }}</span>
-                                            <span class="rounded-[4px] border border-pi-border px-1.5 py-0.5 text-[10px] font-medium text-pi-text-disabled">
+                                            <span class="rounded-sm border border-pi-border px-1.5 py-0.5 text-[10px] font-medium text-pi-text-disabled">
                                                 {{ 'STATUS.PLANNED' | translate }}
                                             </span>
                                         </div>
@@ -140,7 +140,7 @@
         </aside>
 
         <main class="min-w-0 flex-1 px-5 py-6 lg:px-9 lg:py-8">
-            <div class="mx-auto max-w-[972px]">
+            <div class="mx-auto max-w-243">
                 <router-outlet />
             </div>
         </main>

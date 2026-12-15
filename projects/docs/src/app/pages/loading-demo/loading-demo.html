@@ -1,7 +1,7 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
         <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/base/loading</div>
-        <h1 class="text-[28px] leading-[36px] font-bold tracking-[-0.01em] text-pi-text">{{ 'BASE.LOADING.TITLE' | translate }}</h1>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">{{ 'BASE.LOADING.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
             {{ 'BASE.LOADING.DESC' | translate }} <code class="font-mono text-pi-highlight">&#64;pi/base/loading</code>: <code class="font-mono text-pi-highlight">pi-spin</code>, <code class="font-mono text-pi-highlight">pi-skeleton</code>, <code class="font-mono text-pi-highlight">pi-loading-bar</code>.
         </p>
@@ -59,7 +59,7 @@
                 </div>
 
                 <pi-spin overlay [loading]="overlaySpinning()" tip="Syncing workspace...">
-                    <div class="flex min-h-[140px] flex-col justify-center gap-1.5 rounded-pi-lg border border-pi-border bg-pi-bg-subtle p-6">
+                    <div class="flex min-h-35 flex-col justify-center gap-1.5 rounded-pi-lg border border-pi-border bg-pi-bg-subtle p-6">
                         <h4 class="text-sm font-semibold text-pi-text">Workspace Deployment Summary</h4>
                         <p class="text-xs leading-relaxed text-pi-text-secondary">
                             Production artifacts, edge routing rules, and SSR hydration bundles remain structured underneath the loading overlay while background synchronization runs.

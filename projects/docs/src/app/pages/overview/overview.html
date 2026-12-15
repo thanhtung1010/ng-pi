@@ -4,10 +4,10 @@
             <pi-icon name="sparkles" [size]="14" />
             <span>{{ 'OVERVIEW.BADGE' | translate }}</span>
         </div>
-        <h1 class="text-[32px] leading-[40px] font-bold tracking-[-0.015em] text-pi-text">
+        <h1 class="text-[32px] leading-10 font-bold tracking-[-0.015em] text-pi-text">
             {{ 'OVERVIEW.TITLE' | translate }}
         </h1>
-        <p class="max-w-2xl text-[15px] leading-[22px] text-pi-text-secondary">
+        <p class="max-w-2xl text-[15px] leading-5.5 text-pi-text-secondary">
             {{ 'OVERVIEW.SUBTITLE' | translate }}
         </p>
 
@@ -55,7 +55,7 @@
     </section>
 
     <section class="space-y-4">
-        <h2 class="text-[18px] font-semibold text-pi-text">{{ 'OVERVIEW.ROADMAP_TITLE' | translate }}</h2>
+        <h2 class="text-lg font-semibold text-pi-text">{{ 'OVERVIEW.ROADMAP_TITLE' | translate }}</h2>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @for (category of categories; track category.name) {
                 <div class="rounded-pi-xl border border-pi-border bg-pi-surface p-4">
@@ -72,7 +72,7 @@
                                     >
                                         {{ item.title }}
                                     </a>
-                                    <span class="rounded-[4px] border border-pi-success-border bg-pi-success-bg px-1.5 py-0.5 text-[10px] font-semibold text-pi-success-text">
+                                    <span class="rounded-sm border border-pi-success-border bg-pi-success-bg px-1.5 py-0.5 text-[10px] font-semibold text-pi-success-text">
                                         {{ 'STATUS.READY' | translate }}
                                     </span>
                                 } @else {

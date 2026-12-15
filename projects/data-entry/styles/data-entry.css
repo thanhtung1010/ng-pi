@@ -1368,9 +1368,9 @@
         max-width: 100%;
         padding: calc(var(--pi-spacing) * 0.5) calc(var(--pi-spacing) * 2);
         border-radius: var(--pi-radius-sm);
-        border: 1px solid var(--pi-primary-border);
+        border: 1px solid var(--pi-sweet-border);
         background-color: var(--pi-primary-subtle);
-        color: var(--pi-primary-text);
+        color: var(--pi-on-sweet);
         font-size: 0.75rem;
         line-height: 1.25;
         font-weight: 500;
@@ -1407,7 +1407,7 @@
         }
 
         &:focus-visible {
-            outline: 2px solid var(--pi-ring);
+            outline: 2px solid var(--pi-ring, color-mix(in srgb, var(--pi-primary) 25%, transparent));
             outline-offset: 1px;
         }
 
