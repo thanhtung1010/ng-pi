@@ -43,9 +43,9 @@ jobs:
           git commit -m "chore: bump version to $(node -p "require('./package.json').version") [skip ci]"
           git push origin HEAD:master
 
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist/docs/browser --project-name=pi-ui --branch=master
+          command: deploy
