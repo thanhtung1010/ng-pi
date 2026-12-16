@@ -64,6 +64,8 @@ function matchesAccept(file: File, acceptStr: string): boolean {
     });
 }
 
+const EMPTY_FILES: readonly IPiUploadFile[] = [];
+
 @Component({
     selector: 'upload, pi-upload',
     imports: [IconComponent],
@@ -88,8 +90,8 @@ export class PiUpload
     private readonly _destroyRef = inject(DestroyRef);
     private readonly _isBrowser = isPlatformBrowser(this._platformId);
 
-    readonly value = model<readonly IPiUploadFile[]>([]);
-    readonly files = model<readonly IPiUploadFile[]>([]);
+    readonly value = model<readonly IPiUploadFile[]>(EMPTY_FILES);
+    readonly files = model<readonly IPiUploadFile[]>(EMPTY_FILES);
     readonly mode = input<PI_UPLOAD_MODE>('button');
     readonly accept = input<string>('');
     readonly multiple = input(false, { transform: booleanAttribute });

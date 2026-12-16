@@ -106,6 +106,7 @@ export class PiAddress implements ControlValueAccessor, FormValueControl<PiAddre
 
     private readonly _cvaDisabled = signal(false);
     private _initializedCountry = false;
+    private _vnProvincesLoaded = false;
     private _onChange: (value: PiAddressValue | null) => void = () => undefined;
     private _onTouched: () => void = () => undefined;
 
@@ -125,7 +126,8 @@ export class PiAddress implements ControlValueAccessor, FormValueControl<PiAddre
         });
 
         effect(() => {
-            if (this.isVnMode() && this.vnProvinces().length === 0) {
+            if (this._isBrowser && this.isVnMode() && !this._vnProvincesLoaded) {
+                this._vnProvincesLoaded = true;
                 void this._ensureVnProvinces();
             }
         });
@@ -134,7 +136,7 @@ export class PiAddress implements ControlValueAccessor, FormValueControl<PiAddre
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
     protected readonly isControlDisabled = computed(() => this.isDisabled() || this.readonly());
     protected readonly isVnMode = computed(() => this.countryCode().toUpperCase() === 'VN');
-    protected readonly isInvalid = computed(() => this.status() === 'error');
+    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
     protected readonly inputStatus = computed<'' | 'error' | 'warning'>(() => {
         const s = this.status();
         return s === 'default' ? '' : s;
@@ -163,8 +165,6 @@ export class PiAddress implements ControlValueAccessor, FormValueControl<PiAddre
             label: isVi ? w.name : (w.nameEn ?? w.name),
         }));
     });
-
-    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
 
     protected readonly rootClasses = computed(() => {
         const classes = ['pi-address', `pi-address--${this.size()}`];

@@ -220,6 +220,7 @@ export class PiPhoneInput implements ControlValueAccessor, FormValueControl<stri
 
         this.value.set(raw);
         this.displayValue.set(raw);
+        if (!this._isBrowser) return;
         const region = this.activeCountry().code as CountryCode;
         void this._loadPhoneLib().then((lib) => {
             try {

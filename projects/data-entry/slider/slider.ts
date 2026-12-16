@@ -34,7 +34,9 @@ import { IPiSliderMark, PI_SLIDER_VALUE } from './slider.types';
         class: 'pi-slider-host',
     },
 })
-export class PiSlider implements ControlValueAccessor, FormValueControl<PI_SLIDER_VALUE> {
+export class PiSlider
+    implements ControlValueAccessor, Omit<FormValueControl<PI_SLIDER_VALUE>, 'min' | 'max'>
+{
     private readonly _document = inject(DOCUMENT);
     private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 

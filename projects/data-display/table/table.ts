@@ -96,7 +96,7 @@ export class PiTable {
     readonly filters = model<IPiTableFilterState>({});
 
     readonly sortChange = output<readonly IPiTableSort[]>();
-    readonly pageChange = output<IPiTablePageEvent>();
+    readonly paginationChange = output<IPiTablePageEvent>();
     readonly filterChange = output<IPiTableFilterState>();
     readonly rowClick = output<Record<string, unknown>>();
 
@@ -466,12 +466,12 @@ export class PiTable {
 
     protected onPageModelChange(nextPage: number): void {
         this.page.set(nextPage);
-        this.pageChange.emit({ page: nextPage, pageSize: this.pageSize() });
+        this.paginationChange.emit({ page: nextPage, pageSize: this.pageSize() });
     }
 
     protected onPageSizeModelChange(nextSize: number): void {
         this.pageSize.set(nextSize);
-        this.pageChange.emit({ page: this.page(), pageSize: nextSize });
+        this.paginationChange.emit({ page: this.page(), pageSize: nextSize });
     }
 
     setFilter(key: string, value: unknown): void {

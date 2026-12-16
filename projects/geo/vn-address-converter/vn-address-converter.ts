@@ -3,9 +3,9 @@ import {
     ChangeDetectionStrategy,
     Component,
     PLATFORM_ID,
+    afterNextRender,
     booleanAttribute,
     computed,
-    effect,
     inject,
     input,
     output,
@@ -78,10 +78,8 @@ export class PiVnAddressConverter {
     );
 
     constructor() {
-        effect(() => {
-            if (this.oldProvinces().length === 0) {
-                void this._loadOldProvinces();
-            }
+        afterNextRender(() => {
+            void this._loadOldProvinces();
         });
     }
 

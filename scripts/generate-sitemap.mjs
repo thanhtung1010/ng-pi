@@ -14,26 +14,26 @@ const siteUrl = rawSiteUrl.replace(/\/+$/, '');
 const lastmod = new Date().toISOString().slice(0, 10);
 
 const routesContent = fs.readFileSync(routesFile, 'utf8');
-const pathMatches = [...routesContent.matchAll(/path:\s*'([^']+)'/g)]
+const pathMatches = [...routesContent.matchAll(/path:\s*'([^']*)'/g)]
     .map((m) => m[1])
-    .filter((routePath) => routePath !== '' && routePath !== '**');
+    .filter((routePath) => routePath !== '**');
 
 const uniqueRoutes = [...new Set(pathMatches)];
 
 function getPriority(routePath) {
-    if (routePath === 'overview') return '1.0';
+    if (routePath === '') return '1.0';
     if (routePath === 'getting-started') return '0.9';
     return '0.8';
 }
 
 function getChangeFreq(routePath) {
-    if (routePath === 'overview' || routePath === 'getting-started') return 'weekly';
+    if (routePath === '' || routePath === 'getting-started') return 'weekly';
     return 'monthly';
 }
 
 const urlEntries = uniqueRoutes
     .map((routePath) => {
-        const loc = `${siteUrl}/${routePath}`;
+        const loc = routePath === '' ? `${siteUrl}/` : `${siteUrl}/${routePath}`;
         return [
             '    <url>',
             `        <loc>${loc}</loc>`,

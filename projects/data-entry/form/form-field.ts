@@ -212,7 +212,8 @@ export class PiFormFieldComponent implements IPiFormFieldContext {
             const describedBy = this.describedBy();
             const invalid = this.isInvalid();
 
-            const container = this._hostRef.nativeElement.querySelector('.pi-form-field-control');
+            const hostEl = this._hostRef.nativeElement as HTMLElement;
+            const container = hostEl.querySelector('.pi-form-field-control');
             if (!container) return;
 
             const controlEl = container.querySelector<HTMLElement>(
