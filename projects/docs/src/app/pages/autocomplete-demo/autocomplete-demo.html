@@ -1,0 +1,42 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-entry/autocomplete</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Autocomplete</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Free-text combobox built on &#64;angular/aria/combobox + listbox with async loading, custom option templates, Signal Forms, and ControlValueAccessor.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Free-Text Suggestions"
+        description="Filterable suggestions with clear button and two-way [(value)] binding."
+        [code]="basicCode"
+        defaultExpanded
+    >
+        <div class="grid gap-4 sm:grid-cols-2">
+            <div class="space-y-1.5">
+                <pi-autocomplete
+                    [(value)]="framework"
+                    [options]="frameworkOptions"
+                    clearable
+                    placeholder="Type to search technologies..."
+                />
+                <p class="text-xs text-pi-text-secondary">
+                    Value: <code class="font-mono text-pi-text">{{ framework() || '—' }}</code>
+                </p>
+            </div>
+
+            <div class="space-y-1.5">
+                <pi-autocomplete
+                    [(value)]="emailQuery"
+                    [options]="emailSuggestions()"
+                    size="lg"
+                    status="warning"
+                    placeholder="Large warning state..."
+                />
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

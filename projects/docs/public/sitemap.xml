@@ -283,6 +283,18 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://pi.tfe.id.vn/components/slider</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://pi.tfe.id.vn/components/autocomplete</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://pi.tfe.id.vn/components/select</loc>
         <lastmod>2026-12-16</lastmod>
         <changefreq>monthly</changefreq>
@@ -302,6 +314,12 @@
     </url>
     <url>
         <loc>https://pi.tfe.id.vn/components/table</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://pi.tfe.id.vn/components/statistic</loc>
         <lastmod>2026-12-16</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>

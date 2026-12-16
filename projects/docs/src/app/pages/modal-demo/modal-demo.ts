@@ -64,4 +64,26 @@ export class ModalCustomComponent {
         { name: 'headerTemplate / contentTemplate / footerTemplate', kind: 'input', type: 'TemplateRef<unknown> | null', defaultValue: 'null', description: 'FEEDBACK.MODAL.API_TEMPLATES' },
         { name: 'confirmed', kind: 'output', type: 'void', defaultValue: '—', description: 'FEEDBACK.MODAL.API_CONFIRMED' },
     ];
+
+    protected readonly imperativeCode = `import { Component, inject } from '@angular/core';
+import { PiModalService } from '@ng-pi/feedback/modal';
+
+@Component({ selector: 'app-modal-svc', template: '' })
+export class ModalSvcComponent {
+    private readonly _modal = inject(PiModalService);
+
+    async deleteItem(): Promise<void> {
+        const ref = this._modal.confirm({
+            title: 'Delete project?',
+            content: 'This action cannot be undone.',
+            danger: true,
+            okText: 'Delete',
+            onOk: async () => {
+                // await api.delete(...)
+            },
+        });
+        const confirmed = await ref.afterClosed;
+        console.log('Confirmed:', confirmed);
+    }
+}`;
 }

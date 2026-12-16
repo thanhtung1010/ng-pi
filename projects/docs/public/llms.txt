@@ -53,6 +53,8 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 - [Date Picker](https://pi.tfe.id.vn/components/date-picker): Single and date-range calendar picker (`pi-date-picker`) (`@ng-pi/data-entry/date-picker`).
 - [Time Picker](https://pi.tfe.id.vn/components/time-picker): 12h/24h time picker (`pi-time-picker`) (`@ng-pi/data-entry/time-picker`).
 - [Upload](https://pi.tfe.id.vn/components/upload): File upload button and drag-and-drop zone (`pi-upload`) with custom request hooks (`@ng-pi/data-entry/upload`).
+- [Slider](https://pi.tfe.id.vn/components/slider): Single-value and `[min, max]` range slider (`pi-slider`) with marks and tooltip readout (`@ng-pi/data-entry/slider`).
+- [Autocomplete](https://pi.tfe.id.vn/components/autocomplete): Free-text combobox (`pi-autocomplete`) built on `@angular/aria/combobox` with async loading (`@ng-pi/data-entry/autocomplete`).
 
 ## Data Display
 
@@ -62,9 +64,10 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 - [Collapse](https://pi.tfe.id.vn/components/collapse): Accordion and collapsible panels (`pi-collapse`, `pi-collapse-panel`) (`@ng-pi/data-display/collapse`).
 - [Descriptions](https://pi.tfe.id.vn/components/descriptions): Key-value summary grid (`pi-descriptions`) (`@ng-pi/data-display/descriptions`).
 - [Popover](https://pi.tfe.id.vn/components/popover): Interactive overlay popover and confirmation popup (`pi-popover`) (`@ng-pi/data-display/popover`).
-- [Tooltip](https://pi.tfe.id.vn/components/tooltip): Hover/focus tooltip (`pi-tooltip`) (`@ng-pi/data-display/tooltip`).
+- [Tooltip](https://pi.tfe.id.vn/components/tooltip): Hover/focus tooltip (`pi-tooltip`) and `[piTooltip]` directive (`@ng-pi/data-display/tooltip`).
 - [Segmented](https://pi.tfe.id.vn/components/segmented): Animated segmented control (`pi-segmented`) (`@ng-pi/data-display/segmented`).
-- [Table](https://pi.tfe.id.vn/components/table): Data table (`pi-table`) with sorting, multi-sort, row selection, fixed columns, and pagination (`@ng-pi/data-display/table`).
+- [Statistic](https://pi.tfe.id.vn/components/statistic): KPI metric display (`pi-statistic`) with precision, prefix/suffix, and loading skeleton (`@ng-pi/data-display/statistic`).
+- [Table](https://pi.tfe.id.vn/components/table): Enterprise data table (`pi-table`) with `[piTableCell]`/`[piTableHeader]`/`[piTableExpand]` templates, `serverSide` mode, sorting, row selection, fixed columns, and pagination (`@ng-pi/data-display/table`).
 - [Tag](https://pi.tfe.id.vn/components/tag): Status, closable, and checkable tags (`pi-tag`) (`@ng-pi/data-display/tag`).
 - [Timeline](https://pi.tfe.id.vn/components/timeline): Vertical event timeline (`pi-timeline`) (`@ng-pi/data-display/timeline`).
 - [Tree](https://pi.tfe.id.vn/components/tree): Expandable and checkable hierarchical tree (`pi-tree`) (`@ng-pi/data-display/tree`).
@@ -85,6 +88,6 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 
 - [Country Select](https://pi.tfe.id.vn/geo/country-select): Searchable country dropdown (`pi-country-select`) with flags and dial codes (`@ng-pi/geo/country-select`).
 - [Nationality Select](https://pi.tfe.id.vn/geo/nationality-select): Searchable nationality selector (`pi-nationality-select`) (`@ng-pi/geo/nationality-select`).
-- [Phone Input](https://pi.tfe.id.vn/geo/phone-input): International phone input (`pi-phone-input`) powered by `google-libphonenumber` (`@ng-pi/geo/phone-input`).
+- [Phone Input](https://pi.tfe.id.vn/geo/phone-input): International phone input (`pi-phone-input`) with lazy `libphonenumber-js/min` (`@ng-pi/geo/phone-input`).
 - [Address](https://pi.tfe.id.vn/geo/address): Country-aware structured address form (`pi-address`) with Vietnam 2-tier province/ward support (`@ng-pi/geo/address`).
 - [VN Address Converter](https://pi.tfe.id.vn/geo/vn-address-converter): Legacy Vietnam 3-tier to 2-tier administrative unit converter (`pi-vn-address-converter`) (`@ng-pi/geo/vn-address-converter`).

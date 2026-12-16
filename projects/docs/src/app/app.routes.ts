@@ -324,6 +324,20 @@ export const routes: Routes = [
             import('./pages/upload-demo/upload-demo').then((m) => m.UploadDemoPageComponent),
     },
     {
+        path: 'components/slider',
+        title: 'Slider — Pi UI',
+        loadComponent: () =>
+            import('./pages/slider-demo/slider-demo').then((m) => m.SliderDemoPageComponent),
+    },
+    {
+        path: 'components/autocomplete',
+        title: 'Autocomplete — Pi UI',
+        loadComponent: () =>
+            import('./pages/autocomplete-demo/autocomplete-demo').then(
+                (m) => m.AutocompleteDemoPageComponent
+            ),
+    },
+    {
         path: 'components/select',
         title: 'Select — Pi UI',
         loadComponent: () =>
@@ -350,6 +364,14 @@ export const routes: Routes = [
         title: 'Table — Pi UI',
         loadComponent: () =>
             import('./pages/table-demo/table-demo').then((m) => m.TableDemoPageComponent),
+    },
+    {
+        path: 'components/statistic',
+        title: 'Statistic — Pi UI',
+        loadComponent: () =>
+            import('./pages/statistic-demo/statistic-demo').then(
+                (m) => m.StatisticDemoPageComponent
+            ),
     },
     {
         path: 'components/tree',

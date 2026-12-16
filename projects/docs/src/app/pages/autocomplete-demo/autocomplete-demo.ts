@@ -1,0 +1,61 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { IPiAutocompleteOption, PiAutocomplete } from '@ng-pi/data-entry/autocomplete';
+import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
+import { DemoCardComponent } from '../../components/demo-card/demo-card';
+
+@Component({
+    selector: 'docs-autocomplete-demo-page',
+    imports: [DemoCardComponent, ApiTableComponent, PiAutocomplete],
+    templateUrl: './autocomplete-demo.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class AutocompleteDemoPageComponent {
+    protected readonly framework = signal('');
+    protected readonly emailQuery = signal('');
+
+    protected readonly frameworkOptions: readonly IPiAutocompleteOption[] = [
+        { value: 'Angular', label: 'Angular 22 (Signals)' },
+        { value: 'TypeScript', label: 'TypeScript 5.8' },
+        { value: 'Tailwind', label: 'Tailwind CSS v4' },
+        { value: 'Cloudflare', label: 'Cloudflare Workers' },
+    ];
+
+    protected readonly emailSuggestions = signal<readonly string[]>([
+        'team@pi.tfe.id.vn',
+        'support@pi.tfe.id.vn',
+        'hello@angular.dev',
+    ]);
+
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import { PiAutocomplete } from '@ng-pi/data-entry/autocomplete';
+
+@Component({
+    selector: 'app-autocomplete-demo',
+    imports: [PiAutocomplete],
+    template: \`
+        <pi-autocomplete
+            [(value)]="framework"
+            [options]="options"
+            clearable
+            placeholder="Search technologies..."
+        />
+    \`,
+})
+export class AutocompleteDemoComponent {
+    readonly framework = signal('');
+    readonly options = ['Angular', 'TypeScript', 'Tailwind', 'Cloudflare'];
+}`;
+
+    protected readonly apiRows: readonly IApiTableRow[] = [
+        { name: 'value', kind: 'model', type: 'string', defaultValue: "''", description: 'Two-way bound free-text input value (FormValueControl + CVA).' },
+        { name: 'options', kind: 'input', type: 'readonly (string | IPiAutocompleteOption)[]', defaultValue: '[]', description: 'Suggestion list rendered in the dropdown.' },
+        { name: 'filterOptions', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Automatically filters options by current input text.' },
+        { name: 'loading', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Shows a loading spinner during async remote queries.' },
+        { name: 'clearable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Shows a clear button when non-empty.' },
+        { name: 'size', kind: 'input', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", description: 'Control height on the 4px scale (32px, 36px, 40px).' },
+        { name: 'status', kind: 'input', type: "'default' | 'error' | 'warning'", defaultValue: "'default'", description: 'Validation status color state.' },
+        { name: 'optionTemplate', kind: 'input', type: 'TemplateRef<{ $implicit: IPiAutocompleteOption }>', defaultValue: 'null', description: 'Custom template for rendering suggestion rows.' },
+        { name: 'searchChange', kind: 'output', type: 'string', defaultValue: '—', description: 'Emitted on text input for async suggestion fetching.' },
+        { name: 'optionSelected', kind: 'output', type: 'IPiAutocompleteOption', defaultValue: '—', description: 'Emitted when a suggestion is selected.' },
+    ];
+}

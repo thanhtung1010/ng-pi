@@ -114,14 +114,36 @@ export class GettingStartedPageComponent {
 
     protected readonly stylesSnippet = `/* src/styles.css */
 @import "@ng-pi/base/styles/theme.css";
-@import "@ng-pi/base/styles/base.css";
 
-/* Import only the category stylesheets your app uses */
+/* Option A: Per-component CSS (smallest bundle) */
+@import "@ng-pi/base/button.css";
+@import "@ng-pi/data-entry/input.css";
+
+/* Option B: Full category stylesheets */
+@import "@ng-pi/base/styles/base.css";
 @import "@ng-pi/navigation/styles/navigation.css";
 @import "@ng-pi/data-entry/styles/data-entry.css";
 @import "@ng-pi/data-display/styles/data-display.css";
 @import "@ng-pi/feedback/styles/feedback.css";
 @import "@ng-pi/geo/styles/geo.css";`;
+
+    protected readonly signalFormsSnippet = `import { Component, signal } from '@angular/core';
+import { form, FormField } from '@angular/forms/signals';
+import { InputComponent } from '@ng-pi/data-entry/input';
+import { PiSlider } from '@ng-pi/data-entry/slider';
+
+@Component({
+    selector: 'app-signal-form',
+    imports: [FormField, InputComponent, PiSlider],
+    template: \`
+        <pi-input [formField]="profileForm.name" />
+        <pi-slider [formField]="profileForm.score" />
+    \`,
+})
+export class SignalFormComponent {
+    readonly model = signal({ name: '', score: 50 });
+    readonly profileForm = form(this.model);
+}`;
 
     protected readonly tailwindBridgeSnippet = `/* src/styles.css (Tailwind v4 host app) */
 @import "tailwindcss";

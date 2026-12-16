@@ -1,0 +1,48 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-entry/slider</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Slider</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Single-value and dual-thumb range slider with keyboard support, labeled marks, Signal Forms, and ControlValueAccessor parity.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Single & Range Slider"
+        description="Bind a single number or a [min, max] tuple with [(value)] or Signal Forms [formField]."
+        [code]="basicCode"
+        defaultExpanded
+    >
+        <div class="space-y-6 py-2">
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs text-pi-text-secondary">
+                    <span>Volume</span>
+                    <span class="font-mono font-semibold text-pi-text">{{ volume() }}</span>
+                </div>
+                <pi-slider [(value)]="volume" [min]="0" [max]="100" />
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs text-pi-text-secondary">
+                    <span>Price Range (step 5)</span>
+                    <span class="font-mono font-semibold text-pi-text">{{ priceRange() }}</span>
+                </div>
+                <pi-slider range [(value)]="priceRange" [min]="0" [max]="100" [step]="5" />
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Marks & Validation States"
+        description="Display labeled marks below the track and error/warning states."
+        [code]="marksCode"
+    >
+        <div class="space-y-6 py-2">
+            <pi-slider [(value)]="temperature" [marks]="tempMarks" [step]="5" />
+            <pi-slider [value]="70" status="error" />
+            <pi-slider [value]="35" disabled />
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

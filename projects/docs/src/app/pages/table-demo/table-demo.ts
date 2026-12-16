@@ -147,4 +147,40 @@ export class TableExampleComponent {
             this.sortState.set(this.sortState().slice(0, 1));
         }
     }
+
+    protected readonly enterpriseCode = `import { Component, signal } from '@angular/core';
+import {
+    PiTable,
+    PiTableCellDirective,
+    PiTableHeaderDirective,
+    IPiTablePageEvent,
+} from '@ng-pi/data-display/table';
+
+@Component({
+    selector: 'app-enterprise-table',
+    imports: [PiTable, PiTableCellDirective, PiTableHeaderDirective],
+    template: \`
+        <pi-table
+            [columns]="columns"
+            [data]="rows()"
+            [serverSide]="true"
+            [total]="totalRows()"
+            (paginationChange)="onPage($event)"
+        >
+            <ng-template piTableHeader="status" let-col>
+                <span class="font-semibold text-pi-primary">{{ col.title }}</span>
+            </ng-template>
+            <ng-template piTableCell="status" let-val>
+                <span class="font-mono">{{ val }}</span>
+            </ng-template>
+        </pi-table>
+    \`,
+})
+export class EnterpriseTableComponent {
+    readonly rows = signal([]);
+    readonly totalRows = signal(250);
+    onPage(event: IPiTablePageEvent): void {
+        console.log('Fetch page', event.page, event.pageSize);
+    }
+}`;
 }

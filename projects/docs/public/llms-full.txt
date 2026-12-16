@@ -12,7 +12,7 @@ Install exact versions (`npm install -E`):
 ```bash
 npm install -E @ng-pi/base
 npm install -E @ng-pi/navigation @ng-pi/data-entry @ng-pi/data-display @ng-pi/feedback
-npm install -E @ng-pi/geo google-libphonenumber
+npm install -E @ng-pi/geo libphonenumber-js
 ```
 
 Import stylesheets in `src/styles.css` in this order:
@@ -79,7 +79,7 @@ export const appConfig = {
 
 ## 4. `@ng-pi/data-entry`
 
-All controls implement `ControlValueAccessor`:
+All controls implement both `ControlValueAccessor` and Angular Signal Forms (`FormValueControl` / `FormCheckboxControl`), and share unified `sm` (`32px`), `md` (`36px`), `lg` (`40px`) heights and `status`/`invalid` contracts. Per-component CSS files are also exported (e.g. `@ng-pi/data-entry/input.css`).
 
 - **Form (`@ng-pi/data-entry/form`)**: `PiForm` (`pi-form`: `layout`, `labelWidth`, `submitted`, `resetForm`), `PiFormFieldComponent` / `PiFormField` (`pi-form-field`: `label`, `required`, `hint`, `error`, `errorMessages`, `forId`), plus `[piLabel]`, `[piHint]`, `[piError]`, `[piFormFieldControl]`.
 - **Input (`@ng-pi/data-entry/input`)**: `InputComponent` (`pi-input`) — `value` (model), `type`, `placeholder`, `size` (`'sm' | 'md' | 'lg'`), `variant` (`'outlined' | 'filled' | 'borderless'`), `status` (`'' | 'error' | 'warning'`), `disabled`, `readonly`, `invalid`, `allowClear`, `passwordToggle`, `showCount`, `maxLength`, `prefixIcon`, `suffixIcon`, `addonBefore`, `addonAfter`; outputs: `cleared`, `touch`.
@@ -89,10 +89,12 @@ All controls implement `ControlValueAccessor`:
 - **Checkbox (`@ng-pi/data-entry/checkbox`)**: `PiCheckbox` (`pi-checkbox`: `checked` model, `value`, `indeterminate`, `size`, `status`, `description`), `PiCheckboxGroup` (`pi-checkbox-group`: `value` model, `direction`).
 - **Radio (`@ng-pi/data-entry/radio`)**: `PiRadioGroup` (`pi-radio-group`: `value` model, `direction`, `optionType`, `buttonStyle`), `PiRadio` (`pi-radio`: `value`, `checked` model, `description`).
 - **Switch (`@ng-pi/data-entry/switch`)**: `PiSwitch` (`pi-switch`: `checked` model, `size`, `loading`, `checkedLabel`, `uncheckedLabel`, `icon`, `activeIcon`, `inactiveIcon`).
-- **Select (`@ng-pi/data-entry/select`)**: `PiSelect` (`pi-select`: `options`, `value` model, `multiple`, `searchable`, `clearable`, `size`, `disabled`, `invalid`).
-- **Date Picker (`@ng-pi/data-entry/date-picker`)**: `PiDatePicker` (`pi-date-picker`: `mode` `'single' | 'range'`, `value` model, `format`, `allowInput`, `size`).
-- **Time Picker (`@ng-pi/data-entry/time-picker`)**: `PiTimePicker` (`pi-time-picker`: `value` model, `use12Hours`, `allowInput`, `size`).
-- **Upload (`@ng-pi/data-entry/upload`)**: `PiUpload` (`upload, pi-upload`: `files` model, `mode` `'button' | 'dropzone'`, `listType`, `accept`, `multiple`, `maxSize`, `maxCount`, `beforeUpload`, `customRequest`; outputs: `preview`, `remove`, `fileRemove`).
+- **Select (`@ng-pi/data-entry/select`)**: `PiSelect` (`pi-select`: `options` with optional `group`, `value` model, `multiple`, `searchable`, `clearable`, `loading`, `optionTemplate`, `tagTemplate`, `size`, `status`, `disabled`, `invalid`, `searchChange`).
+- **Date Picker (`@ng-pi/data-entry/date-picker`)**: `PiDatePicker` (`pi-date-picker`: `mode` `'single' | 'range'`, `value` model, `format`, `allowInput`, `minDate`, `maxDate`, `disabledDate`, `presets`, `size`, `status`, `invalid`).
+- **Time Picker (`@ng-pi/data-entry/time-picker`)**: `PiTimePicker` (`pi-time-picker`: `value` model, `use12Hours`, `allowInput`, `size`, `status`, `invalid`).
+- **Upload (`@ng-pi/data-entry/upload`)**: `PiUpload` (`upload, pi-upload`: `files` model, `value` model, `mode` `'button' | 'dropzone'`, `listType`, `accept`, `multiple`, `maxSize`, `maxCount`, `status`, `invalid`, `beforeUpload`, `customRequest`; outputs: `preview`, `remove`, `fileRemove`).
+- **Slider (`@ng-pi/data-entry/slider`)**: `PiSlider` (`pi-slider`: `value` model `number | [number, number]`, `min`, `max`, `step`, `range`, `marks`, `showTooltip`, `status`, `invalid`).
+- **Autocomplete (`@ng-pi/data-entry/autocomplete`)**: `PiAutocomplete` (`pi-autocomplete`: `value` model, `options`, `filterOptions`, `loading`, `clearable`, `size`, `status`, `invalid`, `optionTemplate`, `searchChange`, `optionSelected`).
 - **Steps (`@ng-pi/data-entry/steps`)**: `StepsComponent` (`pi-steps`: `current` model, `direction`, `size`, `status`, `clickable`, `steps`), `StepComponent` (`pi-step`: `title`, `description`, `icon`, `status`, `form`).
 
 ---
@@ -107,10 +109,11 @@ All controls implement `ControlValueAccessor`:
 - **Pagination (`@ng-pi/data-display/pagination`)**: `PaginationComponent` (`pi-pagination`: `page` model, `pageSize` model, `total`, `size`, `simple`, `showTotal`, `showSizeChanger`).
 - **Popover (`@ng-pi/data-display/popover`)**: `PiPopover` (`pi-popover`: `title`, `content`, `placement`, `confirm`, `danger`, `open` model, `confirmed`, `cancelled`).
 - **Segmented (`@ng-pi/data-display/segmented`)**: `PiSegmented` (`pi-segmented`: `options`, `value` model, `size`, `block`).
-- **Table (`@ng-pi/data-display/table`)**: `PiTable` (`pi-table`: `columns`, `data`, `rowKey`, `selectable`, `selectedKeys` model, `loading`, `page` model, `pageSize` model, `showPagination`, `sort`, `multiSort`, `sortState` model, `sortChange`).
+- **Statistic (`@ng-pi/data-display/statistic`)**: `PiStatistic` (`pi-statistic`: `title`, `value`, `prefix`, `suffix`, `precision`, `groupSeparator`, `loading`).
+- **Table (`@ng-pi/data-display/table`)**: `PiTable` (`pi-table`: `columns`, `data`, `rowKey`, `selectable`, `selectedKeys` model, `loading`, `serverSide`, `total`, `expandable`, `expandedKeys` model, `stickyHeader`, `filters` model, `page` model, `pageSize` model, `showPagination`, `sort`, `multiSort`, `sortState` model, `sortChange`, `paginationChange`, `filterChange`, `rowClick`) + `PiTableCellDirective` (`ng-template[piTableCell]`), `PiTableHeaderDirective` (`ng-template[piTableHeader]`), `PiTableExpandDirective` (`ng-template[piTableExpand]`).
 - **Tag (`@ng-pi/data-display/tag`)**: `TagComponent` (`pi-tag`: `variant`, `appearance`, `size`, `closable`, `checkable`, `checked` model, `closed`).
 - **Timeline (`@ng-pi/data-display/timeline`)**: `PiTimeline` (`pi-timeline`: `items`, `animated`).
-- **Tooltip (`@ng-pi/data-display/tooltip`)**: `PiTooltip` (`pi-tooltip`: `text`, `placement`).
+- **Tooltip (`@ng-pi/data-display/tooltip`)**: `PiTooltip` (`pi-tooltip`: `text`, `placement`) and `PiTooltipDirective` (`[piTooltip]`, `[piTooltipPlacement]`).
 - **Tree (`@ng-pi/data-display/tree`)**: `PiTree` (`pi-tree`: `nodes`, `checkable`, `selectable`, `expandedKeys` model, `checkedKeys` model, `selectedKey` model).
 - **Tree SVG (`@ng-pi/data-display/tree-svg`)**: `PiTreeSvgComponent` (`pi-tree-svg`: `nodes`, `orientation`, `zoomable`, `pannable`, `nodeTemplate`, `selectedId` model, `nodeClick`, `nodeHover`).
 
@@ -119,8 +122,8 @@ All controls implement `ControlValueAccessor`:
 ## 6. `@ng-pi/feedback`
 
 - **Alert (`@ng-pi/feedback/alert`)**: `AlertComponent` (`pi-alert`: `type`, `title`, `description`, `showIcon`, `closable`, `banner`, `closed`).
-- **Drawer (`@ng-pi/feedback/drawer`)**: `PiDrawer` (`pi-drawer`: `open` model, `title`, `placement` `'left' | 'right'`, `width`, `closable`, `maskClosable`, `closed`) + `[piDrawerHeader]`, `[piDrawerFooter]`.
-- **Modal (`@ng-pi/feedback/modal`)**: `PiModal` (`pi-modal`: `open` model, `title`, `width`, `centered`, `danger`, `showFooter`, `confirmText`, `cancelText`, `confirmed`, `cancelled`) + `[piModalHeader]`, `[piModalFooter]`.
+- **Drawer (`@ng-pi/feedback/drawer`)**: `PiDrawer` (`pi-drawer`: `open` model, `title`, `placement` `'left' | 'right'`, `width`, `closable`, `maskClosable`, `closed`) + `[piDrawerHeader]`, `[piDrawerFooter]`, plus imperative `PiDrawerService` (`open()`), `PiDrawerRef`, and `PI_DRAWER_DATA`.
+- **Modal (`@ng-pi/feedback/modal`)**: `PiModal` (`pi-modal`: `open` model, `title`, `width`, `centered`, `danger`, `showFooter`, `confirmText`, `cancelText`, `confirmed`, `cancelled`) + `[piModalHeader]`, `[piModalFooter]`, plus imperative `PiModalService` (`open()`, `confirm()`), `PiModalRef`, and `PI_MODAL_DATA`.
 - **Message (`@ng-pi/feedback/message`)**: `PiMessageService` (`info`, `success`, `warning`, `error`, `loading`, `open`, `remove`, `clear`) + `PiMessageContainer` (`pi-message-container`).
 - **Notification (`@ng-pi/feedback/notification`)**: `PiNotificationService` (`info`, `success`, `warning`, `error`, `open`, `remove`, `clear`) + `PiNotificationContainer` (`pi-notification-container`).
 - **Progress (`@ng-pi/feedback/progress`)**: `ProgressComponent` / `PiProgress` (`pi-progress`: `type` `'line' | 'circle'`, `percent`, `status`, `size`, `showInfo`, `labelPosition`).
@@ -133,6 +136,7 @@ Configure lazy datasets with `providePiGeo(config)` (`countriesUrl`, `nationalit
 
 - **Country Select (`@ng-pi/geo/country-select`)**: `PiCountrySelect` (`pi-country-select`, CVA) — `value` (model), `locale` (`'en' | 'vi'`), `showFlag`, `showDialCode`, `preferredCountries`, `clearable`, `status`.
 - **Nationality Select (`@ng-pi/geo/nationality-select`)**: `PiNationalitySelect` (`pi-nationality-select`, CVA) — `value` (model), `locale`, `codeField` (`'code' | 'alpha3'`), `showFlag`, `preferredCountries`, `clearable`, `status`.
-- **Phone Input (`@ng-pi/geo/phone-input`)**: `PiPhoneInput` (`pi-phone-input`, CVA, `google-libphonenumber`) — `defaultCountry`, `locale`, `preferredCountries`, `showFlag`, `status`, `phoneMetaChange` (`PiPhoneValue`), `countryChange`.
+- **Phone Input (`@ng-pi/geo/phone-input`)**: `PiPhoneInput` (`pi-phone-input`, CVA + `FormValueControl`, lazy `libphonenumber-js/min`) — `defaultCountry`, `locale`, `preferredCountries`, `showFlag`, `size`, `status`, `invalid`, `phoneMetaChange` (`PiPhoneValue`), `countryChange`.
+- **Samples (`@ng-pi/geo/samples`)**: Optional sample Vietnam datasets (`PI_VN_NEW_SAMPLE`, `PI_VN_OLD_SAMPLE`, `PI_VN_MAPPING_SAMPLE`) decoupled from the root `@ng-pi/geo` entry.
 - **Address (`@ng-pi/geo/address`)**: `PiAddress` (`pi-address`, CVA with `PiAddressValue`) — `defaultCountry`, `locale`, `showCountry`, `showAddressLine2`, `preferredCountries`, `countryChange`, `formattedAddressChange`.
 - **VN Address Converter (`@ng-pi/geo/vn-address-converter`)**: `PiVnAddressConverter` (`pi-vn-address-converter`) — converts legacy 3-tier Vietnam addresses to 2-tier units; outputs `converted` (`PiVnConvertResult`) and `applied` (`PiAddressValue`).

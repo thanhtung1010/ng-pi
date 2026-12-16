@@ -38,5 +38,19 @@
         </div>
     </docs-demo-card>
 
+    <docs-demo-card
+        title="Custom Cell / Header Templates &amp; Server-Side Pagination"
+        description="Use [piTableCell], [piTableHeader], [serverSide], and [total] for remote data tables."
+        [code]="enterpriseCode"
+    >
+        <p class="text-xs text-pi-text-secondary">
+            Bind <code class="font-mono text-pi-text">ng-template[piTableCell]</code> and
+            <code class="font-mono text-pi-text">[serverSide]="true"</code> with
+            <code class="font-mono text-pi-text">(paginationChange)</code>,
+            <code class="font-mono text-pi-text">(sortChange)</code>, and
+            <code class="font-mono text-pi-text">(filterChange)</code>.
+        </p>
+    </docs-demo-card>
+
     <docs-api-table [rows]="apiRows" />
 </div>

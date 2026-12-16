@@ -132,6 +132,25 @@ export class NestedOverlaysComponent {
     ];
 }`;
 
+    protected readonly imperativeCode = `import { Component, inject } from '@angular/core';
+import { PiDrawerService } from '@ng-pi/feedback/drawer';
+
+@Component({ selector: 'app-drawer-svc', template: '' })
+export class DrawerSvcComponent {
+    private readonly _drawer = inject(PiDrawerService);
+
+    async openFilter(): Promise<void> {
+        const ref = this._drawer.open(FilterPanelComponent, {
+            title: 'Filters',
+            placement: 'right',
+            width: '420px',
+            data: { activeTab: 'all' },
+        });
+        const result = await ref.afterClosed;
+        console.log('Drawer result:', result);
+    }
+}`;
+
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'open', kind: 'model', type: 'boolean', defaultValue: 'false', description: 'FEEDBACK.DRAWER.API_OPEN' },
         { name: 'placement', kind: 'input', type: "'left' | 'right'", defaultValue: "'right'", description: 'FEEDBACK.DRAWER.API_PLACEMENT' },

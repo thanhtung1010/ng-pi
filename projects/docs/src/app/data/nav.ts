@@ -213,6 +213,18 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 status: 'ready',
                 entryPoint: '@ng-pi/data-entry/upload',
             },
+            {
+                title: 'Slider',
+                route: '/components/slider',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-entry/slider',
+            },
+            {
+                title: 'Autocomplete',
+                route: '/components/autocomplete',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-entry/autocomplete',
+            },
         ],
     },
     {
@@ -265,6 +277,12 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 route: '/components/segmented',
                 status: 'ready',
                 entryPoint: '@ng-pi/data-display/segmented',
+            },
+            {
+                title: 'Statistic',
+                route: '/components/statistic',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-display/statistic',
             },
             {
                 title: 'Table',

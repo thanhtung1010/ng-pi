@@ -16,5 +16,20 @@
         </div>
     </docs-demo-card>
 
+    <docs-demo-card
+        title="[piTooltip] Attribute Directive"
+        description="Attach tooltips directly to buttons or inline elements with aria-describedby, Escape dismissal, and hoverable content (WCAG 1.4.13)."
+        [code]="directiveCode"
+    >
+        <div class="flex flex-wrap items-center gap-3">
+            <button pi-button variant="primary" type="button" piTooltip="Saved to workspace" piTooltipPlacement="top">
+                Top Directive
+            </button>
+            <button pi-button variant="default" type="button" piTooltip="Press Escape to dismiss" piTooltipPlacement="right">
+                Right Directive
+            </button>
+        </div>
+    </docs-demo-card>
+
     <docs-api-table [rows]="apiRows" />
 </div>

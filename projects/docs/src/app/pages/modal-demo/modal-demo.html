@@ -60,5 +60,17 @@
         </ng-template>
     </docs-demo-card>
 
+    <docs-demo-card
+        title="Imperative PiModalService"
+        description="Open component/template modals or danger confirmations programmatically with PiModalService.open() and confirm()."
+        [code]="imperativeCode"
+    >
+        <p class="text-xs text-pi-text-secondary">
+            Inject <code class="font-mono text-pi-text">PiModalService</code> and await
+            <code class="font-mono text-pi-text">ref.afterClosed</code> or inject
+            <code class="font-mono text-pi-text">PI_MODAL_DATA</code> inside your modal component.
+        </p>
+    </docs-demo-card>
+
     <docs-api-table [rows]="apiRows" />
 </div>

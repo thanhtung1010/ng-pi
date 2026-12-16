@@ -1,0 +1,30 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-display/statistic</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Statistic</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Lightweight KPI metric display with tabular numerals, precision formatting, prefix/suffix, and skeleton loading state.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="KPI Metrics & Loading Skeleton"
+        description="Format large numbers with thousands separators, precision, prefix/suffix, and loading state."
+        [code]="basicCode"
+        defaultExpanded
+    >
+        <div class="space-y-4">
+            <div class="grid gap-6 sm:grid-cols-3">
+                <pi-statistic title="Active Users" [value]="112893" [loading]="loading()" />
+                <pi-statistic title="Monthly Revenue" [value]="48920.5" prefix="$" [precision]="2" [loading]="loading()" />
+                <pi-statistic title="Uptime" [value]="99.98" suffix="%" [precision]="2" [loading]="loading()" />
+            </div>
+
+            <button pi-button size="sm" variant="default" type="button" (click)="toggleLoading()">
+                {{ loading() ? 'Show Values' : 'Toggle Loading' }}
+            </button>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>
