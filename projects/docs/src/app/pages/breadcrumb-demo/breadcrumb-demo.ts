@@ -73,7 +73,7 @@ import { BreadcrumbComponent, BreadcrumbItemComponent } from '@ng-pi/navigation/
     imports: [BreadcrumbComponent, BreadcrumbItemComponent],
     template: \`
         <pi-breadcrumb separator="chevron">
-            <pi-breadcrumb-item label="Overview" icon="home" routerLink="/overview" />
+            <pi-breadcrumb-item label="Overview" icon="home" routerLink="/" />
             <span aria-hidden="true">/</span>
             <pi-breadcrumb-item label="Breadcrumb" icon="file-text" active />
         </pi-breadcrumb>

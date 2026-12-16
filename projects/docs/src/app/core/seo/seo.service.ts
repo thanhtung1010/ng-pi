@@ -34,7 +34,7 @@ function normalizeOrigin(url: string): string {
 function normalizePath(url: string): string {
     const withoutQuery = url.split('?')[0]?.split('#')[0] ?? '/';
     if (!withoutQuery || withoutQuery === '/') {
-        return '/overview';
+        return '/';
     }
     return withoutQuery.startsWith('/') ? withoutQuery : `/${withoutQuery}`;
 }
@@ -132,7 +132,7 @@ export class SeoService {
         categoryName?: string;
         itemTitle?: string;
     } {
-        if (path === '/overview') {
+        if (path === '/') {
             return {
                 pageTitle: this.translateOrFallback('NAV.OVERVIEW', 'Overview'),
                 description: this.translateOrFallback(
