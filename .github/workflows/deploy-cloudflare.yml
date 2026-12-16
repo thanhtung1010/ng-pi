@@ -198,8 +198,15 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          set -euo pipefail
           for pkg in base navigation data-entry data-display feedback geo; do
+            ver="$(node -p "require('./dist/' + '${pkg}' + '/package.json').version")"
+            if npm view "@ng-pi/${pkg}@${ver}" version >/dev/null 2>&1; then
+              echo "Skipping @ng-pi/${pkg}@${ver} (already published)"
+              continue
+            fi
             (cd "dist/${pkg}" && npm publish --access public)
+            sleep 3
           done
 
   deploy-docs:

@@ -109,9 +109,9 @@ export class SeoService {
         this._meta.updateTag({ property: 'og:description', content: description });
         this._meta.updateTag({ property: 'og:url', content: canonicalUrl });
         this._meta.updateTag({ property: 'og:locale', content: lang === 'vi' ? 'vi_VN' : 'en_US' });
-        this._meta.updateTag({ property: 'og:image', content: `${origin}/logo.svg` });
+        this._meta.updateTag({ property: 'og:image', content: `${origin}/og-image.png` });
 
-        this._meta.updateTag({ name: 'twitter:card', content: 'summary' });
+        this._meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
         this._meta.updateTag({ name: 'twitter:title', content: fullTitle });
         this._meta.updateTag({ name: 'twitter:description', content: description });
 
@@ -287,6 +287,7 @@ export class SeoService {
                   description: meta.description,
                   programmingLanguage: 'TypeScript',
                   runtimePlatform: 'Angular 22',
+                  codeRepository: 'https://github.com/thanhtung1010/ng-pi-skills',
                   url: canonicalUrl,
               };
 

@@ -9,7 +9,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 
 ## Docs
 
-- [Overview](https://pi.tfe.id.vn/overview): Architecture overview, quick setup snippets, and component readiness matrix.
+- [Overview](https://pi.tfe.id.vn/): Architecture overview, quick setup snippets, and component readiness matrix.
 - [Getting Started](https://pi.tfe.id.vn/getting-started): Package matrix, stylesheet import order, Tailwind v4 bridge, theme tokens, i18n, `@ng-pi/geo` setup, and AI Agent Skill installation.
 
 ## General

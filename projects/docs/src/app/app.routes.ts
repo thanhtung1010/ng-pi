@@ -3,11 +3,6 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
     {
         path: '',
-        pathMatch: 'full',
-        redirectTo: 'overview',
-    },
-    {
-        path: 'overview',
         title: 'Overview — Pi UI',
         loadComponent: () =>
             import('./pages/overview/overview').then((m) => m.OverviewPageComponent),
@@ -408,6 +403,6 @@ export const routes: Routes = [
     },
     {
         path: '**',
-        redirectTo: 'overview',
+        redirectTo: '',
     },
 ];
