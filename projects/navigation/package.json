@@ -8,7 +8,14 @@
         "url": "git+https://github.com/thanhtung1010/ng-pi.git",
         "directory": "projects/navigation"
     },
-    "homepage": "https://github.com/thanhtung1010/ng-pi#readme",
+    "homepage": "https://pi.tfe.id.vn",
+    "keywords": [
+        "angular",
+        "angular-21",
+        "ui-components",
+        "design-system",
+        "ng-pi"
+    ],
     "bugs": {
         "url": "https://github.com/thanhtung1010/ng-pi/issues"
     },
