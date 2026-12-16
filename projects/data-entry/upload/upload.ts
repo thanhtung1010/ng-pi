@@ -7,6 +7,7 @@ import {
     PLATFORM_ID,
     booleanAttribute,
     computed,
+    effect,
     forwardRef,
     inject,
     input,
@@ -16,6 +17,7 @@ import {
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import {
     IPiUploadFile,
@@ -79,11 +81,14 @@ function matchesAccept(file: File, acceptStr: string): boolean {
         '[attr.aria-invalid]': 'isInvalid() ? "true" : null',
     },
 })
-export class PiUpload implements ControlValueAccessor {
+export class PiUpload
+    implements ControlValueAccessor, FormValueControl<readonly IPiUploadFile[]>
+{
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _destroyRef = inject(DestroyRef);
     private readonly _isBrowser = isPlatformBrowser(this._platformId);
 
+    readonly value = model<readonly IPiUploadFile[]>([]);
     readonly files = model<readonly IPiUploadFile[]>([]);
     readonly mode = input<PI_UPLOAD_MODE>('button');
     readonly accept = input<string>('');
@@ -92,6 +97,8 @@ export class PiUpload implements ControlValueAccessor {
     readonly maxCount = input<number | null>(null);
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
+    readonly touched = input(false, { transform: booleanAttribute });
+    readonly required = input(false, { transform: booleanAttribute });
     readonly status = input<'default' | 'error' | 'warning'>('default');
     readonly directory = input(false, { transform: booleanAttribute });
     readonly listType = input<PI_UPLOAD_LIST_TYPE>('text');
@@ -117,6 +124,7 @@ export class PiUpload implements ControlValueAccessor {
     readonly preview = output<IPiUploadFile>();
     readonly remove = output<IPiUploadFile>();
     readonly fileRemove = output<IPiUploadFile>();
+    readonly touch = output<void>();
 
     protected readonly fileInputRef = viewChild<ElementRef<HTMLInputElement>>('fileInputRef');
     protected readonly dragging = signal(false);
@@ -131,6 +139,19 @@ export class PiUpload implements ControlValueAccessor {
     private _onTouched: () => void = () => undefined;
 
     constructor() {
+        effect(() => {
+            const f = this.files();
+            if (this.value() !== f) {
+                this.value.set(f);
+            }
+        });
+        effect(() => {
+            const v = this.value();
+            if (this.files() !== v) {
+                this.files.set(v);
+            }
+        });
+
         this._destroyRef.onDestroy(() => {
             for (const cancel of this._activeRequests.values()) {
                 cancel();
@@ -252,6 +273,7 @@ export class PiUpload implements ControlValueAccessor {
         this.files.set(next);
         this._onChange(next);
         this._onTouched();
+        this.touch.emit();
         this.remove.emit(file);
         this.fileRemove.emit(file);
     }
@@ -344,6 +366,7 @@ export class PiUpload implements ControlValueAccessor {
         this.files.set(nextFiles);
         this._onChange(nextFiles);
         this._onTouched();
+        this.touch.emit();
 
         // Step 8: customRequest execution for valid files
         if (requestHook) {

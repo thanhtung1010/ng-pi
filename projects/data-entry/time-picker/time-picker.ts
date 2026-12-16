@@ -10,10 +10,12 @@ import {
     inject,
     input,
     model,
+    output,
     signal,
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiOverlayService } from '@ng-pi/base/internal/overlay';
 
@@ -65,7 +67,7 @@ const HOURS_12 = rangeStrings(12, 1);
         class: 'pi-time-picker-host',
     },
 })
-export class PiTimePicker implements ControlValueAccessor {
+export class PiTimePicker implements ControlValueAccessor, FormValueControl<string | null> {
     private readonly _overlay = inject(PiOverlayService);
 
     readonly value = model<string | null>(null);
@@ -75,7 +77,11 @@ export class PiTimePicker implements ControlValueAccessor {
     readonly size = input<'sm' | 'md' | 'lg'>('md');
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
+    readonly touched = input(false, { transform: booleanAttribute });
+    readonly required = input(false, { transform: booleanAttribute });
     readonly status = input<'default' | 'error' | 'warning'>('default');
+
+    readonly touch = output<void>();
     readonly nowText = input<string>('Now');
     readonly okText = input<string>('OK');
     readonly toggleAriaLabel = input<string>('Toggle time picker');
@@ -223,6 +229,7 @@ export class PiTimePicker implements ControlValueAccessor {
         this.focused.set(false);
         this._commitInputText();
         this._onTouched();
+        this.touch.emit();
     }
 
     protected onInputKeyDown(event: KeyboardEvent): void {
@@ -304,6 +311,7 @@ export class PiTimePicker implements ControlValueAccessor {
         this.inputText.set(this._formatDateForDisplay(now));
         this._onChange(iso);
         this._onTouched();
+        this.touch.emit();
         this.open.set(false);
     }
 
@@ -323,6 +331,7 @@ export class PiTimePicker implements ControlValueAccessor {
         this.inputText.set(this._formatDateForDisplay(next));
         this._onChange(iso);
         this._onTouched();
+        this.touch.emit();
         this.open.set(false);
     }
 

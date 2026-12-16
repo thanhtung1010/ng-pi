@@ -1,13 +1,19 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
     Directive,
     ElementRef,
+    InjectionToken,
+    PLATFORM_ID,
+    Signal,
     afterNextRender,
+    afterRenderEffect,
     booleanAttribute,
     computed,
     contentChild,
     effect,
+    forwardRef,
     inject,
     input,
     isDevMode,
@@ -15,6 +21,18 @@ import {
 } from '@angular/core';
 import { NgControl, ValidationErrors, Validators } from '@angular/forms';
 import { PI_FORM_PARENT } from './form';
+
+export interface IPiFormFieldContext {
+    readonly controlId: Signal<string>;
+    readonly describedBy: Signal<string | null>;
+    readonly isInvalid: Signal<boolean>;
+}
+
+export const PI_FORM_FIELD_CONTEXT = new InjectionToken<IPiFormFieldContext>(
+    'PI_FORM_FIELD_CONTEXT'
+);
+
+let nextFormFieldId = 0;
 
 export interface IPiFormErrorMessages {
     readonly required: string;
@@ -88,13 +106,21 @@ export class PiFormFieldControlDirective {}
     selector: 'pi-form-field',
     templateUrl: './form-field.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        {
+            provide: PI_FORM_FIELD_CONTEXT,
+            useExisting: forwardRef(() => PiFormFieldComponent),
+        },
+    ],
     host: {
         class: 'pi-form-field-host',
     },
 })
-export class PiFormFieldComponent {
+export class PiFormFieldComponent implements IPiFormFieldContext {
     private readonly _hostRef = inject(ElementRef<HTMLElement>);
     private readonly _parent = inject(PI_FORM_PARENT, { optional: true });
+    private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+    private readonly _autoControlId = `pi-field-${++nextFormFieldId}`;
 
     readonly label = input<string>('');
     readonly required = input<boolean | undefined, unknown>(undefined, {
@@ -105,6 +131,10 @@ export class PiFormFieldComponent {
     readonly error = input<string>('');
     readonly errorMessages = input<Partial<IPiFormErrorMessages>>({});
     readonly forId = input<string>('');
+
+    readonly controlId = computed(() => this.forId() || this._autoControlId);
+    protected readonly errorId = `${this._autoControlId}-error`;
+    protected readonly hintId = `${this._autoControlId}-hint`;
 
     private readonly _customLabel = contentChild(PiFormFieldLabelDirective);
     private readonly _customHint = contentChild(PiFormFieldHintDirective);
@@ -123,9 +153,12 @@ export class PiFormFieldComponent {
         () => this._parent?.labelWidth() ?? '140px'
     );
 
-    protected readonly containerClasses = computed(() =>
-        this.isHorizontal() ? 'pi-form-field pi-form-field--horizontal' : 'pi-form-field'
-    );
+    protected readonly containerClasses = computed(() => {
+        const classes = ['pi-form-field'];
+        if (this.isHorizontal()) classes.push('pi-form-field--horizontal');
+        if (this.isInvalid()) classes.push('pi-form-field--invalid');
+        return classes.join(' ');
+    });
 
     protected readonly labelClasses = computed(() =>
         this.isHorizontal() ? 'pi-form-field-label pi-form-field-label--horizontal' : 'pi-form-field-label'
@@ -154,6 +187,14 @@ export class PiFormFieldComponent {
         return formatValidationError(ctrl.errors, this.errorMessages());
     });
 
+    readonly isInvalid = computed(() => Boolean(this.resolvedError() || this.hasCustomError()));
+
+    readonly describedBy = computed<string | null>(() => {
+        if (this.isInvalid()) return this.errorId;
+        if (this.hint() || this.hasCustomHint()) return this.hintId;
+        return null;
+    });
+
     constructor() {
         effect((onCleanup) => {
             const ngCtrl = this._ngControl();
@@ -163,6 +204,42 @@ export class PiFormFieldComponent {
                 this._controlTick.update((v) => v + 1);
             });
             onCleanup(() => sub.unsubscribe());
+        });
+
+        afterRenderEffect(() => {
+            if (!this._isBrowser) return;
+            const controlId = this.controlId();
+            const describedBy = this.describedBy();
+            const invalid = this.isInvalid();
+
+            const container = this._hostRef.nativeElement.querySelector('.pi-form-field-control');
+            if (!container) return;
+
+            const controlEl = container.querySelector<HTMLElement>(
+                'input:not([type="hidden"]), textarea, select, [role="combobox"], [role="switch"], [contenteditable="true"]'
+            );
+            if (!controlEl) return;
+
+            if (!controlEl.id || controlEl.id === this._autoControlId) {
+                controlEl.id = controlId;
+            }
+
+            if (describedBy) {
+                controlEl.setAttribute('aria-describedby', describedBy);
+            } else if (
+                controlEl.getAttribute('aria-describedby') === this.errorId ||
+                controlEl.getAttribute('aria-describedby') === this.hintId
+            ) {
+                controlEl.removeAttribute('aria-describedby');
+            }
+
+            if (invalid) {
+                controlEl.setAttribute('aria-invalid', 'true');
+                controlEl.dataset['piFieldInvalid'] = 'true';
+            } else if (controlEl.dataset['piFieldInvalid'] === 'true') {
+                controlEl.removeAttribute('aria-invalid');
+                delete controlEl.dataset['piFieldInvalid'];
+            }
         });
 
         afterNextRender(() => {

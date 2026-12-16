@@ -11,10 +11,12 @@ import {
     inject,
     input,
     model,
+    output,
     signal,
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
 import { PiOverlayService } from '@ng-pi/base/internal/overlay';
 import { IconComponent } from '@ng-pi/base/icon';
 import { ResultComponent } from '@ng-pi/base/result';
@@ -36,7 +38,9 @@ import { IPiSelectOption, PI_SELECT_SIZE } from './select.types';
         class: 'pi-select-host',
     },
 })
-export class PiSelect implements ControlValueAccessor {
+export class PiSelect
+    implements ControlValueAccessor, FormValueControl<string | readonly string[] | null>
+{
     private readonly _overlay = inject(PiOverlayService);
 
     readonly options = input<readonly IPiSelectOption[]>([]);
@@ -51,7 +55,11 @@ export class PiSelect implements ControlValueAccessor {
     readonly clearable = input(false, { transform: booleanAttribute });
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
+    readonly touched = input(false, { transform: booleanAttribute });
+    readonly required = input(false, { transform: booleanAttribute });
     readonly status = input<'default' | 'error' | 'warning'>('default');
+
+    readonly touch = output<void>();
 
     protected readonly open = signal(false);
     protected readonly query = signal('');
@@ -160,6 +168,7 @@ export class PiSelect implements ControlValueAccessor {
             this.query.set('');
         } else {
             this._onTouched();
+            this.touch.emit();
         }
     }
 
@@ -196,6 +205,7 @@ export class PiSelect implements ControlValueAccessor {
         this.value.set(val);
         this._onChange(val);
         this._onTouched();
+            this.touch.emit();
     }
 
     writeValue(value: string | readonly string[] | null): void {

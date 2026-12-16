@@ -13,10 +13,12 @@ import {
     inject,
     input,
     model,
+    output,
     signal,
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
 import { PiRadio } from './radio';
 import {
     PI_RADIO_BUTTON_STYLE,
@@ -43,7 +45,9 @@ let nextGroupId = 0;
         '[attr.aria-invalid]': 'isInvalid() ? "true" : null',
     },
 })
-export class PiRadioGroup implements ControlValueAccessor {
+export class PiRadioGroup
+    implements ControlValueAccessor, FormValueControl<string | number | null>
+{
     private readonly _autoName = `pi-radio-group-${++nextGroupId}`;
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _isBrowser = isPlatformBrowser(this._platformId);
@@ -54,7 +58,11 @@ export class PiRadioGroup implements ControlValueAccessor {
     readonly buttonStyle = input<PI_RADIO_BUTTON_STYLE>('outline');
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
+    readonly touched = input(false, { transform: booleanAttribute });
+    readonly required = input(false, { transform: booleanAttribute });
     readonly status = input<'default' | 'error' | 'warning'>('default');
+
+    readonly touch = output<void>();
     readonly animated = input(true, { transform: booleanAttribute });
     readonly name = input<string>('');
 
@@ -181,10 +189,12 @@ export class PiRadioGroup implements ControlValueAccessor {
         this.value.set(itemValue);
         this._onChange(itemValue);
         this._onTouched();
+        this.touch.emit();
     }
 
     markTouched(): void {
         this._onTouched();
+        this.touch.emit();
     }
 
     writeValue(value: string | number | null): void {

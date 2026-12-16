@@ -14,10 +14,12 @@ import {
     inject,
     input,
     model,
+    output,
     signal,
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiOverlayService } from '@ng-pi/base/internal/overlay';
 import { ResultComponent } from '@ng-pi/base/result';
@@ -53,7 +55,9 @@ interface PiNationalityOptionView {
         class: 'pi-nationality-select-host',
     },
 })
-export class PiNationalitySelect implements ControlValueAccessor {
+export class PiNationalitySelect
+    implements ControlValueAccessor, FormValueControl<string | null>
+{
     private readonly _overlay = inject(PiOverlayService);
     private readonly _geoData = inject(PiGeoDataService);
     private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -69,11 +73,15 @@ export class PiNationalitySelect implements ControlValueAccessor {
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly clearable = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
+    readonly touched = input(false, { transform: booleanAttribute });
+    readonly required = input(false, { transform: booleanAttribute });
     readonly status = input<PiGeoStatus>('default');
     readonly placeholder = input<string>('Select nationality');
     readonly searchPlaceholder = input<string>('Search nationality or country...');
     readonly emptyText = input<string>('No nationality found');
     readonly clearAriaLabel = input<string>('Clear nationality');
+
+    readonly touch = output<void>();
 
     protected readonly open = signal(false);
     protected readonly query = signal('');
@@ -218,6 +226,7 @@ export class PiNationalitySelect implements ControlValueAccessor {
         } else {
             this.query.set('');
             this._onTouched();
+        this.touch.emit();
         }
     }
 
@@ -226,6 +235,7 @@ export class PiNationalitySelect implements ControlValueAccessor {
         this.open.set(false);
         this.query.set('');
         this._onTouched();
+        this.touch.emit();
     }
 
     protected onAriaValueChange(values: string[]): void {
@@ -246,6 +256,7 @@ export class PiNationalitySelect implements ControlValueAccessor {
         this.value.set(null);
         this._onChange(null);
         this._onTouched();
+        this.touch.emit();
     }
 
     protected onSearchInput(event: Event): void {

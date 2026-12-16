@@ -10,6 +10,7 @@ import {
     signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormCheckboxControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PI_SWITCH_SIZE } from './switch.types';
 
@@ -29,11 +30,13 @@ import { PI_SWITCH_SIZE } from './switch.types';
         class: 'pi-switch-host',
     },
 })
-export class PiSwitch implements ControlValueAccessor {
+export class PiSwitch implements ControlValueAccessor, FormCheckboxControl {
     readonly checked = model<boolean>(false);
     readonly size = input<PI_SWITCH_SIZE>('md');
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
+    readonly touched = input(false, { transform: booleanAttribute });
+    readonly required = input(false, { transform: booleanAttribute });
     readonly status = input<'default' | 'error' | 'warning'>('default');
     readonly loading = input(false, { transform: booleanAttribute });
     readonly checkedLabel = input<string | undefined>(undefined);

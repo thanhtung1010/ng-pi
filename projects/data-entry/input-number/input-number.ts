@@ -15,6 +15,7 @@ import {
     signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import {
     PI_INPUT_NUMBER_CONTROLS_MODE,
@@ -50,7 +51,7 @@ function parseOptionalNumber(v: unknown): number | undefined {
         class: 'pi-input-number-host',
     },
 })
-export class PiInputNumber implements ControlValueAccessor {
+export class PiInputNumber implements ControlValueAccessor, FormValueControl<number | null> {
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _isBrowser = isPlatformBrowser(this._platformId);
 
@@ -65,6 +66,8 @@ export class PiInputNumber implements ControlValueAccessor {
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly readonly = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
+    readonly touched = input(false, { transform: booleanAttribute });
+    readonly required = input(false, { transform: booleanAttribute });
     readonly status = input<PI_INPUT_NUMBER_STATUS>('default');
     readonly placeholder = input<string>('');
     readonly prefix = input<string | undefined>(undefined);

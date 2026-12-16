@@ -6,9 +6,11 @@ import {
     forwardRef,
     input,
     model,
+    output,
     signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
 import { PI_CHECKBOX_DIRECTION, PI_CHECKBOX_SIZE } from './checkbox.types';
 
 @Component({
@@ -28,13 +30,19 @@ import { PI_CHECKBOX_DIRECTION, PI_CHECKBOX_SIZE } from './checkbox.types';
         '[attr.aria-invalid]': 'isInvalid() ? "true" : null',
     },
 })
-export class PiCheckboxGroup implements ControlValueAccessor {
+export class PiCheckboxGroup
+    implements ControlValueAccessor, FormValueControl<ReadonlyArray<string | number>>
+{
     readonly value = model<ReadonlyArray<string | number>>([]);
     readonly direction = input<PI_CHECKBOX_DIRECTION>('horizontal');
     readonly size = input<PI_CHECKBOX_SIZE>('md');
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
+    readonly touched = input(false, { transform: booleanAttribute });
+    readonly required = input(false, { transform: booleanAttribute });
     readonly status = input<'default' | 'error' | 'warning'>('default');
+
+    readonly touch = output<void>();
 
     private readonly _cvaDisabled = signal(false);
     private _onChange: (value: ReadonlyArray<string | number>) => void = () => undefined;
@@ -62,6 +70,7 @@ export class PiCheckboxGroup implements ControlValueAccessor {
         this.value.set(next);
         this._onChange(next);
         this._onTouched();
+        this.touch.emit();
     }
 
     writeValue(value: ReadonlyArray<string | number> | null): void {

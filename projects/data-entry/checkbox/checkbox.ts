@@ -11,6 +11,7 @@ import {
     signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormCheckboxControl } from '@angular/forms/signals';
 import { PiCheckboxGroup } from './checkbox-group';
 import { PI_CHECKBOX_SIZE, PI_CHECKBOX_STATUS } from './checkbox.types';
 
@@ -29,7 +30,7 @@ import { PI_CHECKBOX_SIZE, PI_CHECKBOX_STATUS } from './checkbox.types';
         class: 'pi-checkbox-host',
     },
 })
-export class PiCheckbox implements ControlValueAccessor {
+export class PiCheckbox implements ControlValueAccessor, Omit<FormCheckboxControl, 'value'> {
     private readonly _group = inject(PiCheckboxGroup, { optional: true });
 
     readonly checked = model<boolean>(false);
@@ -38,6 +39,7 @@ export class PiCheckbox implements ControlValueAccessor {
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
+    readonly required = input(false, { transform: booleanAttribute });
     readonly status = input<PI_CHECKBOX_STATUS>('');
     readonly size = input<PI_CHECKBOX_SIZE>('md');
     readonly description = input<string | undefined>(undefined);

@@ -12,10 +12,13 @@ import {
     inject,
     input,
     model,
+    numberAttribute,
+    output,
     signal,
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
 import { PI_TEXTAREA_RESIZE, PI_TEXTAREA_STATUS } from './textarea.types';
 
 @Component({
@@ -33,7 +36,7 @@ import { PI_TEXTAREA_RESIZE, PI_TEXTAREA_STATUS } from './textarea.types';
         class: 'pi-textarea-host',
     },
 })
-export class PiTextareaComponent implements ControlValueAccessor {
+export class PiTextareaComponent implements ControlValueAccessor, FormValueControl<string> {
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _isBrowser = isPlatformBrowser(this._platformId);
     private readonly _nativeTextarea = viewChild<ElementRef<HTMLTextAreaElement>>('nativeTextarea');
@@ -44,13 +47,20 @@ export class PiTextareaComponent implements ControlValueAccessor {
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly readonly = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
-    readonly maxLength = input<number | null>(null);
+    readonly touched = input(false, { transform: booleanAttribute });
+    readonly required = input(false, { transform: booleanAttribute });
+    readonly maxLength = input<number | undefined, unknown>(undefined, {
+        transform: (v: unknown) =>
+            v === undefined || v === null || v === '' ? undefined : numberAttribute(v),
+    });
     readonly showCount = input(false, { transform: booleanAttribute });
     readonly autoSize = input(false, { transform: booleanAttribute });
     readonly resize = input<PI_TEXTAREA_RESIZE>('vertical');
     readonly status = input<PI_TEXTAREA_STATUS>('default');
     readonly inputId = input<string | undefined>(undefined);
     readonly ariaLabel = input<string | undefined>(undefined);
+
+    readonly touch = output<void>();
 
     private readonly _focused = signal(false);
     private readonly _cvaDisabled = signal(false);
@@ -73,7 +83,7 @@ export class PiTextareaComponent implements ControlValueAccessor {
         if (!this.showCount()) return null;
         const len = this.value().length;
         const max = this.maxLength();
-        return max !== null ? `${len} / ${max}` : `${len}`;
+        return max !== undefined ? `${len} / ${max}` : `${len}`;
     });
 
     protected readonly wrapperClasses = computed(() => {
@@ -133,6 +143,7 @@ export class PiTextareaComponent implements ControlValueAccessor {
     protected onBlur(): void {
         this._focused.set(false);
         this._onTouched();
+        this.touch.emit();
     }
 
     writeValue(value: string | null): void {

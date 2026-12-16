@@ -14,10 +14,12 @@ import {
     inject,
     input,
     model,
+    output,
     signal,
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiOverlayService } from '@ng-pi/base/internal/overlay';
 import {
@@ -74,7 +76,7 @@ const DEFAULT_TOOLBAR_STATE: IToolbarState = {
         class: 'pi-editor-host',
     },
 })
-export class PiEditorComponent implements ControlValueAccessor {
+export class PiEditorComponent implements ControlValueAccessor, FormValueControl<string> {
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _document = inject(DOCUMENT);
     private readonly _overlay = inject(PiOverlayService);
@@ -89,6 +91,8 @@ export class PiEditorComponent implements ControlValueAccessor {
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly readonly = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
+    readonly touched = input(false, { transform: booleanAttribute });
+    readonly required = input(false, { transform: booleanAttribute });
     readonly minHeight = input<string>('160px');
     readonly maxHeight = input<string | null>(null);
     readonly status = input<PI_EDITOR_STATUS>('default');
@@ -108,6 +112,8 @@ export class PiEditorComponent implements ControlValueAccessor {
     readonly redoLabel = input<string>('Redo');
     readonly textSizeAriaLabel = input<string>('Text size');
     readonly defaultSizeLabel = input<string>('Normal');
+
+    readonly touch = output<void>();
 
     protected readonly sizeDropdownOpen = signal(false);
     protected readonly sizeCoords = signal({
@@ -390,6 +396,7 @@ export class PiEditorComponent implements ControlValueAccessor {
     protected onBlur(): void {
         this._focused.set(false);
         this._onTouched();
+        this.touch.emit();
     }
 
     protected onSelectionSync(): void {

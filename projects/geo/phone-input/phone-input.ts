@@ -13,11 +13,13 @@ import {
     forwardRef,
     inject,
     input,
+    model,
     output,
     signal,
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiOverlayService } from '@ng-pi/base/internal/overlay';
 import { ResultComponent } from '@ng-pi/base/result';
@@ -56,13 +58,14 @@ interface PiPhoneCountryOptionView {
         class: 'pi-phone-input-host',
     },
 })
-export class PiPhoneInput implements ControlValueAccessor {
+export class PiPhoneInput implements ControlValueAccessor, FormValueControl<string> {
     private readonly _overlay = inject(PiOverlayService);
     private readonly _geoData = inject(PiGeoDataService);
     private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
     private _phoneLibPromise: Promise<PhoneLibModule> | null = null;
     private readonly _phoneLib = signal<PhoneLibModule | null>(null);
 
+    readonly value = model<string>('');
     readonly defaultCountry = input<string>('VN');
     readonly locale = input<PiGeoLocale>('en');
     readonly preferredCountries = input<readonly string[]>(['VN', 'SG']);
@@ -72,6 +75,8 @@ export class PiPhoneInput implements ControlValueAccessor {
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly readonly = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
+    readonly touched = input(false, { transform: booleanAttribute });
+    readonly required = input(false, { transform: booleanAttribute });
     readonly status = input<PiGeoStatus>('default');
     readonly placeholder = input<string>('Enter phone number');
     readonly searchPlaceholder = input<string>('Search country or dial code...');
@@ -80,6 +85,7 @@ export class PiPhoneInput implements ControlValueAccessor {
 
     readonly phoneMetaChange = output<PiPhoneValue>();
     readonly countryChange = output<string>();
+    readonly touch = output<void>();
 
     protected readonly open = signal(false);
     protected readonly query = signal('');
@@ -212,6 +218,7 @@ export class PiPhoneInput implements ControlValueAccessor {
             return;
         }
 
+        this.value.set(raw);
         this.displayValue.set(raw);
         const region = this.activeCountry().code as CountryCode;
         void this._loadPhoneLib().then((lib) => {
@@ -292,6 +299,7 @@ export class PiPhoneInput implements ControlValueAccessor {
 
     protected onNumberBlur(): void {
         this._onTouched();
+        this.touch.emit();
     }
 
     private _loadPhoneLib(): Promise<PhoneLibModule> {
@@ -363,6 +371,7 @@ export class PiPhoneInput implements ControlValueAccessor {
             isPossible = false;
         }
 
+        this.value.set(e164);
         this._onChange(e164);
         this.phoneMetaChange.emit({
             e164,

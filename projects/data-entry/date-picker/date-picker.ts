@@ -9,10 +9,12 @@ import {
     inject,
     input,
     model,
+    output,
     signal,
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiOverlayService } from '@ng-pi/base/internal/overlay';
 import { IPiDateRange, PI_DATE_PICKER_MODE, PI_DATE_PICKER_SIZE } from './date-picker.types';
@@ -149,7 +151,9 @@ function buildIsoFromYmd(ymd: string, existingRaw: string | null | undefined): s
         class: 'pi-date-picker-host',
     },
 })
-export class PiDatePicker implements ControlValueAccessor {
+export class PiDatePicker
+    implements ControlValueAccessor, FormValueControl<string | IPiDateRange | null>
+{
     private readonly _overlay = inject(PiOverlayService);
 
     readonly mode = input<PI_DATE_PICKER_MODE>('single');
@@ -160,7 +164,11 @@ export class PiDatePicker implements ControlValueAccessor {
     readonly size = input<PI_DATE_PICKER_SIZE>('md');
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
+    readonly touched = input(false, { transform: booleanAttribute });
+    readonly required = input(false, { transform: booleanAttribute });
     readonly status = input<'default' | 'error' | 'warning'>('default');
+
+    readonly touch = output<void>();
     readonly weekdays = input<readonly string[]>(WEEKDAYS);
     readonly months = input<readonly string[]>(MONTHS);
     readonly toggleAriaLabel = input<string>('Toggle calendar');
@@ -339,6 +347,7 @@ export class PiDatePicker implements ControlValueAccessor {
         this.focused.set(false);
         this._commitManualInput();
         this._onTouched();
+        this.touch.emit();
     }
 
     protected onDateInput(event: Event): void {
@@ -438,6 +447,7 @@ export class PiDatePicker implements ControlValueAccessor {
         this.value.set(val);
         this._onChange(val);
         this._onTouched();
+        this.touch.emit();
     }
 
     writeValue(value: string | IPiDateRange | null): void {

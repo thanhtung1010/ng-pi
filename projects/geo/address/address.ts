@@ -10,10 +10,12 @@ import {
     forwardRef,
     inject,
     input,
+    model,
     output,
     signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import { InputComponent } from '@ng-pi/data-entry/input';
 import { IPiSelectOption, PiSelect } from '@ng-pi/data-entry/select';
@@ -45,10 +47,11 @@ import { PiCountrySelect } from '@ng-pi/geo/country-select';
         '[attr.aria-invalid]': 'isInvalid() ? "true" : null',
     },
 })
-export class PiAddress implements ControlValueAccessor {
+export class PiAddress implements ControlValueAccessor, FormValueControl<PiAddressValue | null> {
     private readonly _geoData = inject(PiGeoDataService);
     private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
+    readonly value = model<PiAddressValue | null>(null);
     readonly defaultCountry = input<string>('VN');
     readonly locale = input<PiGeoLocale>('en');
     readonly showCountry = input(true, { transform: booleanAttribute });
@@ -59,6 +62,8 @@ export class PiAddress implements ControlValueAccessor {
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly readonly = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
+    readonly touched = input(false, { transform: booleanAttribute });
+    readonly required = input(false, { transform: booleanAttribute });
     readonly status = input<PiGeoStatus>('default');
 
     // Overridable labels & placeholders
@@ -86,6 +91,7 @@ export class PiAddress implements ControlValueAccessor {
 
     readonly countryChange = output<string>();
     readonly formattedAddressChange = output<string>();
+    readonly touch = output<void>();
 
     protected readonly countryCode = signal<string>('VN');
     protected readonly provinceCode = signal<string | null>(null);
@@ -318,8 +324,10 @@ export class PiAddress implements ControlValueAccessor {
             parts.push(isVi ? country.nameVi : country.name);
         }
 
+        this.value.set(value);
         this._onChange(value);
         this._onTouched();
+        this.touch.emit();
         this.formattedAddressChange.emit(parts.join(', '));
     }
 }

@@ -2893,3 +2893,17 @@
     display: block;
     width: 100%;
 }
+
+.pi-form-field--invalid {
+    .pi-input:not(.pi-input--status-warning):not(.pi-input--disabled),
+    .pi-textarea:not(.pi-textarea--disabled),
+    .pi-input-number:not(.pi-input-number--warning):not(.pi-input-number--disabled),
+    .pi-select-trigger:not(.pi-select-trigger--warning):not(.pi-select-trigger--disabled),
+    .pi-date-picker-trigger:not(.pi-date-picker-trigger--warning):not(.pi-date-picker-trigger--disabled),
+    .pi-time-picker-trigger:not(.pi-time-picker-trigger--warning):not(.pi-time-picker-trigger--disabled),
+    .pi-country-select-trigger:not(.pi-country-select-trigger--warning):not(.pi-country-select-trigger--disabled),
+    .pi-nationality-select-trigger:not(.pi-nationality-select-trigger--warning):not(.pi-nationality-select-trigger--disabled),
+    .pi-phone-input:not(.pi-phone-input--warning):not(.pi-phone-input--disabled) {
+        border-color: var(--pi-error);
+    }
+}
