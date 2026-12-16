@@ -1,0 +1,15 @@
+<pi-drawer
+    [open]="open()"
+    [title]="title()"
+    [placement]="placement()"
+    [width]="width()"
+    [closable]="closable()"
+    [maskClosable]="maskClosable()"
+    (closed)="onClosed()"
+>
+    @if (componentType(); as cmp) {
+        <ng-container *ngComponentOutlet="cmp; injector: contentInjector()" />
+    } @else if (templateRef(); as tpl) {
+        <ng-container *ngTemplateOutlet="tpl; context: templateContext()" />
+    }
+</pi-drawer>

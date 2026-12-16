@@ -1228,3 +1228,14 @@
         transform: none;
     }
 }
+
+:where([popover].pi-top-layer) {
+    margin: 0;
+    inset: auto;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    border: none;
+    padding: 0;
+    background: transparent;
+}

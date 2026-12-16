@@ -1,0 +1,22 @@
+<pi-modal
+    [open]="open()"
+    [title]="title()"
+    [width]="width()"
+    [centered]="centered()"
+    [closable]="closable()"
+    [maskClosable]="maskClosable()"
+    [danger]="danger()"
+    [showFooter]="showFooter()"
+    [confirmText]="okText()"
+    [cancelText]="cancelText()"
+    (confirmed)="onConfirmed()"
+    (cancelled)="onCancelled()"
+>
+    @if (componentType(); as cmp) {
+        <ng-container *ngComponentOutlet="cmp; injector: contentInjector()" />
+    } @else if (templateRef(); as tpl) {
+        <ng-container *ngTemplateOutlet="tpl; context: templateContext()" />
+    } @else if (confirmContent()) {
+        <p>{{ confirmContent() }}</p>
+    }
+</pi-modal>

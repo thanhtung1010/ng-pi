@@ -1,4 +1,4 @@
-import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -37,7 +37,6 @@ export class PiModalFooterDirective {}
 })
 export class PiModal {
     private readonly _overlay = inject(PiOverlayService);
-    private readonly _document = inject(DOCUMENT);
 
     readonly open = model<boolean>(false);
     readonly title = input<string>('');
@@ -89,23 +88,12 @@ export class PiModal {
                 closeOnOutsideClick: this.maskClosable(),
                 closeOnEscape: true,
                 lockScroll: true,
+                trapFocus: true,
+                restoreFocus: true,
                 onDismiss: () => this.close(),
             });
 
-            const onFocusIn = (event: FocusEvent): void => {
-                if (!this._overlay.isInsideTopOrDescendantOverlay(overlayRef, event.target)) {
-                    panelEl.focus({ preventScroll: true });
-                }
-            };
-
-            if (this._overlay.isBrowser) {
-                this._document.addEventListener('focusin', onFocusIn, true);
-            }
-
             onCleanup(() => {
-                if (this._overlay.isBrowser) {
-                    this._document.removeEventListener('focusin', onFocusIn, true);
-                }
                 overlayRef.dispose();
             });
         });

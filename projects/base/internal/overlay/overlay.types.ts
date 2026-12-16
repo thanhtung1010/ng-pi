@@ -34,6 +34,9 @@ export interface IOverlayDismissOptions {
     readonly closeOnEscape?: boolean;
     readonly lockScroll?: boolean;
     readonly trackScroll?: boolean;
+    readonly trapFocus?: boolean;
+    readonly restoreFocus?: boolean;
+    readonly topLayer?: boolean;
     readonly onReposition?: () => void;
     readonly onDismiss: () => void;
 }

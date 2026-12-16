@@ -8,9 +8,20 @@ import {
     PiOverlayRef,
 } from './overlay.types';
 
+const FOCUSABLE_SELECTOR = [
+    'a[href]',
+    'button:not([disabled])',
+    'input:not([disabled]):not([type="hidden"])',
+    'select:not([disabled])',
+    'textarea:not([disabled])',
+    '[tabindex]:not([tabindex="-1"])',
+    '[contenteditable="true"]',
+].join(', ');
+
 interface IOverlayStackEntry extends PiOverlayRef {
     readonly closeOnOutsideClick: boolean;
     readonly closeOnEscape: boolean;
+    readonly trapFocus: boolean;
     readonly onDismiss: () => void;
 }
 
@@ -55,11 +66,47 @@ export class PiOverlayService {
     };
 
     private readonly _onDocumentKeyDown = (event: KeyboardEvent): void => {
-        if (event.key !== 'Escape' || this._stack.length === 0) return;
+        if (this._stack.length === 0) return;
         const top = this._stack[this._stack.length - 1];
-        if (top.closeOnEscape) {
-            event.stopPropagation();
-            top.onDismiss();
+
+        if (event.key === 'Escape') {
+            if (top.closeOnEscape) {
+                event.stopPropagation();
+                top.onDismiss();
+            }
+            return;
+        }
+
+        if (event.key === 'Tab' && top.trapFocus) {
+            const focusables = this._getFocusableElements(top.panelEl);
+            if (focusables.length === 0) {
+                event.preventDefault();
+                top.panelEl.focus({ preventScroll: true });
+                return;
+            }
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            const active = this._document.activeElement;
+
+            if (event.shiftKey) {
+                if (active === first || active === top.panelEl || !top.panelEl.contains(active)) {
+                    event.preventDefault();
+                    last.focus({ preventScroll: true });
+                }
+            } else if (active === last || !top.panelEl.contains(active)) {
+                event.preventDefault();
+                first.focus({ preventScroll: true });
+            }
+        }
+    };
+
+    private readonly _onDocumentFocusIn = (event: FocusEvent): void => {
+        if (this._stack.length === 0) return;
+        const top = this._stack[this._stack.length - 1];
+        if (!top.trapFocus) return;
+        if (!this.isInsideTopOrDescendantOverlay(top, event.target)) {
+            const focusables = this._getFocusableElements(top.panelEl);
+            (focusables[0] ?? top.panelEl).focus({ preventScroll: true });
         }
     };
 
@@ -205,6 +252,14 @@ export class PiOverlayService {
         }
         options.panelEl.style.zIndex = String(panelZIndex);
 
+        const previousActive =
+            options.restoreFocus !== false && this._document.activeElement instanceof HTMLElement
+                ? this._document.activeElement
+                : null;
+
+        const layerEl = options.backdropEl ?? options.panelEl;
+        const usedTopLayer = options.topLayer !== false && this._promoteToTopLayer(layerEl);
+
         const unlockScroll = options.lockScroll ? this.lockBodyScroll() : null;
         const unbindTracking =
             options.trackScroll !== false && options.onReposition
@@ -212,6 +267,7 @@ export class PiOverlayService {
                 : null;
 
         let disposed = false;
+        const trapFocus = options.trapFocus ?? false;
         const ref: IOverlayStackEntry = {
             id,
             panelEl: options.panelEl,
@@ -221,6 +277,7 @@ export class PiOverlayService {
             panelZIndex,
             closeOnOutsideClick: options.closeOnOutsideClick ?? true,
             closeOnEscape: options.closeOnEscape ?? true,
+            trapFocus,
             onDismiss: options.onDismiss,
             dispose: () => {
                 if (disposed) return;
@@ -228,10 +285,17 @@ export class PiOverlayService {
                 this._stack = this._stack.filter((item) => item.id !== id);
                 unbindTracking?.();
                 unlockScroll?.();
+                if (usedTopLayer) {
+                    this._demoteFromTopLayer(layerEl);
+                }
                 if (this._stack.length === 0) {
                     this._zIndexCounter = 1000;
                     this._document.removeEventListener('pointerdown', this._onDocumentPointerDown, true);
                     this._document.removeEventListener('keydown', this._onDocumentKeyDown, true);
+                    this._document.removeEventListener('focusin', this._onDocumentFocusIn, true);
+                }
+                if (previousActive && previousActive.isConnected) {
+                    previousActive.focus({ preventScroll: true });
                 }
             },
         };
@@ -239,8 +303,17 @@ export class PiOverlayService {
         if (this._stack.length === 0) {
             this._document.addEventListener('pointerdown', this._onDocumentPointerDown, true);
             this._document.addEventListener('keydown', this._onDocumentKeyDown, true);
+            this._document.addEventListener('focusin', this._onDocumentFocusIn, true);
         }
         this._stack.push(ref);
+
+        if (trapFocus) {
+            queueMicrotask(() => {
+                if (disposed) return;
+                const focusables = this._getFocusableElements(options.panelEl);
+                (focusables[0] ?? options.panelEl).focus({ preventScroll: true });
+            });
+        }
 
         return ref;
     }
@@ -274,11 +347,53 @@ export class PiOverlayService {
             panelEl: options.panelEl,
             closeOnOutsideClick: false,
             closeOnEscape: options.closeOnEscape ?? false,
+            restoreFocus: false,
             trackScroll: true,
             onReposition: options.onReposition,
             onDismiss: options.onDismiss ?? (() => undefined),
         });
         return () => ref.dispose();
+    }
+
+    private _getFocusableElements(container: HTMLElement): HTMLElement[] {
+        return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+            (el) => el.offsetParent !== null || el === this._document.activeElement
+        );
+    }
+
+    private _promoteToTopLayer(el: HTMLElement): boolean {
+        const popoverEl = el as HTMLElement & {
+            showPopover?: () => void;
+            hidePopover?: () => void;
+        };
+        if (typeof popoverEl.showPopover !== 'function') {
+            return false;
+        }
+        try {
+            if (!el.hasAttribute('popover')) {
+                el.setAttribute('popover', 'manual');
+                el.dataset['piTopLayerManaged'] = 'true';
+            }
+            el.classList.add('pi-top-layer');
+            popoverEl.showPopover();
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
+    private _demoteFromTopLayer(el: HTMLElement): void {
+        const popoverEl = el as HTMLElement & { hidePopover?: () => void };
+        try {
+            popoverEl.hidePopover?.();
+        } catch {
+            // Ignore if already hidden or detached.
+        }
+        el.classList.remove('pi-top-layer');
+        if (el.dataset['piTopLayerManaged'] === 'true') {
+            el.removeAttribute('popover');
+            delete el.dataset['piTopLayerManaged'];
+        }
     }
 
     private _attachScrollResizeTracking(panelEl: HTMLElement, onReposition: () => void): () => void {
