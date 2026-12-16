@@ -13,6 +13,16 @@
             @if (suffix()) {
                 <span class="pi-statistic-suffix">{{ suffix() }}</span>
             }
+            @if (hasTrend()) {
+                <span [class]="trendClasses()">
+                    @if (trendSymbol()) {
+                        <span class="pi-statistic-trend-icon" aria-hidden="true">{{ trendSymbol() }}</span>
+                    }
+                    @if (trendValue()) {
+                        <span>{{ trendValue() }}</span>
+                    }
+                </span>
+            }
         </div>
     }
 </div>

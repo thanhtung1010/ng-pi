@@ -2293,6 +2293,35 @@
         color: var(--pi-text-secondary);
     }
 
+    .pi-statistic-trend {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 0.5);
+        margin-left: calc(var(--pi-spacing) * 1.5);
+        padding: calc(var(--pi-spacing) * 0.5) calc(var(--pi-spacing) * 1.5);
+        border-radius: var(--pi-radius-full);
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 500;
+        color: var(--pi-text-secondary);
+        background-color: var(--pi-bg-subtle);
+
+        &.pi-statistic-trend--up {
+            color: var(--pi-success-text);
+            background-color: var(--pi-success-bg);
+        }
+
+        &.pi-statistic-trend--down {
+            color: var(--pi-error-text);
+            background-color: var(--pi-error-bg);
+        }
+
+        &.pi-statistic-trend--neutral {
+            color: var(--pi-text-secondary);
+            background-color: var(--pi-bg-subtle);
+        }
+    }
+
     .pi-statistic-skeleton {
         width: calc(var(--pi-spacing) * 24);
         height: calc(var(--pi-spacing) * 8);

@@ -11,8 +11,10 @@
         [attr.aria-invalid]="isInvalid() ? 'true' : null"
         (expandedChange)="onExpandedChange($event)"
         (focus)="onFocus()"
+        (click)="onInputClick()"
+        (keydown.tab)="onTabKeyDown()"
         (input)="onInput($event)"
-        (blur)="onBlur()"
+        (blur)="onBlur($event)"
     />
     @if (loading()) {
         <pi-icon name="loader" [size]="14" class="pi-spin-icon pi-autocomplete-spinner" />
@@ -36,7 +38,7 @@
         animate.leave="pi-unroll-down-leave"
         [style.top.px]="coords().top"
         [style.left.px]="coords().left"
-        [style.min-width.px]="coords().width"
+        [style.width.px]="coords().width"
         [style.transform-origin]="coords().transformOrigin"
     >
         <div
@@ -55,22 +57,31 @@
                     <pi-icon name="loader" [size]="16" class="pi-spin-icon" />
                 </div>
             } @else {
-                @for (opt of filteredOptions(); track opt.value) {
+                @for (opt of optionViews(); track opt.value) {
                     <button
                         type="button"
                         ngOption
                         [value]="opt.value"
                         [label]="opt.label"
-                        [disabled]="opt.disabled ?? false"
+                        [disabled]="opt.disabled"
                         class="pi-autocomplete-option"
                     >
                         @if (optionTemplate(); as tpl) {
                             <ng-container
                                 [ngTemplateOutlet]="tpl"
-                                [ngTemplateOutletContext]="{ $implicit: opt }"
+                                [ngTemplateOutletContext]="{ $implicit: opt.raw }"
                             />
                         } @else {
-                            <span>{{ opt.label }}</span>
+                            <span class="pi-autocomplete-option-label">
+                                @if (opt.match) {
+                                    {{ opt.before }}<strong class="pi-autocomplete-match">{{ opt.match }}</strong>{{ opt.after }}
+                                } @else {
+                                    {{ opt.label }}
+                                }
+                            </span>
+                            @if (opt.selected) {
+                                <pi-icon name="check" [size]="14" class="pi-autocomplete-option-check" />
+                            }
                         }
                     </button>
                 } @empty {

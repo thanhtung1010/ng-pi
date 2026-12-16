@@ -8,21 +8,58 @@
     </header>
 
     <docs-demo-card
-        title="KPI Metrics & Loading Skeleton"
-        description="Format large numbers with thousands separators, precision, prefix/suffix, and loading state."
+        title="Animated KPI Metrics, Trends & Countdown"
+        description="Format large numbers with count-up animation, semantic trend deltas, live HH:mm:ss countdown, and skeleton loading state."
         [code]="basicCode"
         defaultExpanded
     >
         <div class="space-y-4">
-            <div class="grid gap-6 sm:grid-cols-3">
-                <pi-statistic title="Active Users" [value]="112893" [loading]="loading()" />
-                <pi-statistic title="Monthly Revenue" [value]="48920.5" prefix="$" [precision]="2" [loading]="loading()" />
-                <pi-statistic title="Uptime" [value]="99.98" suffix="%" [precision]="2" [loading]="loading()" />
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <pi-statistic
+                    title="Active Users"
+                    [value]="activeUsers()"
+                    animate
+                    [duration]="800"
+                    trend="up"
+                    trendValue="+12.4%"
+                    [loading]="loading()"
+                />
+                <pi-statistic
+                    title="Monthly Revenue"
+                    [value]="48920.5"
+                    prefix="$"
+                    [precision]="2"
+                    animate
+                    trend="up"
+                    trendValue="+8.1%"
+                    [loading]="loading()"
+                />
+                <pi-statistic
+                    title="Bounce Rate"
+                    [value]="24.6"
+                    suffix="%"
+                    [precision]="1"
+                    animate
+                    trend="down"
+                    trendValue="-2.3%"
+                    [loading]="loading()"
+                />
+                <pi-statistic
+                    title="Flash Sale Ends"
+                    [value]="countdownTarget()"
+                    countdown
+                    [loading]="loading()"
+                />
             </div>
 
-            <button pi-button size="sm" variant="default" type="button" (click)="toggleLoading()">
-                {{ loading() ? 'Show Values' : 'Toggle Loading' }}
-            </button>
+            <div class="flex flex-wrap items-center gap-2">
+                <button pi-button size="sm" variant="default" type="button" (click)="bumpUsers()">
+                    +1,250 Users
+                </button>
+                <button pi-button size="sm" variant="default" type="button" (click)="toggleLoading()">
+                    {{ loading() ? 'Show Values' : 'Toggle Loading' }}
+                </button>
+            </div>
         </div>
     </docs-demo-card>
 

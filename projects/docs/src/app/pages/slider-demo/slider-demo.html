@@ -9,7 +9,7 @@
 
     <docs-demo-card
         title="Single & Range Slider"
-        description="Bind a single number or a [min, max] tuple with [(value)] or Signal Forms [formField]."
+        description="Click anywhere on the track or use presets for smooth 150ms transitions, or drag the 16px handle with zero pointer lag."
         [code]="basicCode"
         defaultExpanded
     >
@@ -17,7 +17,23 @@
             <div class="space-y-2">
                 <div class="flex items-center justify-between text-xs text-pi-text-secondary">
                     <span>Volume</span>
-                    <span class="font-mono font-semibold text-pi-text">{{ volume() }}</span>
+                    <div class="flex items-center gap-2">
+                        <button
+                            type="button"
+                            class="rounded px-1.5 py-0.5 text-[11px] bg-pi-bg-subtle text-pi-text-secondary hover:text-pi-text cursor-pointer"
+                            (click)="setVolume(15)"
+                        >
+                            15
+                        </button>
+                        <button
+                            type="button"
+                            class="rounded px-1.5 py-0.5 text-[11px] bg-pi-bg-subtle text-pi-text-secondary hover:text-pi-text cursor-pointer"
+                            (click)="setVolume(80)"
+                        >
+                            80
+                        </button>
+                        <span class="font-mono font-semibold text-pi-text">{{ volume() }}</span>
+                    </div>
                 </div>
                 <pi-slider [(value)]="volume" [min]="0" [max]="100" />
             </div>

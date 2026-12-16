@@ -2,6 +2,7 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     ElementRef,
     PLATFORM_ID,
     booleanAttribute,
@@ -38,6 +39,7 @@ export class PiSlider
     implements ControlValueAccessor, Omit<FormValueControl<PI_SLIDER_VALUE>, 'min' | 'max'>
 {
     private readonly _document = inject(DOCUMENT);
+    private readonly _destroyRef = inject(DestroyRef);
     private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
     readonly value = model<PI_SLIDER_VALUE>(0);
@@ -60,8 +62,16 @@ export class PiSlider
     protected readonly trackRef = viewChild<ElementRef<HTMLElement>>('trackRef');
 
     private readonly _cvaDisabled = signal(false);
+    private readonly _dragging = signal(false);
+    private _cleanupDrag: (() => void) | null = null;
     private _onChange: (val: PI_SLIDER_VALUE) => void = () => undefined;
     private _onTouched: () => void = () => undefined;
+
+    constructor() {
+        this._destroyRef.onDestroy(() => {
+            this._cleanupDrag?.();
+        });
+    }
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
     protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
@@ -101,6 +111,7 @@ export class PiSlider
 
     protected readonly rootClasses = computed(() => {
         const classes = ['pi-slider'];
+        if (this._dragging()) classes.push('pi-slider--dragging');
         if (this.isDisabled()) classes.push('pi-slider--disabled');
         if (this.isInvalid()) classes.push('pi-slider--error');
         else if (this.status() === 'warning') classes.push('pi-slider--warning');
@@ -132,20 +143,20 @@ export class PiSlider
         const nextVal = this._valueFromClientX(event.clientX);
         if (!this.range()) {
             this._commit(nextVal);
-            this._startDrag('end');
+            this._startDrag('end', false);
             return;
         }
         const distStart = Math.abs(nextVal - this.startValue());
         const distEnd = Math.abs(nextVal - this.endValue());
         const thumb: 'start' | 'end' = distStart <= distEnd ? 'start' : 'end';
         this._updateRangeThumb(thumb, nextVal);
-        this._startDrag(thumb);
+        this._startDrag(thumb, false);
     }
 
     protected onThumbPointerDown(event: PointerEvent, thumb: 'start' | 'end'): void {
         if (this.isDisabled() || !this._isBrowser) return;
         event.stopPropagation();
-        this._startDrag(thumb);
+        this._startDrag(thumb, true);
     }
 
     protected onThumbKeyDown(event: KeyboardEvent, thumb: 'start' | 'end'): void {
@@ -193,8 +204,15 @@ export class PiSlider
         this.touch.emit();
     }
 
-    private _startDrag(thumb: 'start' | 'end'): void {
+    private _startDrag(thumb: 'start' | 'end', immediate: boolean): void {
+        this._cleanupDrag?.();
+        if (immediate) {
+            this._dragging.set(true);
+        }
         const onMove = (ev: PointerEvent): void => {
+            if (!this._dragging()) {
+                this._dragging.set(true);
+            }
             const nextVal = this._valueFromClientX(ev.clientX);
             if (this.range()) {
                 this._updateRangeThumb(thumb, nextVal);
@@ -202,14 +220,22 @@ export class PiSlider
                 this._commit(nextVal);
             }
         };
-        const onUp = (): void => {
+        const cleanup = (): void => {
             this._document.removeEventListener('pointermove', onMove);
             this._document.removeEventListener('pointerup', onUp);
+            this._document.removeEventListener('pointercancel', onUp);
+            this._cleanupDrag = null;
+        };
+        const onUp = (): void => {
+            this._dragging.set(false);
+            cleanup();
             this._onTouched();
             this.touch.emit();
         };
+        this._cleanupDrag = cleanup;
         this._document.addEventListener('pointermove', onMove);
         this._document.addEventListener('pointerup', onUp);
+        this._document.addEventListener('pointercancel', onUp);
     }
 
     private _updateRangeThumb(thumb: 'start' | 'end', nextVal: number): void {

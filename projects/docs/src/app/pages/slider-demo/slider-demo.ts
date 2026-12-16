@@ -14,6 +14,10 @@ export class SliderDemoPageComponent {
     protected readonly priceRange = signal<PI_SLIDER_VALUE>([20, 75]);
     protected readonly temperature = signal<PI_SLIDER_VALUE>(25);
 
+    protected setVolume(val: number): void {
+        this.volume.set(val);
+    }
+
     protected readonly tempMarks: readonly IPiSliderMark[] = [
         { value: 0, label: '0°C' },
         { value: 25, label: '25°C' },

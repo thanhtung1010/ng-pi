@@ -96,10 +96,11 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
 
             const updatePosition = (): void => {
                 const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
+                const triggerRect = trigger.getBoundingClientRect();
                 this.coords.set({
                     top: pos.top,
                     left: pos.left,
-                    width: trigger.offsetWidth,
+                    width: Math.round(triggerRect.width),
                     transformOrigin: pos.transformOrigin,
                 });
             };
@@ -109,6 +110,7 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
             const unbind = this._overlay.bindDismiss({
                 panelEl: panel,
                 triggerEl: trigger,
+                restoreFocus: false,
                 onReposition: updatePosition,
                 onDismiss: () => this.open.set(false),
             });
@@ -133,6 +135,53 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
         return list.filter(
             (o) => o.label.toLowerCase().includes(q) || o.value.toLowerCase().includes(q)
         );
+    });
+
+    protected readonly optionViews = computed(() => {
+        const currentVal = this.value();
+        const query = currentVal.trim();
+        const lowerQuery = query.toLowerCase();
+
+        return this.filteredOptions().map((opt) => {
+            const selected = opt.value === currentVal;
+            if (!lowerQuery) {
+                return {
+                    raw: opt,
+                    value: opt.value,
+                    label: opt.label,
+                    disabled: opt.disabled ?? false,
+                    selected,
+                    before: opt.label,
+                    match: '',
+                    after: '',
+                };
+            }
+
+            const idx = opt.label.toLowerCase().indexOf(lowerQuery);
+            if (idx === -1) {
+                return {
+                    raw: opt,
+                    value: opt.value,
+                    label: opt.label,
+                    disabled: opt.disabled ?? false,
+                    selected,
+                    before: opt.label,
+                    match: '',
+                    after: '',
+                };
+            }
+
+            return {
+                raw: opt,
+                value: opt.value,
+                label: opt.label,
+                disabled: opt.disabled ?? false,
+                selected,
+                before: opt.label.slice(0, idx),
+                match: opt.label.slice(idx, idx + query.length),
+                after: opt.label.slice(idx + query.length),
+            };
+        });
     });
 
     protected readonly ariaSelectedValues = computed<string[]>(() =>
@@ -180,6 +229,18 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
         }
     }
 
+    protected onInputClick(): void {
+        if (!this.isDisabled() && !this.open()) {
+            this.open.set(true);
+        }
+    }
+
+    protected onTabKeyDown(): void {
+        if (this.open()) {
+            this.open.set(false);
+        }
+    }
+
     protected onInput(event: Event): void {
         if (this.isDisabled()) return;
         const val = (event.target as HTMLInputElement).value;
@@ -191,7 +252,15 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
         }
     }
 
-    protected onBlur(): void {
+    protected onBlur(event: FocusEvent): void {
+        const related = event.relatedTarget;
+        if (typeof Node !== 'undefined' && related instanceof Node) {
+            const insideTrigger = this.triggerRef()?.nativeElement.contains(related) ?? false;
+            const insidePanel = this.panelRef()?.nativeElement.contains(related) ?? false;
+            if (!insideTrigger && !insidePanel) {
+                this.open.set(false);
+            }
+        }
         this._onTouched();
         this.touch.emit();
     }
