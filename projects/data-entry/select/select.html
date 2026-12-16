@@ -14,7 +14,11 @@
         } @else if (multiple()) {
             @for (item of selectedLabels(); track item.value) {
                 <span class="pi-select-tag" (click)="$event.stopPropagation()">
-                    <span class="pi-select-tag-label">{{ item.label }}</span>
+                    @if (tagTemplate(); as tpl) {
+                        <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: item }" />
+                    } @else {
+                        <span class="pi-select-tag-label">{{ item.label }}</span>
+                    }
                     @if (!isDisabled()) {
                         <button
                             type="button"
@@ -86,22 +90,40 @@
             (valueChange)="onAriaValueChange($event)"
             class="pi-select-options"
         >
-            @for (opt of filteredOptions(); track opt.value) {
-                <button
-                    type="button"
-                    ngOption
-                    [value]="opt.value"
-                    [label]="opt.label"
-                    [disabled]="opt.disabled ?? false"
-                    [class]="opt.classes"
-                >
-                    <span class="pi-select-option-label">{{ opt.label }}</span>
-                    @if (opt.selected) {
-                        <pi-icon name="check" [size]="14" class="pi-select-option-check" />
+            @if (loading()) {
+                <div class="pi-select-loading" role="status" aria-live="polite">
+                    <pi-icon name="loader" [size]="16" class="pi-spin-icon" />
+                </div>
+            } @else {
+                @for (group of groupedOptions(); track group.label ?? '__ungrouped__') {
+                    @if (group.label) {
+                        <div class="pi-select-group-label" role="presentation">{{ group.label }}</div>
                     }
-                </button>
-            } @empty {
-                <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
+                    @for (opt of group.options; track opt.value) {
+                        <button
+                            type="button"
+                            ngOption
+                            [value]="opt.value"
+                            [label]="opt.label"
+                            [disabled]="opt.disabled ?? false"
+                            [class]="opt.classes"
+                        >
+                            @if (optionTemplate(); as optTpl) {
+                                <ng-container
+                                    [ngTemplateOutlet]="optTpl"
+                                    [ngTemplateOutletContext]="{ $implicit: opt, selected: opt.selected }"
+                                />
+                            } @else {
+                                <span class="pi-select-option-label">{{ opt.label }}</span>
+                            }
+                            @if (opt.selected) {
+                                <pi-icon name="check" [size]="14" class="pi-select-option-check" />
+                            }
+                        </button>
+                    }
+                } @empty {
+                    <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
+                }
             }
         </div>
     </div>

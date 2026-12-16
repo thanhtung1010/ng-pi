@@ -1,8 +1,11 @@
 <div class="pi-table-card">
     <div class="pi-table-scroll">
         <table #tableRef class="pi-table">
-            <thead class="pi-table-thead">
+            <thead [class]="theadClasses()">
                 <tr>
+                    @if (hasExpandColumn()) {
+                        <th class="pi-table-expand-th" aria-label="Expand row"></th>
+                    }
                     @if (selectable()) {
                         <th #selectionHeaderCell [class]="selectionHeaderClasses()">
                             <pi-checkbox
@@ -18,6 +21,7 @@
                         <th
                             #headerCell
                             [class]="m.headerClasses"
+                            [attr.aria-sort]="m.ariaSort"
                             [style.width]="m.width"
                             [style.min-width]="m.width"
                             [style.left]="m.leftStyle"
@@ -29,12 +33,24 @@
                                     class="pi-table-sort-btn"
                                     (click)="toggleSort(m.col)"
                                 >
-                                    <span>{{ m.col.title }}</span>
+                                    @if (m.headerTemplate) {
+                                        <ng-container
+                                            [ngTemplateOutlet]="m.headerTemplate"
+                                            [ngTemplateOutletContext]="m.headerContext"
+                                        />
+                                    } @else {
+                                        <span>{{ m.col.title }}</span>
+                                    }
                                     <span class="pi-table-sort-icons" aria-hidden="true">
                                         <pi-icon name="chevron-up" [size]="11" [class]="m.upIconClasses" />
                                         <pi-icon name="chevron-down" [size]="11" [class]="m.downIconClasses" />
                                     </span>
                                 </button>
+                            } @else if (m.headerTemplate) {
+                                <ng-container
+                                    [ngTemplateOutlet]="m.headerTemplate"
+                                    [ngTemplateOutletContext]="m.headerContext"
+                                />
                             } @else {
                                 <span>{{ m.col.title }}</span>
                             }
@@ -46,6 +62,9 @@
                 @if (loading()) {
                     @for (sk of skeletonRows(); track sk.key) {
                         <tr>
+                            @if (hasExpandColumn()) {
+                                <td class="pi-table-expand-td"></td>
+                            }
                             @if (selectable()) {
                                 <td
                                     [class]="hasLeftFixed() ? 'pi-table-selection-td pi-table-sticky-left-td pi-table-sticky-bg' : 'pi-table-selection-td'"
@@ -71,9 +90,26 @@
                         <tr
                             class="pi-table-row"
                             [class.pi-table-row--selected]="row.selected"
+                            (click)="onRowClick(row.raw)"
                         >
+                            @if (hasExpandColumn()) {
+                                <td class="pi-table-expand-td">
+                                    <button
+                                        type="button"
+                                        class="pi-table-expand-btn"
+                                        [attr.aria-expanded]="row.expanded"
+                                        aria-label="Toggle row details"
+                                        (click)="toggleExpand(row.key, $event)"
+                                    >
+                                        <pi-icon
+                                            [name]="row.expanded ? 'chevron-down' : 'chevron-right'"
+                                            [size]="14"
+                                        />
+                                    </button>
+                                </td>
+                            }
                             @if (selectable()) {
-                                <td [class]="row.selectionCellClasses">
+                                <td [class]="row.selectionCellClasses" (click)="$event.stopPropagation()">
                                     <pi-checkbox
                                         size="sm"
                                         ariaLabel="Select row"
@@ -90,13 +126,30 @@
                                     [style.left]="cell.meta.leftStyle"
                                     [style.right]="cell.meta.rightStyle"
                                 >
-                                    {{ cell.value }}
+                                    @if (cell.template) {
+                                        <ng-container
+                                            [ngTemplateOutlet]="cell.template"
+                                            [ngTemplateOutletContext]="cell.context"
+                                        />
+                                    } @else {
+                                        {{ cell.value }}
+                                    }
                                 </td>
                             }
                         </tr>
+                        @if (row.expanded && expandTemplate()) {
+                            <tr class="pi-table-expanded-row">
+                                <td [attr.colspan]="totalColSpan()" class="pi-table-expanded-td">
+                                    <ng-container
+                                        [ngTemplateOutlet]="expandTemplate()!"
+                                        [ngTemplateOutletContext]="row.expandContext"
+                                    />
+                                </td>
+                            </tr>
+                        }
                     } @empty {
                         <tr>
-                            <td [attr.colspan]="columns().length + (selectable() ? 1 : 0)" class="pi-table-empty">
+                            <td [attr.colspan]="totalColSpan()" class="pi-table-empty">
                                 <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
                             </td>
                         </tr>
@@ -112,9 +165,11 @@
             <div class="pi-table-pagination">
                 <pi-pagination
                     size="sm"
-                    [(page)]="page"
-                    [(pageSize)]="pageSize"
+                    [page]="page()"
+                    [pageSize]="pageSize()"
                     [total]="totalCount()"
+                    (pageChange)="onPageModelChange($event)"
+                    (pageSizeChange)="onPageSizeModelChange($event)"
                 />
             </div>
         </div>

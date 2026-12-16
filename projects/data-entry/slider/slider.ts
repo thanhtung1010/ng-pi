@@ -1,0 +1,251 @@
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    ElementRef,
+    PLATFORM_ID,
+    booleanAttribute,
+    computed,
+    forwardRef,
+    inject,
+    input,
+    model,
+    numberAttribute,
+    output,
+    signal,
+    viewChild,
+} from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
+import { IPiSliderMark, PI_SLIDER_VALUE } from './slider.types';
+
+@Component({
+    selector: 'pi-slider',
+    templateUrl: './slider.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => PiSlider),
+            multi: true,
+        },
+    ],
+    host: {
+        class: 'pi-slider-host',
+    },
+})
+export class PiSlider implements ControlValueAccessor, FormValueControl<PI_SLIDER_VALUE> {
+    private readonly _document = inject(DOCUMENT);
+    private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
+    readonly value = model<PI_SLIDER_VALUE>(0);
+    readonly min = input<number, unknown>(0, { transform: numberAttribute });
+    readonly max = input<number, unknown>(100, { transform: numberAttribute });
+    readonly step = input<number, unknown>(1, { transform: numberAttribute });
+    readonly range = input(false, { transform: booleanAttribute });
+    readonly disabled = input(false, { transform: booleanAttribute });
+    readonly invalid = input(false, { transform: booleanAttribute });
+    readonly touched = input(false, { transform: booleanAttribute });
+    readonly required = input(false, { transform: booleanAttribute });
+    readonly status = input<'default' | 'error' | 'warning'>('default');
+    readonly showTooltip = input(true, { transform: booleanAttribute });
+    readonly marks = input<readonly IPiSliderMark[]>([]);
+    readonly ariaLabel = input<string>('Slider');
+    readonly startAriaLabel = input<string>('Range start');
+
+    readonly touch = output<void>();
+
+    protected readonly trackRef = viewChild<ElementRef<HTMLElement>>('trackRef');
+
+    private readonly _cvaDisabled = signal(false);
+    private _onChange: (val: PI_SLIDER_VALUE) => void = () => undefined;
+    private _onTouched: () => void = () => undefined;
+
+    protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
+    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+
+    protected readonly startValue = computed(() => {
+        const val = this.value();
+        if (Array.isArray(val)) return this._clamp(val[0]);
+        return this.min();
+    });
+
+    protected readonly endValue = computed(() => {
+        const val = this.value();
+        if (Array.isArray(val)) return this._clamp(val[1]);
+        return this._clamp(typeof val === 'number' ? val : this.min());
+    });
+
+    protected readonly startPercent = computed(() => this._toPercent(this.startValue()));
+    protected readonly endPercent = computed(() => this._toPercent(this.endValue()));
+
+    protected readonly fillLeftPercent = computed(() =>
+        this.range() ? Math.min(this.startPercent(), this.endPercent()) : 0
+    );
+
+    protected readonly fillWidthPercent = computed(() =>
+        this.range()
+            ? Math.abs(this.endPercent() - this.startPercent())
+            : this.endPercent()
+    );
+
+    protected readonly markViews = computed(() =>
+        this.marks().map((m) => ({
+            value: m.value,
+            label: m.label,
+            percent: this._toPercent(m.value),
+        }))
+    );
+
+    protected readonly rootClasses = computed(() => {
+        const classes = ['pi-slider'];
+        if (this.isDisabled()) classes.push('pi-slider--disabled');
+        if (this.isInvalid()) classes.push('pi-slider--error');
+        else if (this.status() === 'warning') classes.push('pi-slider--warning');
+        return classes.join(' ');
+    });
+
+    writeValue(val: PI_SLIDER_VALUE | null): void {
+        if (val === null || val === undefined) {
+            this.value.set(this.range() ? [this.min(), this.min()] : this.min());
+            return;
+        }
+        this.value.set(val);
+    }
+
+    registerOnChange(fn: (value: PI_SLIDER_VALUE) => void): void {
+        this._onChange = fn;
+    }
+
+    registerOnTouched(fn: () => void): void {
+        this._onTouched = fn;
+    }
+
+    setDisabledState(isDisabled: boolean): void {
+        this._cvaDisabled.set(isDisabled);
+    }
+
+    protected onTrackPointerDown(event: PointerEvent): void {
+        if (this.isDisabled() || !this._isBrowser) return;
+        const nextVal = this._valueFromClientX(event.clientX);
+        if (!this.range()) {
+            this._commit(nextVal);
+            this._startDrag('end');
+            return;
+        }
+        const distStart = Math.abs(nextVal - this.startValue());
+        const distEnd = Math.abs(nextVal - this.endValue());
+        const thumb: 'start' | 'end' = distStart <= distEnd ? 'start' : 'end';
+        this._updateRangeThumb(thumb, nextVal);
+        this._startDrag(thumb);
+    }
+
+    protected onThumbPointerDown(event: PointerEvent, thumb: 'start' | 'end'): void {
+        if (this.isDisabled() || !this._isBrowser) return;
+        event.stopPropagation();
+        this._startDrag(thumb);
+    }
+
+    protected onThumbKeyDown(event: KeyboardEvent, thumb: 'start' | 'end'): void {
+        if (this.isDisabled()) return;
+        const step = Math.max(0.0001, this.step());
+        const current = thumb === 'start' ? this.startValue() : this.endValue();
+        let next = current;
+
+        switch (event.key) {
+            case 'ArrowLeft':
+            case 'ArrowDown':
+                next = current - step;
+                break;
+            case 'ArrowRight':
+            case 'ArrowUp':
+                next = current + step;
+                break;
+            case 'PageDown':
+                next = current - step * 10;
+                break;
+            case 'PageUp':
+                next = current + step * 10;
+                break;
+            case 'Home':
+                next = this.min();
+                break;
+            case 'End':
+                next = this.max();
+                break;
+            default:
+                return;
+        }
+
+        event.preventDefault();
+        const clamped = this._snap(next);
+        if (this.range()) {
+            this._updateRangeThumb(thumb, clamped);
+        } else {
+            this._commit(clamped);
+        }
+    }
+
+    protected onThumbBlur(): void {
+        this._onTouched();
+        this.touch.emit();
+    }
+
+    private _startDrag(thumb: 'start' | 'end'): void {
+        const onMove = (ev: PointerEvent): void => {
+            const nextVal = this._valueFromClientX(ev.clientX);
+            if (this.range()) {
+                this._updateRangeThumb(thumb, nextVal);
+            } else {
+                this._commit(nextVal);
+            }
+        };
+        const onUp = (): void => {
+            this._document.removeEventListener('pointermove', onMove);
+            this._document.removeEventListener('pointerup', onUp);
+            this._onTouched();
+            this.touch.emit();
+        };
+        this._document.addEventListener('pointermove', onMove);
+        this._document.addEventListener('pointerup', onUp);
+    }
+
+    private _updateRangeThumb(thumb: 'start' | 'end', nextVal: number): void {
+        const start = this.startValue();
+        const end = this.endValue();
+        if (thumb === 'start') {
+            this._commit([Math.min(nextVal, end), end]);
+        } else {
+            this._commit([start, Math.max(nextVal, start)]);
+        }
+    }
+
+    private _commit(val: PI_SLIDER_VALUE): void {
+        this.value.set(val);
+        this._onChange(val);
+    }
+
+    private _valueFromClientX(clientX: number): number {
+        const rect = this.trackRef()?.nativeElement.getBoundingClientRect();
+        if (!rect || rect.width <= 0) return this.min();
+        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        return this._snap(this.min() + ratio * (this.max() - this.min()));
+    }
+
+    private _snap(raw: number): number {
+        const min = this.min();
+        const step = Math.max(0.0001, this.step());
+        const snapped = Math.round((raw - min) / step) * step + min;
+        return this._clamp(Number(snapped.toFixed(6)));
+    }
+
+    private _clamp(val: number): number {
+        return Math.min(this.max(), Math.max(this.min(), val));
+    }
+
+    private _toPercent(val: number): number {
+        const span = this.max() - this.min();
+        if (span <= 0) return 0;
+        return Math.min(100, Math.max(0, ((val - this.min()) / span) * 100));
+    }
+}

@@ -5,3 +5,8 @@ export interface IPiDateRange {
     readonly start: string | null;
     readonly end: string | null;
 }
+
+export interface IPiDatePreset {
+    readonly label: string;
+    readonly value: string | IPiDateRange;
+}

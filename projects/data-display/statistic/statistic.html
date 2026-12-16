@@ -1,0 +1,18 @@
+<div class="pi-statistic">
+    @if (title()) {
+        <div class="pi-statistic-title">{{ title() }}</div>
+    }
+    @if (loading()) {
+        <div class="pi-skeleton pi-statistic-skeleton" aria-busy="true"></div>
+    } @else {
+        <div class="pi-statistic-content">
+            @if (prefix()) {
+                <span class="pi-statistic-prefix">{{ prefix() }}</span>
+            }
+            <span class="pi-statistic-value">{{ formattedValue() }}</span>
+            @if (suffix()) {
+                <span class="pi-statistic-suffix">{{ suffix() }}</span>
+            }
+        </div>
+    }
+</div>

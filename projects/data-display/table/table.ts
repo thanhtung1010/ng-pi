@@ -1,12 +1,16 @@
-import { isPlatformBrowser } from '@angular/common';
+import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    Directive,
     ElementRef,
     PLATFORM_ID,
+    TemplateRef,
     afterRenderEffect,
     booleanAttribute,
     computed,
+    contentChild,
+    contentChildren,
     effect,
     inject,
     input,
@@ -20,7 +24,33 @@ import { PiCheckbox } from '@ng-pi/data-entry/checkbox';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PaginationComponent } from '@ng-pi/data-display/pagination';
 import { ResultComponent } from '@ng-pi/base/result';
-import { IPiTableColumn, IPiTableSort, PI_TABLE_SORT_DIRECTION } from './table.types';
+import {
+    IPiTableCellContext,
+    IPiTableColumn,
+    IPiTableExpandContext,
+    IPiTableFilterState,
+    IPiTableHeaderContext,
+    IPiTablePageEvent,
+    IPiTableSort,
+    PI_TABLE_SORT_DIRECTION,
+} from './table.types';
+
+@Directive({ selector: 'ng-template[piTableCell]' })
+export class PiTableCellDirective {
+    readonly piTableCell = input.required<string>();
+    readonly templateRef = inject(TemplateRef<IPiTableCellContext>);
+}
+
+@Directive({ selector: 'ng-template[piTableHeader]' })
+export class PiTableHeaderDirective {
+    readonly piTableHeader = input.required<string>();
+    readonly templateRef = inject(TemplateRef<IPiTableHeaderContext>);
+}
+
+@Directive({ selector: 'ng-template[piTableExpand]' })
+export class PiTableExpandDirective {
+    readonly templateRef = inject(TemplateRef<IPiTableExpandContext>);
+}
 
 const DEFAULT_FIXED_COL_WIDTH_PX = 140;
 const SELECTION_COL_WIDTH_PX = 48;
@@ -33,7 +63,7 @@ function parsePixelWidth(width: string | undefined): number {
 
 @Component({
     selector: 'pi-table',
-    imports: [IconComponent, PaginationComponent, PiCheckbox, ResultComponent],
+    imports: [IconComponent, NgTemplateOutlet, PaginationComponent, PiCheckbox, ResultComponent],
     templateUrl: './table.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -58,7 +88,53 @@ export class PiTable {
     readonly sort = input(false, { transform: booleanAttribute });
     readonly multiSort = input(false, { transform: booleanAttribute });
     readonly sortState = model<readonly IPiTableSort[]>([]);
+    readonly serverSide = input(false, { transform: booleanAttribute });
+    readonly total = input<number | undefined>(undefined);
+    readonly expandable = input(false, { transform: booleanAttribute });
+    readonly expandedKeys = model<readonly string[]>([]);
+    readonly stickyHeader = input(false, { transform: booleanAttribute });
+    readonly filters = model<IPiTableFilterState>({});
+
     readonly sortChange = output<readonly IPiTableSort[]>();
+    readonly pageChange = output<IPiTablePageEvent>();
+    readonly filterChange = output<IPiTableFilterState>();
+    readonly rowClick = output<Record<string, unknown>>();
+
+    private readonly _cellTemplates = contentChildren(PiTableCellDirective);
+    private readonly _headerTemplates = contentChildren(PiTableHeaderDirective);
+    private readonly _expandDirective = contentChild(PiTableExpandDirective);
+
+    protected readonly expandTemplate = computed(
+        () => this._expandDirective()?.templateRef ?? null
+    );
+    protected readonly hasExpandColumn = computed(
+        () => this.expandable() || Boolean(this.expandTemplate())
+    );
+    protected readonly totalColSpan = computed(
+        () =>
+            this.columns().length +
+            (this.selectable() ? 1 : 0) +
+            (this.hasExpandColumn() ? 1 : 0)
+    );
+    protected readonly theadClasses = computed(() =>
+        this.stickyHeader() ? 'pi-table-thead pi-table-thead--sticky' : 'pi-table-thead'
+    );
+
+    private readonly _cellTemplateMap = computed(() => {
+        const map = new Map<string, TemplateRef<IPiTableCellContext>>();
+        for (const dir of this._cellTemplates()) {
+            map.set(dir.piTableCell(), dir.templateRef);
+        }
+        return map;
+    });
+
+    private readonly _headerTemplateMap = computed(() => {
+        const map = new Map<string, TemplateRef<IPiTableHeaderContext>>();
+        for (const dir of this._headerTemplates()) {
+            map.set(dir.piTableHeader(), dir.templateRef);
+        }
+        return map;
+    });
 
     protected readonly tableRef = viewChild<ElementRef<HTMLTableElement>>('tableRef');
     protected readonly selectionHeaderCell =
@@ -123,9 +199,18 @@ export class PiTable {
             }
         }
 
+        const headerMap = this._headerTemplateMap();
+
         return cols.map((col, idx) => {
             const isSortable = masterSort && col.sortable !== false;
             const activeDir = isSortable ? (sortMap.get(col.key) ?? null) : null;
+            const ariaSort: 'ascending' | 'descending' | 'none' | null = isSortable
+                ? activeDir === 'asc'
+                    ? 'ascending'
+                    : activeDir === 'desc'
+                      ? 'descending'
+                      : 'none'
+                : null;
 
             const upIconClasses =
                 activeDir === 'asc'
@@ -165,6 +250,9 @@ export class PiTable {
             return {
                 col,
                 isSortable,
+                ariaSort,
+                headerTemplate: headerMap.get(col.key) ?? null,
+                headerContext: { $implicit: col, column: col } as IPiTableHeaderContext,
                 width: col.width ?? (isFixed ? `${DEFAULT_FIXED_COL_WIDTH_PX}px` : null),
                 leftStyle: isFixedLeft ? `${leftPx}px` : null,
                 rightStyle: isFixedRight ? `${rightPx}px` : null,
@@ -177,7 +265,7 @@ export class PiTable {
         });
     });
 
-    protected readonly totalCount = computed(() => this.data().length);
+    protected readonly totalCount = computed(() => this.total() ?? this.data().length);
     protected readonly totalPages = computed(() =>
         Math.max(1, Math.ceil(this.totalCount() / Math.max(1, this.pageSize())))
     );
@@ -206,19 +294,23 @@ export class PiTable {
     });
 
     protected readonly pagedRows = computed(() => {
-        const rows = this.showPagination()
-            ? this.data().slice(
-                  (this.currentPage() - 1) * Math.max(1, this.pageSize()),
-                  this.currentPage() * Math.max(1, this.pageSize())
-              )
-            : this.data();
+        const rows =
+            this.showPagination() && !this.serverSide()
+                ? this.data().slice(
+                      (this.currentPage() - 1) * Math.max(1, this.pageSize()),
+                      this.currentPage() * Math.max(1, this.pageSize())
+                  )
+                : this.data();
         const keyField = this.rowKey();
         const selected = new Set(this.selectedKeys());
+        const expanded = new Set(this.expandedKeys());
         const meta = this.columnMeta();
+        const cellMap = this._cellTemplateMap();
 
         return rows.map((row, idx) => {
             const rk = String(row[keyField] ?? idx);
             const isSelected = selected.has(rk);
+            const isExpanded = expanded.has(rk);
             const stickyBg = isSelected
                 ? 'pi-table-sticky-bg--selected'
                 : 'pi-table-sticky-bg';
@@ -226,13 +318,23 @@ export class PiTable {
             return {
                 key: rk,
                 raw: row,
+                index: idx,
                 selected: isSelected,
+                expanded: isExpanded,
+                expandContext: { $implicit: row, row, index: idx } as IPiTableExpandContext,
                 selectionCellClasses: this.hasLeftFixed()
                     ? `${this.selectionCellBaseClasses()} ${stickyBg}`
                     : this.selectionCellBaseClasses(),
                 cells: meta.map((m) => ({
                     key: m.col.key,
                     value: String(row[m.col.key] ?? ''),
+                    template: cellMap.get(m.col.key) ?? null,
+                    context: {
+                        $implicit: row[m.col.key],
+                        row,
+                        column: m.col,
+                        index: idx,
+                    } as IPiTableCellContext,
                     meta: m,
                     classes: m.isFixed
                         ? `${m.cellStickyClasses} ${stickyBg}`
@@ -348,5 +450,33 @@ export class PiTable {
         this.selectedKeys.set(
             cur.includes(key) ? cur.filter((k) => k !== key) : [...cur, key]
         );
+    }
+
+    protected toggleExpand(key: string, event: Event): void {
+        event.stopPropagation();
+        const cur = this.expandedKeys();
+        this.expandedKeys.set(
+            cur.includes(key) ? cur.filter((k) => k !== key) : [...cur, key]
+        );
+    }
+
+    protected onRowClick(row: Record<string, unknown>): void {
+        this.rowClick.emit(row);
+    }
+
+    protected onPageModelChange(nextPage: number): void {
+        this.page.set(nextPage);
+        this.pageChange.emit({ page: nextPage, pageSize: this.pageSize() });
+    }
+
+    protected onPageSizeModelChange(nextSize: number): void {
+        this.pageSize.set(nextSize);
+        this.pageChange.emit({ page: this.page(), pageSize: nextSize });
+    }
+
+    setFilter(key: string, value: unknown): void {
+        const next: Record<string, unknown> = { ...this.filters(), [key]: value };
+        this.filters.set(next);
+        this.filterChange.emit(next);
     }
 }

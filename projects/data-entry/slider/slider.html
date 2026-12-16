@@ -1,0 +1,61 @@
+<div [class]="rootClasses()">
+    <div #trackRef class="pi-slider-track" (pointerdown)="onTrackPointerDown($event)">
+        <div
+            class="pi-slider-fill"
+            [style.left.%]="fillLeftPercent()"
+            [style.width.%]="fillWidthPercent()"
+        ></div>
+
+        @if (range()) {
+            <button
+                type="button"
+                role="slider"
+                class="pi-slider-thumb"
+                [disabled]="isDisabled()"
+                [style.left.%]="startPercent()"
+                [attr.aria-label]="startAriaLabel()"
+                [attr.aria-valuemin]="min()"
+                [attr.aria-valuemax]="endValue()"
+                [attr.aria-valuenow]="startValue()"
+                [attr.aria-invalid]="isInvalid() ? 'true' : null"
+                (pointerdown)="onThumbPointerDown($event, 'start')"
+                (keydown)="onThumbKeyDown($event, 'start')"
+                (blur)="onThumbBlur()"
+            >
+                @if (showTooltip()) {
+                    <span class="pi-slider-tooltip" aria-hidden="true">{{ startValue() }}</span>
+                }
+            </button>
+        }
+
+        <button
+            type="button"
+            role="slider"
+            class="pi-slider-thumb"
+            [disabled]="isDisabled()"
+            [style.left.%]="endPercent()"
+            [attr.aria-label]="ariaLabel()"
+            [attr.aria-valuemin]="range() ? startValue() : min()"
+            [attr.aria-valuemax]="max()"
+            [attr.aria-valuenow]="endValue()"
+            [attr.aria-invalid]="isInvalid() ? 'true' : null"
+            (pointerdown)="onThumbPointerDown($event, 'end')"
+            (keydown)="onThumbKeyDown($event, 'end')"
+            (blur)="onThumbBlur()"
+        >
+            @if (showTooltip()) {
+                <span class="pi-slider-tooltip" aria-hidden="true">{{ endValue() }}</span>
+            }
+        </button>
+    </div>
+
+    @if (markViews().length > 0) {
+        <div class="pi-slider-marks" aria-hidden="true">
+            @for (mark of markViews(); track mark.value) {
+                <span class="pi-slider-mark" [style.left.%]="mark.percent">
+                    {{ mark.label }}
+                </span>
+            }
+        </div>
+    }
+</div>

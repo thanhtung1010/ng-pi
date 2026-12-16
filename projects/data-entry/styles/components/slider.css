@@ -1,0 +1,100 @@
+.pi-slider-host {
+    display: block;
+    width: 100%;
+}
+
+.pi-slider {
+    position: relative;
+    padding-block: calc(var(--pi-spacing) * 2.5);
+    user-select: none;
+
+    &.pi-slider--disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    &.pi-slider--error .pi-slider-fill {
+        background-color: var(--pi-error);
+    }
+
+    &.pi-slider--warning .pi-slider-fill {
+        background-color: var(--pi-warning);
+    }
+
+    .pi-slider-track {
+        position: relative;
+        height: calc(var(--pi-spacing) * 1.5);
+        border-radius: var(--pi-radius-full);
+        background-color: var(--pi-border);
+        cursor: pointer;
+    }
+
+    .pi-slider-fill {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        border-radius: var(--pi-radius-full);
+        background-color: var(--pi-primary);
+    }
+
+    .pi-slider-thumb {
+        position: absolute;
+        top: 50%;
+        width: calc(var(--pi-spacing) * 4);
+        height: calc(var(--pi-spacing) * 4);
+        transform: translate(-50%, -50%);
+        border-radius: var(--pi-radius-full);
+        border: 2px solid var(--pi-primary);
+        background-color: var(--pi-surface);
+        box-shadow: var(--pi-shadow-sm);
+        cursor: grab;
+        padding: 0;
+
+        &:focus-visible {
+            outline: 2px solid var(--pi-primary);
+            outline-offset: 2px;
+        }
+
+        &:hover .pi-slider-tooltip,
+        &:focus-visible .pi-slider-tooltip {
+            opacity: 1;
+        }
+    }
+
+    .pi-slider-tooltip {
+        position: absolute;
+        bottom: calc(100% + var(--pi-spacing) * 1.5);
+        left: 50%;
+        transform: translateX(-50%);
+        padding: calc(var(--pi-spacing) * 0.5) calc(var(--pi-spacing) * 1.5);
+        border-radius: var(--pi-radius-sm);
+        background-color: var(--pi-text);
+        color: var(--pi-bg);
+        font-size: 12px;
+        line-height: 16px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 150ms ease;
+    }
+
+    .pi-slider-marks {
+        position: relative;
+        margin-top: calc(var(--pi-spacing) * 2);
+        height: calc(var(--pi-spacing) * 4);
+    }
+
+    .pi-slider-mark {
+        position: absolute;
+        transform: translateX(-50%);
+        font-size: 12px;
+        color: var(--pi-text-secondary);
+        white-space: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pi-slider .pi-slider-tooltip {
+        transition: none;
+    }
+}

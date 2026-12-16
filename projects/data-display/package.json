@@ -123,6 +123,12 @@
         },
         "./styles/components/tree-svg.css": {
             "default": "./styles/components/tree-svg.css"
+        },
+        "./statistic.css": {
+            "default": "./styles/components/statistic.css"
+        },
+        "./styles/components/statistic.css": {
+            "default": "./styles/components/statistic.css"
         }
     }
 }

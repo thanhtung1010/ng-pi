@@ -4,4 +4,10 @@ export interface IPiSelectOption {
     readonly value: string;
     readonly label: string;
     readonly disabled?: boolean;
+    readonly group?: string;
+}
+
+export interface IPiSelectOptionGroup {
+    readonly label: string;
+    readonly options: readonly IPiSelectOption[];
 }

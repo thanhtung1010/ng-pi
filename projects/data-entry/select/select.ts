@@ -1,9 +1,11 @@
 import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox';
 import { Listbox, Option } from '@angular/aria/listbox';
+import { NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
     ElementRef,
+    TemplateRef,
     booleanAttribute,
     computed,
     effect,
@@ -24,7 +26,7 @@ import { IPiSelectOption, PI_SELECT_SIZE } from './select.types';
 
 @Component({
     selector: 'pi-select',
-    imports: [IconComponent, ResultComponent, Combobox, ComboboxPopup, ComboboxWidget, Listbox, Option],
+    imports: [IconComponent, NgTemplateOutlet, ResultComponent, Combobox, ComboboxPopup, ComboboxWidget, Listbox, Option],
     templateUrl: './select.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -57,8 +59,12 @@ export class PiSelect
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
+    readonly loading = input(false, { transform: booleanAttribute });
     readonly status = input<'default' | 'error' | 'warning'>('default');
+    readonly optionTemplate = input<TemplateRef<{ $implicit: IPiSelectOption; selected: boolean }> | null>(null);
+    readonly tagTemplate = input<TemplateRef<{ $implicit: { value: string; label: string } }> | null>(null);
 
+    readonly searchChange = output<string>();
     readonly touch = output<void>();
 
     protected readonly open = signal(false);
@@ -172,8 +178,34 @@ export class PiSelect
         }
     }
 
+    protected readonly groupedOptions = computed(() => {
+        const opts = this.filteredOptions();
+        const groups = new Map<string, typeof opts>();
+        const ungrouped: Array<(typeof opts)[number]> = [];
+
+        for (const opt of opts) {
+            if (opt.group) {
+                const list = groups.get(opt.group) ?? [];
+                groups.set(opt.group, [...list, opt]);
+            } else {
+                ungrouped.push(opt);
+            }
+        }
+
+        const result: Array<{ label: string | null; options: typeof opts }> = [];
+        if (ungrouped.length > 0) {
+            result.push({ label: null, options: ungrouped });
+        }
+        for (const [label, list] of groups.entries()) {
+            result.push({ label, options: list });
+        }
+        return result;
+    });
+
     protected onSearchInput(event: Event): void {
-        this.query.set((event.target as HTMLInputElement).value);
+        const val = (event.target as HTMLInputElement).value;
+        this.query.set(val);
+        this.searchChange.emit(val);
     }
 
     protected onAriaValueChange(values: string[]): void {

@@ -116,6 +116,18 @@
         },
         "./styles/components/upload.css": {
             "default": "./styles/components/upload.css"
+        },
+        "./slider.css": {
+            "default": "./styles/components/slider.css"
+        },
+        "./styles/components/slider.css": {
+            "default": "./styles/components/slider.css"
+        },
+        "./autocomplete.css": {
+            "default": "./styles/components/autocomplete.css"
+        },
+        "./styles/components/autocomplete.css": {
+            "default": "./styles/components/autocomplete.css"
         }
     }
 }

@@ -17,7 +17,12 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiOverlayService } from '@ng-pi/base/internal/overlay';
-import { IPiDateRange, PI_DATE_PICKER_MODE, PI_DATE_PICKER_SIZE } from './date-picker.types';
+import {
+    IPiDatePreset,
+    IPiDateRange,
+    PI_DATE_PICKER_MODE,
+    PI_DATE_PICKER_SIZE,
+} from './date-picker.types';
 
 const SIZE_CLASSES: Record<PI_DATE_PICKER_SIZE, string> = {
     sm: 'h-8 text-xs',
@@ -167,6 +172,10 @@ export class PiDatePicker
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
     readonly status = input<'default' | 'error' | 'warning'>('default');
+    readonly minDate = input<string | null>(null);
+    readonly maxDate = input<string | null>(null);
+    readonly disabledDate = input<((isoDate: string) => boolean) | null>(null);
+    readonly presets = input<readonly IPiDatePreset[]>([]);
 
     readonly touch = output<void>();
     readonly weekdays = input<readonly string[]>(WEEKDAYS);
@@ -177,6 +186,7 @@ export class PiDatePicker
 
     protected readonly open = signal(false);
     protected readonly focused = signal(false);
+    protected readonly focusedIso = signal<string | null>(null);
     protected readonly inputText = signal('');
     protected readonly coords = signal({
         top: -9999,
@@ -292,25 +302,45 @@ export class PiDatePicker
         const rangeStart = typeof val === 'object' && val ? toLocalYmd(val.start) : null;
         const rangeEnd = typeof val === 'object' && val ? toLocalYmd(val.end) : null;
 
+        const minIso = toLocalYmd(this.minDate());
+        const maxIso = toLocalYmd(this.maxDate());
+        const disabledPredicate = this.disabledDate();
+        const activeFocus = this.focusedIso() ?? singleYmd ?? rangeStart ?? this.todayIso;
+
         const cells: Array<{
             key: string;
             day: number | null;
             iso: string;
+            disabled: boolean;
+            tabIndex: number;
             classes: string;
         }> = [];
 
         for (let i = 0; i < firstDay; i++) {
-            cells.push({ key: `empty-${i}`, day: null, iso: '', classes: 'pi-date-picker-cell-empty' });
+            cells.push({
+                key: `empty-${i}`,
+                day: null,
+                iso: '',
+                disabled: true,
+                tabIndex: -1,
+                classes: 'pi-date-picker-cell-empty',
+            });
         }
 
         for (let d = 1; d <= daysInMonth; d++) {
             const iso = formatYmd(y, m, d);
+            const isDisabled =
+                Boolean(minIso && iso < minIso) ||
+                Boolean(maxIso && iso > maxIso) ||
+                Boolean(disabledPredicate && disabledPredicate(iso));
             const isSelected = iso === singleYmd || iso === rangeStart || iso === rangeEnd;
             const inRange = Boolean(rangeStart && rangeEnd && iso > rangeStart && iso < rangeEnd);
             const isToday = iso === this.todayIso;
 
             const classes = ['pi-date-picker-day'];
-            if (isSelected) {
+            if (isDisabled) {
+                classes.push('pi-date-picker-day--disabled');
+            } else if (isSelected) {
                 classes.push('pi-date-picker-day--selected');
             } else if (inRange) {
                 classes.push('pi-date-picker-day--in-range');
@@ -318,7 +348,14 @@ export class PiDatePicker
                 classes.push('pi-date-picker-day--today');
             }
 
-            cells.push({ key: iso, day: d, iso, classes: classes.join(' ') });
+            cells.push({
+                key: iso,
+                day: d,
+                iso,
+                disabled: isDisabled,
+                tabIndex: iso === activeFocus ? 0 : -1,
+                classes: classes.join(' '),
+            });
         }
 
         return cells;
@@ -386,8 +423,73 @@ export class PiDatePicker
         }
     }
 
+    protected isDateDisabled(iso: string): boolean {
+        const minIso = toLocalYmd(this.minDate());
+        const maxIso = toLocalYmd(this.maxDate());
+        const pred = this.disabledDate();
+        return (
+            Boolean(minIso && iso < minIso) ||
+            Boolean(maxIso && iso > maxIso) ||
+            Boolean(pred && pred(iso))
+        );
+    }
+
+    protected selectPreset(preset: IPiDatePreset): void {
+        if (this.isDisabled()) return;
+        this._commit(preset.value);
+        this.open.set(false);
+    }
+
+    protected onCalendarKeyDown(event: KeyboardEvent, currentIso: string): void {
+        const parts = currentIso.split('-').map(Number);
+        if (parts.length !== 3) return;
+        const date = new Date(parts[0], parts[1] - 1, parts[2]);
+
+        switch (event.key) {
+            case 'ArrowLeft':
+                date.setDate(date.getDate() - 1);
+                break;
+            case 'ArrowRight':
+                date.setDate(date.getDate() + 1);
+                break;
+            case 'ArrowUp':
+                date.setDate(date.getDate() - 7);
+                break;
+            case 'ArrowDown':
+                date.setDate(date.getDate() + 7);
+                break;
+            case 'PageUp':
+                date.setMonth(date.getMonth() - 1);
+                break;
+            case 'PageDown':
+                date.setMonth(date.getMonth() + 1);
+                break;
+            case 'Home':
+                date.setDate(1);
+                break;
+            case 'End':
+                date.setMonth(date.getMonth() + 1, 0);
+                break;
+            default:
+                return;
+        }
+
+        event.preventDefault();
+        const nextIso = formatYmd(date.getFullYear(), date.getMonth(), date.getDate());
+        this.viewYear.set(date.getFullYear());
+        this.viewMonth.set(date.getMonth());
+        this.focusedIso.set(nextIso);
+
+        queueMicrotask(() => {
+            const btn = this.panelRef()?.nativeElement.querySelector<HTMLButtonElement>(
+                `button[data-iso="${nextIso}"]`
+            );
+            btn?.focus({ preventScroll: true });
+        });
+    }
+
     protected selectDay(ymd: string): void {
-        if (!ymd) return;
+        if (!ymd || this.isDateDisabled(ymd)) return;
         if (this.mode() === 'single') {
             const existing = typeof this.value() === 'string' ? (this.value() as string) : null;
             this._commit(buildIsoFromYmd(ymd, existing));

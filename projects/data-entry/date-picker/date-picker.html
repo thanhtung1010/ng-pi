@@ -61,10 +61,18 @@
             }
         </div>
 
-        <div class="pi-date-picker-grid">
+        <div class="pi-date-picker-grid" role="grid">
             @for (cell of calendarCells(); track cell.key) {
                 @if (cell.day) {
-                    <button type="button" [class]="cell.classes" (click)="selectDay(cell.iso)">
+                    <button
+                        type="button"
+                        [class]="cell.classes"
+                        [disabled]="cell.disabled"
+                        [attr.tabindex]="cell.tabIndex"
+                        [attr.data-iso]="cell.iso"
+                        (click)="selectDay(cell.iso)"
+                        (keydown)="onCalendarKeyDown($event, cell.iso)"
+                    >
                         {{ cell.day }}
                     </button>
                 } @else {
@@ -72,5 +80,19 @@
                 }
             }
         </div>
+
+        @if (presets().length > 0) {
+            <div class="pi-date-picker-presets">
+                @for (preset of presets(); track preset.label) {
+                    <button
+                        type="button"
+                        class="pi-date-picker-preset-btn"
+                        (click)="selectPreset(preset)"
+                    >
+                        {{ preset.label }}
+                    </button>
+                }
+            </div>
+        }
     </div>
 }
