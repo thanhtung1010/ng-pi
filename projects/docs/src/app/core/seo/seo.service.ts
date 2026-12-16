@@ -99,7 +99,7 @@ export class SeoService {
         const { pageTitle, description, isComponentPage, categoryName, itemTitle } =
             this.resolveRouteMeta(path);
 
-        const fullTitle = `${pageTitle} — Pi UI`;
+        const fullTitle = path === '/' ? pageTitle : `${pageTitle} — Pi UI`;
         this._title.setTitle(fullTitle);
 
         this._meta.updateTag({ name: 'description', content: description });
@@ -134,11 +134,9 @@ export class SeoService {
     } {
         if (path === '/') {
             return {
-                pageTitle: this.translateOrFallback('NAV.OVERVIEW', 'Overview'),
-                description: this.translateOrFallback(
-                    'OVERVIEW.SUBTITLE',
-                    'A lightweight, tree-shakable, zoneless-compatible Angular 22 UI library split into 6 category packages (@ng-pi/base, @ng-pi/navigation, @ng-pi/data-entry, @ng-pi/data-display, @ng-pi/feedback, @ng-pi/geo) with pure native CSS tokens.'
-                ),
+                pageTitle: '@ng-pi – Signal-First Angular 21+ UI Component Library',
+                description:
+                    'Modular, signal-first Angular 21+ UI library on a 4px grid with pure CSS tokens (--pi-*) and localized geo inputs for countries, phones, and addresses.',
                 isComponentPage: false,
             };
         }

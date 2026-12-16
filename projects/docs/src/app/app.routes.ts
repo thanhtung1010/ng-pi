@@ -3,7 +3,7 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
     {
         path: '',
-        title: 'Overview — Pi UI',
+        title: '@ng-pi – Signal-First Angular 21+ UI Component Library',
         loadComponent: () =>
             import('./pages/overview/overview').then((m) => m.OverviewPageComponent),
     },
