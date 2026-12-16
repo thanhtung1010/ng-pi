@@ -1,0 +1,220 @@
+/* ==========================================================================
+   TIME PICKER (.pi-time-picker)
+   ========================================================================== */
+.pi-time-picker-host {
+    display: inline-block;
+    width: 100%;
+    max-width: 20rem;
+}
+
+.pi-time-picker-trigger {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--pi-spacing) * 2);
+    border-radius: var(--pi-radius-md);
+    border: 1px solid var(--pi-border-strong);
+    background-color: var(--pi-surface);
+    padding-inline: calc(var(--pi-spacing) * 3);
+    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    &.pi-time-picker-trigger--sm {
+        height: calc(var(--pi-spacing) * 8);
+        font-size: 12px;
+    }
+    &.pi-time-picker-trigger--md {
+        height: calc(var(--pi-spacing) * 9);
+        font-size: 13px;
+    }
+    &.pi-time-picker-trigger--lg {
+        height: calc(var(--pi-spacing) * 10);
+        font-size: 14px;
+    }
+
+    &.pi-time-picker-trigger--readonly {
+        cursor: pointer;
+    }
+
+    &:hover:not(.pi-time-picker-trigger--disabled):not(.pi-time-picker-trigger--focused) {
+        border-color: var(--pi-border-hover);
+    }
+
+    &.pi-time-picker-trigger--focused {
+        border-color: var(--pi-primary);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--pi-primary) 20%, transparent);
+    }
+
+    &.pi-time-picker-trigger--disabled {
+        cursor: not-allowed;
+        border-color: var(--pi-border);
+        background-color: var(--pi-bg-disabled);
+        color: var(--pi-text-disabled);
+    }
+
+    .pi-time-picker-input {
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 0%;
+        border: 0;
+        background: transparent;
+        font-family: var(--pi-font-mono);
+        font-size: inherit;
+        color: var(--pi-text);
+        outline: none;
+
+        &::placeholder {
+            color: var(--pi-text-muted);
+        }
+
+        &.pi-time-picker-input--readonly {
+            cursor: pointer;
+            user-select: none;
+            caret-color: transparent;
+        }
+
+        &.pi-time-picker-input--disabled {
+            cursor: not-allowed;
+            color: var(--pi-text-disabled);
+
+            &::placeholder {
+                color: var(--pi-text-disabled);
+            }
+        }
+    }
+
+    .pi-time-picker-toggle {
+        display: inline-flex;
+        flex-shrink: 0;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        color: var(--pi-text-muted);
+        transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover:not(:disabled) {
+            color: var(--pi-text);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            color: var(--pi-text-disabled);
+        }
+    }
+}
+
+.pi-time-picker-panel {
+    position: fixed;
+    z-index: 50;
+    width: calc(var(--pi-spacing) * 64);
+    overflow: hidden;
+    border-radius: var(--pi-radius-xl);
+    border: 1px solid var(--pi-border-strong);
+    background-color: var(--pi-surface);
+    box-shadow: var(--pi-shadow-lg);
+
+    .pi-time-picker-columns {
+        display: flex;
+        padding: calc(var(--pi-spacing) * 2);
+
+        & > * + * {
+            border-inline-start: 1px solid var(--pi-border);
+        }
+    }
+
+    .pi-time-picker-col {
+        position: relative;
+        display: flex;
+        height: calc(var(--pi-spacing) * 44);
+        flex: 1 1 0%;
+        flex-direction: column;
+        gap: calc(var(--pi-spacing) * 0.5);
+        overflow-y: auto;
+        padding-inline: calc(var(--pi-spacing) * 1);
+
+        &.pi-time-picker-col--meridiem {
+            flex: none;
+            width: calc(var(--pi-spacing) * 12);
+            overflow-y: visible;
+        }
+    }
+
+    .pi-time-picker-cell {
+        display: flex;
+        height: calc(var(--pi-spacing) * 7);
+        width: 100%;
+        flex-shrink: 0;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        background: transparent;
+        border-radius: var(--pi-radius-sm);
+        font-family: var(--pi-font-mono);
+        font-size: 12px;
+        color: var(--pi-text);
+        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover:not(.pi-time-picker-cell--selected) {
+            background-color: var(--pi-surface-hover);
+        }
+
+        &.pi-time-picker-cell--meridiem {
+            font-family: inherit;
+            font-weight: 600;
+        }
+
+        &.pi-time-picker-cell--selected {
+            background-color: var(--pi-bg-selected);
+            font-weight: 600;
+            color: var(--pi-primary);
+        }
+    }
+
+    .pi-time-picker-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--pi-border);
+        background-color: var(--pi-bg-subtle);
+        padding-inline: calc(var(--pi-spacing) * 3);
+        padding-block: calc(var(--pi-spacing) * 2);
+    }
+
+    .pi-time-picker-now {
+        cursor: pointer;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--pi-primary);
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    .pi-time-picker-ok {
+        display: inline-flex;
+        height: calc(var(--pi-spacing) * 7);
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: var(--pi-radius-sm);
+        background-color: var(--pi-primary);
+        padding-inline: calc(var(--pi-spacing) * 3);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--pi-primary-fg);
+
+        &:hover {
+            background-color: var(--pi-primary-hover);
+        }
+    }
+}

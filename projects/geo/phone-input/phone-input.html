@@ -27,6 +27,8 @@
         [placeholder]="placeholder()"
         [disabled]="isDisabled()"
         [readOnly]="readonly()"
+        [attr.aria-invalid]="isInvalid() ? 'true' : null"
+        (focus)="onNumberFocus()"
         (input)="onNumberInput($event)"
         (blur)="onNumberBlur()"
     />

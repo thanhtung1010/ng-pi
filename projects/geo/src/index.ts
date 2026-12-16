@@ -20,11 +20,6 @@ export {
     sortCountriesWithPreferred,
 } from './countries.data';
 export {
-    PI_VN_MAPPING_SAMPLE,
-    PI_VN_NEW_SAMPLE,
-    PI_VN_OLD_SAMPLE,
-} from './vn-sample.data';
-export {
     PI_GEO_CONFIG,
     PiGeoDataService,
     providePiGeo,

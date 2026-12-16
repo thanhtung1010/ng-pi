@@ -25,6 +25,7 @@ import { PI_CHECKBOX_DIRECTION, PI_CHECKBOX_SIZE } from './checkbox.types';
     host: {
         class: 'pi-checkbox-group-host',
         role: 'group',
+        '[attr.aria-invalid]': 'isInvalid() ? "true" : null',
     },
 })
 export class PiCheckboxGroup implements ControlValueAccessor {
@@ -32,12 +33,15 @@ export class PiCheckboxGroup implements ControlValueAccessor {
     readonly direction = input<PI_CHECKBOX_DIRECTION>('horizontal');
     readonly size = input<PI_CHECKBOX_SIZE>('md');
     readonly disabled = input(false, { transform: booleanAttribute });
+    readonly invalid = input(false, { transform: booleanAttribute });
+    readonly status = input<'default' | 'error' | 'warning'>('default');
 
     private readonly _cvaDisabled = signal(false);
     private _onChange: (value: ReadonlyArray<string | number>) => void = () => undefined;
     private _onTouched: () => void = () => undefined;
 
     readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
+    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
 
     protected readonly containerClasses = computed(() =>
         this.direction() === 'vertical'

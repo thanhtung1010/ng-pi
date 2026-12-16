@@ -76,6 +76,7 @@ function matchesAccept(file: File, acceptStr: string): boolean {
     ],
     host: {
         class: 'pi-upload-host',
+        '[attr.aria-invalid]': 'isInvalid() ? "true" : null',
     },
 })
 export class PiUpload implements ControlValueAccessor {
@@ -90,6 +91,8 @@ export class PiUpload implements ControlValueAccessor {
     readonly maxSize = input<number | null>(null);
     readonly maxCount = input<number | null>(null);
     readonly disabled = input(false, { transform: booleanAttribute });
+    readonly invalid = input(false, { transform: booleanAttribute });
+    readonly status = input<'default' | 'error' | 'warning'>('default');
     readonly directory = input(false, { transform: booleanAttribute });
     readonly listType = input<PI_UPLOAD_LIST_TYPE>('text');
     readonly showUploadList = input(true, { transform: booleanAttribute });
@@ -118,6 +121,7 @@ export class PiUpload implements ControlValueAccessor {
     protected readonly fileInputRef = viewChild<ElementRef<HTMLInputElement>>('fileInputRef');
     protected readonly dragging = signal(false);
     private readonly _cvaDisabled = signal(false);
+    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
 
     private readonly _objectUrls = new Map<string, string>();
     private readonly _activeRequests = new Map<string, () => void>();

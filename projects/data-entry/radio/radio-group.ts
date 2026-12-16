@@ -40,6 +40,7 @@ let nextGroupId = 0;
     host: {
         class: 'pi-radio-group-host',
         role: 'radiogroup',
+        '[attr.aria-invalid]': 'isInvalid() ? "true" : null',
     },
 })
 export class PiRadioGroup implements ControlValueAccessor {
@@ -52,6 +53,8 @@ export class PiRadioGroup implements ControlValueAccessor {
     readonly optionType = input<PI_RADIO_OPTION_TYPE>('default');
     readonly buttonStyle = input<PI_RADIO_BUTTON_STYLE>('outline');
     readonly disabled = input(false, { transform: booleanAttribute });
+    readonly invalid = input(false, { transform: booleanAttribute });
+    readonly status = input<'default' | 'error' | 'warning'>('default');
     readonly animated = input(true, { transform: booleanAttribute });
     readonly name = input<string>('');
 
@@ -72,6 +75,7 @@ export class PiRadioGroup implements ControlValueAccessor {
     private _onTouched: () => void = () => undefined;
 
     readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
+    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
     readonly groupName = computed(() => this.name() || this._autoName);
     protected readonly isButtonMode = computed(
         () => this.optionType() === 'button' && this.buttonStyle() === 'solid'

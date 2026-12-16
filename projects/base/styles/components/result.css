@@ -1,0 +1,140 @@
+/* ==========================================================================
+   RESULT (.pi-result)
+   ========================================================================== */
+.pi-result-host {
+    display: block;
+}
+
+.pi-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-inline: calc(var(--pi-spacing) * 6);
+    padding-block: calc(var(--pi-spacing) * 8);
+    text-align: center;
+
+    .pi-result-badge {
+        display: inline-flex;
+        width: calc(var(--pi-spacing) * 14);
+        height: calc(var(--pi-spacing) * 14);
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        border: 1px solid var(--pi-border);
+
+        &.pi-result-badge--empty {
+            border-color: var(--pi-border);
+            background-color: var(--pi-bg-subtle);
+            color: var(--pi-text-muted);
+        }
+        &.pi-result-badge--success {
+            background-color: var(--pi-success-bg);
+            border-color: var(--pi-success-border);
+            color: var(--pi-success);
+        }
+        &.pi-result-badge--info {
+            background-color: var(--pi-info-bg);
+            border-color: var(--pi-info-border);
+            color: var(--pi-info);
+        }
+        &.pi-result-badge--warning {
+            background-color: var(--pi-warning-bg);
+            border-color: var(--pi-warning-border);
+            color: var(--pi-warning);
+        }
+        &.pi-result-badge--error {
+            background-color: var(--pi-error-bg);
+            border-color: var(--pi-error-border);
+            color: var(--pi-error);
+        }
+        &.pi-result-badge--http {
+            background-color: var(--pi-surface);
+            border-color: var(--pi-border-strong);
+            color: var(--pi-primary);
+        }
+    }
+
+    .pi-result-http-badge {
+        display: inline-flex;
+        height: calc(var(--pi-spacing) * 14);
+        min-width: 72px;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--pi-radius-xl);
+        border: 1px solid var(--pi-border-strong);
+        background-color: var(--pi-surface);
+        padding-inline: calc(var(--pi-spacing) * 4);
+        font-family: var(--pi-font-mono);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--pi-primary);
+    }
+
+    .pi-result-title {
+        margin-top: calc(var(--pi-spacing) * 4);
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.375;
+        color: var(--pi-text);
+    }
+
+    .pi-result-subtitle {
+        margin-top: calc(var(--pi-spacing) * 1.5);
+        max-width: 28rem;
+        font-size: 13.5px;
+        line-height: 1.625;
+        color: var(--pi-text-muted);
+    }
+
+    .pi-result-extra {
+        margin-top: calc(var(--pi-spacing) * 4);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--pi-spacing) * 3);
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .pi-result-body {
+        margin-top: calc(var(--pi-spacing) * 3);
+        width: 100%;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    &.pi-result--sm {
+        padding-inline: calc(var(--pi-spacing) * 4);
+        padding-block: calc(var(--pi-spacing) * 5);
+
+        .pi-result-badge {
+            width: calc(var(--pi-spacing) * 10);
+            height: calc(var(--pi-spacing) * 10);
+        }
+
+        .pi-result-http-badge {
+            height: calc(var(--pi-spacing) * 10);
+            min-width: calc(var(--pi-spacing) * 14);
+            border-radius: var(--pi-radius-lg);
+            padding-inline: calc(var(--pi-spacing) * 3);
+            font-size: 16px;
+        }
+
+        .pi-result-title {
+            margin-top: calc(var(--pi-spacing) * 2.5);
+            font-size: 14px;
+        }
+
+        .pi-result-subtitle {
+            margin-top: calc(var(--pi-spacing) * 1);
+            max-width: 20rem;
+            font-size: 12px;
+        }
+    }
+}

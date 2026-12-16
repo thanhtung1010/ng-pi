@@ -1,0 +1,63 @@
+/* --------------------------------------------------------------------------
+   ADDRESS (.pi-address)
+   -------------------------------------------------------------------------- */
+.pi-address-host {
+    display: block;
+    width: 100%;
+}
+
+.pi-address {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--pi-spacing) * 3.5);
+
+    &.pi-address--disabled {
+        opacity: 0.72;
+    }
+
+    .pi-address-loading {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 2);
+        font-size: 0.75rem;
+        color: var(--pi-text-muted);
+    }
+
+    .pi-address-loading-icon {
+        animation: pi-spin 1s linear infinite;
+    }
+
+    .pi-address-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: calc(var(--pi-spacing) * 3);
+
+        @media (min-width: 640px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        &.pi-address-grid--intl {
+            @media (min-width: 640px) {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+    }
+
+    .pi-address-field {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--pi-spacing) * 1.5);
+        min-width: 0;
+
+        &.pi-address-field--full {
+            width: 100%;
+        }
+    }
+
+    .pi-address-label {
+        font-size: 0.8125rem;
+        font-weight: 500;
+        line-height: 1.25rem;
+        color: var(--pi-text-secondary);
+    }
+}

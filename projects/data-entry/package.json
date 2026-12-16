@@ -38,6 +38,84 @@
         },
         "./styles/data-entry.css": {
             "default": "./styles/data-entry.css"
+        },
+        "./checkbox.css": {
+            "default": "./styles/components/checkbox.css"
+        },
+        "./styles/components/checkbox.css": {
+            "default": "./styles/components/checkbox.css"
+        },
+        "./date-picker.css": {
+            "default": "./styles/components/date-picker.css"
+        },
+        "./styles/components/date-picker.css": {
+            "default": "./styles/components/date-picker.css"
+        },
+        "./editor.css": {
+            "default": "./styles/components/editor.css"
+        },
+        "./styles/components/editor.css": {
+            "default": "./styles/components/editor.css"
+        },
+        "./form.css": {
+            "default": "./styles/components/form.css"
+        },
+        "./styles/components/form.css": {
+            "default": "./styles/components/form.css"
+        },
+        "./input.css": {
+            "default": "./styles/components/input.css"
+        },
+        "./styles/components/input.css": {
+            "default": "./styles/components/input.css"
+        },
+        "./input-number.css": {
+            "default": "./styles/components/input-number.css"
+        },
+        "./styles/components/input-number.css": {
+            "default": "./styles/components/input-number.css"
+        },
+        "./radio.css": {
+            "default": "./styles/components/radio.css"
+        },
+        "./styles/components/radio.css": {
+            "default": "./styles/components/radio.css"
+        },
+        "./select.css": {
+            "default": "./styles/components/select.css"
+        },
+        "./styles/components/select.css": {
+            "default": "./styles/components/select.css"
+        },
+        "./steps.css": {
+            "default": "./styles/components/steps.css"
+        },
+        "./styles/components/steps.css": {
+            "default": "./styles/components/steps.css"
+        },
+        "./switch.css": {
+            "default": "./styles/components/switch.css"
+        },
+        "./styles/components/switch.css": {
+            "default": "./styles/components/switch.css"
+        },
+        "./textarea.css": {
+            "default": "./styles/components/textarea.css"
+        },
+        "./styles/components/textarea.css": {
+            "default": "./styles/components/textarea.css"
+        },
+        "./time-picker.css": {
+            "default": "./styles/components/time-picker.css"
+        },
+        "./styles/components/time-picker.css": {
+            "default": "./styles/components/time-picker.css"
+        },
+        "./upload.css": {
+            "default": "./styles/components/upload.css"
+        },
+        "./styles/components/upload.css": {
+            "default": "./styles/components/upload.css"
         }
     }
 }

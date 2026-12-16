@@ -24,8 +24,7 @@
     ],
     "peerDependencies": {
         "@angular/common": ">=22.0.0",
-        "@angular/core": ">=22.0.0",
-        "rxjs": ">=7.8.0"
+        "@angular/core": ">=22.0.0"
     },
     "dependencies": {
         "tslib": "^2.3.0"
@@ -42,6 +41,72 @@
         },
         "./styles/base.css": {
             "default": "./styles/base.css"
+        },
+        "./button.css": {
+            "default": "./styles/components/button.css"
+        },
+        "./styles/components/button.css": {
+            "default": "./styles/components/button.css"
+        },
+        "./divider.css": {
+            "default": "./styles/components/divider.css"
+        },
+        "./styles/components/divider.css": {
+            "default": "./styles/components/divider.css"
+        },
+        "./flex.css": {
+            "default": "./styles/components/flex.css"
+        },
+        "./styles/components/flex.css": {
+            "default": "./styles/components/flex.css"
+        },
+        "./grid.css": {
+            "default": "./styles/components/grid.css"
+        },
+        "./styles/components/grid.css": {
+            "default": "./styles/components/grid.css"
+        },
+        "./icon.css": {
+            "default": "./styles/components/icon.css"
+        },
+        "./styles/components/icon.css": {
+            "default": "./styles/components/icon.css"
+        },
+        "./layout.css": {
+            "default": "./styles/components/layout.css"
+        },
+        "./styles/components/layout.css": {
+            "default": "./styles/components/layout.css"
+        },
+        "./loading.css": {
+            "default": "./styles/components/loading.css"
+        },
+        "./styles/components/loading.css": {
+            "default": "./styles/components/loading.css"
+        },
+        "./result.css": {
+            "default": "./styles/components/result.css"
+        },
+        "./styles/components/result.css": {
+            "default": "./styles/components/result.css"
+        },
+        "./space.css": {
+            "default": "./styles/components/space.css"
+        },
+        "./styles/components/space.css": {
+            "default": "./styles/components/space.css"
+        },
+        "./splitter.css": {
+            "default": "./styles/components/splitter.css"
+        },
+        "./styles/components/splitter.css": {
+            "default": "./styles/components/splitter.css"
+        },
+        "./typography.css": {
+            "default": "./styles/components/typography.css"
+        },
+        "./styles/components/typography.css": {
+            "default": "./styles/components/typography.css"
         }
     }
 }

@@ -30,7 +30,9 @@ import {
     findCountryByCode,
     sortCountriesWithPreferred,
 } from '@ng-pi/geo';
-import { AsYouTypeFormatter, PhoneNumberFormat, PhoneNumberUtil } from 'google-libphonenumber';
+import type { CountryCode } from 'libphonenumber-js/min';
+
+type PhoneLibModule = typeof import('libphonenumber-js/min');
 
 interface PiPhoneCountryOptionView {
     readonly country: PiCountry;
@@ -58,15 +60,18 @@ export class PiPhoneInput implements ControlValueAccessor {
     private readonly _overlay = inject(PiOverlayService);
     private readonly _geoData = inject(PiGeoDataService);
     private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-    private readonly _phoneUtil = PhoneNumberUtil.getInstance();
+    private _phoneLibPromise: Promise<PhoneLibModule> | null = null;
+    private readonly _phoneLib = signal<PhoneLibModule | null>(null);
 
     readonly defaultCountry = input<string>('VN');
     readonly locale = input<PiGeoLocale>('en');
     readonly preferredCountries = input<readonly string[]>(['VN', 'SG']);
     readonly countries = input<readonly PiCountry[] | undefined>(undefined);
     readonly showFlag = input(true, { transform: booleanAttribute });
+    readonly size = input<'sm' | 'md' | 'lg'>('md');
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly readonly = input(false, { transform: booleanAttribute });
+    readonly invalid = input(false, { transform: booleanAttribute });
     readonly status = input<PiGeoStatus>('default');
     readonly placeholder = input<string>('Enter phone number');
     readonly searchPlaceholder = input<string>('Search country or dial code...');
@@ -146,14 +151,16 @@ export class PiPhoneInput implements ControlValueAccessor {
         const code = this.activeCountryCode();
         const found = findCountryByCode(list, code) ?? findCountryByCode(list, 'VN') ?? list[0];
         if (found) return found;
-        const dialNum = this._phoneUtil.getCountryCodeForRegion(code);
+        const lib = this._phoneLib();
+        const dialNum =
+            lib && lib.isSupportedCountry(code) ? lib.getCountryCallingCode(code) : '';
         return {
             code,
             name: code,
             nameVi: code,
             nationality: code,
             nationalityVi: code,
-            dialCode: dialNum > 0 ? `+${dialNum}` : '+84',
+            dialCode: dialNum ? `+${dialNum}` : '+84',
             flag: '🇻🇳',
         };
     });
@@ -187,9 +194,11 @@ export class PiPhoneInput implements ControlValueAccessor {
             }));
     });
 
+    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+
     protected readonly wrapperClasses = computed(() => {
-        const classes = ['pi-phone-input'];
-        if (this.status() === 'error') classes.push('pi-phone-input--error');
+        const classes = ['pi-phone-input', `pi-phone-input--${this.size()}`];
+        if (this.isInvalid()) classes.push('pi-phone-input--error');
         else if (this.status() === 'warning') classes.push('pi-phone-input--warning');
         if (this.isDisabled()) classes.push('pi-phone-input--disabled');
         if (this.readonly()) classes.push('pi-phone-input--readonly');
@@ -203,18 +212,20 @@ export class PiPhoneInput implements ControlValueAccessor {
             return;
         }
 
-        const region = this.activeCountry().code;
-        try {
-            const parsed = this._phoneUtil.parseAndKeepRawInput(raw, region);
-            const detectedRegion = this._phoneUtil.getRegionCodeForNumber(parsed);
-            if (detectedRegion && findCountryByCode(this.resolvedCountries(), detectedRegion)) {
-                this.selectedCountryCode.set(detectedRegion.toUpperCase());
+        this.displayValue.set(raw);
+        const region = this.activeCountry().code as CountryCode;
+        void this._loadPhoneLib().then((lib) => {
+            try {
+                const parsed = lib.parsePhoneNumberFromString(raw, region);
+                if (!parsed) return;
+                if (parsed.country && findCountryByCode(this.resolvedCountries(), parsed.country)) {
+                    this.selectedCountryCode.set(parsed.country.toUpperCase());
+                }
+                this.displayValue.set(parsed.formatNational());
+            } catch {
+                // Keep raw value when unparseable.
             }
-            const formatted = this._phoneUtil.format(parsed, PhoneNumberFormat.NATIONAL);
-            this.displayValue.set(formatted);
-        } catch {
-            this.displayValue.set(raw);
-        }
+        });
     }
 
     registerOnChange(fn: (value: string) => void): void {
@@ -268,6 +279,10 @@ export class PiPhoneInput implements ControlValueAccessor {
         this.query.set(target?.value ?? '');
     }
 
+    protected onNumberFocus(): void {
+        void this._loadPhoneLib();
+    }
+
     protected onNumberInput(event: Event): void {
         if (this.isDisabled() || this.readonly()) return;
         const target = event.target as HTMLInputElement | null;
@@ -277,6 +292,16 @@ export class PiPhoneInput implements ControlValueAccessor {
 
     protected onNumberBlur(): void {
         this._onTouched();
+    }
+
+    private _loadPhoneLib(): Promise<PhoneLibModule> {
+        if (!this._phoneLibPromise) {
+            this._phoneLibPromise = import('libphonenumber-js/min').then((mod) => {
+                this._phoneLib.set(mod);
+                return mod;
+            });
+        }
+        return this._phoneLibPromise;
     }
 
     private _processRawInput(raw: string): void {
@@ -299,7 +324,21 @@ export class PiPhoneInput implements ControlValueAccessor {
             return;
         }
 
-        const formattedDisplay = this._formatAsYouType(trimmed, region);
+        const loaded = this._phoneLib();
+        if (loaded) {
+            this._applyPhoneLib(loaded, trimmed, country);
+            return;
+        }
+
+        this.displayValue.set(trimmed);
+        void this._loadPhoneLib().then((lib) => {
+            this._applyPhoneLib(lib, trimmed, country);
+        });
+    }
+
+    private _applyPhoneLib(lib: PhoneLibModule, trimmed: string, country: PiCountry): void {
+        const region = country.code as CountryCode;
+        const formattedDisplay = this._formatAsYouType(lib, trimmed, region);
         this.displayValue.set(formattedDisplay);
 
         let e164 = trimmed;
@@ -309,14 +348,15 @@ export class PiPhoneInput implements ControlValueAccessor {
         let isPossible = false;
 
         try {
-            const parsed = this._phoneUtil.parseAndKeepRawInput(trimmed, region);
-            isPossible = this._phoneUtil.isPossibleNumber(parsed);
-            isValid = this._phoneUtil.isValidNumberForRegion(parsed, region) || this._phoneUtil.isValidNumber(parsed);
-            nationalNumber = this._phoneUtil.format(parsed, PhoneNumberFormat.NATIONAL);
-            internationalNumber = this._phoneUtil.format(parsed, PhoneNumberFormat.INTERNATIONAL);
-            const parsedE164 = this._phoneUtil.format(parsed, PhoneNumberFormat.E164);
-            if (isValid) {
-                e164 = parsedE164;
+            const parsed = lib.parsePhoneNumberFromString(trimmed, region);
+            if (parsed) {
+                isPossible = parsed.isPossible();
+                isValid = parsed.isValid();
+                nationalNumber = parsed.formatNational();
+                internationalNumber = parsed.formatInternational();
+                if (isValid && parsed.number) {
+                    e164 = parsed.number;
+                }
             }
         } catch {
             isValid = false;
@@ -328,27 +368,20 @@ export class PiPhoneInput implements ControlValueAccessor {
             e164,
             nationalNumber,
             internationalNumber,
-            country: region,
+            country: country.code,
             dialCode: country.dialCode,
             isValid,
             isPossible,
         });
     }
 
-    private _formatAsYouType(raw: string, regionCode: string): string {
+    private _formatAsYouType(lib: PhoneLibModule, raw: string, regionCode: CountryCode): string {
         const cleaned = raw.replace(/[^\d+]/g, '');
         if (!cleaned) return '';
 
         try {
-            const formatter = new AsYouTypeFormatter(regionCode);
-            formatter.clear();
-            let result = '';
-            for (let i = 0; i < cleaned.length; i++) {
-                const ch = cleaned[i];
-                if (ch === '+' && i > 0) continue;
-                result = formatter.inputDigit(ch);
-            }
-            return result || cleaned;
+            const formatter = new lib.AsYouType(regionCode);
+            return formatter.input(cleaned) || cleaned;
         } catch {
             return raw;
         }

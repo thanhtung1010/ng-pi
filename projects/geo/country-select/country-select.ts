@@ -63,8 +63,10 @@ export class PiCountrySelect implements ControlValueAccessor {
     readonly showDialCode = input(false, { transform: booleanAttribute });
     readonly preferredCountries = input<readonly string[]>(['VN', 'SG']);
     readonly countries = input<readonly PiCountry[] | undefined>(undefined);
+    readonly size = input<'sm' | 'md' | 'lg'>('md');
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly clearable = input(false, { transform: booleanAttribute });
+    readonly invalid = input(false, { transform: booleanAttribute });
     readonly status = input<PiGeoStatus>('default');
     readonly placeholder = input<string>('Select country');
     readonly searchPlaceholder = input<string>('Search country, code, or dial code...');
@@ -170,10 +172,12 @@ export class PiCountrySelect implements ControlValueAccessor {
             }));
     });
 
+    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+
     protected readonly triggerClasses = computed(() => {
-        const classes = ['pi-country-select-trigger'];
+        const classes = ['pi-country-select-trigger', `pi-country-select-trigger--${this.size()}`];
         if (this.open()) classes.push('pi-country-select-trigger--open');
-        if (this.status() === 'error') classes.push('pi-country-select-trigger--error');
+        if (this.isInvalid()) classes.push('pi-country-select-trigger--error');
         else if (this.status() === 'warning') classes.push('pi-country-select-trigger--warning');
         if (this.isDisabled()) classes.push('pi-country-select-trigger--disabled');
         return classes.join(' ');

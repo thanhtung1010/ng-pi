@@ -1,0 +1,357 @@
+/* ==========================================================================
+   PAGINATION (.pi-pagination)
+   ========================================================================== */
+.pi-pagination {
+    container-type: inline-size;
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--pi-spacing) * 3);
+
+    .pi-pagination-simple {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 2);
+    }
+
+    .pi-pagination-simple-total {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--pi-text-muted);
+        user-select: none;
+    }
+
+    .pi-pagination-simple-input {
+        height: calc(var(--pi-spacing) * 9);
+        width: calc(var(--pi-spacing) * 12);
+        border-radius: var(--pi-radius-md);
+        border: 1px solid var(--pi-border-strong);
+        background-color: var(--pi-surface);
+        padding-inline: calc(var(--pi-spacing) * 1.5);
+        text-align: center;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--pi-text);
+
+        &:focus-visible {
+            border-color: var(--pi-primary);
+            outline: none;
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            background-color: var(--pi-bg-disabled);
+            color: var(--pi-text-disabled);
+        }
+    }
+
+    .pi-pagination-info {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 1.5);
+        font-size: 13px;
+        color: var(--pi-text-secondary);
+    }
+
+    .pi-pagination-total {
+        color: var(--pi-text-muted);
+    }
+
+    .pi-pagination-combobox {
+        display: inline-flex;
+        height: calc(var(--pi-spacing) * 9);
+        align-items: center;
+        overflow: hidden;
+        border-radius: var(--pi-radius-md);
+        border: 1px solid var(--pi-border-strong);
+        background-color: var(--pi-surface);
+        font-size: 14px;
+        transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover:not(.pi-pagination-combobox--disabled) {
+            border-color: var(--pi-border-hover);
+        }
+
+        &:focus-within:not(.pi-pagination-combobox--disabled) {
+            border-color: var(--pi-primary);
+        }
+
+        &.pi-pagination-combobox--disabled {
+            cursor: not-allowed;
+            border-color: var(--pi-border);
+            background-color: var(--pi-bg-disabled);
+            color: var(--pi-text-disabled);
+        }
+    }
+
+    .pi-pagination-combobox-input {
+        height: 100%;
+        width: calc(var(--pi-spacing) * 10);
+        border: 0;
+        background: transparent;
+        padding-inline: calc(var(--pi-spacing) * 1.5);
+        text-align: center;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--pi-text);
+        outline: none;
+
+        &.pi-pagination-combobox-input--disabled {
+            cursor: not-allowed;
+            color: var(--pi-text-disabled);
+        }
+    }
+
+    .pi-pagination-combobox-trigger {
+        display: inline-flex;
+        height: 100%;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-left: 1px solid var(--pi-border);
+        background: transparent;
+        padding-inline: calc(var(--pi-spacing) * 1.5);
+        color: var(--pi-text-muted);
+        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover:not(:disabled) {
+            background-color: var(--pi-surface-hover);
+            color: var(--pi-text);
+        }
+
+        &.pi-pagination-combobox-trigger--disabled {
+            cursor: not-allowed;
+            color: var(--pi-text-disabled);
+        }
+    }
+
+    .pi-pagination-controls {
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 1.5);
+
+        &.pi-pagination-controls--wide {
+            display: none;
+
+            @container (min-width: 28rem) {
+                display: flex;
+            }
+
+            @media (max-width: 639px) {
+                display: none;
+            }
+        }
+
+        &.pi-pagination-controls--medium {
+            display: none;
+            gap: calc(var(--pi-spacing) * 1);
+
+            @container (min-width: 24rem) {
+                display: flex;
+            }
+
+            @container (min-width: 28rem) {
+                display: none;
+            }
+
+            @media (max-width: 639px) {
+                display: none;
+            }
+        }
+
+        &.pi-pagination-controls--compact {
+            display: flex;
+
+            @container (min-width: 24rem) {
+                display: none;
+            }
+
+            @media (max-width: 639px) {
+                display: flex;
+            }
+        }
+    }
+
+    @media (max-width: 639px) {
+        justify-content: center;
+
+        .pi-pagination-info {
+            display: none;
+        }
+    }
+
+    .pi-pagination-compact-status {
+        pointer-events: none;
+        padding-inline: calc(var(--pi-spacing) * 1.5);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--pi-text-secondary);
+        user-select: none;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .pi-pagination-btn {
+        display: inline-flex;
+        height: calc(var(--pi-spacing) * 9);
+        min-width: calc(var(--pi-spacing) * 9);
+        padding-inline: calc(var(--pi-spacing) * 2.5);
+        font-size: 14px;
+        border-radius: var(--pi-radius-md);
+        align-items: center;
+        justify-content: center;
+        font-weight: 500;
+        user-select: none;
+        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .pi-pagination-nav {
+        border: 1px solid var(--pi-border);
+        background-color: var(--pi-surface);
+        color: var(--pi-text-secondary);
+        cursor: pointer;
+
+        &.pi-pagination-nav--wide {
+            gap: calc(var(--pi-spacing) * 1);
+            padding-inline: calc(var(--pi-spacing) * 2.5);
+        }
+
+        &:hover:not(.pi-pagination-btn--disabled) {
+            background-color: var(--pi-surface-hover);
+            color: var(--pi-text);
+        }
+    }
+
+    .pi-pagination-page {
+        border: 1px solid var(--pi-border);
+        background-color: var(--pi-surface);
+        color: var(--pi-text);
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+
+        &:hover:not(.pi-pagination-btn--disabled):not(.pi-pagination-page--active) {
+            background-color: var(--pi-surface-hover);
+        }
+
+        &.pi-pagination-page--active {
+            border-color: transparent;
+            background-color: var(--pi-primary);
+            font-weight: 600;
+            color: var(--pi-primary-fg);
+        }
+    }
+
+    .pi-pagination-jump {
+        pointer-events: none;
+        cursor: default;
+        border: 0;
+        background: transparent;
+        color: var(--pi-text-muted);
+    }
+
+    .pi-pagination-btn--disabled {
+        cursor: not-allowed;
+        border-color: var(--pi-border);
+        background-color: var(--pi-bg-disabled);
+        color: var(--pi-text-disabled);
+
+        &.pi-pagination-page--active {
+            border-color: transparent;
+            background-color: color-mix(in srgb, var(--pi-primary) 60%, transparent);
+            color: var(--pi-primary-fg);
+        }
+
+        &.pi-pagination-jump {
+            background-color: transparent;
+            color: var(--pi-text-disabled);
+        }
+    }
+
+    &.pi-pagination--sm {
+        .pi-pagination-simple-input {
+            height: calc(var(--pi-spacing) * 8);
+            width: calc(var(--pi-spacing) * 11);
+            font-size: 13px;
+            border-radius: var(--pi-radius-sm);
+        }
+
+        .pi-pagination-combobox {
+            height: calc(var(--pi-spacing) * 8);
+            font-size: 13px;
+            border-radius: var(--pi-radius-sm);
+        }
+
+        .pi-pagination-btn {
+            height: calc(var(--pi-spacing) * 8);
+            min-width: calc(var(--pi-spacing) * 8);
+            padding-inline: calc(var(--pi-spacing) * 2);
+            font-size: 13px;
+            border-radius: var(--pi-radius-sm);
+        }
+    }
+}
+
+.pi-pagination-dropdown {
+    position: fixed;
+    z-index: 50;
+    max-height: calc(var(--pi-spacing) * 56);
+    overflow-y: auto;
+    border-radius: var(--pi-radius-lg);
+    border: 1px solid var(--pi-border-strong);
+    background-color: var(--pi-surface);
+    padding: calc(var(--pi-spacing) * 1);
+    box-shadow: var(--pi-shadow-lg);
+
+    &.pi-pagination-dropdown--page {
+        width: calc(var(--pi-spacing) * 20);
+    }
+
+    &.pi-pagination-dropdown--limit {
+        width: calc(var(--pi-spacing) * 24);
+    }
+
+    .pi-pagination-dropdown-option {
+        display: flex;
+        height: calc(var(--pi-spacing) * 8);
+        width: 100%;
+        cursor: pointer;
+        align-items: center;
+        justify-content: space-between;
+        border: 0;
+        background: transparent;
+        border-radius: var(--pi-radius-sm);
+        padding-inline: calc(var(--pi-spacing) * 2.5);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        color: var(--pi-text);
+        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover:not(.pi-pagination-dropdown-option--selected) {
+            background-color: var(--pi-surface-hover);
+        }
+
+        &.pi-pagination-dropdown-option--selected {
+            background-color: var(--pi-bg-selected);
+            font-weight: 600;
+            color: var(--pi-primary);
+        }
+    }
+
+    .pi-pagination-dropdown-check {
+        flex-shrink: 0;
+        color: var(--pi-primary);
+    }
+}
+
+.pi-tree-host,
+.pi-pagination-host,
+.pi-tree-svg-host,
+.pi-table-host {
+    display: block;
+    width: 100%;
+}

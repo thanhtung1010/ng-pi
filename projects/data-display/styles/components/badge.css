@@ -1,0 +1,140 @@
+/* ==========================================================================
+   DATA DISPLAY COMPONENTS
+   Avatar, Badge, Card, Collapse, Descriptions, Tag, Timeline
+   ========================================================================== */
+
+@keyframes pi-badge-pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pi-badge-dot--processing {
+        animation: none;
+    }
+}
+
+/* ==========================================================================
+   BADGE (.pi-badge)
+   ========================================================================== */
+.pi-badge-host {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+
+    .pi-badge-status {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 2);
+    }
+
+    .pi-badge-status-dot {
+        display: inline-block;
+        width: calc(var(--pi-spacing) * 2);
+        height: calc(var(--pi-spacing) * 2);
+        flex-shrink: 0;
+        border-radius: 9999px;
+
+        &.pi-badge-status-dot--default {
+            background-color: var(--pi-text-muted);
+        }
+        &.pi-badge-status-dot--processing {
+            background-color: var(--pi-info);
+            animation: pi-badge-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        &.pi-badge-status-dot--success {
+            background-color: var(--pi-success);
+        }
+        &.pi-badge-status-dot--warning {
+            background-color: var(--pi-warning);
+        }
+        &.pi-badge-status-dot--error {
+            background-color: var(--pi-error);
+        }
+    }
+
+    .pi-badge-status-text {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--pi-text);
+    }
+
+    .pi-badge-standalone-dot {
+        display: inline-block;
+        width: calc(var(--pi-spacing) * 2.5);
+        height: calc(var(--pi-spacing) * 2.5);
+        border-radius: 9999px;
+        background-color: var(--pi-error);
+    }
+
+    .pi-badge-pill {
+        display: inline-flex;
+        height: calc(var(--pi-spacing) * 6);
+        min-width: calc(var(--pi-spacing) * 6);
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        padding-inline: calc(var(--pi-spacing) * 2.5);
+        font-size: 12px;
+        line-height: 1;
+        font-weight: 600;
+        user-select: none;
+
+        &.pi-badge-pill--default {
+            background-color: var(--pi-bg-muted);
+            color: var(--pi-text);
+            border: 1px solid var(--pi-border);
+        }
+        &.pi-badge-pill--primary {
+            background-color: var(--pi-primary);
+            color: var(--pi-primary-fg);
+        }
+        &.pi-badge-pill--subtle {
+            background-color: var(--pi-primary-subtle);
+            color: var(--pi-on-sweet);
+            border: 1px solid var(--pi-sweet-border);
+        }
+    }
+
+    .pi-badge-attached {
+        position: relative;
+        display: inline-flex;
+        flex-shrink: 0;
+    }
+
+    .pi-badge-count {
+        position: absolute;
+        top: calc(var(--pi-spacing) * -1.5);
+        right: calc(var(--pi-spacing) * -1.5);
+        display: inline-flex;
+        height: calc(var(--pi-spacing) * 5);
+        min-width: calc(var(--pi-spacing) * 5);
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        background-color: var(--pi-error);
+        padding-inline: calc(var(--pi-spacing) * 1.5);
+        font-size: 11px;
+        line-height: 1;
+        font-weight: 600;
+        color: var(--pi-primary-fg);
+        box-shadow: 0 0 0 2px var(--pi-surface);
+        user-select: none;
+    }
+
+    .pi-badge-dot {
+        position: absolute;
+        top: calc(var(--pi-spacing) * -0.5);
+        right: calc(var(--pi-spacing) * -0.5);
+        width: calc(var(--pi-spacing) * 2.5);
+        height: calc(var(--pi-spacing) * 2.5);
+        border-radius: 9999px;
+        background-color: var(--pi-error);
+        box-shadow: 0 0 0 2px var(--pi-surface);
+    }
+}

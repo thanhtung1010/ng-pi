@@ -1,0 +1,201 @@
+/* ==========================================================================
+   TIMELINE (.pi-timeline)
+   ========================================================================== */
+.pi-timeline-host {
+    display: block;
+    width: 100%;
+}
+
+.pi-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    .pi-timeline-indicator {
+        pointer-events: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-radius: 9999px;
+        background-color: color-mix(in srgb, var(--pi-primary) 15%, transparent);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--pi-primary) 35%, transparent);
+        transition: none;
+
+        &.pi-timeline-indicator--animated {
+            transition-property: transform, width, height, opacity;
+            transition-duration: 250ms;
+            transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
+        }
+    }
+
+    .pi-timeline-item {
+        display: flex;
+        gap: calc(var(--pi-spacing) * 4);
+
+        &.pi-timeline-item--last .pi-timeline-content {
+            padding-bottom: 0;
+        }
+    }
+
+    .pi-timeline-marker-col {
+        display: flex;
+        width: calc(var(--pi-spacing) * 6);
+        flex-shrink: 0;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .pi-timeline-dot {
+        position: relative;
+        z-index: 10;
+        margin-top: calc(var(--pi-spacing) * 1.5);
+        width: calc(var(--pi-spacing) * 2.5);
+        height: calc(var(--pi-spacing) * 2.5);
+        flex-shrink: 0;
+        border-radius: 9999px;
+
+        &.pi-timeline-node--tone-primary,
+        &.pi-timeline-node--status-finish {
+            background-color: var(--pi-primary);
+        }
+        &.pi-timeline-node--tone-success {
+            background-color: var(--pi-success);
+        }
+        &.pi-timeline-node--tone-warning {
+            background-color: var(--pi-warning);
+        }
+        &.pi-timeline-node--tone-error,
+        &.pi-timeline-node--status-error {
+            background-color: var(--pi-error);
+        }
+        &.pi-timeline-node--tone-neutral,
+        &.pi-timeline-node--status-wait {
+            background-color: var(--pi-border-strong);
+        }
+        &.pi-timeline-node--status-process {
+            background-color: var(--pi-primary);
+            transform: scale(1.15);
+        }
+    }
+
+    .pi-timeline-icon-wrap {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        width: calc(var(--pi-spacing) * 6);
+        height: calc(var(--pi-spacing) * 6);
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        border: 1px solid var(--pi-border);
+
+        &.pi-timeline-node--tone-primary {
+            border-color: var(--pi-sweet-border);
+            background-color: var(--pi-sweet);
+            color: var(--pi-primary);
+        }
+        &.pi-timeline-node--tone-success {
+            border-color: var(--pi-success-border);
+            background-color: var(--pi-success-bg);
+            color: var(--pi-success);
+        }
+        &.pi-timeline-node--tone-warning {
+            border-color: var(--pi-warning-border);
+            background-color: var(--pi-warning-bg);
+            color: var(--pi-warning);
+        }
+        &.pi-timeline-node--tone-error,
+        &.pi-timeline-node--status-error {
+            border-color: var(--pi-error-border);
+            background-color: var(--pi-error-bg);
+            color: var(--pi-error);
+        }
+        &.pi-timeline-node--tone-neutral {
+            border-color: var(--pi-border);
+            background-color: var(--pi-bg-subtle);
+            color: var(--pi-text-secondary);
+        }
+        &.pi-timeline-node--status-finish {
+            border-color: var(--pi-primary);
+            background-color: var(--pi-primary);
+            color: var(--pi-on-primary);
+        }
+        &.pi-timeline-node--status-process {
+            border-color: var(--pi-primary);
+            background-color: var(--pi-sweet);
+            color: var(--pi-primary);
+        }
+        &.pi-timeline-node--status-wait {
+            border-color: var(--pi-border);
+            background-color: var(--pi-bg-subtle);
+            color: var(--pi-text-muted);
+        }
+    }
+
+    .pi-timeline-rail {
+        margin-block: calc(var(--pi-spacing) * 1);
+        width: 2px;
+        flex: 1 1 0%;
+        min-height: calc(var(--pi-spacing) * 6);
+        background-color: var(--pi-border);
+
+        &.pi-timeline-rail--finish {
+            background-color: color-mix(in srgb, var(--pi-primary) 60%, transparent);
+        }
+    }
+
+    &.pi-timeline--animated {
+        .pi-timeline-dot,
+        .pi-timeline-icon-wrap,
+        .pi-timeline-rail {
+            transition-property: background-color, border-color, color, transform;
+            transition-duration: 200ms;
+            transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
+        }
+    }
+
+    .pi-timeline-content {
+        min-width: 0;
+        flex: 1 1 0%;
+        padding-bottom: calc(var(--pi-spacing) * 5);
+    }
+
+    .pi-timeline-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--pi-spacing) * 2);
+    }
+
+    .pi-timeline-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--pi-text);
+    }
+
+    .pi-timeline-timestamp {
+        font-family: var(--pi-font-mono);
+        font-size: 12px;
+        color: var(--pi-text-muted);
+    }
+
+    .pi-timeline-description {
+        margin: 0;
+        margin-top: calc(var(--pi-spacing) * 0.5);
+        font-size: 13px;
+        color: var(--pi-text-secondary);
+    }
+}

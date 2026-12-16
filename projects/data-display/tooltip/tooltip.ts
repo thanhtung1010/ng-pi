@@ -1,7 +1,9 @@
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
     ElementRef,
+    PLATFORM_ID,
     computed,
     effect,
     inject,
@@ -11,14 +13,17 @@ import {
 } from '@angular/core';
 import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@ng-pi/base/internal/overlay';
 
+let nextCompTooltipId = 0;
+
 @Component({
     selector: 'pi-tooltip',
     template: `
         <span
             #triggerRef
             class="pi-tooltip-trigger"
+            [attr.aria-describedby]="visible() && text() ? tooltipId : null"
             (mouseenter)="show()"
-            (mouseleave)="hide()"
+            (mouseleave)="scheduleHide()"
             (focusin)="show()"
             (focusout)="hide()"
         >
@@ -28,6 +33,7 @@ import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@ng-pi/base/internal/ove
         @if (visible() && text()) {
             <div
                 #panelRef
+                [id]="tooltipId"
                 role="tooltip"
                 class="pi-tooltip"
                 [animate.enter]="enterClass()"
@@ -35,6 +41,8 @@ import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@ng-pi/base/internal/ove
                 [style.top.px]="coords().top"
                 [style.left.px]="coords().left"
                 [style.transform-origin]="coords().transformOrigin"
+                (mouseenter)="show()"
+                (mouseleave)="scheduleHide()"
             >
                 {{ text() }}
             </div>
@@ -47,11 +55,15 @@ import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@ng-pi/base/internal/ove
 })
 export class PiTooltip {
     private readonly _overlay = inject(PiOverlayService);
+    private readonly _document = inject(DOCUMENT);
+    private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
     readonly text = input<string>('');
     readonly placement = input<PI_OVERLAY_PLACEMENT>('top');
 
+    protected readonly tooltipId = `pi-tooltip-comp-${++nextCompTooltipId}`;
     protected readonly visible = signal(false);
+    private _hideTimer: ReturnType<typeof setTimeout> | null = null;
     protected readonly coords = signal<{
         top: number;
         left: number;
@@ -102,15 +114,45 @@ export class PiTooltip {
                 panelEl: panel,
                 onReposition: updatePosition,
             });
-            onCleanup(unbind);
+            const onKeyDown = (event: KeyboardEvent): void => {
+                if (event.key === 'Escape') {
+                    this.hide();
+                }
+            };
+            if (this._isBrowser) {
+                this._document.addEventListener('keydown', onKeyDown, true);
+            }
+            onCleanup(() => {
+                unbind();
+                if (this._isBrowser) {
+                    this._document.removeEventListener('keydown', onKeyDown, true);
+                }
+            });
         });
     }
 
     protected show(): void {
+        if (this._hideTimer !== null) {
+            clearTimeout(this._hideTimer);
+            this._hideTimer = null;
+        }
         this.visible.set(true);
     }
 
+    protected scheduleHide(): void {
+        if (this._hideTimer !== null) {
+            clearTimeout(this._hideTimer);
+        }
+        this._hideTimer = setTimeout(() => {
+            this.visible.set(false);
+        }, 80);
+    }
+
     protected hide(): void {
+        if (this._hideTimer !== null) {
+            clearTimeout(this._hideTimer);
+            this._hideTimer = null;
+        }
         this.visible.set(false);
     }
 }

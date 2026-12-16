@@ -55,7 +55,7 @@ export class PiInputNumber implements ControlValueAccessor {
     private readonly _isBrowser = isPlatformBrowser(this._platformId);
 
     readonly value = model<number | null>(null);
-    readonly size = input<PI_INPUT_NUMBER_SIZE>('lg');
+    readonly size = input<PI_INPUT_NUMBER_SIZE>('md');
     readonly min = input<number | undefined, unknown>(undefined, { transform: parseOptionalNumber });
     readonly max = input<number | undefined, unknown>(undefined, { transform: parseOptionalNumber });
     readonly step = input<number, unknown>(1, { transform: numberAttribute });

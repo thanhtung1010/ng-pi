@@ -1,0 +1,45 @@
+.pi-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* ==========================================================================
+   ICON (.pi-icon)
+   ========================================================================== */
+.pi-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    vertical-align: middle;
+
+    &.pi-spin {
+        animation: pi-spin-rotate 1s linear infinite;
+    }
+
+    .pi-icon-inline {
+        display: inline-flex;
+        width: 100%;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+
+        & > svg {
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .pi-icon-svg {
+        width: 100%;
+        height: 100%;
+    }
+}

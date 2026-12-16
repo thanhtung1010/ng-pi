@@ -4,6 +4,7 @@
     #combobox="ngCombobox"
     [disabled]="isDisabled()"
     [expanded]="open()"
+    [attr.aria-invalid]="isInvalid() ? 'true' : null"
     (expandedChange)="onExpandedChange($event)"
     [class]="triggerClasses()"
 >

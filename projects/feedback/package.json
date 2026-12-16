@@ -36,6 +36,42 @@
         },
         "./styles/feedback.css": {
             "default": "./styles/feedback.css"
+        },
+        "./alert.css": {
+            "default": "./styles/components/alert.css"
+        },
+        "./styles/components/alert.css": {
+            "default": "./styles/components/alert.css"
+        },
+        "./drawer.css": {
+            "default": "./styles/components/drawer.css"
+        },
+        "./styles/components/drawer.css": {
+            "default": "./styles/components/drawer.css"
+        },
+        "./message.css": {
+            "default": "./styles/components/message.css"
+        },
+        "./styles/components/message.css": {
+            "default": "./styles/components/message.css"
+        },
+        "./modal.css": {
+            "default": "./styles/components/modal.css"
+        },
+        "./styles/components/modal.css": {
+            "default": "./styles/components/modal.css"
+        },
+        "./notification.css": {
+            "default": "./styles/components/notification.css"
+        },
+        "./styles/components/notification.css": {
+            "default": "./styles/components/notification.css"
+        },
+        "./progress.css": {
+            "default": "./styles/components/progress.css"
+        },
+        "./styles/components/progress.css": {
+            "default": "./styles/components/progress.css"
         }
     }
 }

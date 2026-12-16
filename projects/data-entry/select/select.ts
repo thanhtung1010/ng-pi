@@ -45,12 +45,13 @@ export class PiSelect implements ControlValueAccessor {
     readonly searchPlaceholder = input<string>('Search...');
     readonly emptyText = input<string>('No options found');
     readonly clearAriaLabel = input<string>('Clear selection');
-    readonly size = input<PI_SELECT_SIZE>('lg');
+    readonly size = input<PI_SELECT_SIZE>('md');
     readonly multiple = input(false, { transform: booleanAttribute });
     readonly searchable = input(false, { transform: booleanAttribute });
     readonly clearable = input(false, { transform: booleanAttribute });
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
+    readonly status = input<'default' | 'error' | 'warning'>('default');
 
     protected readonly open = signal(false);
     protected readonly query = signal('');
@@ -115,12 +116,16 @@ export class PiSelect implements ControlValueAccessor {
 
     protected readonly hasValue = computed(() => this.selectedArray().length > 0);
 
+    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+
     protected readonly triggerClasses = computed(() => {
         const classes = ['pi-select-trigger', `pi-select-trigger--${this.size()}`];
         if (this.isDisabled()) {
             classes.push('pi-select-trigger--disabled');
-        } else if (this.invalid()) {
+        } else if (this.isInvalid()) {
             classes.push('pi-select-trigger--invalid');
+        } else if (this.status() === 'warning') {
+            classes.push('pi-select-trigger--warning');
         } else if (this.open()) {
             classes.push('pi-select-trigger--open');
         }

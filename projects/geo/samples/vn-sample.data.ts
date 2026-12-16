@@ -1,4 +1,4 @@
-import { PiVnAddressMapping, PiVnOldProvince, PiVnProvince } from './geo.types';
+import { PiVnAddressMapping, PiVnOldProvince, PiVnProvince } from '@ng-pi/geo';
 
 export const PI_VN_NEW_SAMPLE: readonly PiVnProvince[] = [
     {

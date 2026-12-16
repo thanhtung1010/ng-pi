@@ -33,6 +33,8 @@ export class PiSwitch implements ControlValueAccessor {
     readonly checked = model<boolean>(false);
     readonly size = input<PI_SWITCH_SIZE>('md');
     readonly disabled = input(false, { transform: booleanAttribute });
+    readonly invalid = input(false, { transform: booleanAttribute });
+    readonly status = input<'default' | 'error' | 'warning'>('default');
     readonly loading = input(false, { transform: booleanAttribute });
     readonly checkedLabel = input<string | undefined>(undefined);
     readonly uncheckedLabel = input<string | undefined>(undefined);
@@ -70,6 +72,7 @@ export class PiSwitch implements ControlValueAccessor {
     });
 
     protected readonly ariaChecked = computed(() => (this.checked() ? 'true' : 'false'));
+    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
 
     protected readonly rootClasses = computed(() => {
         const classes = ['pi-switch', `pi-switch--${this.size()}`];

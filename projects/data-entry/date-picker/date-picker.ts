@@ -157,8 +157,10 @@ export class PiDatePicker implements ControlValueAccessor {
     readonly placeholder = input<string>('Select date');
     readonly format = input<string>('YYYY-MM-DD');
     readonly allowInput = input(true, { transform: booleanAttribute });
-    readonly size = input<PI_DATE_PICKER_SIZE>('lg');
+    readonly size = input<PI_DATE_PICKER_SIZE>('md');
     readonly disabled = input(false, { transform: booleanAttribute });
+    readonly invalid = input(false, { transform: booleanAttribute });
+    readonly status = input<'default' | 'error' | 'warning'>('default');
     readonly weekdays = input<readonly string[]>(WEEKDAYS);
     readonly months = input<readonly string[]>(MONTHS);
     readonly toggleAriaLabel = input<string>('Toggle calendar');
@@ -246,12 +248,16 @@ export class PiDatePicker implements ControlValueAccessor {
         return startText;
     });
 
+    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+
     protected readonly triggerClasses = computed(() => {
         const classes = ['pi-date-picker-trigger', `pi-date-picker-trigger--${this.size()}`];
         if (this.isDisabled()) {
             classes.push('pi-date-picker-trigger--disabled');
         } else {
             if (!this.isEditableInput()) classes.push('pi-date-picker-trigger--readonly');
+            if (this.isInvalid()) classes.push('pi-date-picker-trigger--error');
+            else if (this.status() === 'warning') classes.push('pi-date-picker-trigger--warning');
             if (this.open() || this.focused()) classes.push('pi-date-picker-trigger--focused');
         }
         return classes.join(' ');

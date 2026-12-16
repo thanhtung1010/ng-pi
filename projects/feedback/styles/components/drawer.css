@@ -1,0 +1,92 @@
+/* ==========================================================================
+   DRAWER (.pi-drawer)
+   ========================================================================== */
+.pi-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(1px);
+
+    &.pi-drawer-backdrop--left {
+        justify-content: flex-start;
+    }
+
+    &.pi-drawer-backdrop--right {
+        justify-content: flex-end;
+    }
+}
+
+.pi-drawer {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    flex-direction: column;
+    background-color: var(--pi-surface);
+    border-style: solid;
+    border-width: 0;
+    border-color: var(--pi-border-strong);
+    box-shadow: var(--pi-shadow-lg);
+
+    &.pi-drawer--left {
+        border-right-width: 1px;
+    }
+
+    &.pi-drawer--right {
+        border-left-width: 1px;
+    }
+
+    .pi-drawer-header {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--pi-spacing) * 3);
+        border-bottom: 1px solid var(--pi-border);
+        padding-inline: calc(var(--pi-spacing) * 5);
+        padding-block: calc(var(--pi-spacing) * 4);
+    }
+
+    .pi-drawer-header-slot {
+        min-width: 0;
+        flex: 1 1 0%;
+    }
+
+    .pi-drawer-title {
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--pi-text);
+    }
+
+    .pi-drawer-close {
+        flex-shrink: 0;
+        color: var(--pi-text-muted);
+    }
+
+    .pi-drawer-body {
+        flex: 1 1 0%;
+        overflow-y: auto;
+        padding-inline: calc(var(--pi-spacing) * 5);
+        padding-block: calc(var(--pi-spacing) * 4);
+        font-size: 14px;
+        color: var(--pi-text-secondary);
+    }
+
+    .pi-drawer-footer {
+        flex-shrink: 0;
+        border-top: 1px solid var(--pi-border);
+        background-color: var(--pi-bg-subtle);
+        padding-inline: calc(var(--pi-spacing) * 5);
+        padding-block: calc(var(--pi-spacing) * 3);
+    }
+}
+
+.pi-drawer-host,
+.pi-modal-host {
+    display: contents;
+}

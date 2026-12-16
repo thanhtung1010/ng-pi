@@ -1,0 +1,74 @@
+/* ==========================================================================
+   FLEX (.pi-flex)
+   ========================================================================== */
+.pi-flex {
+    display: flex;
+
+    &.pi-flex--row {
+        flex-direction: row;
+    }
+    &.pi-flex--row-reverse {
+        flex-direction: row-reverse;
+    }
+    &.pi-flex--col {
+        flex-direction: column;
+    }
+    &.pi-flex--col-reverse {
+        flex-direction: column-reverse;
+    }
+
+    &.pi-flex--nowrap {
+        flex-wrap: nowrap;
+    }
+    &.pi-flex--wrap {
+        flex-wrap: wrap;
+    }
+    &.pi-flex--wrap-reverse {
+        flex-wrap: wrap-reverse;
+    }
+
+    &.pi-flex--justify-start {
+        justify-content: flex-start;
+    }
+    &.pi-flex--justify-center {
+        justify-content: center;
+    }
+    &.pi-flex--justify-end {
+        justify-content: flex-end;
+    }
+    &.pi-flex--justify-between {
+        justify-content: space-between;
+    }
+    &.pi-flex--justify-around {
+        justify-content: space-around;
+    }
+    &.pi-flex--justify-evenly {
+        justify-content: space-evenly;
+    }
+
+    &.pi-flex--align-start {
+        align-items: flex-start;
+    }
+    &.pi-flex--align-center {
+        align-items: center;
+    }
+    &.pi-flex--align-end {
+        align-items: flex-end;
+    }
+    &.pi-flex--align-stretch {
+        align-items: stretch;
+    }
+    &.pi-flex--align-baseline {
+        align-items: baseline;
+    }
+
+    &.pi-flex--gap-sm {
+        gap: calc(var(--pi-spacing) * 2);
+    }
+    &.pi-flex--gap-md {
+        gap: calc(var(--pi-spacing) * 4);
+    }
+    &.pi-flex--gap-lg {
+        gap: calc(var(--pi-spacing) * 6);
+    }
+}

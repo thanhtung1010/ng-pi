@@ -29,7 +29,7 @@
         "@angular/forms": ">=22.0.0",
         "@ng-pi/base": "^0.0.1",
         "@ng-pi/data-entry": "^0.0.1",
-        "google-libphonenumber": ">=3.2.0"
+        "libphonenumber-js": ">=1.10.0"
     },
     "dependencies": {
         "tslib": "^2.3.0"
@@ -40,6 +40,36 @@
         },
         "./styles/geo.css": {
             "default": "./styles/geo.css"
+        },
+        "./address.css": {
+            "default": "./styles/components/address.css"
+        },
+        "./styles/components/address.css": {
+            "default": "./styles/components/address.css"
+        },
+        "./country-select.css": {
+            "default": "./styles/components/country-select.css"
+        },
+        "./styles/components/country-select.css": {
+            "default": "./styles/components/country-select.css"
+        },
+        "./nationality-select.css": {
+            "default": "./styles/components/nationality-select.css"
+        },
+        "./styles/components/nationality-select.css": {
+            "default": "./styles/components/nationality-select.css"
+        },
+        "./phone-input.css": {
+            "default": "./styles/components/phone-input.css"
+        },
+        "./styles/components/phone-input.css": {
+            "default": "./styles/components/phone-input.css"
+        },
+        "./vn-address-converter.css": {
+            "default": "./styles/components/vn-address-converter.css"
+        },
+        "./styles/components/vn-address-converter.css": {
+            "default": "./styles/components/vn-address-converter.css"
         }
     }
 }

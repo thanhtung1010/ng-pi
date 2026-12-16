@@ -1,0 +1,237 @@
+/* ==========================================================================
+   BASE COMPONENTS (General, Layout & Core Primitives)
+   Icon, Button, Typography, Divider, Flex, Grid, Layout, Space, Splitter, Loading, Result
+   ========================================================================== */
+
+@keyframes pi-spin-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================================================
+   LOADING (.pi-spin, .pi-loading-bar, .pi-skeleton-*)
+   ========================================================================== */
+.pi-spin {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    &.pi-spin--overlay {
+        position: relative;
+        display: block;
+    }
+
+    .pi-spin-content {
+        transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &.pi-spin-content--loading {
+            pointer-events: none;
+            user-select: none;
+            opacity: 0.6;
+        }
+    }
+
+    .pi-spin-indicator {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--pi-spacing) * 2.5);
+
+        &.pi-spin-indicator--overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            border-radius: inherit;
+            background-color: color-mix(in srgb, var(--pi-surface) 80%, transparent);
+            backdrop-filter: blur(1px);
+        }
+    }
+
+    .pi-spin-icon {
+        color: var(--pi-primary);
+        animation: pi-spin-rotate 1s linear infinite;
+    }
+
+    .pi-spin-tip {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--pi-text-secondary);
+    }
+}
+
+.pi-loading-bar {
+    display: block;
+    width: 100%;
+
+    .pi-loading-bar-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--pi-spacing) * 1.5);
+    }
+
+    .pi-loading-bar-track {
+        width: 100%;
+        overflow: hidden;
+        border-radius: 9999px;
+        background-color: var(--pi-bg-subtle);
+
+        &.pi-loading-bar-track--sm {
+            height: calc(var(--pi-spacing) * 1);
+        }
+        &.pi-loading-bar-track--md {
+            height: calc(var(--pi-spacing) * 2);
+        }
+        &.pi-loading-bar-track--lg {
+            height: calc(var(--pi-spacing) * 3);
+        }
+    }
+
+    .pi-loading-bar-fill {
+        height: 100%;
+        width: 40%;
+        border-radius: 9999px;
+        background-color: var(--pi-primary);
+    }
+
+    .pi-loading-bar-tip {
+        font-size: 12px;
+        color: var(--pi-text-muted);
+    }
+}
+
+.pi-skeleton-host {
+    display: block;
+    width: 100%;
+
+    .pi-skeleton-wrap {
+        display: flex;
+        align-items: flex-start;
+        gap: calc(var(--pi-spacing) * 4);
+    }
+
+    .pi-skeleton-avatar {
+        flex-shrink: 0;
+        border-radius: 9999px;
+
+        &.pi-skeleton-avatar--sm {
+            width: calc(var(--pi-spacing) * 8);
+            height: calc(var(--pi-spacing) * 8);
+        }
+        &.pi-skeleton-avatar--md {
+            width: calc(var(--pi-spacing) * 10);
+            height: calc(var(--pi-spacing) * 10);
+        }
+        &.pi-skeleton-avatar--lg {
+            width: calc(var(--pi-spacing) * 12);
+            height: calc(var(--pi-spacing) * 12);
+        }
+    }
+
+    .pi-skeleton-lines {
+        min-width: 0;
+        flex: 1 1 0%;
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--pi-spacing) * 3);
+    }
+
+    .pi-skeleton-title {
+        height: calc(var(--pi-spacing) * 4);
+        width: 40%;
+        border-radius: var(--pi-radius-md);
+    }
+
+    .pi-skeleton-row {
+        height: calc(var(--pi-spacing) * 3.5);
+        border-radius: var(--pi-radius-md);
+
+        &.pi-skeleton-row--full {
+            width: 100%;
+        }
+        &.pi-skeleton-row--short {
+            width: 60%;
+        }
+    }
+}
+
+.pi-skeleton-avatar-host {
+    display: inline-block;
+    flex-shrink: 0;
+
+    .pi-skeleton-avatar-shape {
+        display: block;
+
+        &.pi-skeleton-avatar--circle {
+            border-radius: 9999px;
+        }
+        &.pi-skeleton-avatar--square {
+            border-radius: var(--pi-radius-lg);
+        }
+
+        &.pi-skeleton-avatar--sm {
+            width: calc(var(--pi-spacing) * 8);
+            height: calc(var(--pi-spacing) * 8);
+        }
+        &.pi-skeleton-avatar--md {
+            width: calc(var(--pi-spacing) * 10);
+            height: calc(var(--pi-spacing) * 10);
+        }
+        &.pi-skeleton-avatar--lg {
+            width: calc(var(--pi-spacing) * 12);
+            height: calc(var(--pi-spacing) * 12);
+        }
+    }
+}
+
+.pi-skeleton-inline {
+    display: inline-block;
+
+    &.pi-skeleton-inline--block {
+        display: block;
+        width: 100%;
+    }
+
+    .pi-skeleton-btn {
+        display: block;
+        border-radius: var(--pi-radius-md);
+
+        &.pi-skeleton-btn--sm {
+            height: calc(var(--pi-spacing) * 8);
+            width: calc(var(--pi-spacing) * 20);
+        }
+        &.pi-skeleton-btn--md {
+            height: calc(var(--pi-spacing) * 9);
+            width: calc(var(--pi-spacing) * 24);
+        }
+        &.pi-skeleton-btn--lg {
+            height: calc(var(--pi-spacing) * 10);
+            width: calc(var(--pi-spacing) * 28);
+        }
+        &.pi-skeleton-btn--block {
+            width: 100%;
+        }
+    }
+
+    .pi-skeleton-input {
+        display: block;
+        border-radius: var(--pi-radius-md);
+        width: calc(var(--pi-spacing) * 56);
+
+        &.pi-skeleton-input--sm {
+            height: calc(var(--pi-spacing) * 8);
+        }
+        &.pi-skeleton-input--md {
+            height: calc(var(--pi-spacing) * 9);
+        }
+        &.pi-skeleton-input--lg {
+            height: calc(var(--pi-spacing) * 10);
+        }
+        &.pi-skeleton-input--block {
+            width: 100%;
+        }
+    }
+}

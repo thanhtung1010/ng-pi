@@ -1,0 +1,24 @@
+/* ==========================================================================
+   TOOLTIP (.pi-tooltip)
+   ========================================================================== */
+.pi-tooltip-host {
+    display: inline-block;
+
+    .pi-tooltip-trigger {
+        display: inline-flex;
+    }
+}
+
+.pi-tooltip {
+    pointer-events: auto;
+    position: fixed;
+    z-index: 1060;
+    border-radius: var(--pi-radius-sm);
+    background-color: var(--pi-tooltip-bg, var(--pi-text));
+    padding-inline: calc(var(--pi-spacing) * 2.5);
+    padding-block: calc(var(--pi-spacing) * 1.5);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--pi-tooltip-fg, var(--pi-bg));
+    box-shadow: var(--pi-shadow-md);
+}

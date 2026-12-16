@@ -1,0 +1,223 @@
+/* ==========================================================================
+   TYPOGRAPHY (.pi-typography)
+   ========================================================================== */
+.pi-typography {
+    &.pi-typography--block {
+        display: block;
+    }
+
+    &.pi-typography--copyable {
+        display: inline-flex;
+        align-items: center;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    &.pi-typography--ellipsis-host {
+        display: block;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Variants */
+    &.pi-typography--h1 {
+        font-size: 40px;
+        line-height: 46px;
+        letter-spacing: -0.02em;
+
+        @media (min-width: 640px) {
+            font-size: 64px;
+            line-height: 68px;
+        }
+    }
+
+    &.pi-typography--h2 {
+        font-size: 34px;
+        line-height: 40px;
+        letter-spacing: -0.02em;
+
+        @media (min-width: 640px) {
+            font-size: 48px;
+            line-height: 54px;
+        }
+    }
+
+    &.pi-typography--h3 {
+        font-size: 28px;
+        line-height: 36px;
+        letter-spacing: -0.015em;
+
+        @media (min-width: 640px) {
+            font-size: 36px;
+            line-height: 44px;
+        }
+    }
+
+    &.pi-typography--h4 {
+        font-size: 24px;
+        line-height: 32px;
+        letter-spacing: -0.01em;
+
+        @media (min-width: 640px) {
+            font-size: 28px;
+            line-height: 36px;
+        }
+    }
+
+    &.pi-typography--h5 {
+        font-size: 20px;
+        line-height: 28px;
+        letter-spacing: -0.01em;
+    }
+
+    &.pi-typography--s1 {
+        font-size: var(--pi-s1-size, 16px);
+        line-height: var(--pi-s1-lh, 24px);
+    }
+
+    &.pi-typography--s2 {
+        font-size: var(--pi-s2-size, 14px);
+        line-height: var(--pi-s2-lh, 20px);
+    }
+
+    &.pi-typography--s3 {
+        font-size: var(--pi-s3-size, 12px);
+        line-height: var(--pi-s3-lh, 16px);
+    }
+
+    &.pi-typography--b1 {
+        font-size: var(--pi-b1-size, 16px);
+        line-height: var(--pi-b1-lh, 24px);
+    }
+
+    &.pi-typography--b2 {
+        font-size: var(--pi-b2-size, 14px);
+        line-height: var(--pi-b2-lh, 20px);
+    }
+
+    &.pi-typography--b3 {
+        font-size: var(--pi-b3-size, 12px);
+        line-height: var(--pi-b3-lh, 16px);
+    }
+
+    &.pi-typography--c1 {
+        font-size: var(--pi-c1-size, 12px);
+        line-height: var(--pi-c1-lh, 16px);
+        letter-spacing: var(--pi-c1-ls, 0.01em);
+    }
+
+    &.pi-typography--c2 {
+        font-size: var(--pi-c2-size, 10px);
+        line-height: var(--pi-c2-lh, 14px);
+        letter-spacing: var(--pi-c2-ls, 0.01em);
+    }
+
+    /* Weights */
+    &.pi-typography--weight-normal {
+        font-weight: 400;
+    }
+    &.pi-typography--weight-medium {
+        font-weight: 500;
+    }
+    &.pi-typography--weight-semibold {
+        font-weight: 600;
+    }
+    &.pi-typography--weight-bold {
+        font-weight: 700;
+    }
+
+    /* Colors */
+    &.pi-typography--color-primary {
+        color: var(--pi-text);
+    }
+    &.pi-typography--color-secondary {
+        color: var(--pi-text-secondary);
+    }
+    &.pi-typography--color-tertiary {
+        color: var(--pi-text-muted);
+    }
+    &.pi-typography--color-disabled {
+        color: var(--pi-text-disabled);
+    }
+    &.pi-typography--color-highlight {
+        color: var(--pi-highlight);
+    }
+    &.pi-typography--color-success {
+        color: var(--pi-success);
+    }
+    &.pi-typography--color-warning {
+        color: var(--pi-warning);
+    }
+    &.pi-typography--color-danger {
+        color: var(--pi-error);
+    }
+
+    /* Content modifiers */
+    .pi-typography-content--underline {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    .pi-typography-content--delete {
+        text-decoration: line-through;
+    }
+
+    .pi-typography-content--underline-delete {
+        text-decoration-line: underline line-through;
+        text-underline-offset: 4px;
+    }
+
+    .pi-typography-content--ellipsis-single {
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .pi-typography-content--ellipsis-multi {
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+    }
+
+    .pi-typography-code {
+        display: inline-flex;
+        align-items: center;
+        border-radius: var(--pi-radius-sm);
+        border: 1px solid var(--pi-border);
+        background-color: var(--pi-bg-subtle);
+        padding-inline: calc(var(--pi-spacing) * 2);
+        padding-block: calc(var(--pi-spacing) * 0.5);
+        font-family: var(--pi-font-mono);
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--pi-highlight);
+    }
+
+    .pi-typography-copy-btn {
+        margin-inline-start: calc(var(--pi-spacing) * 1.5);
+        display: inline-flex;
+        width: calc(var(--pi-spacing) * 6);
+        height: calc(var(--pi-spacing) * 6);
+        flex-shrink: 0;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        background: transparent;
+        border-radius: var(--pi-radius-sm);
+        color: var(--pi-highlight);
+        vertical-align: middle;
+        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover {
+            background-color: var(--pi-sweet);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--pi-primary);
+            outline-offset: 1px;
+        }
+    }
+}

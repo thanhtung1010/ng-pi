@@ -1,0 +1,94 @@
+/* ==========================================================================
+   CARD (.pi-card)
+   ========================================================================== */
+.pi-card-host {
+    display: block;
+}
+
+.pi-card {
+    overflow: hidden;
+    border-radius: var(--pi-radius-lg);
+    background-color: var(--pi-surface);
+    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    &.pi-card--bordered {
+        border: 1px solid var(--pi-border);
+    }
+
+    &.pi-card--hoverable {
+        cursor: pointer;
+
+        &:hover {
+            border-color: var(--pi-border-hover);
+            box-shadow: var(--pi-shadow-md);
+        }
+    }
+
+    .pi-card-cover {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .pi-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--pi-spacing) * 3);
+        border-bottom: 1px solid var(--pi-border);
+        padding-inline: calc(var(--pi-spacing) * 5);
+        padding-block: calc(var(--pi-spacing) * 3.5);
+    }
+
+    .pi-card-title {
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--pi-text);
+    }
+
+    .pi-card-extra {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 2);
+    }
+
+    .pi-card-extra-text {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--pi-primary);
+    }
+
+    .pi-card-body {
+        padding: calc(var(--pi-spacing) * 5);
+        font-size: 14px;
+        color: var(--pi-text-secondary);
+    }
+
+    .pi-card-footer {
+        border-top: 1px solid var(--pi-border);
+        background-color: var(--pi-bg-subtle);
+        padding-inline: calc(var(--pi-spacing) * 5);
+        padding-block: calc(var(--pi-spacing) * 3);
+    }
+
+    &.pi-card--sm {
+        .pi-card-header {
+            padding-inline: calc(var(--pi-spacing) * 4);
+            padding-block: calc(var(--pi-spacing) * 3);
+        }
+
+        .pi-card-body {
+            padding: calc(var(--pi-spacing) * 4);
+            font-size: 13px;
+        }
+
+        .pi-card-footer {
+            padding-inline: calc(var(--pi-spacing) * 4);
+            padding-block: calc(var(--pi-spacing) * 2.5);
+        }
+    }
+}

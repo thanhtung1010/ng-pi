@@ -5,6 +5,7 @@
         [placeholder]="placeholder()"
         [disabled]="isDisabled()"
         [readOnly]="!isEditableInput()"
+        [attr.aria-invalid]="isInvalid() ? 'true' : null"
         [class]="inputClasses()"
         (click)="onTriggerInputClick()"
         (focus)="onInputFocus()"

@@ -42,6 +42,7 @@ import { PiCountrySelect } from '@ng-pi/geo/country-select';
     ],
     host: {
         class: 'pi-address-host',
+        '[attr.aria-invalid]': 'isInvalid() ? "true" : null',
     },
 })
 export class PiAddress implements ControlValueAccessor {
@@ -54,8 +55,10 @@ export class PiAddress implements ControlValueAccessor {
     readonly showAddressLine2 = input(true, { transform: booleanAttribute });
     readonly preferredCountries = input<readonly string[]>(['VN', 'SG']);
     readonly countries = input<readonly PiCountry[] | undefined>(undefined);
+    readonly size = input<'sm' | 'md' | 'lg'>('md');
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly readonly = input(false, { transform: booleanAttribute });
+    readonly invalid = input(false, { transform: booleanAttribute });
     readonly status = input<PiGeoStatus>('default');
 
     // Overridable labels & placeholders
@@ -155,10 +158,12 @@ export class PiAddress implements ControlValueAccessor {
         }));
     });
 
+    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+
     protected readonly rootClasses = computed(() => {
-        const classes = ['pi-address'];
+        const classes = ['pi-address', `pi-address--${this.size()}`];
         if (this.isDisabled()) classes.push('pi-address--disabled');
-        if (this.status() === 'error') classes.push('pi-address--error');
+        if (this.isInvalid()) classes.push('pi-address--error');
         else if (this.status() === 'warning') classes.push('pi-address--warning');
         return classes.join(' ');
     });

@@ -1,0 +1,92 @@
+/* ==========================================================================
+   DROPDOWN (.pi-dropdown)
+   ========================================================================== */
+.pi-dropdown {
+    display: inline-block;
+
+    .pi-dropdown-trigger {
+        display: inline-flex;
+    }
+
+    .pi-dropdown-panel {
+        position: fixed;
+        z-index: 1050;
+        width: calc(var(--pi-spacing) * 56);
+        border-radius: var(--pi-radius-lg);
+        border: 1px solid var(--pi-border-strong);
+        background-color: var(--pi-surface);
+        padding: calc(var(--pi-spacing) * 1.5);
+        box-shadow: var(--pi-shadow-lg);
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    .pi-dropdown-divider {
+        margin-block: calc(var(--pi-spacing) * 1);
+        height: 1px;
+        width: 100%;
+        background-color: var(--pi-border);
+    }
+
+    .pi-dropdown-item {
+        display: flex;
+        height: calc(var(--pi-spacing) * 8);
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--pi-spacing) * 2);
+        border: 0;
+        background: transparent;
+        border-radius: var(--pi-radius-sm);
+        padding-inline: calc(var(--pi-spacing) * 2.5);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        color: var(--pi-text);
+        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover:not(.pi-dropdown-item--disabled):not(.pi-dropdown-item--danger) {
+            background-color: var(--pi-surface-hover);
+        }
+
+        &.pi-dropdown-item--danger {
+            color: var(--pi-error);
+
+            &:hover:not(.pi-dropdown-item--disabled) {
+                background-color: var(--pi-error-bg);
+            }
+        }
+
+        &.pi-dropdown-item--disabled {
+            cursor: not-allowed;
+            color: var(--pi-text-disabled);
+        }
+    }
+
+    .pi-dropdown-item-main {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 2);
+    }
+
+    .pi-dropdown-item-icon {
+        flex-shrink: 0;
+    }
+
+    .pi-dropdown-item-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .pi-dropdown-item-shortcut {
+        font-family: var(--pi-font-mono);
+        font-size: 11px;
+        opacity: 0.7;
+    }
+}

@@ -1,0 +1,151 @@
+/* --------------------------------------------------------------------------
+   PHONE INPUT (.pi-phone-input)
+   -------------------------------------------------------------------------- */
+.pi-phone-input-host {
+    display: block;
+    width: 100%;
+}
+
+.pi-phone-input {
+    display: flex;
+    width: 100%;
+    height: calc(var(--pi-spacing) * 9);
+    align-items: center;
+    border-radius: var(--pi-radius-md);
+    border: 1px solid var(--pi-border);
+    background-color: var(--pi-bg);
+    color: var(--pi-text);
+    overflow: hidden;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+
+    &.pi-phone-input--sm {
+        height: calc(var(--pi-spacing) * 8);
+    }
+
+    &.pi-phone-input--md {
+        height: calc(var(--pi-spacing) * 9);
+    }
+
+    &.pi-phone-input--lg {
+        height: calc(var(--pi-spacing) * 10);
+    }
+
+    &:hover:not(.pi-phone-input--disabled):not(:focus-within):not(.pi-phone-input--error):not(.pi-phone-input--warning) {
+        border-color: var(--pi-border-strong);
+    }
+
+    &:focus-within:not(.pi-phone-input--disabled) {
+        border-color: var(--pi-primary);
+        box-shadow: 0 0 0 2px var(--pi-ring, color-mix(in srgb, var(--pi-primary) 25%, transparent));
+    }
+
+    &.pi-phone-input--error {
+        border-color: var(--pi-error);
+
+        &:focus-within {
+            border-color: var(--pi-error);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--pi-error) 25%, transparent);
+        }
+    }
+
+    &.pi-phone-input--warning {
+        border-color: var(--pi-warning);
+
+        &:focus-within {
+            border-color: var(--pi-warning);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--pi-warning) 25%, transparent);
+        }
+    }
+
+    &.pi-phone-input--disabled {
+        cursor: not-allowed;
+        border-color: var(--pi-border-subtle);
+        background-color: var(--pi-bg-disabled);
+        color: var(--pi-text-disabled);
+    }
+
+    .pi-phone-input-country-btn {
+        display: inline-flex;
+        height: 100%;
+        flex-shrink: 0;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 1.5);
+        padding: 0 calc(var(--pi-spacing) * 2.5) 0 calc(var(--pi-spacing) * 3);
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 150ms ease;
+
+        &:hover:not(:disabled) {
+            background-color: var(--pi-bg-muted);
+        }
+
+        &:focus-visible {
+            outline: none;
+            background-color: var(--pi-bg-muted);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            color: var(--pi-text-disabled);
+        }
+    }
+
+    .pi-phone-input-flag {
+        font-size: 1rem;
+        line-height: 1;
+    }
+
+    .pi-phone-input-dial {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .pi-phone-input-caret {
+        color: var(--pi-text-muted);
+    }
+
+    .pi-phone-input-divider {
+        width: 1px;
+        height: calc(var(--pi-spacing) * 5);
+        flex-shrink: 0;
+        background-color: var(--pi-border);
+    }
+
+    .pi-phone-input-control {
+        min-width: 0;
+        flex: 1 1 0%;
+        height: 100%;
+        padding: 0 calc(var(--pi-spacing) * 3);
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        font-variant-numeric: tabular-nums;
+
+        &::placeholder {
+            color: var(--pi-text-muted);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--pi-primary);
+            outline-offset: -2px;
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            color: var(--pi-text-disabled);
+        }
+    }
+
+    [data-theme="dark"] & {
+        background-color: var(--pi-bg-subtle);
+
+        &.pi-phone-input--disabled {
+            background-color: var(--pi-bg-disabled);
+        }
+    }
+}

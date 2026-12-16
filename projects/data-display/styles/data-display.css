@@ -13,6 +13,12 @@
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .pi-badge-dot--processing {
+        animation: none;
+    }
+}
+
 /* ==========================================================================
    AVATAR (.pi-avatar, .pi-avatar-group)
    ========================================================================== */
@@ -984,7 +990,7 @@
         &.pi-timeline-node--status-finish {
             border-color: var(--pi-primary);
             background-color: var(--pi-primary);
-            color: #ffffff;
+            color: var(--pi-on-primary);
         }
         &.pi-timeline-node--status-process {
             border-color: var(--pi-primary);
@@ -1212,7 +1218,7 @@
         font-weight: 600;
         color: var(--pi-text);
 
-        &:focus {
+        &:focus-visible {
             border-color: var(--pi-primary);
             outline: none;
         }
@@ -1542,13 +1548,9 @@
     width: calc(var(--pi-spacing) * 72);
     border-radius: var(--pi-radius-lg);
     border: 1px solid var(--pi-border-strong);
-    background-color: var(--pi-surface, #ffffff);
+    background-color: var(--pi-surface);
     padding: calc(var(--pi-spacing) * 3.5);
     box-shadow: var(--pi-shadow-lg);
-
-    [data-theme="dark"] & {
-        background-color: var(--pi-surface, #141418);
-    }
 
     .pi-popover-confirm-header {
         margin-bottom: calc(var(--pi-spacing) * 1.5);
@@ -1614,21 +1616,17 @@
 }
 
 .pi-tooltip {
-    pointer-events: none;
+    pointer-events: auto;
     position: fixed;
     z-index: 1060;
     border-radius: var(--pi-radius-sm);
-    background-color: var(--pi-tooltip-bg, #131a22);
+    background-color: var(--pi-tooltip-bg, var(--pi-text));
     padding-inline: calc(var(--pi-spacing) * 2.5);
     padding-block: calc(var(--pi-spacing) * 1.5);
     font-size: 12px;
     font-weight: 500;
-    color: var(--pi-tooltip-fg, #ffffff);
+    color: var(--pi-tooltip-fg, var(--pi-bg));
     box-shadow: var(--pi-shadow-md);
-
-    [data-theme="dark"] & {
-        background-color: var(--pi-tooltip-bg, #27272a);
-    }
 }
 
 /* ==========================================================================

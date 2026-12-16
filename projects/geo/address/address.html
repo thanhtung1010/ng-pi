@@ -3,6 +3,7 @@
         <div class="pi-address-field pi-address-field--full">
             <label class="pi-address-label">{{ countryLabel() }}</label>
             <pi-country-select
+                [size]="size()"
                 [value]="countryCode()"
                 [locale]="locale()"
                 [countries]="countries()"
@@ -29,7 +30,7 @@
             <div class="pi-address-field">
                 <label class="pi-address-label">{{ provinceLabel() }}</label>
                 <pi-select
-                    size="lg"
+                    [size]="size()"
                     searchable
                     clearable
                     [options]="provinceOptions()"
@@ -46,7 +47,7 @@
             <div class="pi-address-field">
                 <label class="pi-address-label">{{ wardLabel() }}</label>
                 <pi-select
-                    size="lg"
+                    [size]="size()"
                     searchable
                     clearable
                     [options]="wardOptions()"
@@ -64,7 +65,7 @@
         <div class="pi-address-field pi-address-field--full">
             <label class="pi-address-label">{{ streetLabel() }}</label>
             <pi-input
-                size="lg"
+                [size]="size()"
                 [value]="addressLine1()"
                 [placeholder]="streetPlaceholder()"
                 [disabled]="isDisabled()"
@@ -78,7 +79,7 @@
             <div class="pi-address-field pi-address-field--full">
                 <label class="pi-address-label">{{ addressLine2Label() }}</label>
                 <pi-input
-                    size="lg"
+                    [size]="size()"
                     [value]="addressLine2()"
                     [placeholder]="addressLine2Placeholder()"
                     [disabled]="isDisabled()"
@@ -92,7 +93,7 @@
         <div class="pi-address-field pi-address-field--full">
             <label class="pi-address-label">{{ addressLine1Label() }}</label>
             <pi-input
-                size="lg"
+                [size]="size()"
                 [value]="addressLine1()"
                 [placeholder]="addressLine1Placeholder()"
                 [disabled]="isDisabled()"
@@ -106,7 +107,7 @@
             <div class="pi-address-field pi-address-field--full">
                 <label class="pi-address-label">{{ addressLine2Label() }}</label>
                 <pi-input
-                    size="lg"
+                    [size]="size()"
                     [value]="addressLine2()"
                     [placeholder]="addressLine2Placeholder()"
                     [disabled]="isDisabled()"
@@ -121,7 +122,7 @@
             <div class="pi-address-field">
                 <label class="pi-address-label">{{ cityLabel() }}</label>
                 <pi-input
-                    size="lg"
+                    [size]="size()"
                     [value]="city()"
                     [placeholder]="cityPlaceholder()"
                     [disabled]="isDisabled()"
@@ -134,7 +135,7 @@
             <div class="pi-address-field">
                 <label class="pi-address-label">{{ stateLabel() }}</label>
                 <pi-input
-                    size="lg"
+                    [size]="size()"
                     [value]="stateOrRegion()"
                     [placeholder]="statePlaceholder()"
                     [disabled]="isDisabled()"
@@ -147,7 +148,7 @@
             <div class="pi-address-field">
                 <label class="pi-address-label">{{ postalCodeLabel() }}</label>
                 <pi-input
-                    size="lg"
+                    [size]="size()"
                     [value]="postalCode()"
                     [placeholder]="postalCodePlaceholder()"
                     [disabled]="isDisabled()"

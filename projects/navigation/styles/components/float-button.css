@@ -1,0 +1,178 @@
+/* ==========================================================================
+   FLOAT BUTTON (.pi-float-button, .pi-float-button-group)
+   ========================================================================== */
+.pi-float-button-host {
+    display: inline-flex;
+
+    &.pi-float-button-host--floating {
+        position: fixed;
+        bottom: calc(var(--pi-spacing) * 6);
+        inset-inline-end: calc(var(--pi-spacing) * 6);
+        z-index: 40;
+    }
+}
+
+.pi-float-button-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    &:hover .pi-float-button-tooltip,
+    &:focus-within .pi-float-button-tooltip {
+        opacity: 1;
+    }
+}
+
+.pi-float-button-tooltip {
+    pointer-events: none;
+    position: absolute;
+    inset-inline-end: 100%;
+    margin-inline-end: calc(var(--pi-spacing) * 2.5);
+    display: inline-flex;
+    height: calc(var(--pi-spacing) * 7);
+    align-items: center;
+    white-space: nowrap;
+    border-radius: var(--pi-radius-sm);
+    background-color: var(--pi-tooltip-bg);
+    padding-inline: calc(var(--pi-spacing) * 2.5);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--pi-tooltip-fg);
+    box-shadow: var(--pi-shadow-sm);
+    opacity: 0;
+    transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    &.pi-float-button-tooltip--always-open {
+        position: static;
+        opacity: 1;
+    }
+}
+
+.pi-float-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--pi-border-strong);
+    cursor: pointer;
+    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:focus-visible {
+        outline: 2px solid var(--pi-primary);
+        outline-offset: 2px;
+    }
+
+    &:active:not(.pi-float-button--disabled) {
+        transform: translateY(0.5px);
+    }
+
+    &.pi-float-button--sm {
+        width: calc(var(--pi-spacing) * 9);
+        height: calc(var(--pi-spacing) * 9);
+    }
+    &.pi-float-button--md {
+        width: calc(var(--pi-spacing) * 10);
+        height: calc(var(--pi-spacing) * 10);
+    }
+
+    &.pi-float-button--circle {
+        border-radius: 9999px;
+    }
+    &.pi-float-button--square {
+        border-radius: var(--pi-radius-lg);
+    }
+
+    &.pi-float-button--primary {
+        background-color: var(--pi-primary);
+        border-color: var(--pi-primary);
+        color: var(--pi-primary-fg);
+        box-shadow: var(--pi-shadow-md);
+
+        &:hover:not(.pi-float-button--disabled) {
+            background-color: var(--pi-primary-hover);
+            border-color: var(--pi-primary-hover);
+        }
+
+        &:active:not(.pi-float-button--disabled) {
+            background-color: var(--pi-primary-active);
+        }
+    }
+
+    &.pi-float-button--default {
+        background-color: var(--pi-surface);
+        border-color: var(--pi-border-strong);
+        color: var(--pi-text);
+        box-shadow: var(--pi-shadow-sm);
+
+        &:hover:not(.pi-float-button--disabled) {
+            background-color: var(--pi-surface-hover);
+            border-color: var(--pi-border-hover);
+            color: var(--pi-highlight);
+        }
+    }
+
+    &.pi-float-button--sweet {
+        background-color: var(--pi-sweet);
+        border-color: var(--pi-sweet-border);
+        color: var(--pi-on-sweet);
+        box-shadow: var(--pi-shadow-sm);
+
+        &:hover:not(.pi-float-button--disabled) {
+            background-color: var(--pi-sweet-hover);
+        }
+    }
+
+    &.pi-float-button--disabled {
+        background-color: var(--pi-bg-disabled);
+        border-color: var(--pi-border);
+        color: var(--pi-text-disabled);
+        cursor: not-allowed;
+        box-shadow: none;
+    }
+}
+
+.pi-float-button-badge {
+    pointer-events: none;
+    position: absolute;
+    inset-inline-end: calc(var(--pi-spacing) * -1);
+    top: calc(var(--pi-spacing) * -1);
+    display: inline-flex;
+    height: 18px;
+    min-width: 18px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: var(--pi-red-500);
+    padding-inline: calc(var(--pi-spacing) * 1);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--pi-on-primary);
+    box-shadow: var(--pi-shadow-sm);
+}
+
+.pi-float-button-badge-dot {
+    pointer-events: none;
+    position: absolute;
+    inset-inline-end: calc(var(--pi-spacing) * -0.5);
+    top: calc(var(--pi-spacing) * -0.5);
+    width: calc(var(--pi-spacing) * 2.5);
+    height: calc(var(--pi-spacing) * 2.5);
+    border-radius: 9999px;
+    background-color: var(--pi-red-500);
+    box-shadow: 0 0 0 2px var(--pi-surface);
+}
+
+.pi-float-button-group {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: calc(var(--pi-spacing) * 2.5);
+
+    .pi-float-button-group-list {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: calc(var(--pi-spacing) * 2.5);
+    }
+}

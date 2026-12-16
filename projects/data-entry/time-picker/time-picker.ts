@@ -72,8 +72,10 @@ export class PiTimePicker implements ControlValueAccessor {
     readonly placeholder = input<string>('Select time');
     readonly use12Hours = input(false, { transform: booleanAttribute });
     readonly allowInput = input(true, { transform: booleanAttribute });
-    readonly size = input<'sm' | 'md' | 'lg'>('lg');
+    readonly size = input<'sm' | 'md' | 'lg'>('md');
     readonly disabled = input(false, { transform: booleanAttribute });
+    readonly invalid = input(false, { transform: booleanAttribute });
+    readonly status = input<'default' | 'error' | 'warning'>('default');
     readonly nowText = input<string>('Now');
     readonly okText = input<string>('OK');
     readonly toggleAriaLabel = input<string>('Toggle time picker');
@@ -172,12 +174,16 @@ export class PiTimePicker implements ControlValueAccessor {
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
 
+    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+
     protected readonly triggerClasses = computed(() => {
         const classes = ['pi-time-picker-trigger', `pi-time-picker-trigger--${this.size()}`];
         if (this.isDisabled()) {
             classes.push('pi-time-picker-trigger--disabled');
         } else {
             if (!this.allowInput()) classes.push('pi-time-picker-trigger--readonly');
+            if (this.isInvalid()) classes.push('pi-time-picker-trigger--error');
+            else if (this.status() === 'warning') classes.push('pi-time-picker-trigger--warning');
             if (this.open() || this.focused()) classes.push('pi-time-picker-trigger--focused');
         }
         return classes.join(' ');

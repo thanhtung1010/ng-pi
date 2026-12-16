@@ -16,11 +16,6 @@ import {
     PiVnOldProvince,
     PiVnProvince,
 } from './geo.types';
-import {
-    PI_VN_MAPPING_SAMPLE,
-    PI_VN_NEW_SAMPLE,
-    PI_VN_OLD_SAMPLE,
-} from './vn-sample.data';
 
 export const PI_GEO_CONFIG = new InjectionToken<PiGeoConfig>('PI_GEO_CONFIG');
 
@@ -99,14 +94,14 @@ export class PiGeoDataService {
 
     getVnNewProvinces(): Promise<readonly PiVnProvince[]> {
         if (!isPlatformBrowser(this._platformId)) {
-            return Promise.resolve(PI_VN_NEW_SAMPLE);
+            return Promise.resolve([]);
         }
         if (!this._newProvincesPromise) {
             this._newProvincesPromise = this._loadDataset(
                 this.newProvincesLoading,
                 this._config.loadVnNew,
                 this._config.vnNewUrl,
-                PI_VN_NEW_SAMPLE,
+                [],
             );
         }
         return this._newProvincesPromise;
@@ -114,14 +109,14 @@ export class PiGeoDataService {
 
     getVnOldProvinces(): Promise<readonly PiVnOldProvince[]> {
         if (!isPlatformBrowser(this._platformId)) {
-            return Promise.resolve(PI_VN_OLD_SAMPLE);
+            return Promise.resolve([]);
         }
         if (!this._oldProvincesPromise) {
             this._oldProvincesPromise = this._loadDataset(
                 this.oldProvincesLoading,
                 this._config.loadVnOld,
                 this._config.vnOldUrl,
-                PI_VN_OLD_SAMPLE,
+                [],
             );
         }
         return this._oldProvincesPromise;
@@ -129,14 +124,14 @@ export class PiGeoDataService {
 
     getVnMappings(): Promise<readonly PiVnAddressMapping[]> {
         if (!isPlatformBrowser(this._platformId)) {
-            return Promise.resolve(PI_VN_MAPPING_SAMPLE);
+            return Promise.resolve([]);
         }
         if (!this._mappingsPromise) {
             this._mappingsPromise = this._loadDataset(
                 this.mappingsLoading,
                 this._config.loadVnMappings,
                 this._config.vnMappingUrl,
-                PI_VN_MAPPING_SAMPLE,
+                [],
             );
         }
         return this._mappingsPromise;

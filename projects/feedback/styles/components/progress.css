@@ -1,0 +1,158 @@
+/* ==========================================================================
+   PROGRESS (.pi-progress)
+   ========================================================================== */
+.pi-progress-host {
+    display: block;
+    width: 100%;
+
+    &.pi-progress-host--circle {
+        display: inline-flex;
+        width: auto;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.pi-progress-line {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 3);
+}
+
+.pi-progress-track {
+    width: 100%;
+    flex: 1 1 0%;
+    overflow: hidden;
+    border-radius: 9999px;
+    background-color: var(--pi-bg-muted);
+
+    &.pi-progress-track--sm {
+        height: calc(var(--pi-spacing) * 1);
+    }
+    &.pi-progress-track--md {
+        height: calc(var(--pi-spacing) * 2);
+    }
+    &.pi-progress-track--inside {
+        flex: none;
+        height: calc(var(--pi-spacing) * 5);
+    }
+}
+
+.pi-progress-bar {
+    height: 100%;
+    border-radius: 9999px;
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    &.pi-progress-bar--default {
+        background-color: var(--pi-primary);
+    }
+    &.pi-progress-bar--success {
+        background-color: var(--pi-success);
+    }
+    &.pi-progress-bar--warning {
+        background-color: var(--pi-warning);
+    }
+    &.pi-progress-bar--error {
+        background-color: var(--pi-error);
+    }
+
+    &.pi-progress-bar--inside {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-inline: calc(var(--pi-spacing) * 2.5);
+    }
+}
+
+.pi-progress-inside-label {
+    font-family: var(--pi-font-mono);
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 600;
+    color: var(--pi-primary-fg);
+}
+
+.pi-progress-text {
+    flex-shrink: 0;
+    font-family: var(--pi-font-mono);
+    font-size: 12px;
+    font-weight: 600;
+
+    &.pi-progress-text--default {
+        color: var(--pi-text-secondary);
+    }
+    &.pi-progress-text--success {
+        color: var(--pi-success-text);
+    }
+    &.pi-progress-text--warning {
+        color: var(--pi-warning-text);
+    }
+    &.pi-progress-text--error {
+        color: var(--pi-error-text);
+    }
+}
+
+.pi-progress-status-icon {
+    flex-shrink: 0;
+
+    &.pi-progress-status-icon--success {
+        color: var(--pi-success);
+    }
+    &.pi-progress-status-icon--error {
+        color: var(--pi-error);
+    }
+}
+
+.pi-progress-circle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    .pi-progress-circle-svg {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+    }
+
+    .pi-progress-circle-track {
+        stroke: var(--pi-bg-muted);
+    }
+
+    .pi-progress-circle-stroke {
+        transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &.pi-progress-circle-stroke--default {
+            color: var(--pi-primary);
+        }
+        &.pi-progress-circle-stroke--success {
+            color: var(--pi-success);
+        }
+        &.pi-progress-circle-stroke--warning {
+            color: var(--pi-warning);
+        }
+        &.pi-progress-circle-stroke--error {
+            color: var(--pi-error);
+        }
+    }
+
+    .pi-progress-circle-info {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .pi-progress-circle-text {
+        font-family: var(--pi-font-mono);
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--pi-text);
+
+        &.pi-progress-circle-text--sm {
+            font-size: 13px;
+        }
+    }
+}

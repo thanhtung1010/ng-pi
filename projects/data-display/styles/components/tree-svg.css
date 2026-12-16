@@ -1,0 +1,239 @@
+/* ==========================================================================
+   TREE SVG (.pi-tree-svg)
+   ========================================================================== */
+.pi-tree-svg {
+    position: relative;
+    height: 420px;
+    width: 100%;
+    user-select: none;
+    overflow: hidden;
+    border-radius: var(--pi-radius-lg);
+    border: 1px solid var(--pi-border);
+    background-color: var(--pi-bg-subtle);
+    touch-action: none;
+
+    &.pi-tree-svg--grab {
+        cursor: grab;
+    }
+
+    &.pi-tree-svg--grabbing {
+        cursor: grabbing;
+    }
+
+    .pi-tree-svg-dots {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        opacity: 0.4;
+        background-image: radial-gradient(circle, var(--pi-border-strong) 1px, transparent 1px);
+        background-size: 20px 20px;
+    }
+
+    .pi-tree-svg-stage {
+        transform-origin: top left;
+        will-change: transform;
+    }
+
+    .pi-tree-svg-canvas {
+        display: block;
+        overflow: visible;
+    }
+
+    .pi-tree-svg-edge {
+        stroke: var(--pi-border-strong);
+        transition: stroke 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+
+        &.pi-tree-svg-edge--highlighted {
+            stroke: var(--pi-primary);
+        }
+    }
+
+    .pi-tree-svg-node-group {
+        cursor: pointer;
+    }
+
+    .pi-tree-svg-fo-inner {
+        width: 100%;
+        height: 100%;
+        padding: calc(var(--pi-spacing) * 0.5);
+    }
+
+    .pi-tree-svg-card {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: var(--pi-radius-lg);
+        border: 1px solid var(--pi-border);
+        background-color: var(--pi-surface);
+        padding: calc(var(--pi-spacing) * 2.5);
+        text-align: left;
+        box-shadow: var(--pi-shadow-sm);
+        transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+
+        &.pi-tree-svg-card--hovered {
+            border-color: color-mix(in srgb, var(--pi-primary) 70%, transparent);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--pi-primary) 15%, transparent),
+                var(--pi-shadow-sm);
+        }
+
+        &.pi-tree-svg-card--selected {
+            border-color: var(--pi-primary);
+            background-color: color-mix(in srgb, var(--pi-sweet) 30%, transparent);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--pi-primary) 25%, transparent),
+                var(--pi-shadow-md);
+        }
+    }
+
+    .pi-tree-svg-card-top {
+        display: flex;
+        align-items: flex-start;
+        gap: calc(var(--pi-spacing) * 2.5);
+    }
+
+    .pi-tree-svg-avatar-img {
+        width: calc(var(--pi-spacing) * 8);
+        height: calc(var(--pi-spacing) * 8);
+        flex-shrink: 0;
+        border-radius: 9999px;
+        border: 1px solid var(--pi-border);
+        object-fit: cover;
+    }
+
+    .pi-tree-svg-avatar-fallback {
+        display: flex;
+        width: calc(var(--pi-spacing) * 8);
+        height: calc(var(--pi-spacing) * 8);
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        background-color: var(--pi-sweet);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--pi-primary);
+    }
+
+    .pi-tree-svg-card-meta {
+        min-width: 0;
+        flex: 1 1 0%;
+    }
+
+    .pi-tree-svg-card-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--pi-text);
+    }
+
+    .pi-tree-svg-card-subtitle {
+        margin-top: calc(var(--pi-spacing) * 0.5);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 11px;
+        color: var(--pi-text-muted);
+    }
+
+    .pi-tree-svg-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--pi-spacing) * 2);
+        padding-top: calc(var(--pi-spacing) * 1.5);
+    }
+
+    .pi-tree-svg-badge {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-family: var(--pi-font-mono);
+        font-size: 10px;
+        font-weight: 500;
+        color: var(--pi-text-secondary);
+    }
+
+    .pi-tree-svg-status {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 9999px;
+        border: 1px solid var(--pi-border);
+        background-color: var(--pi-bg-subtle);
+        padding-inline: calc(var(--pi-spacing) * 1.5);
+        padding-block: calc(var(--pi-spacing) * 0.5);
+        font-size: 10px;
+        font-weight: 500;
+        color: var(--pi-text-muted);
+
+        &.pi-tree-svg-status--active {
+            border-color: var(--pi-success-border);
+            background-color: var(--pi-success-bg);
+            font-weight: 600;
+            letter-spacing: 0.025em;
+            color: var(--pi-success);
+        }
+    }
+
+    .pi-tree-svg-controls {
+        position: absolute;
+        right: calc(var(--pi-spacing) * 3);
+        bottom: calc(var(--pi-spacing) * 3);
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 1);
+        border-radius: var(--pi-radius-md);
+        border: 1px solid var(--pi-border);
+        background-color: color-mix(in srgb, var(--pi-surface) 95%, transparent);
+        padding: calc(var(--pi-spacing) * 1);
+        box-shadow: var(--pi-shadow-md);
+        backdrop-filter: blur(2px);
+    }
+
+    .pi-tree-svg-ctrl-btn {
+        display: inline-flex;
+        width: calc(var(--pi-spacing) * 7);
+        height: calc(var(--pi-spacing) * 7);
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        border-radius: var(--pi-radius-sm);
+        color: var(--pi-text-secondary);
+        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover:not(:disabled) {
+            background-color: var(--pi-surface-hover);
+            color: var(--pi-text);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.4;
+        }
+    }
+
+    .pi-tree-svg-zoom-label {
+        min-width: calc(var(--pi-spacing) * 11);
+        text-align: center;
+        font-family: var(--pi-font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--pi-text-secondary);
+    }
+}

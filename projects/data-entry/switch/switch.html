@@ -4,6 +4,7 @@
         role="switch"
         [attr.id]="inputId() || null"
         [attr.aria-checked]="ariaChecked()"
+        [attr.aria-invalid]="isInvalid() ? 'true' : null"
         [attr.aria-label]="ariaLabel() || null"
         [disabled]="isDisabled()"
         [class]="trackClasses()"

@@ -1,0 +1,89 @@
+/* ==========================================================================
+   DIVIDER (.pi-divider)
+   ========================================================================== */
+.pi-divider {
+    &.pi-divider--horizontal {
+        display: block;
+        width: 100%;
+    }
+
+    &.pi-divider--vertical {
+        display: inline-flex;
+        align-items: center;
+        vertical-align: middle;
+    }
+
+    .pi-divider-with-text {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 3);
+    }
+
+    .pi-divider-rule {
+        display: block;
+        width: 100%;
+        border-top: 1px solid var(--pi-border-strong);
+
+        &.pi-divider-rule--dashed {
+            border-top-style: dashed;
+        }
+
+        &.pi-divider-rule--dotted {
+            border-top-width: 2px;
+            border-top-style: dotted;
+        }
+    }
+
+    .pi-divider-rule-vertical {
+        display: inline-block;
+        height: calc(var(--pi-spacing) * 3.5);
+        width: 0;
+        flex-shrink: 0;
+        border-inline-start: 1px solid var(--pi-border-strong);
+
+        &.pi-divider-rule--dashed {
+            border-inline-start-style: dashed;
+        }
+
+        &.pi-divider-rule--dotted {
+            border-inline-start-width: 2px;
+            border-inline-start-style: dotted;
+        }
+    }
+
+    .pi-divider-line {
+        border-top: 1px solid var(--pi-border-strong);
+
+        &.pi-divider-rule--dashed {
+            border-top-style: dashed;
+        }
+
+        &.pi-divider-rule--dotted {
+            border-top-width: 2px;
+            border-top-style: dotted;
+        }
+
+        &.pi-divider-line--short {
+            width: calc(var(--pi-spacing) * 12);
+            flex-shrink: 0;
+        }
+
+        &.pi-divider-line--flex {
+            flex: 1 1 0%;
+        }
+    }
+
+    .pi-divider-label {
+        flex-shrink: 0;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--pi-text);
+
+        &.pi-divider-label--plain {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--pi-text-secondary);
+        }
+    }
+}

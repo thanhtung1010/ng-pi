@@ -52,11 +52,16 @@ export class IconComponent {
                 return;
             }
 
+            let cancelled = false;
             const resolvedUrl = this._iconService.resolveUrl(rawSrc);
-            const sub = this._iconService.getSvg(resolvedUrl).subscribe((svg) => {
-                this._fetchedSvg.set(svg);
+            void this._iconService.getSvg(resolvedUrl).then((svg) => {
+                if (!cancelled) {
+                    this._fetchedSvg.set(svg);
+                }
             });
-            onCleanup(() => sub.unsubscribe());
+            onCleanup(() => {
+                cancelled = true;
+            });
         });
     }
 

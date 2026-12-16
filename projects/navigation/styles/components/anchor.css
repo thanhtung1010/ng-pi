@@ -1,0 +1,167 @@
+/* ==========================================================================
+   NAVIGATION COMPONENTS
+   Anchor, Breadcrumb, Dropdown, Float Button, Menu, Page Header, Tabs
+   ========================================================================== */
+
+/* ==========================================================================
+   ANCHOR (.pi-anchor)
+   ========================================================================== */
+.pi-anchor-host {
+    display: block;
+}
+
+.pi-anchor {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    .pi-anchor-rail {
+        pointer-events: none;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 2px;
+        border-radius: 9999px;
+        background-color: var(--pi-border);
+
+        &.pi-anchor-rail--dot {
+            left: 2px;
+        }
+    }
+
+    .pi-anchor-indicator {
+        pointer-events: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        transition: none;
+
+        &.pi-anchor-indicator--animated {
+            transition-property: transform, width, height;
+            transition-duration: 220ms;
+            transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
+        }
+
+        &.pi-anchor-indicator--pill {
+            border-radius: var(--pi-radius-md);
+            background-color: color-mix(in srgb, var(--pi-primary) 15%, transparent);
+        }
+
+        &.pi-anchor-indicator--dot {
+            width: calc(var(--pi-spacing) * 1.5);
+            height: calc(var(--pi-spacing) * 1.5);
+            border-radius: 9999px;
+            background-color: var(--pi-primary);
+        }
+
+        &.pi-anchor-indicator--line {
+            width: 2px;
+            border-radius: 9999px;
+            background-color: var(--pi-primary);
+        }
+    }
+
+    .pi-anchor-indicator--hidden {
+        display: none;
+    }
+
+    .pi-anchor-item {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        height: calc(var(--pi-spacing) * 8);
+        align-items: center;
+        background-color: transparent;
+        text-decoration: none;
+        padding-inline-start: calc(var(--pi-spacing) * 3.5);
+        transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &.pi-anchor-item--nested {
+            padding-inline-start: calc(var(--pi-spacing) * 6);
+
+            .pi-anchor-link {
+                font-size: 12px;
+            }
+        }
+    }
+
+    .pi-anchor-link {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--pi-text-secondary);
+        transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover {
+            color: var(--pi-text);
+        }
+
+        &.pi-anchor-link--active {
+            font-weight: 600;
+            color: var(--pi-primary);
+        }
+    }
+
+    /* Pill variant (vertical) */
+    &.pi-anchor--pill {
+        .pi-anchor-item {
+            border-radius: var(--pi-radius-md);
+            padding-inline: calc(var(--pi-spacing) * 3);
+
+            &.pi-anchor-item--nested {
+                padding-inline-start: calc(var(--pi-spacing) * 6);
+                padding-inline-end: calc(var(--pi-spacing) * 3);
+            }
+        }
+    }
+
+    /* Horizontal direction */
+    &.pi-anchor--horizontal {
+        flex-direction: row;
+        align-items: center;
+        overflow-x: auto;
+
+        &.pi-anchor--line,
+        &.pi-anchor--dot {
+            width: 100%;
+            gap: calc(var(--pi-spacing) * 5);
+            border-bottom: 1px solid var(--pi-border);
+            padding-bottom: calc(var(--pi-spacing) * 2);
+        }
+
+        &.pi-anchor--pill {
+            display: inline-flex;
+            max-width: 100%;
+            gap: calc(var(--pi-spacing) * 1);
+        }
+
+        .pi-anchor-item {
+            flex-shrink: 0;
+            padding-inline: 0;
+        }
+
+        &.pi-anchor--pill .pi-anchor-item {
+            border-radius: var(--pi-radius-md);
+            padding-inline: calc(var(--pi-spacing) * 3);
+        }
+
+        .pi-anchor-indicator--line {
+            top: auto;
+            bottom: 0;
+            width: auto;
+            height: 2px;
+        }
+
+        .pi-anchor-indicator--dot {
+            top: auto;
+            bottom: 2px;
+        }
+    }
+}

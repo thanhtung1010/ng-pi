@@ -1,0 +1,95 @@
+/* ==========================================================================
+   LAYOUT (.pi-layout, .pi-layout-header, .pi-layout-content, .pi-layout-footer, .pi-layout-sider)
+   ========================================================================== */
+.pi-layout {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background-color: var(--pi-bg);
+    color: var(--pi-text);
+
+    &.pi-layout--has-sider {
+        flex-direction: row;
+    }
+}
+
+.pi-layout-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    border-bottom: 1px solid var(--pi-border);
+    background-color: var(--pi-surface);
+    padding-inline: calc(var(--pi-spacing) * 6);
+    color: var(--pi-text);
+}
+
+.pi-layout-content {
+    display: block;
+    flex: 1 1 0%;
+    min-width: 0;
+    min-height: 0;
+    background-color: var(--pi-bg);
+    color: var(--pi-text);
+}
+
+.pi-layout-footer {
+    display: block;
+    flex-shrink: 0;
+    border-top: 1px solid var(--pi-border);
+    background-color: var(--pi-bg-subtle);
+    padding-inline: calc(var(--pi-spacing) * 6);
+    padding-block: calc(var(--pi-spacing) * 3.5);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--pi-text-muted);
+}
+
+.pi-layout-sider {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border-inline-end: 1px solid var(--pi-border);
+    background-color: var(--pi-surface);
+    color: var(--pi-text);
+    transition-property: width, min-width, max-width, flex-basis;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+
+    .pi-layout-sider-body {
+        flex: 1 1 0%;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .pi-layout-sider-trigger {
+        display: flex;
+        height: calc(var(--pi-spacing) * 10);
+        width: 100%;
+        flex-shrink: 0;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--pi-spacing) * 1.5);
+        border: 0;
+        border-top: 1px solid var(--pi-border);
+        background-color: var(--pi-bg-subtle);
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--pi-text-secondary);
+        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover {
+            background-color: var(--pi-surface-hover);
+            color: var(--pi-text);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--pi-primary);
+            outline-offset: -2px;
+        }
+    }
+}

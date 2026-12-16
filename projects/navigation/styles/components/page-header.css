@@ -1,0 +1,111 @@
+/* ==========================================================================
+   PAGE HEADER (.pi-page-header)
+   ========================================================================== */
+.pi-page-header-host {
+    display: block;
+    width: 100%;
+}
+
+.pi-page-header {
+    width: 100%;
+    border-radius: var(--pi-radius-lg);
+    background-color: var(--pi-surface);
+    padding-inline: calc(var(--pi-spacing) * 5);
+    padding-block: calc(var(--pi-spacing) * 4);
+
+    &.pi-page-header--bordered {
+        border: 1px solid var(--pi-border);
+    }
+
+    .pi-page-header-breadcrumb {
+        margin-bottom: calc(var(--pi-spacing) * 3);
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .pi-page-header-main {
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: calc(var(--pi-spacing) * 4);
+    }
+
+    .pi-page-header-leading {
+        display: flex;
+        min-width: 0;
+        flex: 1 1 0%;
+        align-items: flex-start;
+        gap: calc(var(--pi-spacing) * 3.5);
+    }
+
+    .pi-page-header-heading {
+        min-width: 0;
+        flex: 1 1 0%;
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--pi-spacing) * 1);
+    }
+
+    .pi-page-header-title-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 2.5);
+    }
+
+    .pi-page-header-title {
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 20px;
+        line-height: 28px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--pi-text);
+    }
+
+    .pi-page-header-tags {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 2);
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .pi-page-header-subtitle {
+        margin: 0;
+        font-size: 13px;
+        line-height: 20px;
+        color: var(--pi-text-muted);
+    }
+
+    .pi-page-header-extra {
+        display: flex;
+        flex-shrink: 0;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 2.5);
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .pi-page-header-footer {
+        margin-top: calc(var(--pi-spacing) * 4);
+        border-top: 1px solid var(--pi-border);
+        padding-top: calc(var(--pi-spacing) * 3.5);
+
+        &:empty {
+            display: none;
+        }
+    }
+}

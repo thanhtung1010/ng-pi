@@ -290,16 +290,12 @@
         width: calc(var(--pi-spacing) * 56);
         border-radius: var(--pi-radius-lg);
         border: 1px solid var(--pi-border-strong);
-        background-color: var(--pi-surface, #ffffff);
+        background-color: var(--pi-surface);
         padding: calc(var(--pi-spacing) * 1.5);
         box-shadow: var(--pi-shadow-lg);
 
         &[hidden] {
             display: none;
-        }
-
-        [data-theme="dark"] & {
-            background-color: var(--pi-surface, #141418);
         }
     }
 
@@ -520,7 +516,7 @@
     font-size: 10px;
     font-weight: 700;
     line-height: 1;
-    color: #ffffff;
+    color: var(--pi-on-primary);
     box-shadow: var(--pi-shadow-sm);
 }
 

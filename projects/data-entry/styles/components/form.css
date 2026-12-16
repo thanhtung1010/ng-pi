@@ -1,0 +1,83 @@
+/* ==========================================================================
+   FORM (.pi-form, .pi-form-field)
+   ========================================================================== */
+.pi-form-host {
+    display: block;
+    width: 100%;
+}
+
+.pi-form {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: calc(var(--pi-spacing) * 2);
+}
+
+.pi-form-field-host {
+    display: block;
+    width: 100%;
+}
+
+.pi-form-field {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+
+    &.pi-form-field--horizontal {
+        gap: calc(var(--pi-spacing) * 1.5);
+
+        @media (min-width: 640px) {
+            flex-direction: row;
+            align-items: flex-start;
+            gap: calc(var(--pi-spacing) * 4);
+        }
+    }
+
+    .pi-form-field-label {
+        margin-bottom: calc(var(--pi-spacing) * 1.5);
+        display: flex;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 1);
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--pi-text);
+
+        &.pi-form-field-label--horizontal {
+            margin-bottom: 0;
+            flex-shrink: 0;
+
+            @media (min-width: 640px) {
+                height: calc(var(--pi-spacing) * 10);
+                justify-content: flex-end;
+            }
+        }
+    }
+
+    .pi-form-field-required {
+        font-weight: 600;
+        color: var(--pi-error);
+    }
+
+    .pi-form-field-control {
+        min-width: 0;
+        flex: 1 1 0%;
+    }
+
+    .pi-form-field-feedback {
+        margin-top: calc(var(--pi-spacing) * 1);
+        margin-bottom: calc(var(--pi-spacing) * 2);
+        min-height: calc(var(--pi-spacing) * 5);
+        font-size: 12px;
+        line-height: calc(var(--pi-spacing) * 5);
+    }
+
+    .pi-form-field-error {
+        margin: 0;
+        color: var(--pi-error);
+    }
+
+    .pi-form-field-hint {
+        margin: 0;
+        color: var(--pi-text-muted);
+    }
+}

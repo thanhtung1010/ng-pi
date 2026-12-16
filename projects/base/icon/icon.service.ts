@@ -1,7 +1,6 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
-import { Observable, catchError, finalize, from, map, of, shareReplay, tap } from 'rxjs';
 import { DEFAULT_PI_ICON_SPRITE_URL, PI_ICON_CONFIG } from './icon.tokens';
 
 const SYMBOL_PRESENTATION_ATTRS = [
@@ -23,7 +22,7 @@ export class IconService {
     private readonly _config = inject(PI_ICON_CONFIG, { optional: true });
 
     private readonly _cache = new Map<string, string>();
-    private readonly _inProgressRequests = new Map<string, Observable<string>>();
+    private readonly _inProgressRequests = new Map<string, Promise<string>>();
     private readonly _loadedSprites = new Set<string>();
     private readonly _loadingSprites = new Map<string, Promise<void>>();
     private readonly _loadingIcons = new Map<string, Promise<void>>();
@@ -102,11 +101,11 @@ export class IconService {
         await task;
     }
 
-    loadSprite(url: string): Observable<void> {
+    loadSprite(url: string): Promise<void> {
         if (!url || !isPlatformBrowser(this._platformId)) {
-            return of(void 0);
+            return Promise.resolve();
         }
-        return from(this.registerSprite(url));
+        return this.registerSprite(url);
     }
 
     resolveUrl(src: string): string {
@@ -135,14 +134,14 @@ export class IconService {
         return `${prefix}${name}`;
     }
 
-    getSvg(url: string): Observable<string> {
+    getSvg(url: string): Promise<string> {
         if (!url || !isPlatformBrowser(this._platformId)) {
-            return of('');
+            return Promise.resolve('');
         }
 
         const cached = this._cache.get(url);
         if (cached !== undefined) {
-            return of(cached);
+            return Promise.resolve(cached);
         }
 
         const existingRequest = this._inProgressRequests.get(url);
@@ -150,24 +149,33 @@ export class IconService {
             return existingRequest;
         }
 
-        const source$ = this._http
-            ? this._http.get(url, { responseType: 'text' })
-            : from(this._fetchRawSvg(url));
-
-        const request$ = source$.pipe(
-            map((raw) => this.sanitizeSvg(raw)),
-            tap((sanitized) => {
+        const request = this._fetchSvgText(url)
+            .then((raw) => {
+                const sanitized = this.sanitizeSvg(raw);
                 if (sanitized) {
                     this._cache.set(url, sanitized);
                 }
-            }),
-            catchError(() => of('')),
-            finalize(() => this._inProgressRequests.delete(url)),
-            shareReplay(1)
-        );
+                return sanitized;
+            })
+            .catch(() => '')
+            .finally(() => {
+                this._inProgressRequests.delete(url);
+            });
 
-        this._inProgressRequests.set(url, request$);
-        return request$;
+        this._inProgressRequests.set(url, request);
+        return request;
+    }
+
+    private _fetchSvgText(url: string): Promise<string> {
+        if (this._http) {
+            return new Promise<string>((resolve, reject) => {
+                this._http!.get(url, { responseType: 'text' }).subscribe({
+                    next: resolve,
+                    error: reject,
+                });
+            });
+        }
+        return this._fetchRawSvg(url);
     }
 
     sanitizeSvg(raw: string): string {

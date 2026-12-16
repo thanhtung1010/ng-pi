@@ -1,0 +1,127 @@
+/* ==========================================================================
+   TREE (.pi-tree)
+   ========================================================================== */
+.pi-tree {
+    border-radius: var(--pi-radius-lg);
+    border: 1px solid var(--pi-border);
+    background-color: var(--pi-bg-subtle);
+    padding: calc(var(--pi-spacing) * 2);
+
+    .pi-tree-item {
+        display: flex;
+        height: calc(var(--pi-spacing) * 8.5);
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 2);
+        border-radius: var(--pi-radius-md);
+        padding-inline: calc(var(--pi-spacing) * 2);
+        font-size: 13px;
+        color: var(--pi-text);
+        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover:not(.pi-tree-item--selected) {
+            background-color: var(--pi-surface-hover);
+        }
+
+        &.pi-tree-item--selected {
+            background-color: var(--pi-bg-selected);
+            font-weight: 600;
+            color: var(--pi-primary);
+        }
+    }
+
+    .pi-tree-expander {
+        display: inline-flex;
+        width: calc(var(--pi-spacing) * 5);
+        height: calc(var(--pi-spacing) * 5);
+        flex-shrink: 0;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        border-radius: var(--pi-radius-sm);
+        color: var(--pi-text-muted);
+
+        &:hover {
+            background-color: var(--pi-surface);
+        }
+    }
+
+    .pi-tree-expander-spacer {
+        width: calc(var(--pi-spacing) * 5);
+        flex-shrink: 0;
+    }
+
+    .pi-tree-chevron {
+        transform: rotate(0deg);
+
+        &.pi-tree-chevron--animated {
+            transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
+        }
+
+        &.pi-tree-chevron--expanded {
+            transform: rotate(90deg);
+        }
+    }
+
+    .pi-tree-node-btn {
+        display: flex;
+        min-width: 0;
+        flex: 1 1 0%;
+        cursor: pointer;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 2);
+        border: 0;
+        background: transparent;
+        padding: 0;
+        text-align: left;
+        font: inherit;
+        color: inherit;
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+    }
+
+    .pi-tree-node-icon {
+        flex-shrink: 0;
+        opacity: 0.8;
+    }
+
+    .pi-tree-node-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .pi-tree-subtree {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+
+        &.pi-tree-subtree--animated {
+            transition-property: grid-template-rows, opacity;
+            transition-duration: 200ms;
+            transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
+        }
+
+        &.pi-tree-subtree--expanded {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+    }
+
+    .pi-tree-subtree-overflow {
+        overflow: hidden;
+    }
+}

@@ -1562,3 +1562,17 @@
     min-width: 0;
     min-height: 0;
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .pi-spin-icon,
+    .pi-button-spinner {
+        animation: none;
+    }
+
+    .pi-button,
+    .pi-layout-sider,
+    .pi-splitter-gutter,
+    .pi-splitter-panel {
+        transition: none;
+    }
+}

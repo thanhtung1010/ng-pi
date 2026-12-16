@@ -37,6 +37,48 @@
         },
         "./styles/navigation.css": {
             "default": "./styles/navigation.css"
+        },
+        "./anchor.css": {
+            "default": "./styles/components/anchor.css"
+        },
+        "./styles/components/anchor.css": {
+            "default": "./styles/components/anchor.css"
+        },
+        "./breadcrumb.css": {
+            "default": "./styles/components/breadcrumb.css"
+        },
+        "./styles/components/breadcrumb.css": {
+            "default": "./styles/components/breadcrumb.css"
+        },
+        "./dropdown.css": {
+            "default": "./styles/components/dropdown.css"
+        },
+        "./styles/components/dropdown.css": {
+            "default": "./styles/components/dropdown.css"
+        },
+        "./float-button.css": {
+            "default": "./styles/components/float-button.css"
+        },
+        "./styles/components/float-button.css": {
+            "default": "./styles/components/float-button.css"
+        },
+        "./menu.css": {
+            "default": "./styles/components/menu.css"
+        },
+        "./styles/components/menu.css": {
+            "default": "./styles/components/menu.css"
+        },
+        "./page-header.css": {
+            "default": "./styles/components/page-header.css"
+        },
+        "./styles/components/page-header.css": {
+            "default": "./styles/components/page-header.css"
+        },
+        "./tabs.css": {
+            "default": "./styles/components/tabs.css"
+        },
+        "./styles/components/tabs.css": {
+            "default": "./styles/components/tabs.css"
         }
     }
 }
