@@ -16,6 +16,7 @@ import { DOCS_NAV_CATEGORIES, IDocsNavCategory, IDocsNavItem } from '../../data/
 import { LanguageService } from '../../services/language.service';
 
 export const SITE_URL = 'https://pi.tfe.id.vn';
+const LIBRARY_VERSION = '1.2.0';
 
 const CATEGORY_I18N_PREFIX: Record<string, string> = {
     General: 'BASE',
@@ -27,16 +28,26 @@ const CATEGORY_I18N_PREFIX: Record<string, string> = {
     Geo: 'GEO',
 };
 
+const ROUTE_I18N_KEY_OVERRIDES: Record<string, string> = {
+    '/components/float-button': 'NAV_DEMO.FLOAT_BUTTON',
+    '/components/pagination': 'DATA_DISPLAY.PAGINATION',
+    '/components/steps': 'DATA_ENTRY.STEPS',
+    '/components/loading': 'BASE.LOADING',
+    '/components/result': 'BASE.RESULT',
+    '/geo/vn-address-converter': 'GEO.VN_CONVERTER',
+};
+
 function normalizeOrigin(url: string): string {
     return url.replace(/\/+$/, '');
 }
 
 function normalizePath(url: string): string {
     const withoutQuery = url.split('?')[0]?.split('#')[0] ?? '/';
-    if (!withoutQuery || withoutQuery === '/') {
+    const stripped = withoutQuery.replace(/\/+$/, '');
+    if (!stripped) {
         return '/';
     }
-    return withoutQuery.startsWith('/') ? withoutQuery : `/${withoutQuery}`;
+    return stripped.startsWith('/') ? stripped : `/${stripped}`;
 }
 
 @Injectable({
@@ -91,15 +102,16 @@ export class SeoService {
     private updateForUrl(rawUrl: string): void {
         const origin = normalizeOrigin(SITE_URL);
         const path = normalizePath(rawUrl);
-        const canonicalUrl = `${origin}${path}`;
+        const canonicalUrl = path === '/' ? `${origin}/` : `${origin}${path}`;
+        const ogImageUrl = `${origin}/og-image.png`;
         const lang = this._language.lang();
 
         this._document.documentElement.lang = lang;
 
-        const { pageTitle, description, isComponentPage, categoryName, itemTitle } =
+        const { pageTitle, description, isRootPage, isComponentPage, categoryName, itemTitle } =
             this.resolveRouteMeta(path);
 
-        const fullTitle = path === '/' ? pageTitle : `${pageTitle} — Pi UI`;
+        const fullTitle = isRootPage ? pageTitle : `${pageTitle} — Pi UI`;
         this._title.setTitle(fullTitle);
 
         this._meta.updateTag({ name: 'description', content: description });
@@ -109,17 +121,21 @@ export class SeoService {
         this._meta.updateTag({ property: 'og:description', content: description });
         this._meta.updateTag({ property: 'og:url', content: canonicalUrl });
         this._meta.updateTag({ property: 'og:locale', content: lang === 'vi' ? 'vi_VN' : 'en_US' });
-        this._meta.updateTag({ property: 'og:image', content: `${origin}/og-image.png` });
+        this._meta.updateTag({ property: 'og:image', content: ogImageUrl });
+        this._meta.updateTag({ property: 'og:image:width', content: '1200' });
+        this._meta.updateTag({ property: 'og:image:height', content: '630' });
+        this._meta.updateTag({ property: 'og:image:alt', content: fullTitle });
 
         this._meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
         this._meta.updateTag({ name: 'twitter:title', content: fullTitle });
         this._meta.updateTag({ name: 'twitter:description', content: description });
+        this._meta.updateTag({ name: 'twitter:image', content: ogImageUrl });
 
         this.updateCanonicalLink(canonicalUrl);
         this.updateJsonLd(origin, canonicalUrl, {
             pageTitle: fullTitle,
             description,
-            isComponentPage,
+            isRootPage,
             categoryName,
             itemTitle,
         });
@@ -128,6 +144,7 @@ export class SeoService {
     private resolveRouteMeta(path: string): {
         pageTitle: string;
         description: string;
+        isRootPage: boolean;
         isComponentPage: boolean;
         categoryName?: string;
         itemTitle?: string;
@@ -137,18 +154,23 @@ export class SeoService {
                 pageTitle: '@ng-pi – Signal-First Angular 21+ UI Component Library',
                 description:
                     'Modular, signal-first Angular 21+ UI library on a 4px grid with pure CSS tokens (--pi-*) and localized geo inputs for countries, phones, and addresses.',
+                isRootPage: true,
                 isComponentPage: false,
             };
         }
 
         if (path === '/getting-started') {
+            const title = this.translateOrFallback('GETTING_STARTED.TITLE', 'Getting Started');
             return {
-                pageTitle: this.translateOrFallback('GETTING_STARTED.TITLE', 'Getting Started'),
+                pageTitle: title,
                 description: this.translateOrFallback(
                     'GETTING_STARTED.SUBTITLE',
                     'Install only the category packages you need, load pure native stylesheets in dependency order, and customize theme tokens or translations with zero lock-in.'
                 ),
+                isRootPage: false,
                 isComponentPage: false,
+                categoryName: 'Guide',
+                itemTitle: title,
             };
         }
 
@@ -158,23 +180,27 @@ export class SeoService {
             const prefix = CATEGORY_I18N_PREFIX[category.name];
             const slug = path.split('/').pop() ?? '';
             const keySlug = slug.replace(/-/g, '_').toUpperCase();
+            const baseKey =
+                ROUTE_I18N_KEY_OVERRIDES[path] ?? (prefix ? `${prefix}.${keySlug}` : '');
 
-            const titleKey = prefix ? `${prefix}.${keySlug}.TITLE` : '';
-            const descKey = prefix ? `${prefix}.${keySlug}.DESC` : '';
-
-            const translatedTitle = titleKey
-                ? this.translateOrFallback(titleKey, item.title)
+            const translatedTitle = baseKey
+                ? this.translateOrFallback(`${baseKey}.TITLE`, item.title)
                 : item.title;
             const fallbackDesc = item.subtitle
-                ? `${item.title} — ${item.subtitle}. Angular 22 standalone component in ${item.entryPoint ?? '@ng-pi/base'}.`
-                : `${item.title} Angular 22 standalone component in ${item.entryPoint ?? '@ng-pi/base'}.`;
-            const translatedDesc = descKey
-                ? this.translateOrFallback(descKey, fallbackDesc)
-                : fallbackDesc;
+                ? `${item.title} — ${item.subtitle}. Angular 21+ standalone component in ${item.entryPoint ?? '@ng-pi/base'}.`
+                : `${item.title} Angular 21+ standalone component in ${item.entryPoint ?? '@ng-pi/base'}.`;
+
+            let translatedDesc = fallbackDesc;
+            if (baseKey) {
+                const descCandidate = this.translateOrFallback(`${baseKey}.DESC`, '');
+                const subtitleCandidate = this.translateOrFallback(`${baseKey}.SUBTITLE`, '');
+                translatedDesc = descCandidate || subtitleCandidate || fallbackDesc;
+            }
 
             return {
                 pageTitle: translatedTitle,
                 description: translatedDesc,
+                isRootPage: false,
                 isComponentPage: true,
                 categoryName: this.translateOrFallback(`NAV.CATEGORIES.${category.name}`, category.name),
                 itemTitle: translatedTitle,
@@ -184,8 +210,11 @@ export class SeoService {
         return {
             pageTitle: 'Pi UI Component Library',
             description:
-                'Modular Angular 22 UI component library with Signals, SSR prerendering, and pure native CSS tokens.',
+                'Modular Angular 21+ UI component library with Signals, SSR prerendering, and pure native CSS tokens.',
+            isRootPage: false,
             isComponentPage: false,
+            categoryName: 'Documentation',
+            itemTitle: 'Pi UI Component Library',
         };
     }
 
@@ -226,21 +255,48 @@ export class SeoService {
         meta: {
             pageTitle: string;
             description: string;
-            isComponentPage: boolean;
+            isRootPage: boolean;
             categoryName?: string;
             itemTitle?: string;
         }
     ): void {
-        let script = this._document.getElementById('pi-docs-jsonld') as HTMLScriptElement | null;
+        let script = this._document.querySelector<HTMLScriptElement>(
+            'script[type="application/ld+json"][data-pi-jsonld]'
+        );
         if (!script) {
             script = this._document.createElement('script');
-            script.id = 'pi-docs-jsonld';
             script.type = 'application/ld+json';
+            script.setAttribute('data-pi-jsonld', '');
             this._document.head.appendChild(script);
         }
 
-        const payload = meta.isComponentPage
+        const rootUrl = `${origin}/`;
+        const payload = meta.isRootPage
             ? {
+                  '@context': 'https://schema.org',
+                  '@graph': [
+                      {
+                          '@type': 'WebSite',
+                          name: '@ng-pi',
+                          url: rootUrl,
+                      },
+                      {
+                          '@type': 'SoftwareSourceCode',
+                          name: '@ng-pi',
+                          version: LIBRARY_VERSION,
+                          description: meta.description,
+                          programmingLanguage: 'TypeScript',
+                          runtimePlatform: 'Angular 21+',
+                          url: rootUrl,
+                          codeRepository: 'https://github.com/thanhtung1010/ng-pi-skills',
+                          sameAs: [
+                              'https://www.npmjs.com/org/ng-pi',
+                              'https://github.com/thanhtung1010/ng-pi-skills',
+                          ],
+                      },
+                  ],
+              }
+            : {
                   '@context': 'https://schema.org',
                   '@graph': [
                       {
@@ -250,7 +306,7 @@ export class SeoService {
                           url: canonicalUrl,
                           author: {
                               '@type': 'Organization',
-                              name: 'Pi UI',
+                              name: '@ng-pi',
                           },
                       },
                       {
@@ -260,13 +316,13 @@ export class SeoService {
                                   '@type': 'ListItem',
                                   position: 1,
                                   name: 'Overview',
-                                  item: `${origin}/overview`,
+                                  item: rootUrl,
                               },
                               {
                                   '@type': 'ListItem',
                                   position: 2,
                                   name: meta.categoryName ?? 'Components',
-                                  item: `${origin}/overview`,
+                                  item: rootUrl,
                               },
                               {
                                   '@type': 'ListItem',
@@ -277,16 +333,6 @@ export class SeoService {
                           ],
                       },
                   ],
-              }
-            : {
-                  '@context': 'https://schema.org',
-                  '@type': 'SoftwareSourceCode',
-                  name: 'Pi UI',
-                  description: meta.description,
-                  programmingLanguage: 'TypeScript',
-                  runtimePlatform: 'Angular 22',
-                  codeRepository: 'https://github.com/thanhtung1010/ng-pi-skills',
-                  url: canonicalUrl,
               };
 
         script.textContent = JSON.stringify(payload);

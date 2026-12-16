@@ -780,6 +780,14 @@
                 "ITEMS": "Optional data-driven step array; alternatively project <pi-step> children.",
                 "FORM": "Syncs step status (error / process / finish / wait) from a FormGroup, FormControl, or FormArray."
             }
+        },
+        "SLIDER": {
+            "TITLE": "Slider",
+            "DESC": "Single-value and dual-thumb range slider with keyboard support, labeled marks, Signal Forms, and ControlValueAccessor parity."
+        },
+        "AUTOCOMPLETE": {
+            "TITLE": "Autocomplete",
+            "DESC": "Free-text combobox built on @angular/aria/combobox + listbox with async loading, custom option templates, Signal Forms, and ControlValueAccessor."
         }
     },
     "DATA_DISPLAY": {
@@ -1016,6 +1024,10 @@
             "API_NODE_TEMPLATE": "Custom card template receiving { $implicit, hovered, selected }.",
             "API_SELECTED_ID": "Two-way bound selected node ID.",
             "API_EVENTS": "Emits on node card click or hover changes."
+        },
+        "STATISTIC": {
+            "TITLE": "Statistic",
+            "DESC": "Lightweight KPI metric display with tabular numerals, precision formatting, prefix/suffix, and skeleton loading state."
         }
     },
     "FEEDBACK": {
@@ -1040,7 +1052,8 @@
             "API_CLOSE_TEXT": "Optional text label replacing the close icon.",
             "API_BANNER": "Full-bleed top banner styling with icon enabled automatically.",
             "API_ACTION_SLOT": "Trailing action slot for buttons or links.",
-            "API_CLOSED": "Emits when the user closes the alert."
+            "API_CLOSED": "Emits when the user closes the alert.",
+            "DESC": "Inline alert banners for info, success, warning, and error notifications with optional icons, descriptions, and closable controls."
         },
         "DRAWER": {
             "TITLE": "Drawer",

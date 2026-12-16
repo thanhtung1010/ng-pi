@@ -780,6 +780,14 @@
                 "ITEMS": "Mảng bước truyền theo dữ liệu tuỳ chọn; hoặc truyền các thẻ con <pi-step>.",
                 "FORM": "Đồng bộ trạng thái bước (error / process / finish / wait) từ FormGroup, FormControl hoặc FormArray."
             }
+        },
+        "SLIDER": {
+            "TITLE": "Slider",
+            "DESC": "Thanh trượt một giá trị và khoảng [min, max] hỗ trợ bàn phím, mốc đánh dấu, Signal Forms và ControlValueAccessor."
+        },
+        "AUTOCOMPLETE": {
+            "TITLE": "Autocomplete",
+            "DESC": "Ô nhập gợi ý tự do xây dựng trên @angular/aria/combobox + listbox hỗ trợ tải bất đồng bộ, mẫu tùy chỉnh, Signal Forms và ControlValueAccessor."
         }
     },
     "DATA_DISPLAY": {
@@ -1016,6 +1024,10 @@
             "API_NODE_TEMPLATE": "Mẫu thẻ tùy chỉnh nhận { $implicit, hovered, selected }.",
             "API_SELECTED_ID": "ID nút đang chọn (hỗ trợ gắn kết hai chiều).",
             "API_EVENTS": "Phát sự kiện khi nhấp vào thẻ nút hoặc thay đổi trạng thái trỏ chuột."
+        },
+        "STATISTIC": {
+            "TITLE": "Statistic",
+            "DESC": "Hiển thị chỉ số KPI gọn nhẹ với số dạng bảng, định dạng độ chính xác, tiền tố/hậu tố và trạng thái khung xương."
         }
     },
     "FEEDBACK": {
@@ -1040,7 +1052,8 @@
             "API_CLOSE_TEXT": "Nhãn văn bản tùy chọn thay thế cho biểu tượng đóng.",
             "API_BANNER": "Kiểu biểu ngữ tràn lề trên cùng với biểu tượng được bật tự động.",
             "API_ACTION_SLOT": "Khe hành động cuối dòng cho nút hoặc liên kết.",
-            "API_CLOSED": "Phát sự kiện khi người dùng đóng cảnh báo."
+            "API_CLOSED": "Phát sự kiện khi người dùng đóng cảnh báo.",
+            "DESC": "Biểu ngữ cảnh báo nội tuyến cho thông tin, thành công, cảnh báo và lỗi với biểu tượng, mô tả và nút đóng tùy chọn."
         },
         "DRAWER": {
             "TITLE": "Drawer (Ngăn kéo trượt)",
