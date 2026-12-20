@@ -74,7 +74,22 @@
 
     <div class="mx-auto flex w-full max-w-360 flex-1 items-start">
         <aside #sidebarRef [class]="sidebarClasses()">
-            <nav aria-label="Component navigation" class="space-y-4">
+            <nav aria-label="Component navigation" class="space-y-3">
+                <div class="flex items-center justify-between px-3 pb-0.5">
+                    <span class="text-[10.5px] font-bold uppercase tracking-wider text-pi-text-muted">
+                        {{ 'NAV.TITLE' | translate }}
+                    </span>
+                    <button
+                        type="button"
+                        class="inline-flex size-7 cursor-pointer items-center justify-center rounded-pi-sm border border-transparent text-pi-text-muted transition-colors hover:border-pi-border hover:bg-pi-surface-hover hover:text-pi-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pi-primary"
+                        [attr.aria-label]="toggleAllLabelKey() | translate"
+                        [attr.title]="toggleAllLabelKey() | translate"
+                        (click)="onToggleAllCategories()"
+                    >
+                        <pi-icon [name]="toggleAllIcon()" [size]="14" />
+                    </button>
+                </div>
+
                 <div class="space-y-0.5">
                     <a
                         routerLink="/"
@@ -99,41 +114,103 @@
                     </a>
                 </div>
 
-                @for (category of categories; track category.name) {
-                    <div>
-                        <div class="px-3 pb-1 pt-1.5 text-[10.5px] font-bold uppercase tracking-wider text-pi-text-muted">
-                            {{ ('NAV.CATEGORIES.' + category.name) | translate }}
+                @for (group of navGroups(); track group.name) {
+                    @if (group.isCollapsible) {
+                        <div>
+                            <button
+                                type="button"
+                                class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-pi-md px-3 py-1.5 text-start transition-colors hover:bg-pi-surface-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pi-primary"
+                                [attr.aria-expanded]="group.expanded"
+                                [attr.aria-controls]="group.panelId"
+                                (click)="onToggleCategory(group.name)"
+                            >
+                                <span class="flex min-w-0 items-center gap-1.5">
+                                    <span class="truncate text-[10.5px] font-bold uppercase tracking-wider text-pi-text-muted">
+                                        {{ group.labelKey | translate }}
+                                    </span>
+                                    <span class="rounded-full bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-[10px] leading-none font-semibold tabular-nums text-pi-text-muted">
+                                        {{ group.itemCount }}
+                                    </span>
+                                </span>
+                                <pi-icon
+                                    name="chevron-right"
+                                    [size]="13"
+                                    class="docs-nav-chevron shrink-0 text-pi-text-muted"
+                                    [attr.data-expanded]="group.expanded"
+                                />
+                            </button>
+
+                            <div
+                                [id]="group.panelId"
+                                class="docs-nav-panel"
+                                [attr.data-expanded]="group.expanded"
+                                [attr.inert]="group.inert"
+                            >
+                                <div class="docs-nav-panel-inner">
+                                    <ul class="space-y-0.5 pt-1">
+                                        @for (item of group.items; track item.title) {
+                                            <li>
+                                                @if (item.status === 'ready' && item.route) {
+                                                    <a
+                                                        [routerLink]="item.route"
+                                                        routerLinkActive="border-pi-sweet-border bg-pi-sweet text-pi-on-sweet font-semibold"
+                                                        ariaCurrentWhenActive="page"
+                                                        class="flex items-center justify-between rounded-pi-md border border-transparent px-3 py-1.5 text-[13px] font-medium text-pi-text-secondary no-underline transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
+                                                        (click)="onCloseMobileMenu()"
+                                                    >
+                                                        <span>{{ item.title }}</span>
+                                                        @if (item.subtitle) {
+                                                            <span class="text-[10.5px] text-pi-text-muted">
+                                                                {{ item.subtitle }}
+                                                            </span>
+                                                        }
+                                                    </a>
+                                                } @else {
+                                                    <div class="flex items-center justify-between rounded-pi-md px-3 py-1.5 text-[13px] text-pi-text-disabled">
+                                                        <span>{{ item.title }}</span>
+                                                        <span class="rounded-sm border border-pi-border px-1.5 py-0.5 text-[10px] font-medium text-pi-text-disabled">
+                                                            {{ 'STATUS.PLANNED' | translate }}
+                                                        </span>
+                                                    </div>
+                                                }
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
-                        <ul class="space-y-0.5">
-                            @for (item of category.items; track item.title) {
-                                <li>
-                                    @if (item.status === 'ready' && item.route) {
-                                        <a
-                                            [routerLink]="item.route"
-                                            routerLinkActive="border-pi-sweet-border bg-pi-sweet text-pi-on-sweet font-semibold"
-                                            ariaCurrentWhenActive="page"
-                                            class="flex items-center justify-between rounded-pi-md border border-transparent px-3 py-1.5 text-[13px] font-medium text-pi-text-secondary no-underline transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
-                                            (click)="onCloseMobileMenu()"
-                                        >
-                                            <span>{{ item.title }}</span>
-                                            @if (item.subtitle) {
-                                                <span class="text-[10.5px] text-pi-text-muted">
-                                                    {{ item.subtitle }}
-                                                </span>
-                                            }
-                                        </a>
-                                    } @else {
-                                        <div class="flex items-center justify-between rounded-pi-md px-3 py-1.5 text-[13px] text-pi-text-disabled">
-                                            <span>{{ item.title }}</span>
-                                            <span class="rounded-sm border border-pi-border px-1.5 py-0.5 text-[10px] font-medium text-pi-text-disabled">
-                                                {{ 'STATUS.PLANNED' | translate }}
-                                            </span>
-                                        </div>
+                    } @else if (group.singleItem; as item) {
+                        <div class="border-t border-pi-border pt-2">
+                            @if (item.status === 'ready' && item.route) {
+                                <a
+                                    [routerLink]="item.route"
+                                    routerLinkActive="border-pi-sweet-border bg-pi-sweet text-pi-on-sweet font-semibold"
+                                    ariaCurrentWhenActive="page"
+                                    class="flex items-center justify-between gap-2 rounded-pi-md border border-transparent px-3 py-2 text-[13.5px] font-medium text-pi-text-secondary no-underline transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
+                                    (click)="onCloseMobileMenu()"
+                                >
+                                    <span class="flex min-w-0 items-center gap-2">
+                                        @if (item.icon) {
+                                            <pi-icon [name]="item.icon" [size]="15" class="shrink-0" />
+                                        }
+                                        <span class="truncate">{{ item.title }}</span>
+                                    </span>
+                                    @if (item.subtitle) {
+                                        <span class="shrink-0 rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-[10px] font-medium text-pi-text-muted">
+                                            {{ item.subtitle }}
+                                        </span>
                                     }
-                                </li>
+                                </a>
+                            } @else {
+                                <div class="flex items-center justify-between rounded-pi-md px-3 py-2 text-[13.5px] text-pi-text-disabled">
+                                    <span>{{ item.title }}</span>
+                                    <span class="rounded-sm border border-pi-border px-1.5 py-0.5 text-[10px] font-medium text-pi-text-disabled">
+                                        {{ 'STATUS.PLANNED' | translate }}
+                                    </span>
+                                </div>
                             }
-                        </ul>
-                    </div>
+                        </div>
+                    }
                 }
             </nav>
 

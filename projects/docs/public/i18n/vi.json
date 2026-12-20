@@ -7,8 +7,11 @@
         "PRESET_PIXEL": "Pixel"
     },
     "NAV": {
+        "TITLE": "Điều hướng",
         "OVERVIEW": "Tổng quan",
         "GETTING_STARTED": "Bắt đầu",
+        "EXPAND_ALL": "Mở rộng tất cả danh mục",
+        "COLLAPSE_ALL": "Thu gọn tất cả danh mục",
         "CATEGORIES": {
             "General": "Tổng quát",
             "Layout": "Bố cục",

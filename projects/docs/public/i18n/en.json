@@ -7,8 +7,11 @@
         "PRESET_PIXEL": "Pixel"
     },
     "NAV": {
+        "TITLE": "Navigation",
         "OVERVIEW": "Overview",
         "GETTING_STARTED": "Getting Started",
+        "EXPAND_ALL": "Expand all categories",
+        "COLLAPSE_ALL": "Collapse all categories",
         "CATEGORIES": {
             "General": "General",
             "Layout": "Layout",

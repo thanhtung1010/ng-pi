@@ -18,10 +18,24 @@ import { ButtonComponent } from '@ng-pi/base/button';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiThemePreset } from '@ng-pi/base';
 import { filter } from 'rxjs';
-import { DOCS_NAV_CATEGORIES } from '../../data/nav';
+import { DOCS_NAV_CATEGORIES, IDocsNavItem } from '../../data/nav';
 import { LanguageService } from '../../services/language.service';
 import { ThemeService } from '../../services/theme.service';
 import pkg from '../../../../../../package.json';
+
+const SIDEBAR_EXPANDED_STORAGE_KEY = 'pi-docs-sidebar-expanded';
+
+interface IDocsNavGroupView {
+    readonly name: string;
+    readonly labelKey: string;
+    readonly panelId: string;
+    readonly isCollapsible: boolean;
+    readonly itemCount: number;
+    readonly expanded: boolean;
+    readonly inert: '' | null;
+    readonly singleItem: IDocsNavItem | null;
+    readonly items: ReadonlyArray<IDocsNavItem>;
+}
 
 @Component({
     selector: 'docs-shell',
@@ -46,11 +60,37 @@ export class DocsShellComponent {
     protected readonly desktopSidebarCollapsed = signal(false);
     protected readonly sidebarRef = viewChild<ElementRef<HTMLElement>>('sidebarRef');
 
+    private readonly _collapsibleCategoryNames: ReadonlyArray<string> = DOCS_NAV_CATEGORIES.filter(
+        (category) => category.items.length > 1
+    ).map((category) => category.name);
+    private readonly _collapsibleCategorySet: ReadonlySet<string> = new Set(
+        this._collapsibleCategoryNames
+    );
+    private readonly _expandedCategories = signal<ReadonlySet<string>>(
+        new Set(this._collapsibleCategoryNames)
+    );
+
     private _initialScrollDone = false;
+    private _scrollTimer: ReturnType<typeof setTimeout> | null = null;
 
     constructor() {
+        this._destroyRef.onDestroy(() => {
+            if (this._scrollTimer !== null) {
+                clearTimeout(this._scrollTimer);
+                this._scrollTimer = null;
+            }
+        });
+
         afterNextRender(() => {
             this._initialScrollDone = true;
+            const restored = this._restoreExpandedCategories();
+            const autoExpanded = this._expandCategoryForUrl(this._router.url);
+            if (restored || autoExpanded) {
+                requestAnimationFrame(() => {
+                    this._scrollActiveIntoView('instant', false);
+                });
+                return;
+            }
             this._scrollActiveIntoView('instant', false);
         });
 
@@ -59,14 +99,58 @@ export class DocsShellComponent {
                 filter((event): event is NavigationEnd => event instanceof NavigationEnd),
                 takeUntilDestroyed(this._destroyRef)
             )
-            .subscribe(() => {
+            .subscribe((event) => {
                 this.mobileMenuOpen.set(false);
+                const expanded = this._expandCategoryForUrl(event.urlAfterRedirects);
                 if (!this._initialScrollDone || !isPlatformBrowser(this._platformId)) return;
+                if (expanded) {
+                    if (this._scrollTimer !== null) {
+                        clearTimeout(this._scrollTimer);
+                    }
+                    this._scrollTimer = setTimeout(() => {
+                        this._scrollTimer = null;
+                        this._scrollActiveIntoView('smooth', true);
+                    }, 200);
+                    return;
+                }
                 requestAnimationFrame(() => {
                     this._scrollActiveIntoView('smooth', true);
                 });
             });
     }
+
+    protected readonly allCategoriesExpanded = computed(
+        () =>
+            this._collapsibleCategoryNames.length > 0 &&
+            this._expandedCategories().size >= this._collapsibleCategoryNames.length
+    );
+
+    protected readonly toggleAllIcon = computed(() =>
+        this.allCategoriesExpanded() ? 'chevrons-down-up' : 'chevrons-up-down'
+    );
+
+    protected readonly toggleAllLabelKey = computed(() =>
+        this.allCategoriesExpanded() ? 'NAV.COLLAPSE_ALL' : 'NAV.EXPAND_ALL'
+    );
+
+    protected readonly navGroups = computed<ReadonlyArray<IDocsNavGroupView>>(() => {
+        const expandedSet = this._expandedCategories();
+        return this.categories.map((category) => {
+            const isCollapsible = category.items.length > 1;
+            const expanded = isCollapsible ? expandedSet.has(category.name) : true;
+            return {
+                name: category.name,
+                labelKey: `NAV.CATEGORIES.${category.name}`,
+                panelId: `docs-nav-panel-${category.name.toLowerCase().replace(/\s+/g, '-')}`,
+                isCollapsible,
+                itemCount: category.items.length,
+                expanded,
+                inert: expanded ? null : '',
+                singleItem: isCollapsible ? null : (category.items[0] ?? null),
+                items: category.items,
+            };
+        });
+    });
 
     protected readonly sidebarClasses = computed(() => {
         const base =
@@ -115,6 +199,89 @@ export class DocsShellComponent {
 
     protected onToggleLanguage(): void {
         this.languageService.toggle();
+    }
+
+    protected onToggleCategory(categoryName: string): void {
+        if (!this._collapsibleCategorySet.has(categoryName)) return;
+        const next = new Set(this._expandedCategories());
+        if (next.has(categoryName)) {
+            next.delete(categoryName);
+        } else {
+            next.add(categoryName);
+        }
+        this._expandedCategories.set(next);
+        this._persistExpandedCategories(next);
+    }
+
+    protected onToggleAllCategories(): void {
+        const next = this.allCategoriesExpanded()
+            ? new Set<string>()
+            : new Set<string>(this._collapsibleCategoryNames);
+        this._expandedCategories.set(next);
+        this._persistExpandedCategories(next);
+    }
+
+    private _restoreExpandedCategories(): boolean {
+        if (!isPlatformBrowser(this._platformId)) return false;
+        try {
+            const raw = localStorage.getItem(SIDEBAR_EXPANDED_STORAGE_KEY);
+            if (raw === null) return false;
+            const parsed: unknown = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return false;
+            const valid = parsed.filter(
+                (entry): entry is string =>
+                    typeof entry === 'string' && this._collapsibleCategorySet.has(entry)
+            );
+            this._expandedCategories.set(new Set(valid));
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
+    private _persistExpandedCategories(expanded: ReadonlySet<string>): void {
+        if (!isPlatformBrowser(this._platformId)) return;
+        try {
+            localStorage.setItem(SIDEBAR_EXPANDED_STORAGE_KEY, JSON.stringify(Array.from(expanded)));
+        } catch {
+            // Storage unavailable; keep expanded state in memory.
+        }
+    }
+
+    private _expandCategoryForUrl(url: string): boolean {
+        const categoryName = this._findCategoryByUrl(url);
+        if (!categoryName || this._expandedCategories().has(categoryName)) {
+            return false;
+        }
+        const next = new Set(this._expandedCategories());
+        next.add(categoryName);
+        this._expandedCategories.set(next);
+        return true;
+    }
+
+    private _findCategoryByUrl(url: string): string | null {
+        const path = this._normalizePath(url);
+        for (const category of this.categories) {
+            if (category.items.length <= 1) continue;
+            const hasMatch = category.items.some((item) => {
+                if (!item.route) return false;
+                const itemRoute = this._normalizePath(item.route);
+                return path === itemRoute || path.startsWith(`${itemRoute}/`);
+            });
+            if (hasMatch) {
+                return category.name;
+            }
+        }
+        return null;
+    }
+
+    private _normalizePath(url: string): string {
+        const withoutFragment = url.split('#')[0] ?? '';
+        const withoutQuery = withoutFragment.split('?')[0] ?? '';
+        if (withoutQuery.length > 1 && withoutQuery.endsWith('/')) {
+            return withoutQuery.slice(0, -1);
+        }
+        return withoutQuery || '/';
     }
 
     private _scrollActiveIntoView(behavior: ScrollBehavior, onlyIfOutOfView: boolean): void {

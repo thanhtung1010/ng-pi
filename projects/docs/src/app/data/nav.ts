@@ -6,6 +6,7 @@ export interface IDocsNavItem {
     readonly route?: string;
     readonly status: DOCS_ITEM_STATUS;
     readonly entryPoint?: string;
+    readonly icon?: string;
 }
 
 export interface IDocsNavCategory {
@@ -412,6 +413,7 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 subtitle: 'BigInt',
                 route: '/pi-calculator',
                 status: 'ready',
+                icon: 'calculator',
             },
         ],
     },
