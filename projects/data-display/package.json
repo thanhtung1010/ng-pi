@@ -147,6 +147,12 @@
         },
         "./styles/components/carousel.css": {
             "default": "./styles/components/carousel.css"
+        },
+        "./calendar.css": {
+            "default": "./styles/components/calendar.css"
+        },
+        "./styles/components/calendar.css": {
+            "default": "./styles/components/calendar.css"
         }
     }
 }

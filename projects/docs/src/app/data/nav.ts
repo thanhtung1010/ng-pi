@@ -382,6 +382,12 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 status: 'ready',
                 entryPoint: '@ng-pi/data-display/carousel',
             },
+            {
+                title: 'Calendar',
+                route: '/components/calendar',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-display/calendar',
+            },
         ],
     },
     {

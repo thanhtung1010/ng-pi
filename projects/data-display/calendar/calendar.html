@@ -1,0 +1,119 @@
+<div [class]="containerClasses()">
+    @if (showHeader()) {
+        <header class="pi-calendar-header">
+            <div class="pi-calendar-nav">
+                <button
+                    pi-button
+                    type="button"
+                    variant="default"
+                    size="sm"
+                    aria-label="Previous"
+                    (click)="prevPanel()"
+                >
+                    <pi-icon name="chevron-left" [size]="14" />
+                </button>
+                <span class="pi-calendar-heading">{{ headerTitle() }}</span>
+                <button
+                    pi-button
+                    type="button"
+                    variant="default"
+                    size="sm"
+                    aria-label="Next"
+                    (click)="nextPanel()"
+                >
+                    <pi-icon name="chevron-right" [size]="14" />
+                </button>
+            </div>
+
+            <div class="pi-calendar-actions">
+                @if (showTodayButton()) {
+                    <button pi-button type="button" variant="default" size="sm" (click)="goToday()">
+                        {{ todayLabel() }}
+                    </button>
+                }
+
+                <div class="pi-calendar-mode-group" role="group" aria-label="Calendar view mode">
+                    <button
+                        type="button"
+                        [class]="monthModeBtnClasses()"
+                        [attr.aria-pressed]="isMonthMode()"
+                        (click)="setMode('month')"
+                    >
+                        {{ monthLabel() }}
+                    </button>
+                    <button
+                        type="button"
+                        [class]="yearModeBtnClasses()"
+                        [attr.aria-pressed]="!isMonthMode()"
+                        (click)="setMode('year')"
+                    >
+                        {{ yearLabel() }}
+                    </button>
+                </div>
+            </div>
+        </header>
+    }
+
+    @if (isMonthMode()) {
+        <div
+            class="pi-calendar-month-view"
+            role="grid"
+            [attr.aria-label]="headerTitle()"
+            tabindex="0"
+            (keydown)="onGridKeyDown($event)"
+        >
+            <div class="pi-calendar-weekdays" role="row">
+                @for (day of weekdays(); track day) {
+                    <div class="pi-calendar-weekday" role="columnheader">{{ day }}</div>
+                }
+            </div>
+
+            <div class="pi-calendar-grid">
+                @for (cell of dayCells(); track cell.key) {
+                    <button
+                        type="button"
+                        role="gridcell"
+                        [class]="cell.classes"
+                        [disabled]="cell.isDisabled"
+                        [attr.aria-label]="cell.ariaLabel"
+                        [attr.aria-selected]="cell.isSelected"
+                        [attr.aria-current]="cell.isToday ? 'date' : null"
+                        (click)="onSelectDay(cell)"
+                    >
+                        <span class="pi-calendar-day-num">{{ cell.day }}</span>
+                        @if (dateCellTemplate(); as tpl) {
+                            <div class="pi-calendar-cell-body">
+                                <ng-container
+                                    [ngTemplateOutlet]="tpl.templateRef"
+                                    [ngTemplateOutletContext]="cell.context"
+                                />
+                            </div>
+                        }
+                    </button>
+                }
+            </div>
+        </div>
+    } @else {
+        <div class="pi-calendar-year-grid" role="grid" [attr.aria-label]="headerTitle()">
+            @for (cell of monthCells(); track cell.month) {
+                <button
+                    type="button"
+                    role="gridcell"
+                    [class]="cell.classes"
+                    [attr.aria-selected]="cell.isSelected"
+                    (click)="onSelectMonth(cell)"
+                >
+                    <span class="pi-calendar-month-label">{{ cell.label }}</span>
+                    @if (monthCellTemplate(); as tpl) {
+                        <div class="pi-calendar-cell-body">
+                            <ng-container
+                                [ngTemplateOutlet]="tpl.templateRef"
+                                [ngTemplateOutletContext]="cell.context"
+                            />
+                        </div>
+                    }
+                </button>
+            }
+        </div>
+    }
+</div>
