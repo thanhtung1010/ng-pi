@@ -1,6 +1,8 @@
+import { ElementRef } from '@angular/core';
 import { PI_OVERLAY_PLACEMENT } from '@ng-pi/base/overlay';
 
-export type PI_TOUR_TARGET = string | HTMLElement | (() => HTMLElement | null) | null;
+export type PI_TOUR_TARGET_NODE = HTMLElement | ElementRef<HTMLElement> | null;
+export type PI_TOUR_TARGET = string | PI_TOUR_TARGET_NODE | (() => PI_TOUR_TARGET_NODE);
 
 export interface IPiTourStep {
     readonly title: string;
