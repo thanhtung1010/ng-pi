@@ -65,6 +65,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 - [Mention](https://pi.tfe.id.vn/components/mention): Textarea/input trigger (`pi-mention`) with `@` and custom prefixes opening an anchored `PiOverlayService` suggestion list (`@ng-pi/data-entry/mention`).
 - [Rate](https://pi.tfe.id.vn/components/rate): Accessible star and custom-character rating control (`pi-rate`) with `allowHalf`, `allowClear`, inline tooltip labels, keyboard slider navigation, and Signal Forms + CVA (`@ng-pi/data-entry/rate`).
 - [Transfer](https://pi.tfe.id.vn/components/transfer): Dual-list shuttle selector (`pi-transfer`) with per-panel search, select-all checkboxes, `oneWay` mode, `[piTransferItem]` templates, and Signal Forms + CVA (`@ng-pi/data-entry/transfer`).
+- [Tag Input](https://pi.tfe.id.vn/components/tag-input): Multi-value chip/tag input (`pi-tag-input`) with delimiter keys, clipboard paste splitting, Backspace removal, duplicate/limit/custom validation, and Signal Forms + CVA (`@ng-pi/data-entry/tag-input`).
 
 ## Data Display
 

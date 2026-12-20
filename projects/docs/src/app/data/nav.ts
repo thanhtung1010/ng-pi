@@ -281,6 +281,12 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 status: 'ready',
                 entryPoint: '@ng-pi/data-entry/transfer',
             },
+            {
+                title: 'Tag Input',
+                route: '/components/tag-input',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-entry/tag-input',
+            },
         ],
     },
     {

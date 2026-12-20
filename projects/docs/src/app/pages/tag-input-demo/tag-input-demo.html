@@ -1,0 +1,46 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-entry/tag-input</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Tag Input</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Multi-value chip input supporting Enter/comma delimiters, bulk clipboard paste splitting, Backspace removal, duplicate/limit/custom validation, and Signal Forms + CVA parity.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Basic Tag Input & Bulk Paste"
+        description="Press Enter or comma to add tags, paste comma-separated strings (e.g. 'rx, tailwind, ssr'), or press Backspace on an empty input to pop the last chip."
+        [code]="basicCode"
+        defaultExpanded
+    >
+        <div class="space-y-3">
+            <pi-tag-input
+                [(value)]="skills"
+                placeholder="Type a skill and press Enter or comma..."
+                clearable
+                [maxTags]="8"
+                (tagRejected)="onRejected($event)"
+            />
+            <p class="text-xs text-pi-text-muted">
+                Value: <code class="font-mono">{{ skillsLabel() }}</code>
+                · Last rejected: <code class="font-mono">{{ lastReject() }}</code>
+            </p>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Custom Email Validation"
+        description="Pass a validateTag predicate to allow only valid email addresses while rejecting invalid entries cleanly."
+        [code]="emailCode"
+    >
+        <pi-tag-input
+            [(value)]="emails"
+            placeholder="Paste or type email addresses..."
+            [validateTag]="isEmail"
+            clearable
+            (tagRejected)="onRejected($event)"
+        />
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

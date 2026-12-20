@@ -1,0 +1,49 @@
+<div [class]="containerClasses()" (click)="focusInput()">
+    <div class="pi-tag-input-items">
+        @for (chip of tagChips(); track chip.index) {
+            <span class="pi-tag-input-chip">
+                <span class="pi-tag-input-chip-text">{{ chip.label }}</span>
+                @if (isInteractive()) {
+                    <button
+                        type="button"
+                        class="pi-tag-input-chip-remove"
+                        [attr.aria-label]="chip.removeAriaLabel"
+                        (click)="$event.stopPropagation(); removeAt(chip.index)"
+                    >
+                        <pi-icon name="x" [size]="12" />
+                    </button>
+                }
+            </span>
+        }
+
+        <input
+            #inputRef
+            type="text"
+            class="pi-tag-input-field"
+            [value]="draft()"
+            [placeholder]="resolvedPlaceholder()"
+            [disabled]="isDisabled() || isAtMax()"
+            [readOnly]="readonly()"
+            [attr.maxlength]="maxTagLength()"
+            [attr.aria-label]="ariaLabel()"
+            [attr.aria-invalid]="isInvalid() ? 'true' : null"
+            [attr.aria-required]="required() ? 'true' : null"
+            (focus)="onFocus()"
+            (blur)="onBlur()"
+            (input)="onInput($event)"
+            (keydown)="onKeyDown($event)"
+            (paste)="onPaste($event)"
+        />
+    </div>
+
+    @if (showClear()) {
+        <button
+            type="button"
+            class="pi-tag-input-clear"
+            aria-label="Clear all tags"
+            (click)="clearAll($event)"
+        >
+            <pi-icon name="x" [size]="14" />
+        </button>
+    }
+</div>

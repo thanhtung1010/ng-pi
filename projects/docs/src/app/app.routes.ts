@@ -80,6 +80,14 @@ export const routes: Routes = [
             import('./pages/transfer-demo/transfer-demo').then((m) => m.TransferDemoPageComponent),
     },
     {
+        path: 'components/tag-input',
+        title: 'Tag Input — Pi UI',
+        loadComponent: () =>
+            import('./pages/tag-input-demo/tag-input-demo').then(
+                (m) => m.TagInputDemoPageComponent
+            ),
+    },
+    {
         path: 'components/command',
         title: 'Command Palette — Pi UI',
         loadComponent: () =>

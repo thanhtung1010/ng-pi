@@ -176,6 +176,12 @@
         },
         "./styles/components/transfer.css": {
             "default": "./styles/components/transfer.css"
+        },
+        "./tag-input.css": {
+            "default": "./styles/components/tag-input.css"
+        },
+        "./styles/components/tag-input.css": {
+            "default": "./styles/components/tag-input.css"
         }
     }
 }

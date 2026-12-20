@@ -1,0 +1,162 @@
+/* ==========================================================================
+   TAG INPUT (.pi-tag-input)
+   ========================================================================== */
+.pi-tag-input-host {
+    display: block;
+    width: 100%;
+}
+
+.pi-tag-input {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 1.5);
+    min-height: var(--pi-input-height, 40px);
+    padding: calc(var(--pi-spacing) * 1.25) calc(var(--pi-spacing) * 2.5);
+    border: 1px solid var(--pi-border-strong);
+    border-radius: var(--pi-radius-md);
+    background-color: var(--pi-surface);
+    color: var(--pi-text);
+    cursor: text;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+
+    &:hover:not(.pi-tag-input--disabled) {
+        border-color: var(--pi-border-hover);
+    }
+
+    &.pi-tag-input--focused {
+        border-color: var(--pi-primary);
+        box-shadow: 0 0 0 3px var(--pi-sweet);
+    }
+
+    &.pi-tag-input--sm {
+        min-height: var(--pi-control-sm, 32px);
+        padding: var(--pi-spacing) calc(var(--pi-spacing) * 2);
+    }
+
+    &.pi-tag-input--md {
+        min-height: var(--pi-control-md, 36px);
+    }
+
+    &.pi-tag-input--lg {
+        min-height: var(--pi-control-lg, 40px);
+    }
+
+    &.pi-tag-input--error {
+        border-color: var(--pi-error);
+
+        &.pi-tag-input--focused {
+            box-shadow: 0 0 0 3px var(--pi-error-bg);
+        }
+    }
+
+    &.pi-tag-input--warning {
+        border-color: var(--pi-warning);
+    }
+
+    &.pi-tag-input--disabled {
+        background-color: var(--pi-bg-disabled);
+        border-color: var(--pi-border);
+        color: var(--pi-text-disabled);
+        cursor: not-allowed;
+    }
+
+    &.pi-tag-input--readonly {
+        cursor: default;
+    }
+}
+
+.pi-tag-input-items {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 1.5);
+    min-width: 0;
+}
+
+.pi-tag-input-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pi-spacing);
+    max-width: 100%;
+    height: calc(var(--pi-spacing) * 6);
+    padding: 0 calc(var(--pi-spacing) * 2);
+    border: 1px solid var(--pi-sweet-border);
+    border-radius: var(--pi-radius-sm);
+    background-color: var(--pi-sweet);
+    color: var(--pi-on-sweet);
+    font-size: var(--pi-c1-size);
+    line-height: var(--pi-c1-lh);
+    font-weight: 500;
+}
+
+.pi-tag-input-chip-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pi-tag-input-chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--pi-spacing) * 4);
+    height: calc(var(--pi-spacing) * 4);
+    padding: 0;
+    border: none;
+    border-radius: 9999px;
+    background: transparent;
+    color: currentColor;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: opacity 120ms ease, background-color 120ms ease;
+
+    &:hover {
+        opacity: 1;
+        background-color: var(--pi-sweet-hover);
+    }
+}
+
+.pi-tag-input-field {
+    flex: 1 1 calc(var(--pi-spacing) * 20);
+    min-width: calc(var(--pi-spacing) * 16);
+    height: calc(var(--pi-spacing) * 6);
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--pi-text);
+    font-family: var(--pi-font-sans);
+    font-size: var(--pi-b2-size);
+    line-height: var(--pi-b2-lh);
+    outline: none;
+
+    &::placeholder {
+        color: var(--pi-text-muted);
+    }
+
+    &:disabled {
+        color: var(--pi-text-disabled);
+        cursor: not-allowed;
+    }
+}
+
+.pi-tag-input-clear {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--pi-spacing) * 5.5);
+    height: calc(var(--pi-spacing) * 5.5);
+    padding: 0;
+    border: none;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--pi-text-muted);
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+
+    &:hover {
+        background-color: var(--pi-bg-muted);
+        color: var(--pi-text);
+    }
+}
