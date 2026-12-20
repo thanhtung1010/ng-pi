@@ -269,6 +269,12 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 status: 'ready',
                 entryPoint: '@ng-pi/data-entry/mention',
             },
+            {
+                title: 'Rate',
+                route: '/components/rate',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-entry/rate',
+            },
         ],
     },
     {

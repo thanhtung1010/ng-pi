@@ -63,6 +63,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 - [OTP Input](https://pi.tfe.id.vn/components/otp-input): Configurable N-digit verification input (`pi-otp-input`) with clipboard paste splitting, auto-advance, backspace navigation, and Signal Forms + CVA (`@ng-pi/data-entry/otp-input`).
 - [Color Picker](https://pi.tfe.id.vn/components/color-picker): Popover HSV/HEX/RGB color picker (`pi-color-picker`) with preset swatches and Signal Forms + CVA (`@ng-pi/data-entry/color-picker`).
 - [Mention](https://pi.tfe.id.vn/components/mention): Textarea/input trigger (`pi-mention`) with `@` and custom prefixes opening an anchored `PiOverlayService` suggestion list (`@ng-pi/data-entry/mention`).
+- [Rate](https://pi.tfe.id.vn/components/rate): Accessible star and custom-character rating control (`pi-rate`) with `allowHalf`, `allowClear`, inline tooltip labels, keyboard slider navigation, and Signal Forms + CVA (`@ng-pi/data-entry/rate`).
 
 ## Data Display
 

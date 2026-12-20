@@ -158,6 +158,7 @@ Configure lazy datasets with `providePiGeo(config)` (`countriesUrl`, `nationalit
 - `@ng-pi/data-entry/otp-input` (`PiOtpInput`, route `/components/otp-input`): Configurable N-digit verification input (`length = input(6)`) with clipboard paste splitting, auto-advance, backspace navigation, and `[formField]` + CVA.
 - `@ng-pi/data-entry/color-picker` (`PiColorPicker`, route `/components/color-picker`): Popover HSV/HEX/RGB color picker with 2D pointer-captured pad, hue slider, preset swatches, and `[formField]` + CVA.
 - `@ng-pi/data-entry/mention` (`PiMention`, route `/components/mention`): Textarea/input trigger (`@` / custom prefixes) opening an anchored `PiOverlayService` suggestion list with keyboard selection and `[formField]` + CVA.
+- `@ng-pi/data-entry/rate` (`PiRate`, route `/components/rate`): Accessible star/character rating slider (`value` model, `count`, `allowHalf`, `allowClear`, `size`, `status`, `character`, `tooltips`, `showTooltipLabel`, `hoverChange`, `touch`) with `[formField]` + CVA.
 - `@ng-pi/data-display/tree` (`PiTree`, route `/components/tree`): Expandable, checkable, searchable hierarchical tree powered by `@ng-pi/base/virtual-scroll`.
 - `@ng-pi/navigation/command` (`PiCommand`, route `/components/command`): `Cmd+K` / `Ctrl+K` command palette modal with grouped actions, fuzzy filtering, and keyboard navigation.
 - `@ng-pi/feedback/tour` (`PiTour`, route `/components/tour`): Step-by-step spotlight onboarding overlay built on `PiOverlayService` with SVG target highlighting and step controls.

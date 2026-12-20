@@ -68,6 +68,12 @@ export const routes: Routes = [
             import('./pages/mention-demo/mention-demo').then((m) => m.MentionDemoPageComponent),
     },
     {
+        path: 'components/rate',
+        title: 'Rate — Pi UI',
+        loadComponent: () =>
+            import('./pages/rate-demo/rate-demo').then((m) => m.RateDemoPageComponent),
+    },
+    {
         path: 'components/command',
         title: 'Command Palette — Pi UI',
         loadComponent: () =>

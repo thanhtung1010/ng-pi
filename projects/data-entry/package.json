@@ -164,6 +164,12 @@
         },
         "./styles/components/mention.css": {
             "default": "./styles/components/mention.css"
+        },
+        "./rate.css": {
+            "default": "./styles/components/rate.css"
+        },
+        "./styles/components/rate.css": {
+            "default": "./styles/components/rate.css"
         }
     }
 }
