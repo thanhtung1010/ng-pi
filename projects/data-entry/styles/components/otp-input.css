@@ -13,8 +13,9 @@
 }
 
 .pi-otp-slot {
-    width: calc(var(--pi-spacing) * 10);
-    height: calc(var(--pi-spacing) * 10);
+    box-sizing: border-box;
+    width: var(--pi-control-md, 36px);
+    height: var(--pi-control-md, 36px);
     padding: 0;
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-md);
@@ -22,6 +23,7 @@
     color: var(--pi-text);
     font-family: var(--pi-font-mono);
     font-size: var(--pi-s1-size);
+    line-height: var(--pi-s1-lh);
     font-weight: 600;
     text-align: center;
     transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
@@ -36,6 +38,7 @@
         width: var(--pi-control-sm, 32px);
         height: var(--pi-control-sm, 32px);
         font-size: var(--pi-s2-size);
+        line-height: var(--pi-s2-lh);
     }
 
     &.pi-otp-slot--md {
@@ -53,12 +56,27 @@
         background-color: var(--pi-bg-subtle);
     }
 
+    &.pi-otp-slot--readonly {
+        background-color: var(--pi-bg-subtle);
+        cursor: default;
+    }
+
     &.pi-otp-slot--error {
         border-color: var(--pi-error);
+
+        &:focus {
+            border-color: var(--pi-error);
+            box-shadow: 0 0 0 3px var(--pi-error-bg);
+        }
     }
 
     &.pi-otp-slot--warning {
         border-color: var(--pi-warning);
+
+        &:focus {
+            border-color: var(--pi-warning);
+            box-shadow: 0 0 0 3px var(--pi-warning-bg);
+        }
     }
 
     &.pi-otp-slot--disabled {

@@ -37,12 +37,14 @@ function resolvePathOptions(
     lazyChildrenMap: ReadonlyMap<string, readonly IPiCascaderOption[]>
 ): readonly IPiCascaderOption[] {
     const result: IPiCascaderOption[] = [];
+    const pathValues: string[] = [];
     let currentList = options;
     for (const val of values) {
         const found = currentList.find((o) => o.value === val);
         if (!found) break;
         result.push(found);
-        currentList = lazyChildrenMap.get(found.value) ?? found.children ?? [];
+        pathValues.push(found.value);
+        currentList = lazyChildrenMap.get(pathValues.join('\0')) ?? found.children ?? [];
     }
     return result;
 }
@@ -56,7 +58,8 @@ function flattenPaths(
     const results: IPiCascaderSearchResult[] = [];
     for (const opt of options) {
         const nextPath = [...prefix, opt];
-        const children = lazyChildrenMap.get(opt.value) ?? opt.children;
+        const pathKey = nextPath.map((p) => p.value).join('\0');
+        const children = lazyChildrenMap.get(pathKey) ?? opt.children;
         if (children && children.length > 0) {
             results.push(...flattenPaths(children, lazyChildrenMap, separator, nextPath));
         } else {
@@ -146,6 +149,9 @@ export class PiCascader
     protected readonly isInvalid = computed(
         () => this.invalid() || this.status() === 'error' || Boolean(this._formField?.isInvalid())
     );
+    protected readonly ariaDisabled = computed(() => (this.isDisabled() ? 'true' : null));
+    protected readonly ariaInvalid = computed(() => (this.isInvalid() ? 'true' : null));
+    protected readonly triggerTabIndex = computed(() => (this.isDisabled() ? -1 : 0));
 
     protected readonly selectedOptions = computed(() => {
         const val = this.value();
@@ -154,12 +160,16 @@ export class PiCascader
     });
 
     protected readonly displayText = computed(() => {
+        const val = this.value();
+        if (!val || val.length === 0) return '';
         const opts = this.selectedOptions();
-        if (opts.length === 0) return '';
-        return opts.map((o) => o.label).join(this.separator());
+        return val.map((v, i) => opts[i]?.label ?? v).join(this.separator());
     });
 
     protected readonly hasValue = computed(() => (this.value()?.length ?? 0) > 0);
+    protected readonly showClearButton = computed(
+        () => this.clearable() && this.hasValue() && !this.isDisabled()
+    );
     protected readonly isSearching = computed(
         () => this.searchable() && this.query().trim().length > 0
     );
@@ -168,12 +178,15 @@ export class PiCascader
         const classes = ['pi-cascader-trigger', `pi-cascader-trigger--${this.size()}`];
         if (this.isDisabled()) {
             classes.push('pi-cascader-trigger--disabled');
-        } else if (this.isInvalid()) {
-            classes.push('pi-cascader-trigger--error');
-        } else if (this.status() === 'warning') {
-            classes.push('pi-cascader-trigger--warning');
-        } else if (this.open()) {
-            classes.push('pi-cascader-trigger--open');
+        } else {
+            if (this.isInvalid()) {
+                classes.push('pi-cascader-trigger--error');
+            } else if (this.status() === 'warning') {
+                classes.push('pi-cascader-trigger--warning');
+            }
+            if (this.open()) {
+                classes.push('pi-cascader-trigger--open');
+            }
         }
         return classes.join(' ');
     });
@@ -190,6 +203,7 @@ export class PiCascader
             readonly colIndex: number;
             readonly options: readonly {
                 readonly option: IPiCascaderOption;
+                readonly rowIndex: number;
                 readonly value: string;
                 readonly label: string;
                 readonly disabled: boolean;
@@ -197,30 +211,40 @@ export class PiCascader
                 readonly focused: boolean;
                 readonly loading: boolean;
                 readonly hasChildren: boolean;
+                readonly ariaExpanded: 'true' | 'false' | null;
                 readonly classes: string;
             }[];
         }> = [];
 
         let currentList: readonly IPiCascaderOption[] = this.options();
+        const prefixValues: string[] = [];
         let depth = 0;
 
         while (currentList.length > 0) {
             const activeVal = active[depth] ?? null;
             const colIndex = depth;
             const mapped = currentList.map((opt, rowIndex) => {
-                const resolvedChildren = lazyMap.get(opt.value) ?? opt.children;
+                const pathKey = [...prefixValues, opt.value].join('\0');
+                const resolvedChildren = lazyMap.get(pathKey) ?? opt.children;
+                const hasLoadedLazy = lazyMap.has(pathKey);
                 const hasChildren =
                     Boolean(resolvedChildren && resolvedChildren.length > 0) ||
-                    (hasLoader && opt.isLeaf === false);
+                    (!hasLoadedLazy && hasLoader && opt.isLeaf === false);
                 const isActive = activeVal === opt.value;
                 const isFocused = fCol === colIndex && fRow === rowIndex;
-                const isLoading = loadingSet.has(opt.value);
+                const isLoading = loadingSet.has(pathKey);
                 const classes = ['pi-cascader-option'];
                 if (opt.disabled) classes.push('pi-cascader-option--disabled');
                 if (isActive) classes.push('pi-cascader-option--active');
                 if (isFocused) classes.push('pi-cascader-option--focused');
+                const ariaExpanded: 'true' | 'false' | null = hasChildren
+                    ? isActive
+                        ? 'true'
+                        : 'false'
+                    : null;
                 return {
                     option: opt,
+                    rowIndex,
                     value: opt.value,
                     label: opt.label,
                     disabled: Boolean(opt.disabled),
@@ -228,6 +252,7 @@ export class PiCascader
                     focused: isFocused,
                     loading: isLoading,
                     hasChildren,
+                    ariaExpanded,
                     classes: classes.join(' '),
                 };
             });
@@ -237,7 +262,8 @@ export class PiCascader
             if (!activeVal) break;
             const selectedInCol = currentList.find((o) => o.value === activeVal);
             if (!selectedInCol) break;
-            const nextList = lazyMap.get(selectedInCol.value) ?? selectedInCol.children ?? [];
+            prefixValues.push(selectedInCol.value);
+            const nextList = lazyMap.get(prefixValues.join('\0')) ?? selectedInCol.children ?? [];
             currentList = nextList;
             depth += 1;
         }
@@ -265,16 +291,8 @@ export class PiCascader
             const panel = this.panelRef()?.nativeElement;
             if (!trigger || !panel) return;
 
-            void this.columns().length;
-
             const updatePosition = (): void => {
-                const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
-                this.coords.set({
-                    top: pos.top,
-                    left: pos.left,
-                    width: Math.max(200, trigger.offsetWidth),
-                    transformOrigin: pos.transformOrigin,
-                });
+                this._updatePosition(trigger, panel);
             };
 
             updatePosition();
@@ -286,6 +304,23 @@ export class PiCascader
                 onDismiss: () => this.close(),
             });
             onCleanup(unbind);
+        });
+
+        effect(() => {
+            if (!this.open()) return;
+            void this.columns().length;
+            void this.isSearching();
+            void this.searchResults().length;
+            const trigger = this.triggerRef()?.nativeElement;
+            const panel = this.panelRef()?.nativeElement;
+            if (!trigger || !panel) return;
+            this._updatePosition(trigger, panel);
+        });
+
+        effect(() => {
+            if (this.isDisabled() && this.open()) {
+                this.close(false);
+            }
         });
     }
 
@@ -305,6 +340,11 @@ export class PiCascader
         this._cvaDisabled.set(isDisabled);
     }
 
+    focus(options?: FocusOptions): void {
+        if (this.isDisabled()) return;
+        this.triggerRef()?.nativeElement.focus(options);
+    }
+
     protected toggleOpen(): void {
         if (this.isDisabled()) return;
         if (this.open()) {
@@ -318,12 +358,14 @@ export class PiCascader
         }
     }
 
-    protected close(): void {
+    protected close(emitTouch = true): void {
         if (!this.open()) return;
         this.open.set(false);
         this.query.set('');
-        this._onTouched();
-        this.touch.emit();
+        if (emitTouch) {
+            this._onTouched();
+            this.touch.emit();
+        }
     }
 
     protected clear(event: Event): void {
@@ -341,24 +383,27 @@ export class PiCascader
         this.query.set((event.target as HTMLInputElement).value);
     }
 
-    protected onOptionHover(colIndex: number, option: IPiCascaderOption): void {
+    protected onOptionHover(colIndex: number, rowIndex: number, option: IPiCascaderOption): void {
         if (this.expandTrigger() !== 'hover' || option.disabled) return;
-        void this._activateOption(colIndex, option, false);
+        void this._activateOption(colIndex, option, false, rowIndex);
     }
 
-    protected onOptionClick(colIndex: number, option: IPiCascaderOption): void {
+    protected onOptionClick(colIndex: number, rowIndex: number, option: IPiCascaderOption): void {
         if (option.disabled) return;
-        void this._activateOption(colIndex, option, true);
+        void this._activateOption(colIndex, option, true, rowIndex);
     }
 
     protected onSearchResultClick(result: IPiCascaderSearchResult): void {
         if (result.disabled) return;
         this._commit(result.values, result.path);
-        this.close();
+        this.close(false);
     }
 
     protected onKeyDown(event: KeyboardEvent): void {
         if (this.isDisabled()) return;
+        const target = event.target as HTMLElement | null;
+        const isSearchInput = target?.tagName === 'INPUT';
+
         if (!this.open()) {
             if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
@@ -367,7 +412,14 @@ export class PiCascader
             return;
         }
 
-        if (this.isSearching()) return;
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            this.close();
+            return;
+        }
+
+        if (this.isSearching() || isSearchInput) return;
+
         const cols = this.columns();
         const colIdx = Math.min(this.focusedCol(), Math.max(0, cols.length - 1));
         const col = cols[colIdx];
@@ -376,24 +428,25 @@ export class PiCascader
         switch (event.key) {
             case 'ArrowDown': {
                 event.preventDefault();
-                const next = (this.focusedRow() + 1) % col.options.length;
-                this.focusedRow.set(next);
+                this.focusedRow.set(this._findNextEnabledRow(col.options, this.focusedRow(), 1));
                 return;
             }
             case 'ArrowUp': {
                 event.preventDefault();
-                const next = (this.focusedRow() - 1 + col.options.length) % col.options.length;
-                this.focusedRow.set(next);
+                this.focusedRow.set(this._findNextEnabledRow(col.options, this.focusedRow(), -1));
                 return;
             }
             case 'ArrowRight': {
                 event.preventDefault();
                 const row = col.options[this.focusedRow()];
                 if (row && !row.disabled && row.hasChildren) {
-                    void this._activateOption(colIdx, row.option, false).then(() => {
-                        if (this.columns().length > colIdx + 1) {
+                    void this._activateOption(colIdx, row.option, false, this.focusedRow()).then(() => {
+                        const nextCols = this.columns();
+                        if (nextCols.length > colIdx + 1) {
+                            const nextCol = nextCols[colIdx + 1];
+                            const firstEnabled = nextCol.options.findIndex((o) => !o.disabled);
                             this.focusedCol.set(colIdx + 1);
-                            this.focusedRow.set(0);
+                            this.focusedRow.set(firstEnabled >= 0 ? firstEnabled : 0);
                         }
                     });
                 }
@@ -402,8 +455,10 @@ export class PiCascader
             case 'ArrowLeft': {
                 event.preventDefault();
                 if (colIdx > 0) {
+                    const prevCol = cols[colIdx - 1];
+                    const activeIdx = prevCol?.options.findIndex((o) => o.active) ?? -1;
                     this.focusedCol.set(colIdx - 1);
-                    this.focusedRow.set(0);
+                    this.focusedRow.set(activeIdx >= 0 ? activeIdx : 0);
                 }
                 return;
             }
@@ -411,51 +466,90 @@ export class PiCascader
                 event.preventDefault();
                 const row = col.options[this.focusedRow()];
                 if (row && !row.disabled) {
-                    void this._activateOption(colIdx, row.option, true);
+                    void this._activateOption(colIdx, row.option, true, this.focusedRow());
                 }
                 return;
             }
-            case 'Escape':
-                event.preventDefault();
-                this.close();
-                return;
         }
+    }
+
+    private _updatePosition(trigger: HTMLElement, panel: HTMLElement): void {
+        const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
+        this.coords.set({
+            top: pos.top,
+            left: pos.left,
+            width: Math.max(200, trigger.offsetWidth),
+            transformOrigin: pos.transformOrigin,
+        });
+    }
+
+    private _findNextEnabledRow(
+        options: readonly { readonly disabled: boolean }[],
+        current: number,
+        delta: 1 | -1
+    ): number {
+        const total = options.length;
+        for (let step = 1; step <= total; step++) {
+            const idx = (current + delta * step + total) % total;
+            if (!options[idx].disabled) {
+                return idx;
+            }
+        }
+        return (current + delta + total) % total;
     }
 
     private async _activateOption(
         colIndex: number,
         option: IPiCascaderOption,
-        commitIfAllowed: boolean
+        commitIfAllowed: boolean,
+        rowIndex?: number
     ): Promise<void> {
         const nextPath = [...this.activePath().slice(0, colIndex), option.value];
+        const pathKey = nextPath.join('\0');
         this.activePath.set(nextPath);
         this.focusedCol.set(colIndex);
+        if (rowIndex !== undefined) {
+            this.focusedRow.set(rowIndex);
+        }
 
-        const existingChildren =
-            this.lazyChildrenMap().get(option.value) ?? option.children;
+        const existingChildren = this.lazyChildrenMap().get(pathKey) ?? option.children;
+        const hasLoadedLazy = this.lazyChildrenMap().has(pathKey);
         const loader = this.loadData();
 
-        if (!existingChildren && loader && option.isLeaf === false) {
-            if (!this.loadingValues().has(option.value)) {
+        if (!existingChildren && !hasLoadedLazy && loader && option.isLeaf === false) {
+            let loadedChildren: readonly IPiCascaderOption[] | null = null;
+            if (!this.loadingValues().has(pathKey)) {
                 this.loadingValues.update((set) => {
                     const next = new Set(set);
-                    next.add(option.value);
+                    next.add(pathKey);
                     return next;
                 });
                 try {
-                    const loaded = await loader(option);
+                    loadedChildren = await loader(option);
                     this.lazyChildrenMap.update((map) => {
                         const next = new Map(map);
-                        next.set(option.value, loaded);
+                        next.set(pathKey, loadedChildren!);
                         return next;
                     });
+                } catch {
+                    return;
                 } finally {
                     this.loadingValues.update((set) => {
                         const next = new Set(set);
-                        next.delete(option.value);
+                        next.delete(pathKey);
                         return next;
                     });
                 }
+            }
+            if (loadedChildren && loadedChildren.length === 0) {
+                if (commitIfAllowed) {
+                    this._commit(
+                        nextPath,
+                        resolvePathOptions(this.options(), nextPath, this.lazyChildrenMap())
+                    );
+                    this.close(false);
+                }
+                return;
             }
             if (commitIfAllowed && this.changeOnSelect()) {
                 this._commit(
@@ -473,7 +567,7 @@ export class PiCascader
                     nextPath,
                     resolvePathOptions(this.options(), nextPath, this.lazyChildrenMap())
                 );
-                this.close();
+                this.close(false);
             }
         } else if (commitIfAllowed && this.changeOnSelect()) {
             this._commit(

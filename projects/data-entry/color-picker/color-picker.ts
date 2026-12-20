@@ -29,6 +29,7 @@ import {
 import {
     DEFAULT_PI_COLOR_PRESETS,
     IPiHsvColor,
+    IPiRgbColor,
     PI_COLOR_FORMAT,
     PI_COLOR_PICKER_SIZE,
     PI_COLOR_PICKER_STATUS,
@@ -38,6 +39,7 @@ import {
     formatColor,
     hsvToRgb,
     parseColorString,
+    parseHsvString,
     rgbToHex,
     rgbToHsv,
 } from './color-picker.util';
@@ -84,6 +86,7 @@ export class PiColorPicker implements ControlValueAccessor, FormValueControl<str
     readonly touch = output<void>();
 
     protected readonly open = signal(false);
+    protected readonly rgb = signal<IPiRgbColor>({ r: 102, g: 34, b: 204 });
     protected readonly hsv = signal<IPiHsvColor>({ h: 264, s: 83, v: 80 });
     protected readonly hexInputText = signal('#6622cc');
     protected readonly coords = signal({
@@ -93,6 +96,7 @@ export class PiColorPicker implements ControlValueAccessor, FormValueControl<str
     });
     private readonly _cvaDisabled = signal(false);
     private _cleanupDrag: (() => void) | null = null;
+    private _editingHex = false;
 
     protected readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerRef');
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
@@ -112,14 +116,19 @@ export class PiColorPicker implements ControlValueAccessor, FormValueControl<str
         () => this.invalid() || this.status() === 'error' || Boolean(this._formField?.isInvalid())
     );
 
-    protected readonly currentRgb = computed(() => hsvToRgb(this.hsv()));
-    protected readonly currentHex = computed(() => rgbToHex(this.currentRgb()));
+    protected readonly currentRgb = computed(() => this.rgb());
+    protected readonly currentHex = computed(() => rgbToHex(this.rgb()));
     protected readonly hueHex = computed(() => rgbToHex(hsvToRgb({ h: this.hsv().h, s: 100, v: 100 })));
     protected readonly formattedValue = computed(() =>
-        formatColor(this.currentRgb(), this.hsv(), this.format())
+        formatColor(this.rgb(), this.hsv(), this.format())
     );
+    protected readonly isEmpty = computed(() => !this.value());
+    protected readonly displayText = computed(() => this.value() || this.placeholder());
     protected readonly displaySwatch = computed(() =>
         this.value() ? this.currentHex() : 'transparent'
+    );
+    protected readonly showClearButton = computed(
+        () => this.clearable() && Boolean(this.value()) && !this.isDisabled()
     );
 
     protected readonly thumbLeftPercent = computed(() => `${clamp(this.hsv().s, 0, 100)}%`);
@@ -140,30 +149,34 @@ export class PiColorPicker implements ControlValueAccessor, FormValueControl<str
     });
 
     protected readonly presetViews = computed(() => {
-        const activeHex = this.currentHex().toLowerCase();
-        return this.presets().map((color) => ({
-            color,
-            active: color.toLowerCase() === activeHex,
-        }));
+        const activeHex = this.value() ? this.currentHex().toLowerCase() : '';
+        return this.presets().map((color) => {
+            const parsed = parseColorString(color);
+            const normalized = parsed ? rgbToHex(parsed) : color.toLowerCase();
+            return {
+                color,
+                active: Boolean(activeHex) && normalized === activeHex,
+                ariaLabel: `Select color ${color}`,
+            };
+        });
     });
 
     constructor() {
         this._destroyRef.onDestroy(() => {
             this._cleanupDrag?.();
+            this._cleanupDrag = null;
         });
 
         effect(() => {
-            const val = this.value();
-            const parsed = parseColorString(val);
-            if (parsed) {
-                const nextHsv = rgbToHsv(parsed);
-                const curHex = untracked(() => this.currentHex());
-                if (rgbToHex(parsed).toLowerCase() !== curHex.toLowerCase()) {
-                    this.hsv.set(nextHsv);
-                }
-                this.hexInputText.set(rgbToHex(parsed));
-            } else if (!val) {
-                this.hexInputText.set('');
+            this._syncFromValue(this.value());
+        });
+
+        effect(() => {
+            if (this.isDisabled() && this.open()) {
+                this._cleanupDrag?.();
+                this._cleanupDrag = null;
+                this._editingHex = false;
+                this.open.set(false);
             }
         });
 
@@ -196,12 +209,9 @@ export class PiColorPicker implements ControlValueAccessor, FormValueControl<str
 
     writeValue(value: string | null): void {
         const next = value ?? '';
+        this._editingHex = false;
         this.value.set(next);
-        const parsed = parseColorString(next);
-        if (parsed) {
-            this.hsv.set(rgbToHsv(parsed));
-            this.hexInputText.set(rgbToHex(parsed));
-        }
+        this._syncFromValue(next);
     }
 
     registerOnChange(fn: (value: string) => void): void {
@@ -216,6 +226,10 @@ export class PiColorPicker implements ControlValueAccessor, FormValueControl<str
         this._cvaDisabled.set(isDisabled);
     }
 
+    focus(options?: FocusOptions): void {
+        this.triggerRef()?.nativeElement.focus(options);
+    }
+
     protected toggleOpen(): void {
         if (this.isDisabled()) return;
         if (this.open()) {
@@ -227,6 +241,9 @@ export class PiColorPicker implements ControlValueAccessor, FormValueControl<str
 
     protected close(): void {
         if (!this.open()) return;
+        this._cleanupDrag?.();
+        this._cleanupDrag = null;
+        this._editingHex = false;
         this.open.set(false);
         this._onTouched();
         this.touch.emit();
@@ -234,7 +251,11 @@ export class PiColorPicker implements ControlValueAccessor, FormValueControl<str
 
     protected onClear(event: Event): void {
         event.stopPropagation();
+        if (event instanceof KeyboardEvent) {
+            event.preventDefault();
+        }
         if (this.isDisabled()) return;
+        this._editingHex = false;
         this.value.set('');
         this.hexInputText.set('');
         this._onChange('');
@@ -248,6 +269,9 @@ export class PiColorPicker implements ControlValueAccessor, FormValueControl<str
         const padEl = this.padRef()?.nativeElement;
         if (!padEl) return;
         event.preventDefault();
+        this._editingHex = false;
+        this._cleanupDrag?.();
+        this._cleanupDrag = null;
 
         const pointerId = event.pointerId;
         if (typeof padEl.setPointerCapture === 'function') {
@@ -296,6 +320,7 @@ export class PiColorPicker implements ControlValueAccessor, FormValueControl<str
 
     protected onHueInput(event: Event): void {
         if (this.isDisabled()) return;
+        this._editingHex = false;
         const h = clamp(Number((event.target as HTMLInputElement).value), 0, 360);
         this._commitHsv({ ...this.hsv(), h });
     }
@@ -303,30 +328,49 @@ export class PiColorPicker implements ControlValueAccessor, FormValueControl<str
     protected onHexInput(event: Event): void {
         if (this.isDisabled()) return;
         const raw = (event.target as HTMLInputElement).value;
+        this._editingHex = true;
         this.hexInputText.set(raw);
-        const parsed = parseColorString(raw);
-        if (parsed) {
-            this._commitHsv(rgbToHsv(parsed));
+        const parsedHsv = parseHsvString(raw);
+        if (parsedHsv) {
+            this._commitHsv(parsedHsv, false);
+            return;
         }
+        const parsedRgb = parseColorString(raw);
+        if (parsedRgb) {
+            this._commitRgb(parsedRgb, false);
+        }
+    }
+
+    protected onHexBlur(): void {
+        this._editingHex = false;
+        this.hexInputText.set(this.value() ? this.currentHex() : '');
     }
 
     protected onRgbChannelInput(channel: 'r' | 'g' | 'b', event: Event): void {
         if (this.isDisabled()) return;
-        const num = clamp(Number((event.target as HTMLInputElement).value) || 0, 0, 255);
-        const nextRgb = { ...this.currentRgb(), [channel]: num };
-        this._commitHsv(rgbToHsv(nextRgb));
+        this._editingHex = false;
+        const num = clamp(Number((event.target as HTMLInputElement).value), 0, 255);
+        const nextRgb: IPiRgbColor = { ...this.rgb(), [channel]: Math.round(num) };
+        this._commitRgb(nextRgb);
     }
 
     protected onHsvChannelInput(channel: 'h' | 's' | 'v', event: Event): void {
         if (this.isDisabled()) return;
+        this._editingHex = false;
         const max = channel === 'h' ? 360 : 100;
-        const num = clamp(Number((event.target as HTMLInputElement).value) || 0, 0, max);
-        this._commitHsv({ ...this.hsv(), [channel]: num });
+        const num = clamp(Number((event.target as HTMLInputElement).value), 0, max);
+        this._commitHsv({ ...this.hsv(), [channel]: Math.round(num) });
     }
 
     protected onFormatChange(nextFormat: PI_COLOR_FORMAT): void {
+        if (this.isDisabled()) return;
+        this._editingHex = false;
         this.format.set(nextFormat);
-        const formatted = formatColor(this.currentRgb(), this.hsv(), nextFormat);
+        if (!this.value()) {
+            return;
+        }
+        const formatted = formatColor(this.rgb(), this.hsv(), nextFormat);
+        this.hexInputText.set(this.currentHex());
         this.value.set(formatted);
         this._onChange(formatted);
         this.colorChange.emit(formatted);
@@ -334,16 +378,73 @@ export class PiColorPicker implements ControlValueAccessor, FormValueControl<str
 
     protected onSelectPreset(color: string): void {
         if (this.isDisabled()) return;
+        this._editingHex = false;
         const parsed = parseColorString(color);
         if (!parsed) return;
-        this._commitHsv(rgbToHsv(parsed));
+        this._commitRgb(parsed);
     }
 
-    private _commitHsv(nextHsv: IPiHsvColor): void {
+    private _syncFromValue(val: string): void {
+        if (!val) {
+            if (!this._editingHex) {
+                this.hexInputText.set('');
+            }
+            return;
+        }
+
+        const parsedHsv = parseHsvString(val);
+        if (parsedHsv) {
+            const curHsv = untracked(() => this.hsv());
+            if (
+                curHsv.h !== parsedHsv.h ||
+                curHsv.s !== parsedHsv.s ||
+                curHsv.v !== parsedHsv.v
+            ) {
+                const nextRgb = hsvToRgb(parsedHsv);
+                this.hsv.set(parsedHsv);
+                this.rgb.set(nextRgb);
+            }
+            if (!this._editingHex) {
+                this.hexInputText.set(untracked(() => this.currentHex()));
+            }
+            return;
+        }
+
+        const parsedRgb = parseColorString(val);
+        if (parsedRgb) {
+            const curHex = untracked(() => this.currentHex());
+            const nextHex = rgbToHex(parsedRgb);
+            if (nextHex.toLowerCase() !== curHex.toLowerCase()) {
+                this.rgb.set(parsedRgb);
+                this.hsv.set(rgbToHsv(parsedRgb));
+            }
+            if (!this._editingHex) {
+                this.hexInputText.set(nextHex);
+            }
+        }
+    }
+
+    private _commitRgb(nextRgb: IPiRgbColor, syncHexInput = true): void {
+        this.rgb.set(nextRgb);
+        const nextHsv = rgbToHsv(nextRgb);
         this.hsv.set(nextHsv);
-        const rgb = hsvToRgb(nextHsv);
-        const formatted = formatColor(rgb, nextHsv, this.format());
-        this.hexInputText.set(rgbToHex(rgb));
+        const formatted = formatColor(nextRgb, nextHsv, this.format());
+        if (syncHexInput) {
+            this.hexInputText.set(rgbToHex(nextRgb));
+        }
+        this.value.set(formatted);
+        this._onChange(formatted);
+        this.colorChange.emit(formatted);
+    }
+
+    private _commitHsv(nextHsv: IPiHsvColor, syncHexInput = true): void {
+        this.hsv.set(nextHsv);
+        const nextRgb = hsvToRgb(nextHsv);
+        this.rgb.set(nextRgb);
+        const formatted = formatColor(nextRgb, nextHsv, this.format());
+        if (syncHexInput) {
+            this.hexInputText.set(rgbToHex(nextRgb));
+        }
         this.value.set(formatted);
         this._onChange(formatted);
         this.colorChange.emit(formatted);

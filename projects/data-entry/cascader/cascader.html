@@ -1,10 +1,11 @@
 <div
     #triggerRef
     role="combobox"
-    tabindex="0"
+    aria-haspopup="menu"
+    [attr.tabindex]="triggerTabIndex()"
     [attr.aria-expanded]="open()"
-    [attr.aria-disabled]="isDisabled() ? 'true' : null"
-    [attr.aria-invalid]="isInvalid() ? 'true' : null"
+    [attr.aria-disabled]="ariaDisabled()"
+    [attr.aria-invalid]="ariaInvalid()"
     [class]="triggerClasses()"
     (click)="toggleOpen()"
     (keydown)="onKeyDown($event)"
@@ -18,7 +19,7 @@
     </div>
 
     <div class="pi-cascader-actions">
-        @if (clearable() && hasValue() && !isDisabled()) {
+        @if (showClearButton()) {
             <button
                 type="button"
                 class="pi-cascader-clear"
@@ -47,6 +48,7 @@
         [style.left.px]="coords().left"
         [style.min-width.px]="coords().width"
         [style.transform-origin]="coords().transformOrigin"
+        (keydown)="onKeyDown($event)"
     >
         @if (searchable()) {
             <div class="pi-cascader-search">
@@ -69,6 +71,7 @@
                         role="option"
                         class="pi-cascader-search-item"
                         [class.pi-cascader-search-item--selected]="item.selected"
+                        [attr.aria-selected]="item.selected"
                         [disabled]="item.disabled"
                         (click)="onSearchResultClick(item)"
                     >
@@ -90,9 +93,10 @@
                                 type="button"
                                 role="menuitem"
                                 [disabled]="item.disabled"
+                                [attr.aria-expanded]="item.ariaExpanded"
                                 [class]="item.classes"
-                                (mouseenter)="onOptionHover(col.colIndex, item.option)"
-                                (click)="onOptionClick(col.colIndex, item.option)"
+                                (mouseenter)="onOptionHover(col.colIndex, item.rowIndex, item.option)"
+                                (click)="onOptionClick(col.colIndex, item.rowIndex, item.option)"
                             >
                                 <span class="pi-cascader-option-label">{{ item.label }}</span>
                                 @if (item.loading) {

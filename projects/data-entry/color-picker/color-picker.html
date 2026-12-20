@@ -1,18 +1,29 @@
 <button
     #triggerRef
     type="button"
+    aria-haspopup="dialog"
     [disabled]="isDisabled()"
     [attr.aria-label]="ariaLabel()"
     [attr.aria-expanded]="open()"
     [attr.aria-invalid]="isInvalid() ? 'true' : null"
+    [attr.aria-required]="required() ? 'true' : null"
     [class]="triggerClasses()"
     (click)="toggleOpen()"
 >
-    <span class="pi-color-picker-swatch" [style.background-color]="displaySwatch()"></span>
+    <span
+        class="pi-color-picker-swatch"
+        [class.pi-color-picker-swatch--empty]="isEmpty()"
+        [style.background-color]="displaySwatch()"
+    ></span>
     @if (showText()) {
-        <span class="pi-color-picker-value">{{ value() || placeholder() }}</span>
+        <span
+            class="pi-color-picker-value"
+            [class.pi-color-picker-value--placeholder]="isEmpty()"
+        >
+            {{ displayText() }}
+        </span>
     }
-    @if (clearable() && value() && !isDisabled()) {
+    @if (showClearButton()) {
         <span
             role="button"
             tabindex="0"
@@ -20,6 +31,7 @@
             class="pi-color-picker-clear"
             (click)="onClear($event)"
             (keydown.enter)="onClear($event)"
+            (keydown.space)="onClear($event)"
         >
             <pi-icon name="x" [size]="12" />
         </span>
@@ -90,6 +102,8 @@
                     class="pi-color-picker-text-input"
                     [value]="hexInputText()"
                     (input)="onHexInput($event)"
+                    (blur)="onHexBlur()"
+                    (keydown.enter)="onHexBlur()"
                 />
             </div>
         } @else if (format() === 'rgb') {
@@ -126,13 +140,14 @@
 
         @if (presetViews().length > 0) {
             <div class="pi-color-picker-presets" role="group" aria-label="Preset colors">
-                @for (item of presetViews(); track item.color) {
+                @for (item of presetViews(); track $index) {
                     <button
                         type="button"
                         class="pi-color-picker-preset"
                         [class.pi-color-picker-preset--active]="item.active"
                         [style.background-color]="item.color"
-                        [attr.aria-label]="'Select color ' + item.color"
+                        [attr.aria-label]="item.ariaLabel"
+                        [attr.aria-pressed]="item.active"
                         (click)="onSelectPreset(item.color)"
                     ></button>
                 }

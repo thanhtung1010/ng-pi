@@ -1,6 +1,7 @@
 import { IPiHsvColor, IPiRgbColor } from './color-picker.types';
 
 export function clamp(val: number, min: number, max: number): number {
+    if (Number.isNaN(val)) return min;
     return Math.max(min, Math.min(max, val));
 }
 
@@ -53,14 +54,15 @@ export function rgbToHsv({ r, g, b }: IPiRgbColor): IPiHsvColor {
     const v = max * 100;
 
     return {
-        h: Math.round(h),
+        h: Math.round(h) % 360,
         s: Math.round(s),
         v: Math.round(v),
     };
 }
 
 export function hsvToRgb({ h, s, v }: IPiHsvColor): IPiRgbColor {
-    const hh = ((h % 360) + 360) % 360;
+    const safeH = Number.isFinite(h) ? h : 0;
+    const hh = ((safeH % 360) + 360) % 360;
     const sn = clamp(s, 0, 100) / 100;
     const vn = clamp(v, 0, 100) / 100;
 
@@ -92,13 +94,26 @@ export function hsvToRgb({ h, s, v }: IPiHsvColor): IPiRgbColor {
     };
 }
 
+export function parseHsvString(raw: string): IPiHsvColor | null {
+    const trimmed = raw.trim();
+    const hsvMatch = trimmed.match(/^hsv\(\s*(-?\d+)\s*,\s*(\d+)%?\s*,\s*(\d+)%?\s*\)$/i);
+    if (!hsvMatch) return null;
+    const rawH = Number(hsvMatch[1]);
+    const h = rawH === 360 ? 360 : ((rawH % 360) + 360) % 360;
+    return {
+        h,
+        s: clamp(Number(hsvMatch[2]), 0, 100),
+        v: clamp(Number(hsvMatch[3]), 0, 100),
+    };
+}
+
 export function parseColorString(raw: string): IPiRgbColor | null {
     const trimmed = raw.trim();
     if (!trimmed) return null;
     if (trimmed.startsWith('#') || /^[0-9a-fA-F]{3,6}$/.test(trimmed)) {
         return hexToRgb(trimmed);
     }
-    const rgbMatch = trimmed.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+    const rgbMatch = trimmed.match(/^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i);
     if (rgbMatch) {
         return {
             r: clamp(Number(rgbMatch[1]), 0, 255),
@@ -106,13 +121,19 @@ export function parseColorString(raw: string): IPiRgbColor | null {
             b: clamp(Number(rgbMatch[3]), 0, 255),
         };
     }
-    const hsvMatch = trimmed.match(/^hsv\(\s*(\d+)\s*,\s*(\d+)%?\s*,\s*(\d+)%?\s*\)$/i);
-    if (hsvMatch) {
-        return hsvToRgb({
-            h: Number(hsvMatch[1]),
-            s: Number(hsvMatch[2]),
-            v: Number(hsvMatch[3]),
-        });
+    const rgbaMatch = trimmed.match(
+        /^rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(?:\d+(?:\.\d+)?|\.\d+)%?\s*\)$/i
+    );
+    if (rgbaMatch) {
+        return {
+            r: clamp(Number(rgbaMatch[1]), 0, 255),
+            g: clamp(Number(rgbaMatch[2]), 0, 255),
+            b: clamp(Number(rgbaMatch[3]), 0, 255),
+        };
+    }
+    const hsv = parseHsvString(trimmed);
+    if (hsv) {
+        return hsvToRgb(hsv);
     }
     return null;
 }

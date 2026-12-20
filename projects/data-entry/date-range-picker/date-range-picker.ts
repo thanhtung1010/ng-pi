@@ -54,20 +54,44 @@ function formatYmd(year: number, monthIndex: number, day: number): string {
     return `${year}-${pad2(monthIndex + 1)}-${pad2(day)}`;
 }
 
-function parseYmd(iso: string | null | undefined): { year: number; month: number; day: number } | null {
+function parseYmd(
+    iso: string | null | undefined
+): { year: number; month: number; day: number } | null {
     if (!iso) return null;
-    const match = iso.slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const trimmed = iso.trim();
+    const match = trimmed.slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if (!match) return null;
-    return {
-        year: Number(match[1]),
-        month: Number(match[2]) - 1,
-        day: Number(match[3]),
-    };
+    const year = Number(match[1]);
+    const month = Number(match[2]) - 1;
+    const day = Number(match[3]);
+    const check = new Date(year, month, day);
+    if (check.getFullYear() !== year || check.getMonth() !== month || check.getDate() !== day) {
+        return null;
+    }
+    return { year, month, day };
+}
+
+function normalizeIsoDate(iso: string | null | undefined): string | null {
+    const parsed = parseYmd(iso);
+    return parsed ? formatYmd(parsed.year, parsed.month, parsed.day) : null;
 }
 
 function addMonths(year: number, month: number, delta: number): { year: number; month: number } {
     const d = new Date(year, month + delta, 1);
     return { year: d.getFullYear(), month: d.getMonth() };
+}
+
+function isIsoDateDisabled(
+    iso: string,
+    minDate: string | null,
+    maxDate: string | null,
+    disabledDate: ((iso: string) => boolean) | null
+): boolean {
+    return (
+        Boolean(minDate && iso < minDate) ||
+        Boolean(maxDate && iso > maxDate) ||
+        Boolean(disabledDate && disabledDate(iso))
+    );
 }
 
 function buildMonthGrid(
@@ -85,16 +109,21 @@ function buildMonthGrid(
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const daysInPrev = new Date(year, month, 0).getDate();
 
+    const orderedStart =
+        startIso && endIso && startIso > endIso ? endIso : startIso;
+    const orderedEnd =
+        startIso && endIso && startIso > endIso ? startIso : endIso;
+
     const previewStart =
-        startIso && !endIso && hoverIso
-            ? hoverIso < startIso
+        orderedStart && !orderedEnd && hoverIso
+            ? hoverIso < orderedStart
                 ? hoverIso
-                : startIso
+                : orderedStart
             : null;
     const previewEnd =
-        startIso && !endIso && hoverIso
-            ? hoverIso < startIso
-                ? startIso
+        orderedStart && !orderedEnd && hoverIso
+            ? hoverIso < orderedStart
+                ? orderedStart
                 : hoverIso
             : null;
 
@@ -122,15 +151,12 @@ function buildMonthGrid(
         }
 
         const iso = formatYmd(cy, cm, cd);
-        const disabled =
-            Boolean(minDate && iso < minDate) ||
-            Boolean(maxDate && iso > maxDate) ||
-            Boolean(disabledDate && disabledDate(iso));
+        const disabled = isIsoDateDisabled(iso, minDate, maxDate, disabledDate);
 
-        const isStart = Boolean(inMonth && startIso && iso === startIso);
-        const isEnd = Boolean(inMonth && endIso && iso === endIso);
+        const isStart = Boolean(inMonth && orderedStart && iso === orderedStart);
+        const isEnd = Boolean(inMonth && orderedEnd && iso === orderedEnd);
         const inRange = Boolean(
-            inMonth && startIso && endIso && iso > startIso && iso < endIso
+            inMonth && orderedStart && orderedEnd && iso > orderedStart && iso < orderedEnd
         );
         const inPreview = Boolean(
             inMonth &&
@@ -138,7 +164,7 @@ function buildMonthGrid(
                 previewEnd &&
                 iso >= previewStart &&
                 iso <= previewEnd &&
-                iso !== startIso
+                iso !== orderedStart
         );
         const isToday = iso === todayIso;
 
@@ -244,10 +270,17 @@ export class PiDateRangePicker
     protected readonly isInvalid = computed(
         () => this.invalid() || this.status() === 'error' || Boolean(this._formField?.isInvalid())
     );
+    protected readonly triggerTabIndex = computed(() => (this.isDisabled() ? -1 : 0));
+
+    protected readonly normalizedMinDate = computed(() => normalizeIsoDate(this.minDate()));
+    protected readonly normalizedMaxDate = computed(() => normalizeIsoDate(this.maxDate()));
 
     protected readonly startText = computed(() => this.value()?.start ?? '');
     protected readonly endText = computed(() => this.value()?.end ?? '');
     protected readonly hasValue = computed(() => Boolean(this.startText() || this.endText()));
+    protected readonly showClearButton = computed(
+        () => this.clearable() && this.hasValue() && !this.isDisabled()
+    );
 
     protected readonly rightCalendar = computed(() =>
         addMonths(this.leftYear(), this.leftMonth(), 1)
@@ -270,8 +303,8 @@ export class PiDateRangePicker
             this.draftStart(),
             this.draftEnd(),
             this.hoverIso(),
-            this.minDate(),
-            this.maxDate(),
+            this.normalizedMinDate(),
+            this.normalizedMaxDate(),
             this.disabledDate()
         )
     );
@@ -285,10 +318,43 @@ export class PiDateRangePicker
             this.draftStart(),
             this.draftEnd(),
             this.hoverIso(),
-            this.minDate(),
-            this.maxDate(),
+            this.normalizedMinDate(),
+            this.normalizedMaxDate(),
             this.disabledDate()
         );
+    });
+
+    protected readonly presetViews = computed(() => {
+        const cur = this.value();
+        const curStart = normalizeIsoDate(cur?.start);
+        const curEnd = normalizeIsoDate(cur?.end);
+        const minIso = this.normalizedMinDate();
+        const maxIso = this.normalizedMaxDate();
+        const pred = this.disabledDate();
+
+        return this.presets().map((preset) => {
+            const rawStart = normalizeIsoDate(preset.value.start);
+            const rawEnd = normalizeIsoDate(preset.value.end);
+            const start = rawStart && rawEnd && rawStart > rawEnd ? rawEnd : rawStart;
+            const end = rawStart && rawEnd && rawStart > rawEnd ? rawStart : rawEnd;
+
+            const disabled =
+                Boolean(start && isIsoDateDisabled(start, minIso, maxIso, pred)) ||
+                Boolean(end && isIsoDateDisabled(end, minIso, maxIso, pred));
+            const active = Boolean(start && end && curStart === start && curEnd === end);
+
+            const classes = ['pi-date-range-preset-btn'];
+            if (active) classes.push('pi-date-range-preset-btn--active');
+            if (disabled) classes.push('pi-date-range-preset-btn--disabled');
+
+            return {
+                label: preset.label,
+                raw: preset,
+                disabled,
+                active,
+                classes: classes.join(' '),
+            };
+        });
     });
 
     protected readonly triggerClasses = computed(() => {
@@ -306,6 +372,20 @@ export class PiDateRangePicker
     });
 
     constructor() {
+        effect(() => {
+            const current = this.value();
+            this.draftStart.set(current?.start ?? null);
+            this.draftEnd.set(current?.end ?? null);
+            this.hoverIso.set(null);
+        });
+
+        effect(() => {
+            if (this.isDisabled() && this.open()) {
+                this.open.set(false);
+                this.hoverIso.set(null);
+            }
+        });
+
         effect((onCleanup) => {
             if (!this.open()) return;
             const trigger = this.triggerRef()?.nativeElement;
@@ -334,7 +414,11 @@ export class PiDateRangePicker
     }
 
     writeValue(value: IPiDateRangeValue | null): void {
-        this.value.set(value ? { start: value.start ?? null, end: value.end ?? null } : null);
+        const next = value ? { start: value.start ?? null, end: value.end ?? null } : null;
+        this.value.set(next);
+        this.draftStart.set(next?.start ?? null);
+        this.draftEnd.set(next?.end ?? null);
+        this.hoverIso.set(null);
     }
 
     registerOnChange(fn: (value: IPiDateRangeValue | null) => void): void {
@@ -349,6 +433,10 @@ export class PiDateRangePicker
         this._cvaDisabled.set(isDisabled);
     }
 
+    focus(options?: FocusOptions): void {
+        this.triggerRef()?.nativeElement.focus(options);
+    }
+
     protected toggleOpen(): void {
         if (this.isDisabled()) return;
         if (this.open()) {
@@ -361,7 +449,7 @@ export class PiDateRangePicker
         this.draftEnd.set(current?.end ?? null);
         this.hoverIso.set(null);
 
-        const parsed = parseYmd(current?.start);
+        const parsed = parseYmd(current?.start) ?? parseYmd(current?.end);
         if (parsed) {
             this.leftYear.set(parsed.year);
             this.leftMonth.set(parsed.month);
@@ -369,12 +457,14 @@ export class PiDateRangePicker
         this.open.set(true);
     }
 
-    protected close(): void {
+    protected close(emitTouch = true): void {
         if (!this.open()) return;
         this.open.set(false);
         this.hoverIso.set(null);
-        this._onTouched();
-        this.touch.emit();
+        if (emitTouch) {
+            this._onTouched();
+            this.touch.emit();
+        }
     }
 
     protected prevMonth(): void {
@@ -404,6 +494,12 @@ export class PiDateRangePicker
         }
     }
 
+    protected onCalendarsMouseLeave(): void {
+        if (this.hoverIso() !== null) {
+            this.hoverIso.set(null);
+        }
+    }
+
     protected onCellClick(cell: IPiDateRangeCell): void {
         if (this.isDisabled() || !cell.inMonth || cell.disabled) return;
         const start = this.draftStart();
@@ -424,20 +520,41 @@ export class PiDateRangePicker
         this.draftStart.set(ordered.start);
         this.draftEnd.set(ordered.end);
         this._commit(ordered);
-        this.close();
+        this.close(false);
     }
 
     protected onSelectPreset(preset: IPiDateRangePreset): void {
         if (this.isDisabled()) return;
-        this.draftStart.set(preset.value.start);
-        this.draftEnd.set(preset.value.end);
-        const parsed = parseYmd(preset.value.start);
+        const normStart = normalizeIsoDate(preset.value.start);
+        const normEnd = normalizeIsoDate(preset.value.end);
+        const minIso = this.normalizedMinDate();
+        const maxIso = this.normalizedMaxDate();
+        const pred = this.disabledDate();
+        if (
+            (normStart && isIsoDateDisabled(normStart, minIso, maxIso, pred)) ||
+            (normEnd && isIsoDateDisabled(normEnd, minIso, maxIso, pred))
+        ) {
+            return;
+        }
+
+        const ordered: IPiDateRangeValue =
+            normStart && normEnd && normStart > normEnd
+                ? { start: normEnd, end: normStart }
+                : {
+                      start: normStart ?? preset.value.start,
+                      end: normEnd ?? preset.value.end,
+                  };
+
+        this.draftStart.set(ordered.start);
+        this.draftEnd.set(ordered.end);
+        this.hoverIso.set(null);
+        const parsed = parseYmd(ordered.start) ?? parseYmd(ordered.end);
         if (parsed) {
             this.leftYear.set(parsed.year);
             this.leftMonth.set(parsed.month);
         }
-        this._commit(preset.value);
-        this.close();
+        this._commit(ordered);
+        this.close(false);
     }
 
     protected clear(event: Event): void {
@@ -445,6 +562,7 @@ export class PiDateRangePicker
         if (this.isDisabled()) return;
         this.draftStart.set(null);
         this.draftEnd.set(null);
+        this.hoverIso.set(null);
         this._commit(null);
     }
 

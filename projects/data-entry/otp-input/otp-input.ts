@@ -7,6 +7,7 @@ import {
     forwardRef,
     inject,
     input,
+    linkedSignal,
     model,
     numberAttribute,
     output,
@@ -73,37 +74,75 @@ export class PiOtpInput implements ControlValueAccessor, FormValueControl<string
     protected readonly isInvalid = computed(
         () => this.invalid() || this.status() === 'error' || Boolean(this._formField?.isInvalid())
     );
-    protected readonly safeLength = computed(() => Math.max(1, Math.min(12, this.length())));
+    protected readonly ariaInvalid = computed(() => (this.isInvalid() ? 'true' : null));
+    protected readonly ariaRequired = computed(() => (this.required() ? 'true' : null));
+    protected readonly safeLength = computed(() => {
+        const raw = this.length();
+        if (!Number.isFinite(raw)) return 6;
+        return Math.max(1, Math.min(12, Math.trunc(raw)));
+    });
     protected readonly inputMode = computed(() =>
         this.type() === 'numeric' ? 'numeric' : 'text'
     );
     protected readonly nativeType = computed(() => (this.mask() ? 'password' : 'text'));
 
+    private readonly _chars = linkedSignal<
+        { value: string; length: number; type: PI_OTP_INPUT_TYPE },
+        readonly string[]
+    >({
+        source: () => ({
+            value: this.value(),
+            length: this.safeLength(),
+            type: this.type(),
+        }),
+        computation: (src, previous) => {
+            const sanitized = this._sanitizeForType(src.value ?? '', src.type).slice(0, src.length);
+            if (
+                previous &&
+                previous.value.length === src.length &&
+                previous.source.type === src.type &&
+                previous.value.join('') === sanitized
+            ) {
+                return previous.value;
+            }
+            return Array.from({ length: src.length }, (_, i) => sanitized[i] ?? '');
+        },
+    });
+
     protected readonly slots = computed(() => {
         const len = this.safeLength();
-        const chars = this.value().slice(0, len).split('');
+        const chars = this._chars();
         const sepIdx = this.separatorIndex();
         const focused = this._focusedIndex();
         const sizeClass = `pi-otp-slot--${this.size()}`;
+        const disabled = this.isDisabled();
+        const isReadonly = this.readonly();
+        const invalid = this.isInvalid();
+        const status = this.status();
 
         return Array.from({ length: len }, (_, index) => {
             const char = chars[index] ?? '';
             const classes = ['pi-otp-slot', sizeClass];
-            if (this.isDisabled()) {
+            if (disabled) {
                 classes.push('pi-otp-slot--disabled');
-            } else if (this.isInvalid()) {
-                classes.push('pi-otp-slot--error');
-            } else if (this.status() === 'warning') {
-                classes.push('pi-otp-slot--warning');
-            } else if (focused === index) {
-                classes.push('pi-otp-slot--focused');
-            } else if (char) {
-                classes.push('pi-otp-slot--filled');
+            } else {
+                if (isReadonly) classes.push('pi-otp-slot--readonly');
+                if (invalid) {
+                    classes.push('pi-otp-slot--error');
+                } else if (status === 'warning') {
+                    classes.push('pi-otp-slot--warning');
+                }
+                if (focused === index) {
+                    classes.push('pi-otp-slot--focused');
+                } else if (char && !invalid && status !== 'warning') {
+                    classes.push('pi-otp-slot--filled');
+                }
             }
             return {
                 id: `${this._groupId}-slot-${index}`,
                 index,
                 char,
+                autocomplete: index === 0 ? 'one-time-code' : 'off',
                 showSeparatorAfter: sepIdx !== null && index === sepIdx - 1 && index < len - 1,
                 ariaLabel: `${this.ariaLabel()} character ${index + 1} of ${len}`,
                 classes: classes.join(' '),
@@ -112,7 +151,12 @@ export class PiOtpInput implements ControlValueAccessor, FormValueControl<string
     });
 
     writeValue(value: string | null): void {
-        this.value.set(this._sanitize(value ?? '').slice(0, this.safeLength()));
+        const len = this.safeLength();
+        const sanitized = this._sanitize(value ?? '').slice(0, len);
+        const chars = Array.from({ length: len }, (_, i) => sanitized[i] ?? '');
+        this._chars.set(chars);
+        this.value.set(sanitized);
+        this._syncInputsFromChars(chars);
     }
 
     registerOnChange(fn: (value: string) => void): void {
@@ -134,7 +178,7 @@ export class PiOtpInput implements ControlValueAccessor, FormValueControl<string
     focusSlot(index = 0, options?: FocusOptions): void {
         const clamped = Math.max(0, Math.min(index, this.safeLength() - 1));
         const inputEl = this.slotRefs()[clamped]?.nativeElement;
-        if (inputEl) {
+        if (inputEl && !inputEl.disabled) {
             inputEl.focus(options);
             inputEl.select();
         }
@@ -145,23 +189,34 @@ export class PiOtpInput implements ControlValueAccessor, FormValueControl<string
         (event.target as HTMLInputElement).select();
     }
 
-    protected onSlotBlur(): void {
-        this._focusedIndex.set(null);
-        this._onTouched();
-        this.touch.emit();
+    protected onSlotBlur(event: FocusEvent): void {
+        const related = event.relatedTarget as Node | null;
+        const stayingInside =
+            related !== null && this.slotRefs().some((ref) => ref.nativeElement === related);
+        if (!stayingInside) {
+            this._focusedIndex.set(null);
+            this._onTouched();
+            this.touch.emit();
+        }
     }
 
     protected onSlotInput(index: number, event: Event): void {
         if (this.isDisabled() || this.readonly()) return;
         const inputEl = event.target as HTMLInputElement;
-        const clean = this._sanitize(inputEl.value);
+        const raw = inputEl.value;
+        const clean = this._sanitize(raw);
         const len = this.safeLength();
-        const chars = this._toCharArray(len);
+        const chars = [...this._chars()];
 
-        if (clean.length === 0) {
+        if (raw.length === 0) {
             chars[index] = '';
             inputEl.value = '';
             this._commitChars(chars);
+            return;
+        }
+
+        if (clean.length === 0) {
+            inputEl.value = chars[index] ?? '';
             return;
         }
 
@@ -185,33 +240,8 @@ export class PiOtpInput implements ControlValueAccessor, FormValueControl<string
     }
 
     protected onSlotKeyDown(index: number, event: KeyboardEvent): void {
-        if (this.isDisabled() || this.readonly()) return;
+        if (this.isDisabled()) return;
         const len = this.safeLength();
-
-        if (event.key === 'Backspace') {
-            event.preventDefault();
-            const chars = this._toCharArray(len);
-            if (chars[index]) {
-                chars[index] = '';
-                this._commitChars(chars);
-                this._syncInputsFromChars(chars);
-            } else if (index > 0) {
-                chars[index - 1] = '';
-                this._commitChars(chars);
-                this._syncInputsFromChars(chars);
-                this.focusSlot(index - 1);
-            }
-            return;
-        }
-
-        if (event.key === 'Delete') {
-            event.preventDefault();
-            const chars = this._toCharArray(len);
-            chars[index] = '';
-            this._commitChars(chars);
-            this._syncInputsFromChars(chars);
-            return;
-        }
 
         if (event.key === 'ArrowLeft') {
             event.preventDefault();
@@ -236,17 +266,49 @@ export class PiOtpInput implements ControlValueAccessor, FormValueControl<string
             this.focusSlot(len - 1);
             return;
         }
+
+        if (this.readonly()) return;
+
+        if (event.key === 'Backspace') {
+            event.preventDefault();
+            const chars = [...this._chars()];
+            if (chars[index]) {
+                chars[index] = '';
+                this._commitChars(chars);
+                this._syncInputsFromChars(chars);
+            } else if (index > 0) {
+                chars[index - 1] = '';
+                this._commitChars(chars);
+                this._syncInputsFromChars(chars);
+                this.focusSlot(index - 1);
+            }
+            return;
+        }
+
+        if (event.key === 'Delete') {
+            event.preventDefault();
+            const chars = [...this._chars()];
+            if (chars[index]) {
+                chars[index] = '';
+                this._commitChars(chars);
+                this._syncInputsFromChars(chars);
+            }
+            return;
+        }
     }
 
     protected onSlotPaste(index: number, event: ClipboardEvent): void {
-        if (this.isDisabled() || this.readonly()) return;
+        if (this.isDisabled() || this.readonly()) {
+            event.preventDefault();
+            return;
+        }
         event.preventDefault();
         const raw = event.clipboardData?.getData('text') ?? '';
         const clean = this._sanitize(raw);
         if (!clean) return;
 
         const len = this.safeLength();
-        const chars = this._toCharArray(len);
+        const chars = [...this._chars()];
         for (let i = 0; i < clean.length && index + i < len; i++) {
             chars[index + i] = clean[i];
         }
@@ -257,14 +319,13 @@ export class PiOtpInput implements ControlValueAccessor, FormValueControl<string
     }
 
     private _sanitize(raw: string): string {
-        return this.type() === 'numeric'
-            ? raw.replace(/\D+/g, '')
-            : raw.replace(/[^a-zA-Z0-9]+/g, '');
+        return this._sanitizeForType(raw, this.type());
     }
 
-    private _toCharArray(len: number): string[] {
-        const cur = this.value();
-        return Array.from({ length: len }, (_, i) => cur[i] ?? '');
+    private _sanitizeForType(raw: string, type: PI_OTP_INPUT_TYPE): string {
+        return type === 'numeric'
+            ? raw.replace(/\D+/g, '')
+            : raw.replace(/[^a-zA-Z0-9]+/g, '');
     }
 
     private _syncInputsFromChars(chars: readonly string[]): void {
@@ -275,10 +336,13 @@ export class PiOtpInput implements ControlValueAccessor, FormValueControl<string
     }
 
     private _commitChars(chars: readonly string[]): void {
-        const next = chars.join('').slice(0, this.safeLength());
+        const len = this.safeLength();
+        const normalized = Array.from({ length: len }, (_, i) => chars[i] ?? '');
+        const next = normalized.join('').slice(0, len);
+        this._chars.set(normalized);
         this.value.set(next);
         this._onChange(next);
-        if (next.length === this.safeLength() && chars.every((c) => c.length === 1)) {
+        if (next.length === len && normalized.every((c) => c.length === 1)) {
             this.completed.emit(next);
         }
     }

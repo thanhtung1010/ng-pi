@@ -2,12 +2,12 @@
    CASCADER (.pi-cascader)
    ========================================================================== */
 .pi-cascader-host {
-    display: inline-block;
+    display: block;
     width: 100%;
-    vertical-align: middle;
 }
 
 .pi-cascader-trigger {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -21,6 +21,7 @@
     background-color: var(--pi-surface);
     color: var(--pi-text);
     font-size: var(--pi-b2-size);
+    line-height: var(--pi-b2-lh);
     cursor: pointer;
     transition: border-color 150ms ease, box-shadow 150ms ease;
 
@@ -38,6 +39,7 @@
     &.pi-cascader-trigger--sm {
         min-height: var(--pi-control-sm, 32px);
         font-size: var(--pi-b3-size);
+        line-height: var(--pi-b3-lh);
     }
 
     &.pi-cascader-trigger--md {
@@ -50,10 +52,22 @@
 
     &.pi-cascader-trigger--error {
         border-color: var(--pi-error);
+
+        &:focus-visible,
+        &.pi-cascader-trigger--open {
+            border-color: var(--pi-error);
+            box-shadow: 0 0 0 3px var(--pi-error-bg);
+        }
     }
 
     &.pi-cascader-trigger--warning {
         border-color: var(--pi-warning);
+
+        &:focus-visible,
+        &.pi-cascader-trigger--open {
+            border-color: var(--pi-warning);
+            box-shadow: 0 0 0 3px var(--pi-warning-bg);
+        }
     }
 
     &.pi-cascader-trigger--disabled {
@@ -112,6 +126,7 @@
 }
 
 .pi-cascader-panel {
+    box-sizing: border-box;
     position: fixed;
     border: 1px solid var(--pi-border);
     border-radius: var(--pi-radius-lg);
@@ -225,6 +240,11 @@
 
     &:hover:not(:disabled) {
         background-color: var(--pi-surface-hover);
+    }
+
+    &:disabled {
+        color: var(--pi-text-disabled);
+        cursor: not-allowed;
     }
 
     &.pi-cascader-search-item--selected {
