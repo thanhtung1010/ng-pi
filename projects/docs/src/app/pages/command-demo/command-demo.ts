@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { ButtonComponent } from '@ng-pi/base/button';
 import {
     IPiCommandGroup,
     IPiCommandItem,
     PiCommand,
+    PiCommandService,
 } from '@ng-pi/navigation/command';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
@@ -16,8 +17,35 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
     host: { class: 'block' },
 })
 export class CommandDemoPageComponent {
+    private readonly _commandService = inject(PiCommandService);
+    private readonly _destroyRef = inject(DestroyRef);
+
     protected readonly paletteOpen = signal(false);
     protected readonly lastCommand = signal<string>('—');
+    protected readonly serviceLog = signal<string>('—');
+
+    constructor() {
+        const unregister = this._commandService.registerGroup('docs-service-demo', {
+            label: 'Imperative Service Commands',
+            items: [
+                {
+                    id: 'svc-refresh',
+                    label: 'Sync Workspace Cache',
+                    description: 'Registered via PiCommandService.registerGroup()',
+                    icon: 'refresh-cw',
+                    action: () => this.serviceLog.set('Sync Workspace Cache executed'),
+                },
+                {
+                    id: 'svc-copy',
+                    label: 'Copy Release Notes',
+                    description: 'Executes inline action() callback automatically',
+                    icon: 'copy',
+                    action: () => this.serviceLog.set('Copy Release Notes executed'),
+                },
+            ],
+        });
+        this._destroyRef.onDestroy(unregister);
+    }
 
     protected readonly commandGroups: readonly IPiCommandGroup[] = [
         {
@@ -40,6 +68,10 @@ export class CommandDemoPageComponent {
         this.lastCommand.set(`${item.label} (${item.id})`);
     }
 
+    protected onOpenViaService(): void {
+        this._commandService.open();
+    }
+
     protected readonly basicCode = `<button pi-button variant="primary" (click)="paletteOpen.set(true)">
     Open Command Palette
 </button>
@@ -50,11 +82,25 @@ export class CommandDemoPageComponent {
     (itemSelect)="onSelectCommand($event)"
 />`;
 
+    protected readonly serviceCode = `const commandService = inject(PiCommandService);
+const unregister = commandService.registerGroup('workspace', {
+    label: 'Workspace',
+    items: [
+        { id: 'sync', label: 'Sync Cache', action: () => syncCache() },
+    ],
+});
+commandService.open();
+
+<!-- Template -->
+<pi-command useService [globalShortcut]="false" />`;
+
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'open', kind: 'model', type: 'boolean', defaultValue: 'false', description: 'Controls command palette visibility.' },
         { name: 'groups', kind: 'input', type: 'readonly IPiCommandGroup[]', defaultValue: '[]', description: 'Grouped commands displayed in sections.' },
-        { name: 'items', kind: 'input', type: 'readonly IPiCommandItem[]', defaultValue: '[]', description: 'Flat command items (optional group property).' },
+        { name: 'items', kind: 'input', type: 'readonly IPiCommandItem[]', defaultValue: '[]', description: 'Flat command items (optional group and action() callback).' },
+        { name: 'useService', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Syncs open state, query, and dynamic registrations with root PiCommandService.' },
         { name: 'globalShortcut', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Bind global Cmd+K / Ctrl+K shortcut to toggle palette.' },
         { name: 'itemSelect', kind: 'output', type: 'IPiCommandItem', defaultValue: '—', description: 'Emitted when a command is chosen.' },
+        { name: 'PiCommandService', kind: 'method', type: 'open / close / toggle / registerGroup / registerItems', defaultValue: 'root', description: 'Signal-backed imperative command registry with automatic disposer functions.' },
     ];
 }

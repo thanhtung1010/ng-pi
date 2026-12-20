@@ -18,6 +18,7 @@ import {
 import { createRovingKeyManager } from '@ng-pi/base/a11y';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiOverlayService } from '@ng-pi/base/overlay';
+import { PiCommandService } from './command.service';
 import { IPiCommandGroup, IPiCommandItem } from './command.types';
 
 function fuzzyScore(text: string, query: string): number {
@@ -72,6 +73,7 @@ function scoreCommandItem(item: IPiCommandItem, query: string): number {
 })
 export class PiCommand {
     private readonly _overlay = inject(PiOverlayService);
+    private readonly _commandService = inject(PiCommandService);
     private readonly _document = inject(DOCUMENT);
     private readonly _destroyRef = inject(DestroyRef);
     private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -79,6 +81,7 @@ export class PiCommand {
     readonly open = model<boolean>(false);
     readonly items = input<readonly IPiCommandItem[]>([]);
     readonly groups = input<readonly IPiCommandGroup[]>([]);
+    readonly useService = input(false, { transform: booleanAttribute });
     readonly placeholder = input<string>('Type a command or search...');
     readonly emptyText = input<string>('No matching commands found');
     readonly globalShortcut = input(true, { transform: booleanAttribute });
@@ -96,13 +99,19 @@ export class PiCommand {
     protected readonly searchInputRef = viewChild<ElementRef<HTMLInputElement>>('searchInputRef');
 
     private readonly _allItems = computed<readonly IPiCommandItem[]>(() => {
-        const fromGroups = this.groups().flatMap((g) =>
+        const mergedGroups = this.useService()
+            ? [...this.groups(), ...this._commandService.registeredGroups()]
+            : this.groups();
+        const mergedItems = this.useService()
+            ? [...this.items(), ...this._commandService.registeredItems()]
+            : this.items();
+        const fromGroups = mergedGroups.flatMap((g) =>
             g.items.map((item) => ({
                 ...item,
                 group: item.group ?? g.label,
             }))
         );
-        return [...this.items(), ...fromGroups];
+        return [...mergedItems, ...fromGroups];
     });
 
     protected readonly flatFilteredItems = computed(() => {
@@ -156,6 +165,20 @@ export class PiCommand {
     constructor() {
         this._destroyRef.onDestroy(() => this.keyManager.destroy());
 
+        effect(() => {
+            if (!this.useService()) return;
+            const serviceOpen = this._commandService.isOpen();
+            if (this.open() !== serviceOpen) {
+                this.open.set(serviceOpen);
+            }
+            if (serviceOpen) {
+                const serviceQuery = this._commandService.query();
+                if (serviceQuery && this.query() !== serviceQuery) {
+                    this.query.set(serviceQuery);
+                }
+            }
+        });
+
         effect((onCleanup) => {
             if (!this._isBrowser || !this.globalShortcut()) return;
             const onGlobalKeyDown = (event: KeyboardEvent): void => {
@@ -176,7 +199,9 @@ export class PiCommand {
             const backdropEl = this.backdropRef()?.nativeElement ?? null;
             if (!panelEl) return;
 
-            this.query.set('');
+            if (!this.useService() || !this._commandService.query()) {
+                this.query.set('');
+            }
             this.keyManager.moveFirst();
 
             const overlayRef = this._overlay.registerOverlay({
@@ -201,10 +226,17 @@ export class PiCommand {
     }
 
     toggle(): void {
+        if (this.useService()) {
+            this._commandService.toggle();
+            return;
+        }
         this.open.update((v) => !v);
     }
 
     close(): void {
+        if (this.useService()) {
+            this._commandService.close();
+        }
         this.open.set(false);
         this.query.set('');
         this.keyManager.reset();
@@ -213,6 +245,9 @@ export class PiCommand {
     protected onSearchInput(event: Event): void {
         const val = (event.target as HTMLInputElement).value;
         this.query.set(val);
+        if (this.useService()) {
+            this._commandService.setQuery(val);
+        }
         this.searchChange.emit(val);
         this.keyManager.moveFirst();
     }
@@ -245,6 +280,11 @@ export class PiCommand {
 
     protected selectItem(item: IPiCommandItem): void {
         if (item.disabled) return;
+        if (this.useService()) {
+            this._commandService.execute(item);
+        } else {
+            item.action?.();
+        }
         this.itemSelect.emit(item);
         if (this.closeOnSelect()) {
             this.close();

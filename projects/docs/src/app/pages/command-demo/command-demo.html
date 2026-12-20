@@ -30,5 +30,22 @@
         />
     </docs-demo-card>
 
+    <docs-demo-card
+        title="Imperative PiCommandService Registry"
+        description="Register dynamic command groups from any feature route with automatic cleanup and inline action() execution."
+        [code]="serviceCode"
+    >
+        <div class="flex flex-wrap items-center gap-4">
+            <button type="button" pi-button variant="default" icon="terminal" (click)="onOpenViaService()">
+                Open via PiCommandService
+            </button>
+            <span class="text-xs text-pi-text-muted">
+                Service action: <code class="font-mono text-pi-text">{{ serviceLog() }}</code>
+            </span>
+        </div>
+
+        <pi-command useService [globalShortcut]="false" />
+    </docs-demo-card>
+
     <docs-api-table [rows]="apiRows" />
 </div>

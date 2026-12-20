@@ -8,6 +8,7 @@ export interface IPiCommandItem {
     readonly keywords?: readonly string[];
     readonly disabled?: boolean;
     readonly data?: unknown;
+    readonly action?: () => void;
 }
 
 export interface IPiCommandGroup {

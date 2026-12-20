@@ -162,7 +162,7 @@ Configure lazy datasets with `providePiGeo(config)` (`countriesUrl`, `nationalit
 - `@ng-pi/data-entry/transfer` (`PiTransfer`, route `/components/transfer`): Dual-list shuttle (`value` model, `dataSource`, `titles`, `operations`, `showSearch`, `showSelectAll`, `oneWay`, `listHeight`, `status`, `[piTransferItem]` template, `moved`, `selectionChange`, `searchChange`) with `[formField]` + CVA.
 - `@ng-pi/data-display/tree` (`PiTree`, route `/components/tree`): Expandable, checkable, searchable hierarchical tree powered by `@ng-pi/base/virtual-scroll`.
 - `@ng-pi/data-display/image` (`PiImage`, `PiImagePreviewGroup`, `PiImageLightbox`, route `/components/image`): Lazy-loading image display with shimmer placeholder, fallback URL recovery, and a `PiOverlayService`-powered full-screen Lightbox with wheel/button zoom, drag-to-pan, rotate, flip, keyboard shortcuts, and multi-image gallery navigation.
-- `@ng-pi/navigation/command` (`PiCommand`, route `/components/command`): `Cmd+K` / `Ctrl+K` command palette modal with grouped actions, fuzzy filtering, and keyboard navigation.
+- `@ng-pi/navigation/command` (`PiCommand` / `PiCommandComponent`, `PiCommandService`, route `/components/command`): `Cmd+K` / `Ctrl+K` command palette modal with grouped actions, fuzzy filtering, keyboard navigation, and root `PiCommandService` imperative command registry (`open`, `close`, `toggle`, `registerGroup`, `registerItems`, `execute`).
 - `@ng-pi/feedback/tour` (`PiTour`, route `/components/tour`): Step-by-step spotlight onboarding overlay built on `PiOverlayService` with SVG target highlighting and step controls.
 
 ### Angular CLI Schematics (`@ng-pi/base`)
