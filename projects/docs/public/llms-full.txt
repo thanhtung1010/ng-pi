@@ -166,6 +166,7 @@ Configure lazy datasets with `providePiGeo(config)` (`countriesUrl`, `nationalit
 - `@ng-pi/data-display/calendar` (`PiCalendar`, `PiCalendarDateCellDirective`, `PiCalendarMonthCellDirective`, route `/components/calendar`): Fullscreen/card Month & Year calendar (`value` model, `mode` model, `fullscreen`, `firstDayOfWeek`, `showHeader`, `showTodayButton`, `disabledDate`, `dateSelect`, `panelChange`).
 - `@ng-pi/navigation/command` (`PiCommand` / `PiCommandComponent`, `PiCommandService`, route `/components/command`): `Cmd+K` / `Ctrl+K` command palette modal with grouped actions, fuzzy filtering, keyboard navigation, and root `PiCommandService` imperative command registry (`open`, `close`, `toggle`, `registerGroup`, `registerItems`, `execute`).
 - `@ng-pi/feedback/tour` (`PiTour`, route `/components/tour`): Step-by-step spotlight onboarding overlay built on `PiOverlayService` with SVG target highlighting and step controls.
+- `@ng-pi/feedback/watermark` (`PiWatermark`, route `/components/watermark`): SSR-safe staggered vector/canvas watermark overlay (`content`, `image`, `width`, `height`, `rotate`, `zIndex`, `gap`, `offset`, `font`, `opacity`, `antiTamper`) with `MutationObserver` restoration and dark-mode reactivity.
 
 ### Angular CLI Schematics (`@ng-pi/base`)
 - `ng add @ng-pi/base`: Registers `@ng-pi/base/styles/theme.css` and `@ng-pi/base/styles/base.css` in `angular.json` and injects `providePiTheme` and `providePiIcon` into `src/app/app.config.ts`.

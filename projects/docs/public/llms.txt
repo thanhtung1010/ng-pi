@@ -98,6 +98,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 - [Progress](https://pi.tfe.id.vn/components/progress): Line and circle progress indicators (`pi-progress`) (`@ng-pi/feedback/progress`).
 - [Result](https://pi.tfe.id.vn/components/result): Status and HTTP error result views (`pi-result`) (`@ng-pi/base/result`).
 - [Tour](https://pi.tfe.id.vn/components/tour): Step-by-step spotlight onboarding overlay (`pi-tour`) built on `PiOverlayService` with target element highlighting and step controls (`@ng-pi/feedback/tour`).
+- [Watermark](https://pi.tfe.id.vn/components/watermark): Dark-mode-reactive staggered vector/canvas watermark overlay (`pi-watermark`) with multi-line text, custom logo image support, and `MutationObserver` anti-tamper protection (`@ng-pi/feedback/watermark`).
 
 ## Geo
 

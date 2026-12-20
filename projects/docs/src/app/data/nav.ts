@@ -447,6 +447,12 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 status: 'ready',
                 entryPoint: '@ng-pi/feedback/tour',
             },
+            {
+                title: 'Watermark',
+                route: '/components/watermark',
+                status: 'ready',
+                entryPoint: '@ng-pi/feedback/watermark',
+            },
         ],
     },
     {

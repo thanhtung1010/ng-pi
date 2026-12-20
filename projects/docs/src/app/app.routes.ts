@@ -92,6 +92,14 @@ export const routes: Routes = [
             import('./pages/tour-demo/tour-demo').then((m) => m.TourDemoPageComponent),
     },
     {
+        path: 'components/watermark',
+        title: 'Watermark — Pi UI',
+        loadComponent: () =>
+            import('./pages/watermark-demo/watermark-demo').then(
+                (m) => m.WatermarkDemoPageComponent
+            ),
+    },
+    {
         path: 'pi-calculator',
         title: 'Pi Calculator — Pi UI',
         loadComponent: () =>

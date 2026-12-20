@@ -78,6 +78,12 @@
         },
         "./styles/components/tour.css": {
             "default": "./styles/components/tour.css"
+        },
+        "./watermark.css": {
+            "default": "./styles/components/watermark.css"
+        },
+        "./styles/components/watermark.css": {
+            "default": "./styles/components/watermark.css"
         }
     }
 }
