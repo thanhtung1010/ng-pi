@@ -129,6 +129,12 @@
         },
         "./styles/components/statistic.css": {
             "default": "./styles/components/statistic.css"
+        },
+        "./qr.css": {
+            "default": "./styles/components/qr.css"
+        },
+        "./styles/components/qr.css": {
+            "default": "./styles/components/qr.css"
         }
     }
 }

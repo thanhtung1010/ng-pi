@@ -1,0 +1,93 @@
+/* ==========================================================================
+   QR CODE (.pi-qr)
+   ========================================================================== */
+.pi-qr-host {
+    display: inline-block;
+    vertical-align: middle;
+    --pi-color-text: var(--pi-text);
+    --pi-color-bg-elevated: var(--pi-surface);
+}
+
+.pi-qr {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: var(--pi-radius-lg);
+    background-color: var(--pi-color-bg-elevated);
+
+    &.pi-qr--bordered {
+        padding: calc(var(--pi-spacing) * 3);
+        border: 1px solid var(--pi-border);
+        box-shadow: var(--pi-shadow-sm, 0 1px 2px color-mix(in srgb, var(--pi-text) 6%, transparent));
+    }
+}
+
+.pi-qr-canvas {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--pi-radius-sm);
+    overflow: hidden;
+}
+
+.pi-qr-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.pi-qr-icon-badge {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--pi-radius-md);
+    border: 1px solid var(--pi-border);
+    box-shadow: var(--pi-shadow-sm, 0 2px 6px color-mix(in srgb, var(--pi-text) 10%, transparent));
+    pointer-events: none;
+}
+
+.pi-qr-icon-img {
+    display: block;
+    object-fit: contain;
+    border-radius: var(--pi-radius-sm);
+}
+
+.pi-qr-icon-glyph {
+    color: var(--pi-primary);
+}
+
+.pi-qr-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--pi-spacing) * 2);
+    padding: calc(var(--pi-spacing) * 3);
+    text-align: center;
+    background-color: color-mix(in srgb, var(--pi-surface) 84%, transparent);
+    backdrop-filter: blur(4px);
+}
+
+.pi-qr-status-text {
+    font-size: var(--pi-c1-size);
+    font-weight: 600;
+    color: var(--pi-text);
+}
+
+.pi-qr-scanned-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--pi-spacing) * 9);
+    height: calc(var(--pi-spacing) * 9);
+    border-radius: 9999px;
+    background-color: var(--pi-success-bg);
+    border: 1px solid var(--pi-success-border);
+    color: var(--pi-success);
+}

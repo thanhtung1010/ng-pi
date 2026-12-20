@@ -88,6 +88,12 @@ export const routes: Routes = [
             ),
     },
     {
+        path: 'pi-qr',
+        title: 'PI QR — Pi UI',
+        loadComponent: () =>
+            import('./pages/pi-qr/pi-qr.page').then((m) => m.PiQrPageComponent),
+    },
+    {
         path: 'components/icon',
         title: 'Icon — Pi UI',
         loadComponent: () =>

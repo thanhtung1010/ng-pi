@@ -466,4 +466,17 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
             },
         ],
     },
+    {
+        name: 'PI QR',
+        items: [
+            {
+                title: 'PI QR',
+                subtitle: 'SVG',
+                route: '/pi-qr',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-display/qr',
+                icon: 'qr-code',
+            },
+        ],
+    },
 ];

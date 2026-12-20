@@ -1,0 +1,85 @@
+<div
+    [class]="rootClasses()"
+    [style.background-color]="bgColor()"
+    [style.width.px]="safeSize() + (bordered() ? 24 : 0)"
+>
+    <div
+        class="pi-qr-canvas"
+        [style.width.px]="safeSize()"
+        [style.height.px]="safeSize()"
+    >
+        <svg
+            #svgRef
+            class="pi-qr-svg"
+            role="img"
+            [attr.aria-label]="ariaLabel()"
+            [attr.viewBox]="viewBox()"
+            [attr.width]="safeSize()"
+            [attr.height]="safeSize()"
+            shape-rendering="crispEdges"
+        >
+            <rect
+                x="0"
+                y="0"
+                [attr.width]="viewBoxSize()"
+                [attr.height]="viewBoxSize()"
+                [attr.fill]="bgColor()"
+            />
+            <path [attr.d]="qrPath()" [attr.fill]="color()" />
+        </svg>
+
+        @if (hasIcon()) {
+            <div
+                class="pi-qr-icon-badge"
+                [style.width.px]="iconBadgeSize()"
+                [style.height.px]="iconBadgeSize()"
+                [style.background-color]="bgColor()"
+            >
+                @if (isImageIcon()) {
+                    <img
+                        [src]="trimmedIcon()"
+                        alt=""
+                        class="pi-qr-icon-img"
+                        [style.width.px]="safeIconSize()"
+                        [style.height.px]="safeIconSize()"
+                    />
+                } @else {
+                    <pi-icon
+                        [name]="trimmedIcon()"
+                        [size]="safeIconSize()"
+                        class="pi-qr-icon-glyph"
+                    />
+                }
+            </div>
+        }
+
+        @if (hasOverlay()) {
+            <div class="pi-qr-overlay" role="status" aria-live="polite">
+                @switch (status()) {
+                    @case ('loading') {
+                        <pi-spin size="md" />
+                    }
+                    @case ('expired') {
+                        <span class="pi-qr-status-text">{{ expiredText() }}</span>
+                        <button
+                            type="button"
+                            pi-button
+                            variant="primary"
+                            size="sm"
+                            icon="refresh-cw"
+                            (click)="onRefresh()"
+                        >
+                            {{ refreshText() }}
+                        </button>
+                    }
+                    @case ('scanned') {
+                        <span class="pi-qr-scanned-badge">
+                            <pi-icon name="check" [size]="20" />
+                        </span>
+                        <span class="pi-qr-status-text">{{ scannedText() }}</span>
+                    }
+                }
+            </div>
+        }
+    </div>
+</div>

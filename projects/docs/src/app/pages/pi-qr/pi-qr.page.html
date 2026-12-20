@@ -1,0 +1,164 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-display/qr</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">PI QR</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Zero-dependency, SSR-deterministic ISO/IEC 18004 QR Code generator (Versions 1–40) with GF(256) Reed-Solomon error correction, automatic center-icon H-level upgrade, status overlays, and SVG/PNG export.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Interactive Live QR Generator"
+        description="Edit the payload, adjust size and error correction level, customize colors, toggle center logo branding, and download crisp SVG or PNG files."
+        [code]="generatorCode"
+        defaultExpanded
+    >
+        <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto]">
+            <div class="space-y-4">
+                <div class="space-y-1.5">
+                    <label class="text-xs font-medium text-pi-text-secondary">Text or URL</label>
+                    <pi-input
+                        [value]="qrValue()"
+                        (valueChange)="qrValue.set($event)"
+                        placeholder="Enter URL or text to encode..."
+                        allowClear
+                    />
+                </div>
+
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs font-medium text-pi-text-secondary">
+                        <span>Size</span>
+                        <span class="font-mono text-pi-text">{{ qrSize() }}px</span>
+                    </div>
+                    <pi-slider
+                        [min]="120"
+                        [max]="280"
+                        [step]="8"
+                        [value]="qrSize()"
+                        (valueChange)="onSizeSliderChange($event)"
+                    />
+                </div>
+
+                <div class="space-y-1.5">
+                    <div class="text-xs font-medium text-pi-text-secondary">Error Correction Level</div>
+                    <pi-segmented
+                        [options]="errorLevelOptions"
+                        [value]="errorLevel()"
+                        (valueChange)="onErrorLevelChange($event)"
+                        size="sm"
+                    />
+                </div>
+
+                <div class="flex flex-wrap items-center gap-5 pt-1">
+                    <div class="flex items-center gap-2">
+                        <pi-switch [(checked)]="showCenterIcon" size="sm" />
+                        <span class="text-xs font-medium text-pi-text-secondary">Center Icon (auto-H)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <pi-switch [(checked)]="bordered" size="sm" />
+                        <span class="text-xs font-medium text-pi-text-secondary">Bordered</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <pi-switch [(checked)]="useCustomColors" size="sm" />
+                        <span class="text-xs font-medium text-pi-text-secondary">Custom Colors</span>
+                    </div>
+                </div>
+
+                @if (useCustomColors()) {
+                    <div class="flex flex-wrap items-center gap-4">
+                        <div class="space-y-1">
+                            <div class="text-[11px] font-medium text-pi-text-muted">Foreground</div>
+                            <pi-color-picker [(value)]="fgColor" size="sm" />
+                        </div>
+                        <div class="space-y-1">
+                            <div class="text-[11px] font-medium text-pi-text-muted">Background</div>
+                            <pi-color-picker [(value)]="bgColor" size="sm" />
+                        </div>
+                    </div>
+                }
+
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                    <button type="button" pi-button variant="primary" size="sm" icon="download" (click)="onDownloadPng()">
+                        Download PNG
+                    </button>
+                    <button type="button" pi-button variant="default" size="sm" icon="file-code" (click)="onDownloadSvg()">
+                        Download SVG
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center justify-center gap-3 rounded-pi-lg border border-pi-border bg-pi-bg-subtle p-5">
+                <pi-qr
+                    #liveQrRef
+                    [value]="qrValue()"
+                    [size]="qrSize()"
+                    [errorLevel]="errorLevel()"
+                    [color]="resolvedFgColor()"
+                    [bgColor]="resolvedBgColor()"
+                    [icon]="resolvedCenterIcon()"
+                    [bordered]="bordered()"
+                />
+                @if (matrixMeta(); as meta) {
+                    <div class="flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] text-pi-text-muted">
+                        <span>v{{ meta.version }}</span>
+                        <span>·</span>
+                        <span>{{ meta.grid }}</span>
+                        <span>·</span>
+                        <span>{{ meta.mode }}</span>
+                        <span>·</span>
+                        <span>ECC {{ meta.effectiveLevel }}</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Status Overlays & Center Icon Branding"
+        description="Built-in overlays for active, loading, expired (interactive refresh), and scanned states, plus @ng-pi icon sprite branding."
+        [code]="statusCode"
+    >
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="flex flex-col items-center gap-2">
+                <pi-qr value="https://pi.tfe.id.vn" [size]="132" status="active" />
+                <span class="text-xs font-medium text-pi-text-secondary">Active</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-2">
+                <pi-qr value="https://pi.tfe.id.vn" [size]="132" status="loading" />
+                <span class="text-xs font-medium text-pi-text-secondary">Loading</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-2">
+                <pi-qr
+                    value="https://pi.tfe.id.vn"
+                    [size]="132"
+                    [status]="expiredDemoStatus()"
+                    (refresh)="onRefreshExpired()"
+                />
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-medium text-pi-text-secondary">
+                        Expired ({{ refreshCount() }})
+                    </span>
+                    @if (expiredDemoStatus() !== 'expired') {
+                        <button type="button" pi-button variant="link" size="sm" (click)="onResetExpired()">
+                            Expire
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center gap-2">
+                <pi-qr value="https://pi.tfe.id.vn" [size]="132" status="scanned" />
+                <span class="text-xs font-medium text-pi-text-secondary">Scanned</span>
+            </div>
+
+            <div class="flex flex-col items-center gap-2">
+                <pi-qr value="https://pi.tfe.id.vn/pi-qr" [size]="132" icon="sparkles" [iconSize]="28" />
+                <span class="text-xs font-medium text-pi-text-secondary">Icon Sprite</span>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

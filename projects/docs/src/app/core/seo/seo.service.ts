@@ -198,6 +198,18 @@ export class SeoService {
             };
         }
 
+        if (path === '/pi-qr') {
+            return {
+                pageTitle: 'PI QR',
+                description:
+                    'Zero-dependency, SSR-safe ISO/IEC 18004 QR Code component (pi-qr, @ng-pi/data-display/qr) supporting Versions 1–40, GF(256) Reed-Solomon error correction, center icon auto-H upgrade, status overlays, and SVG/PNG download.',
+                isRootPage: false,
+                isComponentPage: true,
+                categoryName: 'PI QR',
+                itemTitle: 'PI QR',
+            };
+        }
+
         const matched = this.findNavItem(path);
         if (matched) {
             const { category, item } = matched;

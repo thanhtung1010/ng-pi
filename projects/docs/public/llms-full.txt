@@ -165,3 +165,7 @@ Configure lazy datasets with `providePiGeo(config)` (`countriesUrl`, `nationalit
 ### Angular CLI Schematics (`@ng-pi/base`)
 - `ng add @ng-pi/base`: Registers `@ng-pi/base/styles/theme.css` and `@ng-pi/base/styles/base.css` in `angular.json` and injects `providePiTheme` and `providePiIcon` into `src/app/app.config.ts`.
 - `ng g @ng-pi/base:crud-table <name>`: Scaffolds a standalone Signal-based CRUD table component wired with `PiTable`, `PiModal`, `PiForm`, `PiFormField`, `InputComponent`, and `ButtonComponent`.
+
+### PI QR (`@ng-pi/data-display/qr`, route `/pi-qr`)
+- Pure TypeScript, zero-dependency, SSR-deterministic ISO/IEC 18004 QR encoder (`encodeQrMatrix`, `buildQrSvgPath`, `selectQrMode`) supporting Versions 1–40, Numeric/Alphanumeric/Byte modes, Error Correction Levels `'L' | 'M' | 'Q' | 'H'`, Reed-Solomon `GF(256)` error correction blocks, alignment/finder/timing patterns, and penalty-scored mask selection (`0..7`).
+- `PiQrComponent` (`pi-qr`): `value` (required), `size` (default `160`), `errorLevel` (default `'M'`, auto-upgrades to `'H'` when `icon` is provided), `color` (`var(--pi-color-text)`), `bgColor` (`var(--pi-color-bg-elevated)`), `icon` (`@ng-pi/base/icon` name or image URL/`data:` URI), `iconSize` (`36`), `bordered` (`true`), `status` (`'active' | 'expired' | 'loading' | 'scanned'`), `refresh` output, and browser-guarded `download(filename?, format?)` (`'svg' | 'png'`).
