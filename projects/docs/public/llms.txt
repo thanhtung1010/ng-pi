@@ -82,6 +82,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 - [Timeline](https://pi.tfe.id.vn/components/timeline): Vertical event timeline (`pi-timeline`) (`@ng-pi/data-display/timeline`).
 - [Tree](https://pi.tfe.id.vn/components/tree): Expandable, checkable, searchable hierarchical tree (`pi-tree`) powered by `@ng-pi/base/virtual-scroll` (`@ng-pi/data-display/tree`).
 - [Tree SVG](https://pi.tfe.id.vn/components/tree-svg): Zoomable/pannable SVG org-chart tree (`pi-tree-svg`) (`@ng-pi/data-display/tree-svg`).
+- [Image](https://pi.tfe.id.vn/components/image): Lazy-loading image display (`pi-image`) and multi-image gallery (`pi-image-preview-group`) with shimmer placeholder, fallback recovery, and a `PiOverlayService` Lightbox supporting zoom, pan, rotate, flip, and keyboard shortcuts (`@ng-pi/data-display/image`).
 - [PI QR](https://pi.tfe.id.vn/pi-qr): Zero-dependency, SSR-safe ISO/IEC 18004 QR Code generator (`pi-qr`) supporting Versions 1–40, Reed-Solomon `GF(256)` error correction, center icon auto-H upgrade, status overlays, and SVG/PNG export (`@ng-pi/data-display/qr`).
 
 ## Feedback

@@ -476,6 +476,12 @@ export const routes: Routes = [
             import('./pages/tree-svg-demo/tree-svg-demo').then((m) => m.TreeSvgDemoPageComponent),
     },
     {
+        path: 'components/image',
+        title: 'Image — Pi UI',
+        loadComponent: () =>
+            import('./pages/image-demo/image-demo').then((m) => m.ImageDemoPageComponent),
+    },
+    {
         path: 'geo/country-select',
         title: 'Country Select — Pi UI',
         loadComponent: () =>

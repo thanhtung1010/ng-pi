@@ -1,0 +1,9 @@
+<ng-content />
+
+<pi-image-lightbox
+    [(open)]="open"
+    [(currentIndex)]="currentIndex"
+    [items]="resolvedItems()"
+    [infinite]="infinite()"
+    (indexChange)="onIndexChange($event)"
+/>

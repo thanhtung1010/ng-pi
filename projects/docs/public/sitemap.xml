@@ -415,6 +415,12 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://pi.tfe.id.vn/components/image</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://pi.tfe.id.vn/geo/country-select</loc>
         <lastmod>2026-12-20</lastmod>
         <changefreq>monthly</changefreq>

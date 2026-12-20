@@ -1,0 +1,48 @@
+<div
+    [class]="containerClasses()"
+    [style.width]="resolvedWidth()"
+    [style.height]="resolvedHeight()"
+    [attr.role]="canPreview() ? 'button' : null"
+    [attr.tabindex]="canPreview() ? 0 : null"
+    [attr.aria-label]="previewAriaLabel()"
+    (click)="openPreview()"
+    (keydown)="onContainerKeyDown($event)"
+>
+    @if (showPlaceholder()) {
+        <div class="pi-image-placeholder" aria-hidden="true"></div>
+    }
+
+    @if (!showFallbackError()) {
+        <img
+            #imgRef
+            [src]="activeSrc()"
+            [alt]="alt()"
+            [attr.loading]="loading()"
+            decoding="async"
+            [class]="imgClasses()"
+            (load)="onImgLoad($event)"
+            (error)="onImgError($event)"
+        />
+    } @else {
+        <div class="pi-image-fallback" role="img" [attr.aria-label]="alt() || 'Image unavailable'">
+            <pi-icon name="image-off" [size]="24" class="pi-image-fallback-icon" />
+        </div>
+    }
+
+    @if (canPreview()) {
+        <div class="pi-image-mask" aria-hidden="true">
+            <pi-icon name="eye" [size]="18" />
+            @if (previewText()) {
+                <span class="pi-image-mask-text">{{ previewText() }}</span>
+            }
+        </div>
+    }
+</div>
+
+@if (isStandalone()) {
+    <pi-image-lightbox
+        [open]="standaloneOpen()"
+        [items]="standaloneItems()"
+        (openChange)="onStandaloneOpenChange($event)"
+    />
+}

@@ -135,6 +135,12 @@
         },
         "./styles/components/qr.css": {
             "default": "./styles/components/qr.css"
+        },
+        "./image.css": {
+            "default": "./styles/components/image.css"
+        },
+        "./styles/components/image.css": {
+            "default": "./styles/components/image.css"
         }
     }
 }

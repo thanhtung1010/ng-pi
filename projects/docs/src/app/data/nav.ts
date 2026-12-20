@@ -370,6 +370,12 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 status: 'ready',
                 entryPoint: '@ng-pi/data-display/tree-svg',
             },
+            {
+                title: 'Image',
+                route: '/components/image',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-display/image',
+            },
         ],
     },
     {

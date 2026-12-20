@@ -1,0 +1,76 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-display/image</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Image</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Lazy-loading image display with shimmer placeholder, automatic fallback recovery, and a full-screen PiOverlayService Lightbox supporting zoom, drag-to-pan, rotate, flip, keyboard shortcuts, and multi-image galleries.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Basic Image with Lightbox Preview"
+        description="Click the image (or focus and press Enter) to launch the interactive lightbox. Use mouse wheel or +/- to zoom, double-click for 2x, R to rotate, 0 to reset, and Escape to close."
+        [code]="basicCode"
+        defaultExpanded
+    >
+        <div class="flex flex-wrap items-center gap-4">
+            <pi-image
+                [src]="heroPoster"
+                alt="@ng-pi Design System"
+                [width]="320"
+                [height]="200"
+                radius="lg"
+            />
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Multi-Image Preview Group"
+        description="Wrap multiple pi-image elements inside pi-image-preview-group to enable ArrowLeft/ArrowRight gallery navigation and slide counters."
+        [code]="galleryCode"
+    >
+        <div class="space-y-3">
+            <pi-image-preview-group [(currentIndex)]="activeGalleryIndex">
+                <div class="flex flex-wrap gap-3">
+                    @for (item of gallery; track item.alt) {
+                        <pi-image
+                            [src]="item.src"
+                            [alt]="item.alt"
+                            [width]="180"
+                            [height]="112"
+                            radius="md"
+                        />
+                    }
+                </div>
+            </pi-image-preview-group>
+            <p class="text-xs text-pi-text-muted">
+                Last active gallery index: <code class="font-mono">{{ activeGalleryIndex() }}</code>
+            </p>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Fallback & Broken Placeholder"
+        description="Automatically swap to a fallback image URL on error, or show the built-in broken image placeholder."
+        [code]="fallbackCode"
+    >
+        <div class="flex flex-wrap items-center gap-4">
+            <pi-image
+                src="https://invalid.example.invalid/404.png"
+                [fallback]="fallbackPoster"
+                alt="Recovered via fallback"
+                [width]="220"
+                [height]="138"
+            />
+            <pi-image
+                src="https://invalid.example.invalid/404.png"
+                alt="Broken image placeholder"
+                [width]="220"
+                [height]="138"
+                [preview]="false"
+            />
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>
