@@ -43,7 +43,14 @@ export class DateRangePickerDemoPageComponent {
         { name: 'presets', kind: 'input', type: 'readonly IPiDateRangePreset[]', defaultValue: '[]', description: 'Quick preset range shortcuts rendered beside the dual calendars.' },
         { name: 'minDate', kind: 'input', type: 'string | null', defaultValue: 'null', description: 'Minimum selectable ISO date (YYYY-MM-DD).' },
         { name: 'maxDate', kind: 'input', type: 'string | null', defaultValue: 'null', description: 'Maximum selectable ISO date (YYYY-MM-DD).' },
-        { name: 'disabledDate', kind: 'input', type: '(iso: string) => boolean', defaultValue: 'null', description: 'Custom predicate to disable specific dates.' },
+        { name: 'disabledDate', kind: 'input', type: '((iso: string) => boolean) | null', defaultValue: 'null', description: 'Custom predicate to disable specific dates.' },
+        { name: 'size', kind: 'input', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", description: 'Control height size token.' },
+        { name: 'status', kind: 'input', type: "'default' | 'error' | 'warning'", defaultValue: "'default'", description: 'Validation status styling.' },
+        { name: 'clearable', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Show clear button when a range is selected.' },
+        { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Disable user interaction.' },
+        { name: 'startPlaceholder', kind: 'input', type: 'string', defaultValue: "'Start date'", description: 'Placeholder text when no start date is selected.' },
+        { name: 'endPlaceholder', kind: 'input', type: 'string', defaultValue: "'End date'", description: 'Placeholder text when no end date is selected.' },
+        { name: 'separator', kind: 'input', type: 'string', defaultValue: "'→'", description: 'Separator character between start and end dates.' },
         { name: 'rangeChange', kind: 'output', type: 'IPiDateRangeValue | null', defaultValue: '—', description: 'Emitted when a complete range is selected or cleared.' },
     ];
 }

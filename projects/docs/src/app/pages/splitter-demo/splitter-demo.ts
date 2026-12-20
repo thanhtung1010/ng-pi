@@ -28,7 +28,6 @@ import { SplitterComponent, SplitterPanelComponent } from '@ng-pi/base/splitter'
 
 @Component({
     selector: 'app-splitter-basic',
-    standalone: true,
     imports: [SplitterComponent, SplitterPanelComponent],
     template: \`
         <pi-splitter layout="horizontal" (resize)="onHorizontalResize($event)">
@@ -48,7 +47,6 @@ import { SplitterComponent, SplitterPanelComponent } from '@ng-pi/base/splitter'
 
 @Component({
     selector: 'app-splitter-nested',
-    standalone: true,
     imports: [SplitterComponent, SplitterPanelComponent],
     template: \`
         <pi-splitter layout="horizontal">
@@ -69,7 +67,6 @@ import { SplitterComponent, SplitterPanelComponent } from '@ng-pi/base/splitter'
 
 @Component({
     selector: 'app-splitter-collapsible',
-    standalone: true,
     imports: [SplitterComponent, SplitterPanelComponent],
     template: \`
         <pi-splitter layout="horizontal">
@@ -117,7 +114,7 @@ export class SplitterCollapsibleComponent {}`;
             description: 'BASE.SPLITTER.API.RESIZABLE',
         },
         {
-            name: 'resize / resizeEnd',
+            name: 'resizeStart / resize / resizeEnd',
             kind: 'output',
             type: 'readonly number[]',
             defaultValue: '—',

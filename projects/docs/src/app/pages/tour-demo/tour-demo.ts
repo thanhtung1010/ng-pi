@@ -46,20 +46,30 @@ export class TourDemoPageComponent {
         this.statusMessage.set('Tour completed!');
     }
 
+    protected onTourClosed(): void {
+        this.statusMessage.set('Tour dismissed.');
+    }
+
     protected readonly basicCode = `<button pi-button variant="primary" (click)="startTour()">Start Tour</button>
 <pi-tour
     [(open)]="tourOpen"
     [(current)]="currentStep"
     [steps]="steps"
     (finished)="onTourFinished()"
+    (closed)="onTourClosed()"
 />`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'open', kind: 'model', type: 'boolean', defaultValue: 'false', description: 'Shows or hides the spotlight tour.' },
         { name: 'current', kind: 'model', type: 'number', defaultValue: '0', description: 'Zero-based index of the active step.' },
-        { name: 'steps', kind: 'input', type: 'readonly IPiTourStep[]', defaultValue: '[]', description: 'Ordered spotlight steps with CSS selector or element targets.' },
+        { name: 'steps', kind: 'input', type: 'readonly IPiTourStep[]', defaultValue: '[]', description: 'Ordered spotlight steps with selector, HTMLElement, ElementRef, or getter targets.' },
         { name: 'mask', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Renders an SVG spotlight cutout over the page.' },
+        { name: 'closable', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Shows the close button and allows Escape key dismissal.' },
+        { name: 'maskClosable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Closes the tour when clicking outside the card or on the mask.' },
         { name: 'keyboard', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Enable ArrowLeft/ArrowRight navigation.' },
+        { name: 'spotlightPadding', kind: 'input', type: 'number', defaultValue: '8', description: 'Padding in pixels around the highlighted target rect.' },
+        { name: 'stepChange', kind: 'output', type: 'number', defaultValue: '—', description: 'Emitted with the new zero-based step index when navigating.' },
         { name: 'finished', kind: 'output', type: 'void', defaultValue: '—', description: 'Emitted when the user clicks Finish on the last step.' },
+        { name: 'closed', kind: 'output', type: 'void', defaultValue: '—', description: 'Emitted when the tour is dismissed before finishing.' },
     ];
 }

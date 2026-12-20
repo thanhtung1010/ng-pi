@@ -3,7 +3,10 @@
         <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/base/theme &amp; CLI Schematics</div>
         <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Runtime Theme, Density &amp; Schematics</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Configure presets, density scales, dynamic primary color palettes, and border radii at runtime via `providePiTheme()` and `PiThemeService`, or scaffold apps with `ng add &#64;ng-pi/base`.
+            Configure presets, density scales, dynamic primary color palettes, and border radii at runtime via
+            <code class="font-mono text-pi-highlight">providePiTheme()</code> and
+            <code class="font-mono text-pi-highlight">PiThemeService</code>, or scaffold apps with
+            <code class="font-mono text-pi-highlight">ng add &#64;ng-pi/base</code>.
         </p>
     </header>
 
@@ -16,8 +19,25 @@
         <div class="grid gap-5 sm:grid-cols-2">
             <div class="space-y-4">
                 <div class="space-y-1.5">
+                    <div class="text-xs font-medium text-pi-text-secondary">Color Mode</div>
+                    <div class="flex flex-wrap gap-2">
+                        @for (item of modeOptions; track item.value) {
+                            <button
+                                type="button"
+                                pi-button
+                                size="sm"
+                                [variant]="theme.mode() === item.value ? 'primary' : 'default'"
+                                (click)="theme.setTheme(item.value)"
+                            >
+                                {{ item.label }}
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
                     <div class="text-xs font-medium text-pi-text-secondary">Preset</div>
-                    <div class="flex gap-2">
+                    <div class="flex flex-wrap gap-2">
                         @for (item of presetOptions; track item.value) {
                             <button
                                 type="button"
@@ -55,8 +75,15 @@
                 </div>
 
                 <div class="space-y-1.5">
-                    <div class="text-xs font-medium text-pi-text-secondary">Border Radius ({{ activeRadius() }}px)</div>
-                    <pi-slider [min]="0" [max]="16" [step]="2" [value]="activeRadius()" (valueChange)="onRadiusChange($event)" />
+                    <div class="text-xs font-medium text-pi-text-secondary">Border Radius ({{ radiusLabel() }})</div>
+                    <pi-slider
+                        [min]="0"
+                        [max]="16"
+                        [step]="2"
+                        [disabled]="isPixelPreset()"
+                        [value]="activeRadius()"
+                        (valueChange)="onRadiusChange($event)"
+                    />
                 </div>
 
                 <button type="button" pi-button size="sm" variant="dashed" (click)="onResetTheme()">

@@ -30,5 +30,34 @@
         </div>
     </docs-demo-card>
 
+    <docs-demo-card
+        title="Change on Select, Sizes & States"
+        description="Allow selecting any intermediate branch, customize the path separator, and preview sizes and validation states."
+        [code]="statesCode"
+    >
+        <div class="grid gap-4 sm:grid-cols-3">
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-secondary">Change on Select (Custom Separator)</div>
+                <pi-cascader [(value)]="partialPath" [options]="options" changeOnSelect separator=" > " />
+                <p class="text-xs text-pi-text-muted">Value: <code class="font-mono">{{ partialLabel() }}</code></p>
+            </div>
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-secondary">Small (32px) &amp; Large (40px)</div>
+                <div class="space-y-2">
+                    <pi-cascader [options]="options" size="sm" placeholder="Small cascader" />
+                    <pi-cascader [options]="options" size="lg" placeholder="Large cascader" />
+                </div>
+            </div>
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-secondary">Disabled, Error &amp; Warning</div>
+                <div class="space-y-2">
+                    <pi-cascader [options]="options" disabled placeholder="Disabled cascader" />
+                    <pi-cascader [options]="options" status="error" placeholder="Error state" />
+                    <pi-cascader [options]="options" status="warning" placeholder="Warning state" />
+                </div>
+            </div>
+        </div>
+    </docs-demo-card>
+
     <docs-api-table [rows]="apiRows" />
 </div>

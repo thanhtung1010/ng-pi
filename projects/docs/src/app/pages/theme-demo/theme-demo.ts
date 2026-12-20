@@ -1,15 +1,42 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { ButtonComponent } from '@ng-pi/base/button';
-import { PiThemeDensity, PiThemePreset, PiThemeService } from '@ng-pi/base/theme';
+import {
+    PiThemeDensity,
+    PiThemeMode,
+    PiThemePreset,
+    PiThemeService,
+} from '@ng-pi/base/theme';
 import { PiColorPicker } from '@ng-pi/data-entry/color-picker';
 import { InputComponent } from '@ng-pi/data-entry/input';
 import { PiSlider } from '@ng-pi/data-entry/slider';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
+interface IThemeModeOption {
+    readonly value: PiThemeMode;
+    readonly label: string;
+}
+
+interface IThemePresetOption {
+    readonly value: PiThemePreset;
+    readonly label: string;
+}
+
+interface IThemeDensityOption {
+    readonly value: PiThemeDensity;
+    readonly label: string;
+}
+
 @Component({
     selector: 'docs-theme-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, ButtonComponent, PiColorPicker, PiSlider, InputComponent],
+    imports: [
+        DemoCardComponent,
+        ApiTableComponent,
+        ButtonComponent,
+        PiColorPicker,
+        PiSlider,
+        InputComponent,
+    ],
     templateUrl: './theme-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: { class: 'block' },
@@ -17,19 +44,29 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 export class ThemeDemoPageComponent {
     protected readonly theme = inject(PiThemeService);
 
-    protected readonly densityOptions: readonly { readonly value: PiThemeDensity; readonly label: string }[] = [
+    protected readonly modeOptions: readonly IThemeModeOption[] = [
+        { value: 'light', label: 'Light' },
+        { value: 'dark', label: 'Dark' },
+        { value: 'system', label: 'System' },
+    ];
+
+    protected readonly densityOptions: readonly IThemeDensityOption[] = [
         { value: 'compact', label: 'Compact' },
         { value: 'default', label: 'Default' },
         { value: 'comfortable', label: 'Comfortable' },
     ];
 
-    protected readonly presetOptions: readonly { readonly value: PiThemePreset; readonly label: string }[] = [
+    protected readonly presetOptions: readonly IThemePresetOption[] = [
         { value: 'modern', label: 'Modern' },
         { value: 'pixel', label: 'Pixel' },
     ];
 
+    protected readonly isPixelPreset = computed(() => this.theme.preset() === 'pixel');
     protected readonly activeColor = computed(() => this.theme.primaryColor() ?? '#6622cc');
     protected readonly activeRadius = computed(() => this.theme.radius() ?? 8);
+    protected readonly radiusLabel = computed(() =>
+        this.isPixelPreset() ? '0px (locked by Pixel preset)' : `${this.activeRadius()}px`
+    );
 
     protected onPrimaryColorChange(hex: string): void {
         this.theme.setPrimaryColor(hex || null);
@@ -68,9 +105,54 @@ ng add @ng-pi/base
 ng g @ng-pi/base:crud-table users`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'preset', kind: 'input', type: "'modern' | 'pixel'", defaultValue: "'modern'", description: 'Visual token preset applied via data-theme-preset.' },
-        { name: 'density', kind: 'input', type: "'compact' | 'default' | 'comfortable'", defaultValue: "'default'", description: 'Injects --pi-spacing and --pi-control-* heights via data-density.' },
-        { name: 'primaryColor', kind: 'input', type: 'string | undefined', defaultValue: 'undefined', description: 'Dynamically computes light/dark primary & sweet shades on DOCUMENT.' },
-        { name: 'radius', kind: 'input', type: 'number | undefined', defaultValue: 'undefined', description: 'Overrides --pi-radius-sm/md/lg/xl dynamically in pixels.' },
+        {
+            name: 'preset',
+            kind: 'input',
+            type: "'modern' | 'pixel'",
+            defaultValue: "'modern'",
+            description: 'Visual token preset applied via data-theme-preset.',
+        },
+        {
+            name: 'density',
+            kind: 'input',
+            type: "'compact' | 'default' | 'comfortable'",
+            defaultValue: "'default'",
+            description: 'Injects --pi-spacing and --pi-control-* heights via data-density.',
+        },
+        {
+            name: 'primaryColor',
+            kind: 'input',
+            type: 'string | undefined',
+            defaultValue: 'undefined',
+            description: 'Dynamically computes light/dark primary & sweet shades on DOCUMENT.',
+        },
+        {
+            name: 'radius',
+            kind: 'input',
+            type: 'number | undefined',
+            defaultValue: 'undefined',
+            description: 'Overrides --pi-radius-sm/md/lg/xl dynamically in pixels (modern preset).',
+        },
+        {
+            name: 'defaultMode',
+            kind: 'input',
+            type: "'light' | 'dark' | 'system'",
+            defaultValue: "'system'",
+            description: 'Initial color mode when no persisted preference exists in localStorage.',
+        },
+        {
+            name: 'updateTheme(update)',
+            kind: 'method',
+            type: '(update: IPiThemeUpdate) => void',
+            defaultValue: '—',
+            description: 'Updates mode, preset, density, primaryColor, and radius in one call.',
+        },
+        {
+            name: 'resetCustomTokens()',
+            kind: 'method',
+            type: '() => void',
+            defaultValue: '—',
+            description: 'Clears runtime primaryColor/radius overrides and resets density to default.',
+        },
     ];
 }

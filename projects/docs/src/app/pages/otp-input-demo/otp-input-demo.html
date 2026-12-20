@@ -8,8 +8,8 @@
     </header>
 
     <docs-demo-card
-        title="6-Digit Verification & Masked PIN"
-        description="Paste a 6-digit code into any slot to distribute characters automatically."
+        title="6-Digit Verification, Masked PIN & Alphanumeric"
+        description="Paste a code into any slot to split characters automatically with auto-advance and keyboard navigation."
         [code]="basicCode"
         defaultExpanded
     >
@@ -25,6 +25,52 @@
             <div class="space-y-1.5">
                 <div class="text-xs font-medium text-pi-text-secondary">4-Digit Masked PIN</div>
                 <pi-otp-input [(value)]="pin" [length]="4" mask />
+            </div>
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-secondary">4-Character Alphanumeric</div>
+                <pi-otp-input [(value)]="alphanumericCode" [length]="4" type="alphanumeric" />
+                <p class="text-xs text-pi-text-muted">
+                    Value: <code class="font-mono">{{ alphanumericCode() || '—' }}</code>
+                </p>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Sizes & States"
+        description="Control heights aligned to the 4px grid (sm 32px, md 36px, lg 40px) plus disabled, readonly, and validation states."
+        [code]="statesCode"
+    >
+        <div class="grid gap-5 sm:grid-cols-2">
+            <div class="space-y-3">
+                <div class="space-y-1">
+                    <div class="text-xs font-medium text-pi-text-secondary">Small (32px)</div>
+                    <pi-otp-input [length]="4" size="sm" value="1234" />
+                </div>
+                <div class="space-y-1">
+                    <div class="text-xs font-medium text-pi-text-secondary">Medium (36px)</div>
+                    <pi-otp-input [length]="4" size="md" value="1234" />
+                </div>
+                <div class="space-y-1">
+                    <div class="text-xs font-medium text-pi-text-secondary">Large (40px)</div>
+                    <pi-otp-input [length]="4" size="lg" value="1234" />
+                </div>
+            </div>
+            <div class="space-y-3">
+                <div class="space-y-1">
+                    <div class="text-xs font-medium text-pi-text-secondary">Disabled &amp; Readonly</div>
+                    <div class="flex flex-wrap gap-3">
+                        <pi-otp-input [length]="4" value="1234" disabled />
+                        <pi-otp-input [length]="4" value="5678" readonly />
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <div class="text-xs font-medium text-pi-text-secondary">Error &amp; Warning</div>
+                    <div class="flex flex-wrap gap-3">
+                        <pi-otp-input [length]="4" value="12" status="error" />
+                        <pi-otp-input [length]="4" value="12" status="warning" />
+                    </div>
+                </div>
             </div>
         </div>
     </docs-demo-card>

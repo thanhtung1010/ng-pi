@@ -27,6 +27,10 @@ export class ColorPickerDemoPageComponent {
         { name: 'presets', kind: 'input', type: 'readonly string[]', defaultValue: 'DEFAULT_PI_COLOR_PRESETS', description: 'Quick swatch colors shown in the popover.' },
         { name: 'showText', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Display color string next to the trigger swatch.' },
         { name: 'clearable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Show clear button on the trigger.' },
+        { name: 'size', kind: 'input', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", description: 'Control height size token.' },
+        { name: 'status', kind: 'input', type: "'default' | 'error' | 'warning'", defaultValue: "'default'", description: 'Validation status styling.' },
+        { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Disable user interaction.' },
+        { name: 'placeholder', kind: 'input', type: 'string', defaultValue: "'Pick a color'", description: 'Placeholder text displayed when the value is cleared.' },
         { name: 'colorChange', kind: 'output', type: 'string', defaultValue: '—', description: 'Emitted when color value updates.' },
     ];
 }
