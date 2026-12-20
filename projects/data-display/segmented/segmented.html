@@ -6,6 +6,7 @@
     [disabled]="disabled()"
     [value]="ariaValue()"
     (valueChange)="onAriaValueChange($event)"
+    (keydown)="onTrackKeyDown($event)"
     [class]="trackClasses()"
 >
     @if (indicatorRect().ready) {

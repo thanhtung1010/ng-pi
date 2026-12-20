@@ -1,0 +1,88 @@
+<div #triggerRef [class]="wrapperClasses()">
+    @if (multiline()) {
+        <textarea
+            #inputElRef
+            class="pi-mention-control pi-mention-control--textarea"
+            role="combobox"
+            aria-autocomplete="list"
+            [rows]="rows()"
+            [value]="value()"
+            [placeholder]="placeholder()"
+            [disabled]="isDisabled()"
+            [readOnly]="readonly()"
+            [attr.aria-label]="ariaLabel()"
+            [attr.aria-expanded]="isPanelOpen()"
+            [attr.aria-controls]="isPanelOpen() ? listboxId : null"
+            [attr.aria-activedescendant]="activeDescendantId()"
+            [attr.aria-invalid]="isInvalid() ? 'true' : null"
+            (focus)="onFocus()"
+            (blur)="onBlur()"
+            (input)="onInput($event)"
+            (keydown)="onKeyDown($event)"
+        ></textarea>
+    } @else {
+        <input
+            #inputElRef
+            type="text"
+            class="pi-mention-control pi-mention-control--input"
+            role="combobox"
+            aria-autocomplete="list"
+            [value]="value()"
+            [placeholder]="placeholder()"
+            [disabled]="isDisabled()"
+            [readOnly]="readonly()"
+            [attr.aria-label]="ariaLabel()"
+            [attr.aria-expanded]="isPanelOpen()"
+            [attr.aria-controls]="isPanelOpen() ? listboxId : null"
+            [attr.aria-activedescendant]="activeDescendantId()"
+            [attr.aria-invalid]="isInvalid() ? 'true' : null"
+            (focus)="onFocus()"
+            (blur)="onBlur()"
+            (input)="onInput($event)"
+            (keydown)="onKeyDown($event)"
+        />
+    }
+</div>
+
+@if (isPanelOpen()) {
+    <div
+        #panelRef
+        [id]="listboxId"
+        role="listbox"
+        class="pi-mention-panel"
+        animate.enter="pi-unroll-down-enter"
+        animate.leave="pi-unroll-down-leave"
+        [style.top.px]="coords().top"
+        [style.left.px]="coords().left"
+        [style.width.px]="coords().width"
+        [style.transform-origin]="coords().transformOrigin"
+    >
+        @for (opt of filteredOptions(); track opt.value) {
+            <button
+                type="button"
+                role="option"
+                [id]="opt.id"
+                [disabled]="opt.disabled"
+                [attr.aria-selected]="opt.active"
+                [attr.data-active]="opt.active ? 'true' : null"
+                class="pi-mention-option"
+                [class.pi-mention-option--active]="opt.active"
+                [class.pi-mention-option--disabled]="opt.disabled"
+                (pointerdown)="onOptionPointerDown($event)"
+                (click)="selectOption(opt)"
+            >
+                @if (opt.icon) {
+                    <pi-icon [name]="opt.icon" [size]="14" class="pi-mention-option-icon" />
+                }
+                <span class="pi-mention-option-text">
+                    <span class="pi-mention-option-label">{{ opt.label }}</span>
+                    @if (opt.description) {
+                        <span class="pi-mention-option-desc">{{ opt.description }}</span>
+                    }
+                </span>
+            </button>
+        } @empty {
+            <div class="pi-mention-empty">{{ emptyText() }}</div>
+        }
+    </div>
+}

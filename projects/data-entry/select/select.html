@@ -6,6 +6,7 @@
     [expanded]="open()"
     [attr.aria-invalid]="isInvalid() ? 'true' : null"
     (expandedChange)="onExpandedChange($event)"
+    (keydown)="virtualScroll() ? onVirtualKeyDown($event) : null"
     [class]="triggerClasses()"
 >
     <div class="pi-select-values">
@@ -73,6 +74,7 @@
                     (focusin)="widgetRef.onFocusin()"
                     (focusout)="widgetRef.onFocusout($event)"
                     (click)="$event.stopPropagation()"
+                    (keydown)="virtualScroll() ? onVirtualKeyDown($event) : null"
                     (input)="onSearchInput($event)"
                 />
             </div>
@@ -94,6 +96,41 @@
                 <div class="pi-select-loading" role="status" aria-live="polite">
                     <pi-icon name="loader" [size]="16" class="pi-spin-icon" />
                 </div>
+            } @else if (virtualScroll()) {
+                @if (filteredOptions().length > 0) {
+                    <pi-virtual-scroll
+                        #virtualScrollRef
+                        [itemSize]="virtualItemSize()"
+                        [viewportHeight]="virtualHeight()"
+                        [overscan]="virtualOverscan()"
+                        [trackBy]="trackOption"
+                    >
+                        <button
+                            *piVirtualFor="let opt of filteredOptions(); let idx = index"
+                            type="button"
+                            role="option"
+                            [attr.aria-selected]="opt.selected"
+                            [attr.data-active]="idx === activeVirtualIndex() ? 'true' : null"
+                            [disabled]="opt.disabled ?? false"
+                            [class]="opt.classes"
+                            (click)="selectVirtualOption(opt)"
+                        >
+                            @if (optionTemplate(); as optTpl) {
+                                <ng-container
+                                    [ngTemplateOutlet]="optTpl"
+                                    [ngTemplateOutletContext]="{ $implicit: opt, selected: opt.selected }"
+                                />
+                            } @else {
+                                <span class="pi-select-option-label">{{ opt.label }}</span>
+                            }
+                            @if (opt.selected) {
+                                <pi-icon name="check" [size]="14" class="pi-select-option-check" />
+                            }
+                        </button>
+                    </pi-virtual-scroll>
+                } @else {
+                    <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
+                }
             } @else {
                 @for (group of groupedOptions(); track group.label ?? '__ungrouped__') {
                     @if (group.label) {

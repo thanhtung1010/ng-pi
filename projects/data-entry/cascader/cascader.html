@@ -1,0 +1,114 @@
+<div
+    #triggerRef
+    role="combobox"
+    tabindex="0"
+    [attr.aria-expanded]="open()"
+    [attr.aria-disabled]="isDisabled() ? 'true' : null"
+    [attr.aria-invalid]="isInvalid() ? 'true' : null"
+    [class]="triggerClasses()"
+    (click)="toggleOpen()"
+    (keydown)="onKeyDown($event)"
+>
+    <div class="pi-cascader-value-wrap">
+        @if (hasValue()) {
+            <span class="pi-cascader-value">{{ displayText() }}</span>
+        } @else {
+            <span class="pi-cascader-placeholder">{{ placeholder() }}</span>
+        }
+    </div>
+
+    <div class="pi-cascader-actions">
+        @if (clearable() && hasValue() && !isDisabled()) {
+            <button
+                type="button"
+                class="pi-cascader-clear"
+                [attr.aria-label]="clearAriaLabel()"
+                (click)="clear($event)"
+            >
+                <pi-icon name="x" [size]="13" />
+            </button>
+        }
+        <pi-icon
+            name="chevron-down"
+            [size]="16"
+            class="pi-cascader-caret"
+            [class.pi-cascader-caret--open]="open()"
+        />
+    </div>
+</div>
+
+@if (open()) {
+    <div
+        #panelRef
+        class="pi-cascader-panel"
+        animate.enter="pi-unroll-down-enter"
+        animate.leave="pi-unroll-down-leave"
+        [style.top.px]="coords().top"
+        [style.left.px]="coords().left"
+        [style.min-width.px]="coords().width"
+        [style.transform-origin]="coords().transformOrigin"
+    >
+        @if (searchable()) {
+            <div class="pi-cascader-search">
+                <pi-icon name="search" [size]="14" class="pi-cascader-search-icon" />
+                <input
+                    type="text"
+                    class="pi-cascader-search-input"
+                    [placeholder]="searchPlaceholder()"
+                    [value]="query()"
+                    (input)="onSearchInput($event)"
+                />
+            </div>
+        }
+
+        @if (isSearching()) {
+            <div class="pi-cascader-search-list" role="listbox">
+                @for (item of searchResults(); track item.key) {
+                    <button
+                        type="button"
+                        role="option"
+                        class="pi-cascader-search-item"
+                        [class.pi-cascader-search-item--selected]="item.selected"
+                        [disabled]="item.disabled"
+                        (click)="onSearchResultClick(item)"
+                    >
+                        <span>{{ item.displayLabel }}</span>
+                        @if (item.selected) {
+                            <pi-icon name="check" [size]="14" class="pi-cascader-check" />
+                        }
+                    </button>
+                } @empty {
+                    <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
+                }
+            </div>
+        } @else {
+            <div class="pi-cascader-columns" role="menu">
+                @for (col of columns(); track col.colIndex) {
+                    <div class="pi-cascader-column">
+                        @for (item of col.options; track item.value) {
+                            <button
+                                type="button"
+                                role="menuitem"
+                                [disabled]="item.disabled"
+                                [class]="item.classes"
+                                (mouseenter)="onOptionHover(col.colIndex, item.option)"
+                                (click)="onOptionClick(col.colIndex, item.option)"
+                            >
+                                <span class="pi-cascader-option-label">{{ item.label }}</span>
+                                @if (item.loading) {
+                                    <pi-icon name="loader" [size]="13" class="pi-spin-icon" />
+                                } @else if (item.hasChildren) {
+                                    <pi-icon name="chevron-right" [size]="13" class="pi-cascader-arrow" />
+                                }
+                            </button>
+                        }
+                    </div>
+                } @empty {
+                    <div class="pi-cascader-empty">
+                        <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
+                    </div>
+                }
+            </div>
+        }
+    </div>
+}

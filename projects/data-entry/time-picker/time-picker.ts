@@ -17,7 +17,12 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
-import { PiOverlayService } from '@ng-pi/base/internal/overlay';
+import { PiOverlayService } from '@ng-pi/base/overlay';
+import {
+    PI_FORM_FIELD_CONTEXT,
+    PiSignalValidationError,
+    providePiFormControlBridge,
+} from '@ng-pi/data-entry/form';
 
 const SIZE_CLASSES: Record<'sm' | 'md' | 'lg', string> = {
     sm: 'h-8 text-xs',
@@ -62,6 +67,7 @@ const HOURS_12 = rangeStrings(12, 1);
             useExisting: forwardRef(() => PiTimePicker),
             multi: true,
         },
+        providePiFormControlBridge(() => PiTimePicker),
     ],
     host: {
         class: 'pi-time-picker-host',
@@ -69,6 +75,7 @@ const HOURS_12 = rangeStrings(12, 1);
 })
 export class PiTimePicker implements ControlValueAccessor, FormValueControl<string | null> {
     private readonly _overlay = inject(PiOverlayService);
+    private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
 
     readonly value = model<string | null>(null);
     readonly placeholder = input<string>('Select time');
@@ -79,6 +86,7 @@ export class PiTimePicker implements ControlValueAccessor, FormValueControl<stri
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
+    readonly errors = input<readonly PiSignalValidationError[]>([]);
     readonly status = input<'default' | 'error' | 'warning'>('default');
 
     readonly touch = output<void>();
@@ -180,7 +188,9 @@ export class PiTimePicker implements ControlValueAccessor, FormValueControl<stri
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
 
-    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+    protected readonly isInvalid = computed(
+        () => this.invalid() || this.status() === 'error' || Boolean(this._formField?.isInvalid())
+    );
 
     protected readonly triggerClasses = computed(() => {
         const classes = ['pi-time-picker-trigger', `pi-time-picker-trigger--${this.size()}`];

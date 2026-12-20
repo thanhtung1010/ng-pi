@@ -6,6 +6,7 @@
         selectionMode="follow"
         [selectedTab]="resolvedActiveKey()"
         (selectedTabChange)="onAriaTabChange($event)"
+        (keydown)="onTabListKeyDown($event)"
         [class]="tabListClasses()"
     >
         <span

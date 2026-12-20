@@ -20,6 +20,11 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import {
+    PI_FORM_FIELD_CONTEXT,
+    PiSignalValidationError,
+    providePiFormControlBridge,
+} from '@ng-pi/data-entry/form';
+import {
     IPiUploadFile,
     IPiUploadRequest,
     PI_UPLOAD_LIST_TYPE,
@@ -77,6 +82,7 @@ const EMPTY_FILES: readonly IPiUploadFile[] = [];
             useExisting: forwardRef(() => PiUpload),
             multi: true,
         },
+        providePiFormControlBridge(() => PiUpload),
     ],
     host: {
         class: 'pi-upload-host',
@@ -86,6 +92,7 @@ const EMPTY_FILES: readonly IPiUploadFile[] = [];
 export class PiUpload
     implements ControlValueAccessor, FormValueControl<readonly IPiUploadFile[]>
 {
+    private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _destroyRef = inject(DestroyRef);
     private readonly _isBrowser = isPlatformBrowser(this._platformId);
@@ -101,6 +108,7 @@ export class PiUpload
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
+    readonly errors = input<readonly PiSignalValidationError[]>([]);
     readonly status = input<'default' | 'error' | 'warning'>('default');
     readonly directory = input(false, { transform: booleanAttribute });
     readonly listType = input<PI_UPLOAD_LIST_TYPE>('text');
@@ -131,7 +139,9 @@ export class PiUpload
     protected readonly fileInputRef = viewChild<ElementRef<HTMLInputElement>>('fileInputRef');
     protected readonly dragging = signal(false);
     private readonly _cvaDisabled = signal(false);
-    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+    protected readonly isInvalid = computed(
+        () => this.invalid() || this.status() === 'error' || Boolean(this._formField?.isInvalid())
+    );
 
     private readonly _objectUrls = new Map<string, string>();
     private readonly _activeRequests = new Map<string, () => void>();

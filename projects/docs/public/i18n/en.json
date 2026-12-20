@@ -4,12 +4,18 @@
         "SWITCH_LANGUAGE": "Switch language",
         "PRESET_GROUP": "Theme preset",
         "PRESET_MODERN": "Modern",
-        "PRESET_PIXEL": "Pixel"
+        "PRESET_PIXEL": "Pixel",
+        "DENSITY_GROUP": "UI density",
+        "DENSITY_COMPACT": "Compact",
+        "DENSITY_DEFAULT": "Default",
+        "DENSITY_COMFORTABLE": "Comfortable",
+        "SEARCH_COMPONENTS": "Search components..."
     },
     "NAV": {
         "TITLE": "Navigation",
         "OVERVIEW": "Overview",
         "GETTING_STARTED": "Getting Started",
+        "THEME_GUIDE": "Theme & Density",
         "EXPAND_ALL": "Expand all categories",
         "COLLAPSE_ALL": "Collapse all categories",
         "CATEGORIES": {

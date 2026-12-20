@@ -1,2 +1,1 @@
-export * from './overlay.types';
-export * from './overlay.service';
+export * from '@ng-pi/base/overlay';

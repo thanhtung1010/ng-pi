@@ -2,6 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     ElementRef,
     TemplateRef,
     booleanAttribute,
@@ -18,15 +19,22 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
+import { createRovingKeyManager } from '@ng-pi/base/a11y';
 import { IconComponent } from '@ng-pi/base/icon';
-import { PiOverlayService } from '@ng-pi/base/internal/overlay';
+import { PiOverlayService } from '@ng-pi/base/overlay';
+import { PiVirtualForDirective, PiVirtualScrollComponent } from '@ng-pi/base/virtual-scroll';
+import {
+    PI_FORM_FIELD_CONTEXT,
+    PiSignalValidationError,
+    providePiFormControlBridge,
+} from '@ng-pi/data-entry/form';
 import { IPiAutocompleteOption, PI_AUTOCOMPLETE_SIZE } from './autocomplete.types';
 
 let nextAutocompleteId = 0;
 
 @Component({
     selector: 'pi-autocomplete',
-    imports: [IconComponent, NgTemplateOutlet],
+    imports: [IconComponent, NgTemplateOutlet, PiVirtualScrollComponent, PiVirtualForDirective],
     templateUrl: './autocomplete.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -35,6 +43,7 @@ let nextAutocompleteId = 0;
             useExisting: forwardRef(() => PiAutocomplete),
             multi: true,
         },
+        providePiFormControlBridge(() => PiAutocomplete),
     ],
     host: {
         class: 'pi-autocomplete-host',
@@ -42,6 +51,8 @@ let nextAutocompleteId = 0;
 })
 export class PiAutocomplete implements ControlValueAccessor, FormValueControl<string> {
     private readonly _overlay = inject(PiOverlayService);
+    private readonly _destroyRef = inject(DestroyRef);
+    private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
 
     protected readonly listboxId = `pi-autocomplete-listbox-${++nextAutocompleteId}`;
 
@@ -62,7 +73,12 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
+    readonly errors = input<readonly PiSignalValidationError[]>([]);
     readonly status = input<'default' | 'error' | 'warning'>('default');
+    readonly virtualScroll = input(false, { transform: booleanAttribute });
+    readonly virtualItemSize = input(36, { transform: numberAttribute });
+    readonly virtualHeight = input(240, { transform: numberAttribute });
+    readonly virtualOverscan = input(4, { transform: numberAttribute });
     readonly optionTemplate = input<TemplateRef<{ $implicit: IPiAutocompleteOption }> | null>(null);
 
     readonly searchChange = output<string>();
@@ -70,7 +86,6 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
     readonly touch = output<void>();
 
     protected readonly open = signal(false);
-    protected readonly activeIndex = signal(-1);
     protected readonly coords = signal({
         top: -9999,
         left: -9999,
@@ -81,46 +96,15 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
 
     protected readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerRef');
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
+    protected readonly virtualScrollRef = viewChild<PiVirtualScrollComponent>('virtualScrollRef');
 
     private _onChange: (value: string) => void = () => undefined;
     private _onTouched: () => void = () => undefined;
 
-    constructor() {
-        effect((onCleanup) => {
-            if (!this.isPanelOpen()) return;
-            const trigger = this.triggerRef()?.nativeElement;
-            const panel = this.panelRef()?.nativeElement;
-            if (!trigger || !panel) return;
-
-            // Track option count so repositioning runs when filtered height changes.
-            void this.optionViews().length;
-
-            const updatePosition = (): void => {
-                const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
-                const triggerRect = trigger.getBoundingClientRect();
-                this.coords.set({
-                    top: pos.top,
-                    left: pos.left,
-                    width: Math.round(triggerRect.width),
-                    transformOrigin: pos.transformOrigin,
-                });
-            };
-
-            updatePosition();
-
-            const unbind = this._overlay.bindDismiss({
-                panelEl: panel,
-                triggerEl: trigger,
-                restoreFocus: false,
-                onReposition: updatePosition,
-                onDismiss: () => this._close(),
-            });
-            onCleanup(unbind);
-        });
-    }
-
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
-    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+    protected readonly isInvalid = computed(
+        () => this.invalid() || this.status() === 'error' || Boolean(this._formField?.isInvalid())
+    );
 
     protected readonly normalizedOptions = computed<readonly IPiAutocompleteOption[]>(() =>
         this.options().map((opt) =>
@@ -137,6 +121,22 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
             (o) => o.label.toLowerCase().includes(q) || o.value.toLowerCase().includes(q)
         );
     });
+
+    protected readonly keyManager = createRovingKeyManager({
+        items: this.filteredOptions,
+        orientation: 'vertical',
+        wrap: true,
+        typeahead: false,
+        isDisabled: (opt) => Boolean(opt.disabled),
+        getLabel: (opt) => opt.label,
+        onActiveIndexChange: (idx) => {
+            if (idx >= 0 && this.virtualScroll()) {
+                this.virtualScrollRef()?.ensureIndexVisible(idx);
+            }
+        },
+    });
+
+    protected readonly activeIndex = computed(() => this.keyManager.activeIndex());
 
     protected readonly canOpen = computed(() => {
         const minLen = Math.max(0, this.minLength() ?? 1);
@@ -200,6 +200,11 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
         });
     });
 
+    protected readonly trackOptionView = (
+        _index: number,
+        opt: { value: string }
+    ): string => opt.value;
+
     protected readonly activeDescendantId = computed<string | null>(() => {
         if (!this.isPanelOpen()) return null;
         const idx = this.activeIndex();
@@ -220,6 +225,41 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
         }
         return classes.join(' ');
     });
+
+    constructor() {
+        this._destroyRef.onDestroy(() => this.keyManager.destroy());
+
+        effect((onCleanup) => {
+            if (!this.isPanelOpen()) return;
+            const trigger = this.triggerRef()?.nativeElement;
+            const panel = this.panelRef()?.nativeElement;
+            if (!trigger || !panel) return;
+
+            void this.optionViews().length;
+
+            const updatePosition = (): void => {
+                const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
+                const triggerRect = trigger.getBoundingClientRect();
+                this.coords.set({
+                    top: pos.top,
+                    left: pos.left,
+                    width: Math.round(triggerRect.width),
+                    transformOrigin: pos.transformOrigin,
+                });
+            };
+
+            updatePosition();
+
+            const unbind = this._overlay.bindDismiss({
+                panelEl: panel,
+                triggerEl: trigger,
+                restoreFocus: false,
+                onReposition: updatePosition,
+                onDismiss: () => this._close(),
+            });
+            onCleanup(unbind);
+        });
+    }
 
     writeValue(val: string | null): void {
         this.value.set(val ?? '');
@@ -255,7 +295,7 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
         this.value.set(val);
         this._onChange(val);
         this.searchChange.emit(val);
-        this.activeIndex.set(-1);
+        this.keyManager.reset();
         this.open.set(this.canOpen());
     }
 
@@ -264,29 +304,17 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
 
         switch (event.key) {
             case 'ArrowDown':
-                if (!this.isPanelOpen()) {
-                    if (this.canOpen()) {
-                        event.preventDefault();
-                        this.open.set(true);
-                        this._moveActive(1);
-                    }
-                    return;
-                }
-                event.preventDefault();
-                this._moveActive(1);
-                return;
-
             case 'ArrowUp':
+            case 'Home':
+            case 'End':
                 if (!this.isPanelOpen()) {
-                    if (this.canOpen()) {
-                        event.preventDefault();
+                    if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && this.canOpen()) {
                         this.open.set(true);
-                        this._moveActive(-1);
+                        this.keyManager.onKeyDown(event);
                     }
                     return;
                 }
-                event.preventDefault();
-                this._moveActive(-1);
+                this.keyManager.onKeyDown(event);
                 return;
 
             case 'Enter': {
@@ -361,30 +389,6 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
         if (this.open()) {
             this.open.set(false);
         }
-        if (this.activeIndex() !== -1) {
-            this.activeIndex.set(-1);
-        }
-    }
-
-    private _moveActive(delta: 1 | -1): void {
-        const views = this.optionViews();
-        const len = views.length;
-        if (len === 0) {
-            this.activeIndex.set(-1);
-            return;
-        }
-
-        const current = this.activeIndex();
-        let next = current === -1 ? (delta === 1 ? 0 : len - 1) : (current + delta + len) % len;
-
-        for (let step = 0; step < len; step++) {
-            if (!views[next].disabled) {
-                this.activeIndex.set(next);
-                return;
-            }
-            next = (next + delta + len) % len;
-        }
-
-        this.activeIndex.set(-1);
+        this.keyManager.reset();
     }
 }

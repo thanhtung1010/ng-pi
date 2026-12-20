@@ -16,6 +16,11 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
+import {
+    PI_FORM_FIELD_CONTEXT,
+    PiSignalValidationError,
+    providePiFormControlBridge,
+} from '@ng-pi/data-entry/form';
 import { PI_INPUT_SIZE, PI_INPUT_STATUS, PI_INPUT_TYPE, PI_INPUT_VARIANT } from './input.types';
 
 @Component({
@@ -29,12 +34,14 @@ import { PI_INPUT_SIZE, PI_INPUT_STATUS, PI_INPUT_TYPE, PI_INPUT_VARIANT } from 
             useExisting: forwardRef(() => InputComponent),
             multi: true,
         },
+        providePiFormControlBridge(() => InputComponent),
     ],
     host: {
         class: 'pi-input-host',
     },
 })
 export class InputComponent implements ControlValueAccessor, FormValueControl<string> {
+    private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
     private readonly _nativeInput = viewChild<ElementRef<HTMLInputElement>>('nativeInput');
 
     readonly value = model<string>('');
@@ -48,6 +55,7 @@ export class InputComponent implements ControlValueAccessor, FormValueControl<st
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
+    readonly errors = input<readonly PiSignalValidationError[]>([]);
     readonly allowClear = input(false, { transform: booleanAttribute });
     readonly clearAriaLabel = input<string>('Clear input');
     readonly passwordToggle = input(true, { transform: booleanAttribute });
@@ -82,6 +90,7 @@ export class InputComponent implements ControlValueAccessor, FormValueControl<st
     protected readonly effectiveStatus = computed<PI_INPUT_STATUS>(() => {
         const status = this.status();
         if (status) return status;
+        if (this._formField?.isInvalid()) return 'error';
         return this.invalid() && this.touched() ? 'error' : '';
     });
 

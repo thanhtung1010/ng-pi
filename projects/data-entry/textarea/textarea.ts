@@ -19,6 +19,11 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
+import {
+    PI_FORM_FIELD_CONTEXT,
+    PiSignalValidationError,
+    providePiFormControlBridge,
+} from '@ng-pi/data-entry/form';
 import { PI_TEXTAREA_RESIZE, PI_TEXTAREA_STATUS } from './textarea.types';
 
 @Component({
@@ -31,12 +36,14 @@ import { PI_TEXTAREA_RESIZE, PI_TEXTAREA_STATUS } from './textarea.types';
             useExisting: forwardRef(() => PiTextareaComponent),
             multi: true,
         },
+        providePiFormControlBridge(() => PiTextareaComponent),
     ],
     host: {
         class: 'pi-textarea-host',
     },
 })
 export class PiTextareaComponent implements ControlValueAccessor, FormValueControl<string> {
+    private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _isBrowser = isPlatformBrowser(this._platformId);
     private readonly _nativeTextarea = viewChild<ElementRef<HTMLTextAreaElement>>('nativeTextarea');
@@ -49,6 +56,7 @@ export class PiTextareaComponent implements ControlValueAccessor, FormValueContr
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
+    readonly errors = input<readonly PiSignalValidationError[]>([]);
     readonly maxLength = input<number | undefined, unknown>(undefined, {
         transform: (v: unknown) =>
             v === undefined || v === null || v === '' ? undefined : numberAttribute(v),
@@ -71,7 +79,7 @@ export class PiTextareaComponent implements ControlValueAccessor, FormValueContr
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
 
     protected readonly effectiveStatus = computed<PI_TEXTAREA_STATUS>(() => {
-        if (this.status() === 'error' || this.invalid()) return 'error';
+        if (this.status() === 'error' || this.invalid() || this._formField?.isInvalid()) return 'error';
         return 'default';
     });
 

@@ -189,8 +189,27 @@ export class SplitterComponent {
         if (!panels[barIndex]?.resizable() || !panels[barIndex + 1]?.resizable()) return;
 
         event.preventDefault();
+        const barEl = event.currentTarget as HTMLElement | null;
+        const pointerId = event.pointerId;
+        if (barEl && typeof barEl.setPointerCapture === 'function') {
+            try {
+                barEl.setPointerCapture(pointerId);
+            } catch {
+                // Ignore synthetic events without active pointerId.
+            }
+        }
+
         const totalPx = this._getAvailableTrackSize();
-        if (totalPx <= 0) return;
+        if (totalPx <= 0) {
+            if (barEl && typeof barEl.releasePointerCapture === 'function') {
+                try {
+                    barEl.releasePointerCapture(pointerId);
+                } catch {
+                    // Ignore if not captured.
+                }
+            }
+            return;
+        }
 
         const vertical = this.isVertical();
         const startPos = vertical ? event.clientY : event.clientX;
@@ -213,14 +232,28 @@ export class SplitterComponent {
             this.resizeEnd.emit([...this.sizes()]);
         };
 
-        window.addEventListener('pointermove', onMove);
-        window.addEventListener('pointerup', onUp);
-        window.addEventListener('pointercancel', onUp);
+        const target: EventTarget = barEl ?? window;
+        target.addEventListener('pointermove', onMove as EventListener);
+        target.addEventListener('pointerup', onUp as EventListener);
+        target.addEventListener('pointercancel', onUp as EventListener);
+        if (barEl) {
+            barEl.addEventListener('lostpointercapture', onUp as EventListener);
+        }
 
         this._cleanupDrag = () => {
-            window.removeEventListener('pointermove', onMove);
-            window.removeEventListener('pointerup', onUp);
-            window.removeEventListener('pointercancel', onUp);
+            target.removeEventListener('pointermove', onMove as EventListener);
+            target.removeEventListener('pointerup', onUp as EventListener);
+            target.removeEventListener('pointercancel', onUp as EventListener);
+            if (barEl) {
+                barEl.removeEventListener('lostpointercapture', onUp as EventListener);
+                if (typeof barEl.releasePointerCapture === 'function') {
+                    try {
+                        barEl.releasePointerCapture(pointerId);
+                    } catch {
+                        // Ignore if already released.
+                    }
+                }
+            }
         };
     }
 
@@ -378,3 +411,5 @@ export class SplitterComponent {
         return Number.isNaN(num) ? null : num;
     }
 }
+
+export { SplitterComponent as PiSplitter };

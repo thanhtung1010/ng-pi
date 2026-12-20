@@ -1,0 +1,91 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/base/theme &amp; CLI Schematics</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Runtime Theme, Density &amp; Schematics</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Configure presets, density scales, dynamic primary color palettes, and border radii at runtime via `providePiTheme()` and `PiThemeService`, or scaffold apps with `ng add &#64;ng-pi/base`.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Live Runtime Theme & Density Playground"
+        description="Every control below updates CSS custom properties directly on DOCUMENT with full SSR safety."
+        [code]="providerCode"
+        defaultExpanded
+    >
+        <div class="grid gap-5 sm:grid-cols-2">
+            <div class="space-y-4">
+                <div class="space-y-1.5">
+                    <div class="text-xs font-medium text-pi-text-secondary">Preset</div>
+                    <div class="flex gap-2">
+                        @for (item of presetOptions; track item.value) {
+                            <button
+                                type="button"
+                                pi-button
+                                size="sm"
+                                [variant]="theme.preset() === item.value ? 'primary' : 'default'"
+                                (click)="theme.setPreset(item.value)"
+                            >
+                                {{ item.label }}
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <div class="text-xs font-medium text-pi-text-secondary">Density Scale</div>
+                    <div class="flex flex-wrap gap-2">
+                        @for (item of densityOptions; track item.value) {
+                            <button
+                                type="button"
+                                pi-button
+                                size="sm"
+                                [variant]="theme.density() === item.value ? 'primary' : 'default'"
+                                (click)="theme.setDensity(item.value)"
+                            >
+                                {{ item.label }}
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <div class="text-xs font-medium text-pi-text-secondary">Primary Brand Color</div>
+                    <pi-color-picker [value]="activeColor()" (colorChange)="onPrimaryColorChange($event)" />
+                </div>
+
+                <div class="space-y-1.5">
+                    <div class="text-xs font-medium text-pi-text-secondary">Border Radius ({{ activeRadius() }}px)</div>
+                    <pi-slider [min]="0" [max]="16" [step]="2" [value]="activeRadius()" (valueChange)="onRadiusChange($event)" />
+                </div>
+
+                <button type="button" pi-button size="sm" variant="dashed" (click)="onResetTheme()">
+                    Reset to Defaults
+                </button>
+            </div>
+
+            <div class="space-y-3 rounded-pi-lg border border-pi-border bg-pi-bg-subtle p-4">
+                <div class="text-xs font-semibold uppercase tracking-wider text-pi-text-muted">Live Token Preview</div>
+                <pi-input placeholder="Input scales with active density & radius..." />
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" pi-button variant="primary">Primary Action</button>
+                    <button type="button" pi-button variant="default">Secondary</button>
+                    <button type="button" pi-button variant="dashed">Dashed</button>
+                </div>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Angular CLI Schematics"
+        description="Automate stylesheet registration, provider injection, and Signal-based CRUD scaffolding."
+        [code]="schematicsCode"
+        defaultExpanded
+    >
+        <p class="text-sm text-pi-text-secondary">
+            Run <code class="font-mono text-pi-highlight">ng add &#64;ng-pi/base</code> to register theme/base CSS in <code class="font-mono">angular.json</code> and inject <code class="font-mono">providePiTheme()</code> + <code class="font-mono">providePiIcon()</code> into <code class="font-mono">app.config.ts</code>. Generate full CRUD tables with <code class="font-mono text-pi-highlight">ng g &#64;ng-pi/base:crud-table users</code>.
+        </p>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

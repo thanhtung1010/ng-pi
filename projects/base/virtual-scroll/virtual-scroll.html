@@ -1,0 +1,23 @@
+<div
+    #viewportRef
+    class="pi-virtual-scroll"
+    [style.height]="resolvedViewportStyle()"
+    [attr.role]="role()"
+    [attr.aria-label]="ariaLabel()"
+    (scroll)="onScroll($event)"
+>
+    <div class="pi-virtual-scroll-spacer" [style.height.px]="totalHeight()">
+        <div class="pi-virtual-scroll-content" [style.transform]="contentTransform()">
+            @if (itemTemplate(); as tpl) {
+                @for (row of renderedRows(); track row.key) {
+                    <div class="pi-virtual-scroll-item" [style.height.px]="itemSize()">
+                        <ng-container
+                            [ngTemplateOutlet]="tpl"
+                            [ngTemplateOutletContext]="row.context"
+                        />
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>

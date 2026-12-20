@@ -2,6 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     ElementRef,
     PLATFORM_ID,
     afterRenderEffect,
@@ -19,6 +20,7 @@ import {
     viewChildren,
 } from '@angular/core';
 import { Tab, TabList, Tabs } from '@angular/aria/tabs';
+import { createRovingKeyManager } from '@ng-pi/base/a11y';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PI_TABS_PARENT, PiTabPane } from './tab-pane';
 import { PI_TABS_ORIENTATION, PI_TABS_SIZE, PI_TABS_TYPE } from './tabs.types';
@@ -41,6 +43,7 @@ import { PI_TABS_ORIENTATION, PI_TABS_SIZE, PI_TABS_TYPE } from './tabs.types';
 })
 export class PiTabs {
     private readonly _platformId = inject(PLATFORM_ID);
+    private readonly _destroyRef = inject(DestroyRef);
     private readonly _isBrowser = isPlatformBrowser(this._platformId);
 
     readonly activeKey = model<string>('');
@@ -175,7 +178,21 @@ export class PiTabs {
         });
     });
 
+    protected readonly keyManager = createRovingKeyManager({
+        items: this.tabItems,
+        orientation: this.orientation,
+        wrap: true,
+        typeahead: true,
+        isDisabled: (tab) => tab.disabled,
+        getLabel: (tab) => tab.label,
+    });
+
     constructor() {
+        this._destroyRef.onDestroy(() => this.keyManager.destroy());
+
+        effect(() => {
+            this.keyManager.setActiveIndex(this._activeIndex());
+        });
         afterRenderEffect(() => {
             this._activeIndex();
             this.orientation();
@@ -219,6 +236,14 @@ export class PiTabs {
     protected onAriaTabChange(key: string | undefined): void {
         if (key && key !== this.activeKey()) {
             this.activeKey.set(key);
+        }
+    }
+
+    protected onTabListKeyDown(event: KeyboardEvent): void {
+        const result = this.keyManager.onKeyDown(event);
+        if (result.handled && result.item) {
+            this.activeKey.set(result.item.key);
+            this.tabButtons()[result.index]?.nativeElement.focus();
         }
     }
 }

@@ -19,6 +19,11 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
+import {
+    PI_FORM_FIELD_CONTEXT,
+    PiSignalValidationError,
+    providePiFormControlBridge,
+} from '@ng-pi/data-entry/form';
 import { PiRadio } from './radio';
 import {
     PI_RADIO_BUTTON_STYLE,
@@ -38,6 +43,7 @@ let nextGroupId = 0;
             useExisting: forwardRef(() => PiRadioGroup),
             multi: true,
         },
+        providePiFormControlBridge(() => PiRadioGroup),
     ],
     host: {
         class: 'pi-radio-group-host',
@@ -49,6 +55,7 @@ export class PiRadioGroup
     implements ControlValueAccessor, FormValueControl<string | number | null>
 {
     private readonly _autoName = `pi-radio-group-${++nextGroupId}`;
+    private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _isBrowser = isPlatformBrowser(this._platformId);
 
@@ -60,6 +67,7 @@ export class PiRadioGroup
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
+    readonly errors = input<readonly PiSignalValidationError[]>([]);
     readonly status = input<'default' | 'error' | 'warning'>('default');
 
     readonly touch = output<void>();
@@ -83,7 +91,9 @@ export class PiRadioGroup
     private _onTouched: () => void = () => undefined;
 
     readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
-    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+    protected readonly isInvalid = computed(
+        () => this.invalid() || this.status() === 'error' || Boolean(this._formField?.isInvalid())
+    );
     readonly groupName = computed(() => this.name() || this._autoName);
     protected readonly isButtonMode = computed(
         () => this.optionType() === 'button' && this.buttonStyle() === 'solid'

@@ -140,3 +140,28 @@ Configure lazy datasets with `providePiGeo(config)` (`countriesUrl`, `nationalit
 - **Samples (`@ng-pi/geo/samples`)**: Optional sample Vietnam datasets (`PI_VN_NEW_SAMPLE`, `PI_VN_OLD_SAMPLE`, `PI_VN_MAPPING_SAMPLE`) decoupled from the root `@ng-pi/geo` entry.
 - **Address (`@ng-pi/geo/address`)**: `PiAddress` (`pi-address`, CVA with `PiAddressValue`) — `defaultCountry`, `locale`, `showCountry`, `showAddressLine2`, `preferredCountries`, `countryChange`, `formattedAddressChange`.
 - **VN Address Converter (`@ng-pi/geo/vn-address-converter`)**: `PiVnAddressConverter` (`pi-vn-address-converter`) — converts legacy 3-tier Vietnam addresses to 2-tier units; outputs `converted` (`PiVnConvertResult`) and `applied` (`PiAddressValue`).
+
+## v1.3.x – v1.5.0 Core Engines, Enterprise Components, Runtime Theme & CLI Schematics
+
+### Core Primitives (`@ng-pi/base`)
+- `@ng-pi/base/overlay`: Upgraded `PiOverlayService` with viewport collision detection (auto flip/shift across 12 placements), scroll-parent + ResizeObserver reposition listeners, LIFO Escape/outside-click stack, and SSR-safe `createFocusTrap(container, restoreFocusEl)`.
+- `@ng-pi/base/virtual-scroll`: Zero-CDK `PiVirtualScrollComponent` (`pi-virtual-scroll`), `*piVirtualFor`, `piVirtualItem`, and `createVirtualScrollWindow` using `ResizeObserver` and signal-driven visible window slicing. Integrated into `PiTable` (`[virtualScroll]="true"`), `PiSelect`, `PiAutocomplete`, and `PiTree`.
+- `@ng-pi/base/a11y`: `createRovingKeyManager` handling `ArrowUp`/`ArrowDown`/`ArrowLeft`/`ArrowRight`/`Home`/`End`, disabled-item skipping, and buffered alphanumeric typeahead; adopted across `PiTabs`, `PiMenu`, `PiDropdown`, `PiSelect`, `PiAutocomplete`, `PiSegmented`, `PiTree`, `PiTreeSelect`, `PiMention`, and `PiCommand`.
+- `@ng-pi/base/theme`: Runtime `providePiTheme({ preset, primaryColor, radius, density })` and `PiThemeService` with SSR-safe `DOCUMENT` CSS variable injection for `compact`/`default`/`comfortable` density scales, dynamic light/dark primary palette shades, and custom radii.
+- `@ng-pi/base/splitter`: Upgraded `PiSplitter` / `PiSplitterPanel` (`SplitterComponent` / `SplitterPanelComponent`) using `setPointerCapture` drag resizing, min/max constraints, and collapsible panels.
+- Unified Signal Forms & Validation Bridge (`@ng-pi/data-entry/form`): `PI_FORM_CONTROL_BRIDGE` and `providePiFormControlBridge` connect every data-entry control's `invalid`, `touched`, `disabled`, `required`, and Signal Forms `errors` directly to `PiFormFieldComponent`.
+
+### Enterprise Components
+- `@ng-pi/data-entry/cascader` (`PiCascader`, route `/components/cascader`): Multi-level hierarchical option selector with lazy `loadData`, `searchable`, `expandTrigger: 'click' | 'hover'`, `[formField]` + CVA.
+- `@ng-pi/data-entry/tree-select` (`PiTreeSelect`, route `/components/tree-select`): Dropdown tree picker with single/multiple checkable selection, search filtering, and `PiOverlayService` positioning.
+- `@ng-pi/data-entry/date-range-picker` (`PiDateRangePicker`, route `/components/date-range-picker`): Dual-calendar range picker with hover preview range, quick presets, min/max bounds, and `[formField]` + CVA.
+- `@ng-pi/data-entry/otp-input` (`PiOtpInput`, route `/components/otp-input`): Configurable N-digit verification input (`length = input(6)`) with clipboard paste splitting, auto-advance, backspace navigation, and `[formField]` + CVA.
+- `@ng-pi/data-entry/color-picker` (`PiColorPicker`, route `/components/color-picker`): Popover HSV/HEX/RGB color picker with 2D pointer-captured pad, hue slider, preset swatches, and `[formField]` + CVA.
+- `@ng-pi/data-entry/mention` (`PiMention`, route `/components/mention`): Textarea/input trigger (`@` / custom prefixes) opening an anchored `PiOverlayService` suggestion list with keyboard selection and `[formField]` + CVA.
+- `@ng-pi/data-display/tree` (`PiTree`, route `/components/tree`): Expandable, checkable, searchable hierarchical tree powered by `@ng-pi/base/virtual-scroll`.
+- `@ng-pi/navigation/command` (`PiCommand`, route `/components/command`): `Cmd+K` / `Ctrl+K` command palette modal with grouped actions, fuzzy filtering, and keyboard navigation.
+- `@ng-pi/feedback/tour` (`PiTour`, route `/components/tour`): Step-by-step spotlight onboarding overlay built on `PiOverlayService` with SVG target highlighting and step controls.
+
+### Angular CLI Schematics (`@ng-pi/base`)
+- `ng add @ng-pi/base`: Registers `@ng-pi/base/styles/theme.css` and `@ng-pi/base/styles/base.css` in `angular.json` and injects `providePiTheme` and `providePiIcon` into `src/app/app.config.ts`.
+- `ng g @ng-pi/base:crud-table <name>`: Scaffolds a standalone Signal-based CRUD table component wired with `PiTable`, `PiModal`, `PiForm`, `PiFormField`, `InputComponent`, and `ButtonComponent`.

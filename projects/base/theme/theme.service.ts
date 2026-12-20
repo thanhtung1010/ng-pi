@@ -1,0 +1,314 @@
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import {
+    DestroyRef,
+    type EnvironmentProviders,
+    Injectable,
+    InjectionToken,
+    PLATFORM_ID,
+    computed,
+    inject,
+    makeEnvironmentProviders,
+    provideAppInitializer,
+    signal,
+} from '@angular/core';
+import {
+    IPiThemeConfig,
+    IPiThemeUpdate,
+    PI_DENSITY_TOKEN_MAP,
+    PiResolvedTheme,
+    PiThemeDensity,
+    PiThemeMode,
+    PiThemePreset,
+} from './theme.types';
+import {
+    PI_DENSITY_OVERRIDE_KEYS,
+    PI_PRIMARY_OVERRIDE_KEYS,
+    PI_RADIUS_OVERRIDE_KEYS,
+    computePrimaryPaletteTokens,
+} from './theme.util';
+
+const DEFAULT_STORAGE_KEY = 'pi-theme';
+const DEFAULT_PRESET_STORAGE_KEY = 'pi-theme-preset';
+const DEFAULT_DENSITY_STORAGE_KEY = 'pi-theme-density';
+
+export const PI_THEME_CONFIG = new InjectionToken<IPiThemeConfig>('PI_THEME_CONFIG');
+
+@Injectable({
+    providedIn: 'root',
+})
+export class PiThemeService {
+    private readonly _platformId = inject(PLATFORM_ID);
+    private readonly _document = inject(DOCUMENT);
+    private readonly _destroyRef = inject(DestroyRef);
+    private readonly _config = inject(PI_THEME_CONFIG, { optional: true });
+
+    private readonly _storageKey = this._config?.storageKey ?? DEFAULT_STORAGE_KEY;
+    private readonly _presetStorageKey =
+        this._config?.presetStorageKey ?? DEFAULT_PRESET_STORAGE_KEY;
+    private readonly _densityStorageKey =
+        this._config?.densityStorageKey ?? DEFAULT_DENSITY_STORAGE_KEY;
+    private readonly _defaultMode: PiThemeMode =
+        this._config?.defaultMode ?? this._config?.defaultTheme ?? 'system';
+    private readonly _defaultPreset: PiThemePreset =
+        this._config?.preset ?? this._config?.defaultPreset ?? 'modern';
+    private readonly _defaultDensity: PiThemeDensity = this._config?.density ?? 'default';
+
+    private readonly _systemDark = signal(false);
+
+    readonly mode = signal<PiThemeMode>(this._defaultMode);
+    readonly preset = signal<PiThemePreset>(this._defaultPreset);
+    readonly density = signal<PiThemeDensity>(this._defaultDensity);
+    readonly primaryColor = signal<string | null>(this._config?.primaryColor ?? null);
+    readonly radius = signal<number | null>(this._config?.radius ?? null);
+
+    readonly resolvedTheme = computed<PiResolvedTheme>(() => {
+        const current = this.mode();
+        if (current === 'system') {
+            return this._systemDark() ? 'dark' : 'light';
+        }
+        return current;
+    });
+    readonly isDark = computed(() => this.resolvedTheme() === 'dark');
+
+    constructor() {
+        // Apply SSR-safe initial attributes and CSS variables on DOCUMENT immediately
+        this._applyDomTheme();
+
+        if (!isPlatformBrowser(this._platformId)) {
+            return;
+        }
+
+        const mediaQuery =
+            typeof window.matchMedia === 'function'
+                ? window.matchMedia('(prefers-color-scheme: dark)')
+                : null;
+
+        this._systemDark.set(mediaQuery?.matches ?? false);
+        this.mode.set(this._readStoredMode() ?? this._defaultMode);
+        this.preset.set(this._readStoredPreset() ?? this._defaultPreset);
+        this.density.set(this._readStoredDensity() ?? this._defaultDensity);
+        this._applyDomTheme();
+
+        const onMediaChange = (event: MediaQueryListEvent) => {
+            this._systemDark.set(event.matches);
+            this._applyDomTheme();
+        };
+
+        const onStorageChange = (event: StorageEvent) => {
+            if (event.key === null || event.key === this._storageKey) {
+                this.mode.set(this._readStoredMode() ?? this._defaultMode);
+                this._applyDomTheme();
+            }
+            if (event.key === null || event.key === this._presetStorageKey) {
+                this.preset.set(this._readStoredPreset() ?? this._defaultPreset);
+                this._applyDomTheme();
+            }
+            if (event.key === null || event.key === this._densityStorageKey) {
+                this.density.set(this._readStoredDensity() ?? this._defaultDensity);
+                this._applyDomTheme();
+            }
+        };
+
+        mediaQuery?.addEventListener('change', onMediaChange);
+        window.addEventListener('storage', onStorageChange);
+
+        this._destroyRef.onDestroy(() => {
+            mediaQuery?.removeEventListener('change', onMediaChange);
+            window.removeEventListener('storage', onStorageChange);
+        });
+    }
+
+    setTheme(mode: PiThemeMode): void {
+        this.mode.set(mode);
+
+        if (isPlatformBrowser(this._platformId)) {
+            try {
+                if (mode === 'system') {
+                    localStorage.removeItem(this._storageKey);
+                } else {
+                    localStorage.setItem(this._storageKey, mode);
+                }
+            } catch {
+                // Storage unavailable; apply in-memory override.
+            }
+        }
+
+        this._applyDomTheme();
+    }
+
+    toggle(): void {
+        const nextMode: PiThemeMode = this.isDark() ? 'light' : 'dark';
+        this.setTheme(nextMode);
+    }
+
+    setPreset(preset: PiThemePreset): void {
+        this.preset.set(preset);
+
+        if (isPlatformBrowser(this._platformId)) {
+            try {
+                if (preset === 'modern') {
+                    localStorage.removeItem(this._presetStorageKey);
+                } else {
+                    localStorage.setItem(this._presetStorageKey, preset);
+                }
+            } catch {
+                // Storage unavailable; apply in-memory override.
+            }
+        }
+
+        this._applyDomTheme();
+    }
+
+    cyclePreset(): void {
+        this.setPreset(this.preset() === 'modern' ? 'pixel' : 'modern');
+    }
+
+    setDensity(density: PiThemeDensity): void {
+        this.density.set(density);
+
+        if (isPlatformBrowser(this._platformId)) {
+            try {
+                if (density === 'default') {
+                    localStorage.removeItem(this._densityStorageKey);
+                } else {
+                    localStorage.setItem(this._densityStorageKey, density);
+                }
+            } catch {
+                // Storage unavailable; apply in-memory override.
+            }
+        }
+
+        this._applyDomTheme();
+    }
+
+    setPrimaryColor(hex: string | null): void {
+        this.primaryColor.set(hex && hex.trim() ? hex.trim() : null);
+        this._applyDomTheme();
+    }
+
+    setRadius(radiusPx: number | null): void {
+        this.radius.set(
+            radiusPx !== null && Number.isFinite(radiusPx) ? Math.max(0, Math.round(radiusPx)) : null
+        );
+        this._applyDomTheme();
+    }
+
+    updateTheme(update: IPiThemeUpdate): void {
+        if (update.mode !== undefined) this.setTheme(update.mode);
+        if (update.preset !== undefined) this.setPreset(update.preset);
+        if (update.density !== undefined) this.setDensity(update.density);
+        if (update.primaryColor !== undefined) this.setPrimaryColor(update.primaryColor);
+        if (update.radius !== undefined) this.setRadius(update.radius);
+    }
+
+    resetCustomTokens(): void {
+        this.primaryColor.set(null);
+        this.radius.set(null);
+        this.setDensity('default');
+    }
+
+    private _readStoredMode(): PiThemeMode | null {
+        try {
+            const stored = localStorage.getItem(this._storageKey);
+            if (stored === 'light' || stored === 'dark' || stored === 'system') {
+                return stored;
+            }
+            return null;
+        } catch {
+            return null;
+        }
+    }
+
+    private _readStoredPreset(): PiThemePreset | null {
+        try {
+            const stored = localStorage.getItem(this._presetStorageKey);
+            if (stored === 'modern' || stored === 'pixel') {
+                return stored;
+            }
+            return null;
+        } catch {
+            return null;
+        }
+    }
+
+    private _readStoredDensity(): PiThemeDensity | null {
+        try {
+            const stored = localStorage.getItem(this._densityStorageKey);
+            if (stored === 'compact' || stored === 'default' || stored === 'comfortable') {
+                return stored;
+            }
+            return null;
+        } catch {
+            return null;
+        }
+    }
+
+    private _applyDomTheme(): void {
+        const root = this._document?.documentElement;
+        if (!root) return;
+
+        const resolved = this.resolvedTheme();
+        const preset = this.preset();
+        const density = this.density();
+
+        root.setAttribute('data-theme', resolved);
+        if (preset === 'modern') {
+            root.removeAttribute('data-theme-preset');
+        } else {
+            root.setAttribute('data-theme-preset', preset);
+        }
+
+        if (density === 'default') {
+            root.removeAttribute('data-density');
+            for (const key of PI_DENSITY_OVERRIDE_KEYS) {
+                root.style.removeProperty(key);
+            }
+        } else {
+            root.setAttribute('data-density', density);
+            const tokens = PI_DENSITY_TOKEN_MAP[density];
+            root.style.setProperty('--pi-spacing', tokens.spacing);
+            root.style.setProperty('--pi-control-sm', tokens.controlSm);
+            root.style.setProperty('--pi-control-md', tokens.controlMd);
+            root.style.setProperty('--pi-control-lg', tokens.controlLg);
+            root.style.setProperty('--pi-input-height', tokens.inputHeight);
+        }
+
+        const customPrimary = this.primaryColor();
+        const palette = customPrimary ? computePrimaryPaletteTokens(customPrimary, resolved) : null;
+        if (palette) {
+            for (const [token, val] of Object.entries(palette)) {
+                root.style.setProperty(token, val);
+            }
+        } else {
+            for (const key of PI_PRIMARY_OVERRIDE_KEYS) {
+                root.style.removeProperty(key);
+            }
+        }
+
+        const customRadius = this.radius();
+        if (customRadius !== null && preset !== 'pixel') {
+            root.style.setProperty('--pi-radius-sm', `${Math.max(0, customRadius - 2)}px`);
+            root.style.setProperty('--pi-radius-md', `${customRadius}px`);
+            root.style.setProperty('--pi-radius-lg', `${customRadius + 2}px`);
+            root.style.setProperty('--pi-radius-xl', `${customRadius + 6}px`);
+        } else {
+            for (const key of PI_RADIUS_OVERRIDE_KEYS) {
+                root.style.removeProperty(key);
+            }
+        }
+
+        const meta = this._document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+        if (meta) {
+            meta.content = this.mode() === 'system' ? 'light dark' : resolved;
+        }
+    }
+}
+
+export function providePiTheme(config?: IPiThemeConfig): EnvironmentProviders {
+    return makeEnvironmentProviders([
+        ...(config ? [{ provide: PI_THEME_CONFIG, useValue: config }] : []),
+        provideAppInitializer(() => {
+            inject(PiThemeService);
+        }),
+    ]);
+}

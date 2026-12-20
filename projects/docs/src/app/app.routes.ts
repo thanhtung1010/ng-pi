@@ -16,6 +16,70 @@ export const routes: Routes = [
             ),
     },
     {
+        path: 'guides/theme',
+        title: 'Theme, Density & Schematics — Pi UI',
+        loadComponent: () =>
+            import('./pages/theme-demo/theme-demo').then((m) => m.ThemeDemoPageComponent),
+    },
+    {
+        path: 'components/cascader',
+        title: 'Cascader — Pi UI',
+        loadComponent: () =>
+            import('./pages/cascader-demo/cascader-demo').then(
+                (m) => m.CascaderDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/tree-select',
+        title: 'Tree Select — Pi UI',
+        loadComponent: () =>
+            import('./pages/tree-select-demo/tree-select-demo').then(
+                (m) => m.TreeSelectDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/date-range-picker',
+        title: 'Date Range Picker — Pi UI',
+        loadComponent: () =>
+            import('./pages/date-range-picker-demo/date-range-picker-demo').then(
+                (m) => m.DateRangePickerDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/otp-input',
+        title: 'OTP Input — Pi UI',
+        loadComponent: () =>
+            import('./pages/otp-input-demo/otp-input-demo').then(
+                (m) => m.OtpInputDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/color-picker',
+        title: 'Color Picker — Pi UI',
+        loadComponent: () =>
+            import('./pages/color-picker-demo/color-picker-demo').then(
+                (m) => m.ColorPickerDemoPageComponent
+            ),
+    },
+    {
+        path: 'components/mention',
+        title: 'Mention — Pi UI',
+        loadComponent: () =>
+            import('./pages/mention-demo/mention-demo').then((m) => m.MentionDemoPageComponent),
+    },
+    {
+        path: 'components/command',
+        title: 'Command Palette — Pi UI',
+        loadComponent: () =>
+            import('./pages/command-demo/command-demo').then((m) => m.CommandDemoPageComponent),
+    },
+    {
+        path: 'components/tour',
+        title: 'Tour — Pi UI',
+        loadComponent: () =>
+            import('./pages/tour-demo/tour-demo').then((m) => m.TourDemoPageComponent),
+    },
+    {
         path: 'pi-calculator',
         title: 'Pi Calculator — Pi UI',
         loadComponent: () =>

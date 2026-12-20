@@ -1,0 +1,142 @@
+<button
+    #triggerRef
+    type="button"
+    [disabled]="isDisabled()"
+    [attr.aria-label]="ariaLabel()"
+    [attr.aria-expanded]="open()"
+    [attr.aria-invalid]="isInvalid() ? 'true' : null"
+    [class]="triggerClasses()"
+    (click)="toggleOpen()"
+>
+    <span class="pi-color-picker-swatch" [style.background-color]="displaySwatch()"></span>
+    @if (showText()) {
+        <span class="pi-color-picker-value">{{ value() || placeholder() }}</span>
+    }
+    @if (clearable() && value() && !isDisabled()) {
+        <span
+            role="button"
+            tabindex="0"
+            aria-label="Clear color"
+            class="pi-color-picker-clear"
+            (click)="onClear($event)"
+            (keydown.enter)="onClear($event)"
+        >
+            <pi-icon name="x" [size]="12" />
+        </span>
+    }
+</button>
+
+@if (open()) {
+    <div
+        #panelRef
+        role="dialog"
+        aria-label="Color picker"
+        class="pi-color-picker-panel"
+        animate.enter="pi-unroll-down-enter"
+        animate.leave="pi-unroll-down-leave"
+        [style.top.px]="coords().top"
+        [style.left.px]="coords().left"
+        [style.transform-origin]="coords().transformOrigin"
+    >
+        <div
+            #padRef
+            class="pi-color-picker-pad"
+            [style.background-color]="hueHex()"
+            (pointerdown)="onPadPointerDown($event)"
+        >
+            <div class="pi-color-picker-pad-white"></div>
+            <div class="pi-color-picker-pad-black"></div>
+            <span
+                class="pi-color-picker-thumb"
+                [style.left]="thumbLeftPercent()"
+                [style.top]="thumbTopPercent()"
+                [style.background-color]="currentHex()"
+            ></span>
+        </div>
+
+        <div class="pi-color-picker-hue-row">
+            <span class="pi-color-picker-preview" [style.background-color]="currentHex()"></span>
+            <input
+                type="range"
+                min="0"
+                max="360"
+                aria-label="Hue"
+                class="pi-color-picker-hue-slider"
+                [value]="hsv().h"
+                (input)="onHueInput($event)"
+            />
+        </div>
+
+        <div class="pi-color-picker-format-tabs" role="tablist" aria-label="Color format">
+            @for (fmt of formats; track fmt.key) {
+                <button
+                    type="button"
+                    role="tab"
+                    [attr.aria-selected]="format() === fmt.key"
+                    class="pi-color-picker-format-btn"
+                    [class.pi-color-picker-format-btn--active]="format() === fmt.key"
+                    (click)="onFormatChange(fmt.key)"
+                >
+                    {{ fmt.label }}
+                </button>
+            }
+        </div>
+
+        @if (format() === 'hex') {
+            <div class="pi-color-picker-inputs">
+                <input
+                    type="text"
+                    aria-label="HEX value"
+                    class="pi-color-picker-text-input"
+                    [value]="hexInputText()"
+                    (input)="onHexInput($event)"
+                />
+            </div>
+        } @else if (format() === 'rgb') {
+            <div class="pi-color-picker-channels">
+                <label class="pi-color-picker-channel">
+                    <span>R</span>
+                    <input type="number" min="0" max="255" [value]="currentRgb().r" (input)="onRgbChannelInput('r', $event)" />
+                </label>
+                <label class="pi-color-picker-channel">
+                    <span>G</span>
+                    <input type="number" min="0" max="255" [value]="currentRgb().g" (input)="onRgbChannelInput('g', $event)" />
+                </label>
+                <label class="pi-color-picker-channel">
+                    <span>B</span>
+                    <input type="number" min="0" max="255" [value]="currentRgb().b" (input)="onRgbChannelInput('b', $event)" />
+                </label>
+            </div>
+        } @else {
+            <div class="pi-color-picker-channels">
+                <label class="pi-color-picker-channel">
+                    <span>H</span>
+                    <input type="number" min="0" max="360" [value]="hsv().h" (input)="onHsvChannelInput('h', $event)" />
+                </label>
+                <label class="pi-color-picker-channel">
+                    <span>S</span>
+                    <input type="number" min="0" max="100" [value]="hsv().s" (input)="onHsvChannelInput('s', $event)" />
+                </label>
+                <label class="pi-color-picker-channel">
+                    <span>V</span>
+                    <input type="number" min="0" max="100" [value]="hsv().v" (input)="onHsvChannelInput('v', $event)" />
+                </label>
+            </div>
+        }
+
+        @if (presetViews().length > 0) {
+            <div class="pi-color-picker-presets" role="group" aria-label="Preset colors">
+                @for (item of presetViews(); track item.color) {
+                    <button
+                        type="button"
+                        class="pi-color-picker-preset"
+                        [class.pi-color-picker-preset--active]="item.active"
+                        [style.background-color]="item.color"
+                        [attr.aria-label]="'Select color ' + item.color"
+                        (click)="onSelectPreset(item.color)"
+                    ></button>
+                }
+            </div>
+        }
+    </div>
+}

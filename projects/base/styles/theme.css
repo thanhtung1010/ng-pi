@@ -1239,3 +1239,22 @@
     padding: 0;
     background: transparent;
 }
+
+/* =========================================================
+   DENSITY SCALES (Compact / Comfortable)
+   ========================================================= */
+:root[data-density="compact"] {
+    --pi-spacing: 3.5px;
+    --pi-control-sm: 28px;
+    --pi-control-md: 32px;
+    --pi-control-lg: 36px;
+    --pi-input-height: 36px;
+}
+
+:root[data-density="comfortable"] {
+    --pi-spacing: 4.5px;
+    --pi-control-sm: 36px;
+    --pi-control-md: 40px;
+    --pi-control-lg: 44px;
+    --pi-input-height: 44px;
+}

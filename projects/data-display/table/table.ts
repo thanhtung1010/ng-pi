@@ -15,6 +15,7 @@ import {
     inject,
     input,
     model,
+    numberAttribute,
     output,
     signal,
     viewChild,
@@ -24,6 +25,7 @@ import { PiCheckbox } from '@ng-pi/data-entry/checkbox';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PaginationComponent } from '@ng-pi/data-display/pagination';
 import { ResultComponent } from '@ng-pi/base/result';
+import { createVirtualScrollWindow } from '@ng-pi/base/virtual-scroll';
 import {
     IPiTableCellContext,
     IPiTableColumn,
@@ -94,6 +96,10 @@ export class PiTable {
     readonly expandedKeys = model<readonly string[]>([]);
     readonly stickyHeader = input(false, { transform: booleanAttribute });
     readonly filters = model<IPiTableFilterState>({});
+    readonly virtualScroll = input(false, { transform: booleanAttribute });
+    readonly virtualItemSize = input(44, { transform: numberAttribute });
+    readonly virtualHeight = input(420, { transform: numberAttribute });
+    readonly virtualOverscan = input(5, { transform: numberAttribute });
 
     readonly sortChange = output<readonly IPiTableSort[]>();
     readonly paginationChange = output<IPiTablePageEvent>();
@@ -117,7 +123,9 @@ export class PiTable {
             (this.hasExpandColumn() ? 1 : 0)
     );
     protected readonly theadClasses = computed(() =>
-        this.stickyHeader() ? 'pi-table-thead pi-table-thead--sticky' : 'pi-table-thead'
+        this.stickyHeader() || this.virtualScroll()
+            ? 'pi-table-thead pi-table-thead--sticky'
+            : 'pi-table-thead'
     );
 
     private readonly _cellTemplateMap = computed(() => {
@@ -136,10 +144,13 @@ export class PiTable {
         return map;
     });
 
+    protected readonly scrollRef = viewChild<ElementRef<HTMLElement>>('scrollRef');
     protected readonly tableRef = viewChild<ElementRef<HTMLTableElement>>('tableRef');
     protected readonly selectionHeaderCell =
         viewChild<ElementRef<HTMLTableCellElement>>('selectionHeaderCell');
     protected readonly headerCells = viewChildren<ElementRef<HTMLTableCellElement>>('headerCell');
+
+    private readonly _virtualViewportHeight = signal(420);
 
     private readonly _measuredWidths = signal<{
         selection: number;
@@ -344,6 +355,30 @@ export class PiTable {
         });
     });
 
+    private readonly _virtualWindow = createVirtualScrollWindow({
+        items: this.pagedRows,
+        itemSize: this.virtualItemSize,
+        overscan: this.virtualOverscan,
+        viewportHeight: computed(() =>
+            this._virtualViewportHeight() > 0 ? this._virtualViewportHeight() : this.virtualHeight()
+        ),
+    });
+
+    protected readonly displayedRows = computed(() => {
+        if (!this.virtualScroll()) {
+            return this.pagedRows();
+        }
+        return this._virtualWindow.visibleItems().map((v) => v.item);
+    });
+
+    protected readonly virtualOffsetTop = computed(() =>
+        this.virtualScroll() ? this._virtualWindow.offsetTop() : 0
+    );
+
+    protected readonly virtualOffsetBottom = computed(() =>
+        this.virtualScroll() ? this._virtualWindow.offsetBottom() : 0
+    );
+
     protected readonly allSelected = computed(() => {
         const rows = this.pagedRows();
         return rows.length > 0 && rows.every((r) => r.selected);
@@ -367,10 +402,22 @@ export class PiTable {
         effect((onCleanup) => {
             if (!this._isBrowser || typeof ResizeObserver === 'undefined') return;
             const tableEl = this.tableRef()?.nativeElement;
-            if (!tableEl) return;
+            const scrollEl = this.scrollRef()?.nativeElement;
+            if (!tableEl && !scrollEl) return;
 
-            const observer = new ResizeObserver(() => this._measureHeaderWidths());
-            observer.observe(tableEl);
+            const observer = new ResizeObserver(() => {
+                this._measureHeaderWidths();
+                if (scrollEl && scrollEl.clientHeight > 0) {
+                    this._virtualViewportHeight.set(scrollEl.clientHeight);
+                }
+            });
+            if (tableEl) observer.observe(tableEl);
+            if (scrollEl) {
+                if (scrollEl.clientHeight > 0) {
+                    this._virtualViewportHeight.set(scrollEl.clientHeight);
+                }
+                observer.observe(scrollEl);
+            }
             onCleanup(() => observer.disconnect());
         });
     }
@@ -472,6 +519,13 @@ export class PiTable {
     protected onPageSizeModelChange(nextSize: number): void {
         this.pageSize.set(nextSize);
         this.paginationChange.emit({ page: this.page(), pageSize: nextSize });
+    }
+
+    protected onVirtualScroll(event: Event): void {
+        if (!this.virtualScroll()) return;
+        const target = event.target as HTMLElement | null;
+        if (!target) return;
+        this._virtualWindow.scrollTop.set(target.scrollTop);
     }
 
     setFilter(key: string, value: unknown): void {

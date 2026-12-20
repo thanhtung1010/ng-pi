@@ -11,6 +11,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 
 - [Overview](https://pi.tfe.id.vn/): Architecture overview, quick setup snippets, and component readiness matrix.
 - [Getting Started](https://pi.tfe.id.vn/getting-started): Package matrix, stylesheet import order, Tailwind v4 bridge, theme tokens, i18n, `@ng-pi/geo` setup, and AI Agent Skill installation.
+- [Theme, Density & Schematics](https://pi.tfe.id.vn/guides/theme): Runtime `providePiTheme()` & `PiThemeService` (presets, density scales, dynamic primary palette, radius) plus `ng add @ng-pi/base` and `ng g @ng-pi/base:crud-table` schematics (`@ng-pi/base/theme`).
 
 ## General
 
@@ -38,6 +39,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 - [Tabs](https://pi.tfe.id.vn/components/tabs): Tabbed container (`pi-tabs`, `pi-tab-pane`) with `line` and `card` types (`@ng-pi/navigation/tabs`).
 - [Anchor](https://pi.tfe.id.vn/components/anchor): Scroll-spy anchor navigation (`pi-anchor`) in `line`, `pill`, or `dot` variants (`@ng-pi/navigation/anchor`).
 - [Page Header](https://pi.tfe.id.vn/components/page-header): Page title bar (`pi-page-header`) with optional back button and subtitle (`@ng-pi/navigation/page-header`).
+- [Command](https://pi.tfe.id.vn/components/command): `Cmd+K` / `Ctrl+K` command palette modal (`pi-command`) with grouped actions, fuzzy filtering, and keyboard navigation (`@ng-pi/navigation/command`).
 
 ## Data Entry
 
@@ -54,7 +56,13 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 - [Time Picker](https://pi.tfe.id.vn/components/time-picker): 12h/24h time picker (`pi-time-picker`) (`@ng-pi/data-entry/time-picker`).
 - [Upload](https://pi.tfe.id.vn/components/upload): File upload button and drag-and-drop zone (`pi-upload`) with custom request hooks (`@ng-pi/data-entry/upload`).
 - [Slider](https://pi.tfe.id.vn/components/slider): Single-value and `[min, max]` range slider (`pi-slider`) with marks and tooltip readout (`@ng-pi/data-entry/slider`).
-- [Autocomplete](https://pi.tfe.id.vn/components/autocomplete): Free-text combobox (`pi-autocomplete`) built on `@angular/aria/combobox` with async loading (`@ng-pi/data-entry/autocomplete`).
+- [Autocomplete](https://pi.tfe.id.vn/components/autocomplete): Free-text combobox (`pi-autocomplete`) with virtual scrolling, roving keyboard navigation, async loading, and Signal Forms + CVA (`@ng-pi/data-entry/autocomplete`).
+- [Cascader](https://pi.tfe.id.vn/components/cascader): Multi-level hierarchical option selector (`pi-cascader`) with lazy-loadable children, search filter, click/hover expansion, and Signal Forms + CVA (`@ng-pi/data-entry/cascader`).
+- [Tree Select](https://pi.tfe.id.vn/components/tree-select): Dropdown tree picker (`pi-tree-select`) supporting single/multiple checkable selection, search filtering, and `PiOverlayService` positioning (`@ng-pi/data-entry/tree-select`).
+- [Date Range Picker](https://pi.tfe.id.vn/components/date-range-picker): Dual-calendar range picker (`pi-date-range-picker`) with hover preview range, quick presets, min/max bounds, and Signal Forms + CVA (`@ng-pi/data-entry/date-range-picker`).
+- [OTP Input](https://pi.tfe.id.vn/components/otp-input): Configurable N-digit verification input (`pi-otp-input`) with clipboard paste splitting, auto-advance, backspace navigation, and Signal Forms + CVA (`@ng-pi/data-entry/otp-input`).
+- [Color Picker](https://pi.tfe.id.vn/components/color-picker): Popover HSV/HEX/RGB color picker (`pi-color-picker`) with preset swatches and Signal Forms + CVA (`@ng-pi/data-entry/color-picker`).
+- [Mention](https://pi.tfe.id.vn/components/mention): Textarea/input trigger (`pi-mention`) with `@` and custom prefixes opening an anchored `PiOverlayService` suggestion list (`@ng-pi/data-entry/mention`).
 
 ## Data Display
 
@@ -70,7 +78,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 - [Table](https://pi.tfe.id.vn/components/table): Enterprise data table (`pi-table`) with `[piTableCell]`/`[piTableHeader]`/`[piTableExpand]` templates, `serverSide` mode, sorting, row selection, fixed columns, and pagination (`@ng-pi/data-display/table`).
 - [Tag](https://pi.tfe.id.vn/components/tag): Status, closable, and checkable tags (`pi-tag`) (`@ng-pi/data-display/tag`).
 - [Timeline](https://pi.tfe.id.vn/components/timeline): Vertical event timeline (`pi-timeline`) (`@ng-pi/data-display/timeline`).
-- [Tree](https://pi.tfe.id.vn/components/tree): Expandable and checkable hierarchical tree (`pi-tree`) (`@ng-pi/data-display/tree`).
+- [Tree](https://pi.tfe.id.vn/components/tree): Expandable, checkable, searchable hierarchical tree (`pi-tree`) powered by `@ng-pi/base/virtual-scroll` (`@ng-pi/data-display/tree`).
 - [Tree SVG](https://pi.tfe.id.vn/components/tree-svg): Zoomable/pannable SVG org-chart tree (`pi-tree-svg`) (`@ng-pi/data-display/tree-svg`).
 
 ## Feedback
@@ -83,6 +91,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 - [Notification](https://pi.tfe.id.vn/components/notification): Rich toast notifications via `PiNotificationService` and `pi-notification-container` (`@ng-pi/feedback/notification`).
 - [Progress](https://pi.tfe.id.vn/components/progress): Line and circle progress indicators (`pi-progress`) (`@ng-pi/feedback/progress`).
 - [Result](https://pi.tfe.id.vn/components/result): Status and HTTP error result views (`pi-result`) (`@ng-pi/base/result`).
+- [Tour](https://pi.tfe.id.vn/components/tour): Step-by-step spotlight onboarding overlay (`pi-tour`) built on `PiOverlayService` with target element highlighting and step controls (`@ng-pi/feedback/tour`).
 
 ## Geo
 

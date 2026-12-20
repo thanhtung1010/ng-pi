@@ -6,7 +6,19 @@ export type PI_OVERLAY_PLACEMENT =
     | 'top-start'
     | 'top-end'
     | 'bottom-start'
-    | 'bottom-end';
+    | 'bottom-end'
+    | 'left-start'
+    | 'left-end'
+    | 'right-start'
+    | 'right-end';
+
+export interface IOverlayPositionOptions {
+    readonly placement?: PI_OVERLAY_PLACEMENT;
+    readonly offset?: number;
+    readonly viewportPadding?: number;
+    readonly flip?: boolean;
+    readonly shift?: boolean;
+}
 
 export interface IOverlayPosition {
     readonly top: number;
@@ -14,6 +26,23 @@ export interface IOverlayPosition {
     readonly placement: PI_OVERLAY_PLACEMENT;
     readonly transformOrigin: string;
     readonly axis: 'x' | 'y';
+    readonly flipped?: boolean;
+    readonly shifted?: boolean;
+}
+
+export interface IPiFocusTrapOptions {
+    readonly restoreFocusEl?: HTMLElement | null;
+    readonly initialFocusEl?: HTMLElement | null;
+    readonly autoFocus?: boolean;
+    readonly document?: Document;
+    readonly allowFocusWithin?: (target: EventTarget | null) => boolean;
+}
+
+export interface IPiFocusTrap {
+    readonly activate: () => void;
+    readonly deactivate: () => void;
+    readonly focusFirst: () => boolean;
+    readonly isActive: () => boolean;
 }
 
 export interface PiOverlayRef {
@@ -36,6 +65,7 @@ export interface IOverlayDismissOptions {
     readonly trackScroll?: boolean;
     readonly trapFocus?: boolean;
     readonly restoreFocus?: boolean;
+    readonly restoreFocusEl?: HTMLElement | null;
     readonly topLayer?: boolean;
     readonly onReposition?: () => void;
     readonly onDismiss: () => void;
@@ -43,6 +73,7 @@ export interface IOverlayDismissOptions {
 
 export interface IOverlayTrackingOptions {
     readonly panelEl: HTMLElement;
+    readonly triggerEl?: HTMLElement | null;
     readonly closeOnEscape?: boolean;
     readonly onReposition?: () => void;
     readonly onDismiss?: () => void;

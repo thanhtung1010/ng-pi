@@ -1,0 +1,16 @@
+{
+    "$schema": "../../../node_modules/@angular-devkit/schematics/collection-schema.json",
+    "schematics": {
+        "ng-add": {
+            "description": "Add @ng-pi/base to an Angular workspace: registers theme/base styles in angular.json and configures providePiTheme and providePiIcon in app.config.ts.",
+            "factory": "./ng-add/index#ngAdd",
+            "schema": "./ng-add/schema.json"
+        },
+        "crud-table": {
+            "description": "Generate a standalone Signal-based CRUD table component using PiTable, PiModal, and PiForm.",
+            "factory": "./crud-table/index#crudTable",
+            "schema": "./crud-table/schema.json",
+            "aliases": ["crud"]
+        }
+    }
+}

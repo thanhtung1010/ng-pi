@@ -3,6 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     ElementRef,
     PLATFORM_ID,
     afterRenderEffect,
@@ -17,6 +18,7 @@ import {
     viewChild,
     viewChildren,
 } from '@angular/core';
+import { createRovingKeyManager } from '@ng-pi/base/a11y';
 import { IconComponent } from '@ng-pi/base/icon';
 import { IPiSegmentedOption, PI_SEGMENTED_SIZE } from './segmented.types';
 
@@ -37,6 +39,7 @@ const ICON_SIZES: Record<PI_SEGMENTED_SIZE, number> = {
 })
 export class PiSegmented {
     private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+    private readonly _destroyRef = inject(DestroyRef);
 
     readonly options = input<readonly IPiSegmentedOption[]>([]);
     readonly value = model<string>('');
@@ -123,7 +126,21 @@ export class PiSegmented {
         });
     });
 
+    protected readonly keyManager = createRovingKeyManager({
+        items: this.renderedOptions,
+        orientation: 'horizontal',
+        wrap: true,
+        typeahead: true,
+        isDisabled: (opt) => opt.isDisabled,
+        getLabel: (opt) => opt.label || opt.value,
+    });
+
     constructor() {
+        this._destroyRef.onDestroy(() => this.keyManager.destroy());
+
+        effect(() => {
+            this.keyManager.setActiveIndex(this._activeIndex());
+        });
         afterRenderEffect(() => {
             this._activeIndex();
             this.size();
@@ -179,6 +196,15 @@ export class PiSegmented {
         const opt = this.options().find((o) => o.value === next);
         if (opt && !opt.disabled) {
             this.value.set(next);
+        }
+    }
+
+    protected onTrackKeyDown(event: KeyboardEvent): void {
+        if (this.disabled()) return;
+        const result = this.keyManager.onKeyDown(event);
+        if (result.handled && result.item && !result.item.isDisabled) {
+            this.value.set(result.item.value);
+            this.optionButtons()[result.index]?.nativeElement.focus();
         }
     }
 }

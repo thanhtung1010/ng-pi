@@ -3,11 +3,13 @@
         ngMenuBar
         [attr.aria-label]="ariaLabel()"
         [class]="navClasses()"
+        (keydown)="onMenuKeyDown($event)"
         (itemSelected)="onAriaMenuBarSelect($event)"
     >
         @for (item of renderedItems(); track item.key) {
             @if (item.routerLink) {
                 <a
+                    #menuItemEl
                     ngMenuItem
                     [value]="item.key"
                     [disabled]="item.disabled ?? false"
@@ -24,6 +26,7 @@
                 </a>
             } @else if (item.href) {
                 <a
+                    #menuItemEl
                     ngMenuItem
                     [value]="item.key"
                     [disabled]="item.disabled ?? false"
@@ -40,6 +43,7 @@
                 </a>
             } @else {
                 <button
+                    #menuItemEl
                     type="button"
                     ngMenuItem
                     [value]="item.key"
@@ -57,10 +61,11 @@
         }
     </nav>
 } @else {
-    <nav [attr.aria-label]="ariaLabel()" [class]="navClasses()">
+    <nav [attr.aria-label]="ariaLabel()" [class]="navClasses()" (keydown)="onMenuKeyDown($event)">
         @for (item of renderedItems(); track item.key) {
             @if (item.routerLink && !item.hasChildren) {
                 <a
+                    #menuItemEl
                     [routerLink]="item.routerLink"
                     [title]="collapsed() ? item.label : ''"
                     [attr.aria-current]="item.isActive ? 'page' : null"
@@ -88,6 +93,7 @@
                 </a>
             } @else if (item.href && !item.hasChildren) {
                 <a
+                    #menuItemEl
                     [href]="item.href"
                     [title]="collapsed() ? item.label : ''"
                     [attr.aria-current]="item.isActive ? 'page' : null"
@@ -115,6 +121,7 @@
                 </a>
             } @else {
                 <button
+                    #menuItemEl
                     type="button"
                     [disabled]="item.disabled"
                     [attr.aria-expanded]="item.hasChildren ? item.isExpanded : null"

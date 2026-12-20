@@ -23,6 +23,11 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import {
+    PI_FORM_FIELD_CONTEXT,
+    PiSignalValidationError,
+    providePiFormControlBridge,
+} from '@ng-pi/data-entry/form';
+import {
     IPiSliderMark,
     IPiSliderThumbContext,
     PI_SLIDER_THUMB_ICON,
@@ -47,6 +52,7 @@ export class PiSliderThumbDirective {
             useExisting: forwardRef(() => PiSlider),
             multi: true,
         },
+        providePiFormControlBridge(() => PiSlider),
     ],
     host: {
         class: 'pi-slider-host',
@@ -55,6 +61,7 @@ export class PiSliderThumbDirective {
 export class PiSlider
     implements ControlValueAccessor, Omit<FormValueControl<PI_SLIDER_VALUE>, 'min' | 'max'>
 {
+    private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
     private readonly _document = inject(DOCUMENT);
     private readonly _destroyRef = inject(DestroyRef);
     private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -68,6 +75,7 @@ export class PiSlider
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
+    readonly errors = input<readonly PiSignalValidationError[]>([]);
     readonly status = input<'default' | 'error' | 'warning'>('default');
     readonly showTooltip = input(true, { transform: booleanAttribute });
     readonly marks = input<readonly IPiSliderMark[]>([]);
@@ -93,7 +101,9 @@ export class PiSlider
     }
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
-    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+    protected readonly isInvalid = computed(
+        () => this.invalid() || this.status() === 'error' || Boolean(this._formField?.isInvalid())
+    );
 
     protected readonly startValue = computed(() => {
         const val = this.value();

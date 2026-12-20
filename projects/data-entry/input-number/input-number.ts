@@ -18,6 +18,11 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import {
+    PI_FORM_FIELD_CONTEXT,
+    PiSignalValidationError,
+    providePiFormControlBridge,
+} from '@ng-pi/data-entry/form';
+import {
     PI_INPUT_NUMBER_CONTROLS_MODE,
     PI_INPUT_NUMBER_SIZE,
     PI_INPUT_NUMBER_STATUS,
@@ -46,12 +51,14 @@ function parseOptionalNumber(v: unknown): number | undefined {
             useExisting: forwardRef(() => PiInputNumber),
             multi: true,
         },
+        providePiFormControlBridge(() => PiInputNumber),
     ],
     host: {
         class: 'pi-input-number-host',
     },
 })
 export class PiInputNumber implements ControlValueAccessor, FormValueControl<number | null> {
+    private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _isBrowser = isPlatformBrowser(this._platformId);
 
@@ -68,6 +75,7 @@ export class PiInputNumber implements ControlValueAccessor, FormValueControl<num
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
+    readonly errors = input<readonly PiSignalValidationError[]>([]);
     readonly status = input<PI_INPUT_NUMBER_STATUS>('default');
     readonly placeholder = input<string>('');
     readonly prefix = input<string | undefined>(undefined);
@@ -111,7 +119,7 @@ export class PiInputNumber implements ControlValueAccessor, FormValueControl<num
     });
 
     protected readonly effectiveStatus = computed<PI_INPUT_NUMBER_STATUS>(() => {
-        if (this.status() === 'error' || this.invalid()) return 'error';
+        if (this.status() === 'error' || this.invalid() || this._formField?.isInvalid()) return 'error';
         return 'default';
     });
 

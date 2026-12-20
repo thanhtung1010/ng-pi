@@ -72,6 +72,12 @@
         },
         "./styles/components/progress.css": {
             "default": "./styles/components/progress.css"
+        },
+        "./tour.css": {
+            "default": "./styles/components/tour.css"
+        },
+        "./styles/components/tour.css": {
+            "default": "./styles/components/tour.css"
         }
     }
 }

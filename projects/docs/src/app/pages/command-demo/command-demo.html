@@ -1,0 +1,34 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/navigation/command</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Command Palette</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Global `Cmd+K` / `Ctrl+K` command modal built on `PiOverlayService` with grouped actions, fuzzy filtering, focus trapping, and roving keyboard navigation.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Grouped Actions & Fuzzy Search"
+        description="Click the button below to launch a scoped command palette (global Cmd+K is also active in the docs header!)."
+        [code]="basicCode"
+        defaultExpanded
+    >
+        <div class="flex flex-wrap items-center gap-4">
+            <button type="button" pi-button variant="primary" icon="search" (click)="paletteOpen.set(true)">
+                Open Demo Palette
+            </button>
+            <span class="text-xs text-pi-text-muted">
+                Last executed: <code class="font-mono text-pi-text">{{ lastCommand() }}</code>
+            </span>
+        </div>
+
+        <pi-command
+            [(open)]="paletteOpen"
+            [groups]="commandGroups"
+            [globalShortcut]="false"
+            (itemSelect)="onSelectCommand($event)"
+        />
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

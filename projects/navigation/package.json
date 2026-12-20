@@ -79,6 +79,12 @@
         },
         "./styles/components/tabs.css": {
             "default": "./styles/components/tabs.css"
+        },
+        "./command.css": {
+            "default": "./styles/components/command.css"
+        },
+        "./styles/components/command.css": {
+            "default": "./styles/components/command.css"
         }
     }
 }

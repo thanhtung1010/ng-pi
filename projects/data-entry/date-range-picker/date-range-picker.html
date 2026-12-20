@@ -1,0 +1,130 @@
+<div
+    #triggerRef
+    role="combobox"
+    tabindex="0"
+    [attr.aria-expanded]="open()"
+    [attr.aria-disabled]="isDisabled() ? 'true' : null"
+    [attr.aria-invalid]="isInvalid() ? 'true' : null"
+    [class]="triggerClasses()"
+    (click)="toggleOpen()"
+    (keydown)="onTriggerKeyDown($event)"
+>
+    <pi-icon name="calendar" [size]="15" class="pi-date-range-icon" />
+    <span class="pi-date-range-part" [class.pi-date-range-part--placeholder]="!startText()">
+        {{ startText() || startPlaceholder() }}
+    </span>
+    <span class="pi-date-range-sep" aria-hidden="true">{{ separator() }}</span>
+    <span class="pi-date-range-part" [class.pi-date-range-part--placeholder]="!endText()">
+        {{ endText() || endPlaceholder() }}
+    </span>
+    @if (clearable() && hasValue() && !isDisabled()) {
+        <button
+            type="button"
+            class="pi-date-range-clear"
+            [attr.aria-label]="clearAriaLabel()"
+            (click)="clear($event)"
+        >
+            <pi-icon name="x" [size]="13" />
+        </button>
+    }
+</div>
+
+@if (open()) {
+    <div
+        #panelRef
+        role="dialog"
+        aria-label="Date range picker"
+        class="pi-date-range-panel"
+        animate.enter="pi-unroll-down-enter"
+        animate.leave="pi-unroll-down-leave"
+        [style.top.px]="coords().top"
+        [style.left.px]="coords().left"
+        [style.transform-origin]="coords().transformOrigin"
+    >
+        @if (presets().length > 0) {
+            <div class="pi-date-range-presets">
+                @for (preset of presets(); track preset.label) {
+                    <button
+                        type="button"
+                        class="pi-date-range-preset-btn"
+                        (click)="onSelectPreset(preset)"
+                    >
+                        {{ preset.label }}
+                    </button>
+                }
+            </div>
+        }
+
+        <div class="pi-date-range-calendars">
+            <div class="pi-date-range-cal">
+                <div class="pi-date-range-header">
+                    <div class="pi-date-range-nav">
+                        <button type="button" class="pi-date-range-nav-btn" aria-label="Previous year" (click)="prevYear()">
+                            <pi-icon name="chevrons-left" [size]="14" />
+                        </button>
+                        <button type="button" class="pi-date-range-nav-btn" aria-label="Previous month" (click)="prevMonth()">
+                            <pi-icon name="chevron-left" [size]="14" />
+                        </button>
+                    </div>
+                    <span class="pi-date-range-title">{{ leftMonthTitle() }}</span>
+                    <span class="pi-date-range-nav-spacer"></span>
+                </div>
+
+                <div class="pi-date-range-weekdays">
+                    @for (wd of weekdays(); track wd) {
+                        <span class="pi-date-range-weekday">{{ wd }}</span>
+                    }
+                </div>
+
+                <div class="pi-date-range-grid" role="grid">
+                    @for (cell of leftCells(); track cell.iso) {
+                        <button
+                            type="button"
+                            [class]="cell.classes"
+                            [disabled]="cell.disabled || !cell.inMonth"
+                            (mouseenter)="onCellHover(cell)"
+                            (click)="onCellClick(cell)"
+                        >
+                            {{ cell.day }}
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <div class="pi-date-range-cal">
+                <div class="pi-date-range-header">
+                    <span class="pi-date-range-nav-spacer"></span>
+                    <span class="pi-date-range-title">{{ rightMonthTitle() }}</span>
+                    <div class="pi-date-range-nav">
+                        <button type="button" class="pi-date-range-nav-btn" aria-label="Next month" (click)="nextMonth()">
+                            <pi-icon name="chevron-right" [size]="14" />
+                        </button>
+                        <button type="button" class="pi-date-range-nav-btn" aria-label="Next year" (click)="nextYear()">
+                            <pi-icon name="chevrons-right" [size]="14" />
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pi-date-range-weekdays">
+                    @for (wd of weekdays(); track wd) {
+                        <span class="pi-date-range-weekday">{{ wd }}</span>
+                    }
+                </div>
+
+                <div class="pi-date-range-grid" role="grid">
+                    @for (cell of rightCells(); track cell.iso) {
+                        <button
+                            type="button"
+                            [class]="cell.classes"
+                            [disabled]="cell.disabled || !cell.inMonth"
+                            (mouseenter)="onCellHover(cell)"
+                            (click)="onCellClick(cell)"
+                        >
+                            {{ cell.day }}
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}

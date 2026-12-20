@@ -1,0 +1,132 @@
+<div
+    #triggerRef
+    role="combobox"
+    tabindex="0"
+    [attr.aria-expanded]="open()"
+    [attr.aria-disabled]="isDisabled() ? 'true' : null"
+    [attr.aria-invalid]="isInvalid() ? 'true' : null"
+    [class]="triggerClasses()"
+    (click)="toggleOpen()"
+    (keydown)="onKeyDown($event)"
+>
+    <div class="pi-tree-select-values">
+        @if (!hasValue()) {
+            <span class="pi-tree-select-placeholder">{{ placeholder() }}</span>
+        } @else if (isMultipleMode()) {
+            @for (item of selectedItems(); track item.key) {
+                <span class="pi-tree-select-tag" (click)="$event.stopPropagation()">
+                    <span class="pi-tree-select-tag-label">{{ item.title }}</span>
+                    @if (!isDisabled()) {
+                        <button
+                            type="button"
+                            class="pi-tree-select-tag-close"
+                            [attr.aria-label]="'Remove ' + item.title"
+                            (click)="removeTag(item.key, $event)"
+                        >
+                            <pi-icon name="x" [size]="12" />
+                        </button>
+                    }
+                </span>
+            }
+        } @else {
+            <span class="pi-tree-select-value">{{ selectedItems()[0]?.title }}</span>
+        }
+    </div>
+
+    <div class="pi-tree-select-actions">
+        @if (clearable() && hasValue() && !isDisabled()) {
+            <button
+                type="button"
+                class="pi-tree-select-clear"
+                [attr.aria-label]="clearAriaLabel()"
+                (click)="clearAll($event)"
+            >
+                <pi-icon name="x" [size]="13" />
+            </button>
+        }
+        <pi-icon
+            name="chevron-down"
+            [size]="16"
+            class="pi-tree-select-caret"
+            [class.pi-tree-select-caret--open]="open()"
+        />
+    </div>
+</div>
+
+@if (open()) {
+    <div
+        #panelRef
+        class="pi-tree-select-panel"
+        animate.enter="pi-unroll-down-enter"
+        animate.leave="pi-unroll-down-leave"
+        [style.top.px]="coords().top"
+        [style.left.px]="coords().left"
+        [style.min-width.px]="coords().width"
+        [style.transform-origin]="coords().transformOrigin"
+    >
+        @if (searchable()) {
+            <div class="pi-tree-select-search">
+                <pi-icon name="search" [size]="14" class="pi-tree-select-search-icon" />
+                <input
+                    type="text"
+                    class="pi-tree-select-search-input"
+                    [placeholder]="searchPlaceholder()"
+                    [value]="query()"
+                    (keydown)="onKeyDown($event)"
+                    (input)="onSearchInput($event)"
+                />
+            </div>
+        }
+
+        <div class="pi-tree-select-list" role="tree" [attr.aria-multiselectable]="isMultipleMode()">
+            @for (row of flatRows(); track row.key) {
+                <div
+                    role="treeitem"
+                    [attr.aria-expanded]="row.hasChildren ? row.expanded : null"
+                    [attr.aria-selected]="row.selected"
+                    [attr.aria-disabled]="row.disabled ? 'true' : null"
+                    [class]="row.classes"
+                    [style.padding-left.px]="8 + row.indentPx"
+                    (click)="selectRow(row)"
+                >
+                    @if (row.hasChildren) {
+                        <button
+                            type="button"
+                            class="pi-tree-select-expander"
+                            aria-label="Toggle expand"
+                            (click)="toggleExpand(row.key, $event)"
+                        >
+                            <pi-icon
+                                name="chevron-right"
+                                [size]="14"
+                                class="pi-tree-select-chevron"
+                                [class.pi-tree-select-chevron--open]="row.expanded"
+                            />
+                        </button>
+                    } @else {
+                        <span class="pi-tree-select-expander-spacer"></span>
+                    }
+
+                    @if (checkable()) {
+                        <pi-checkbox
+                            size="sm"
+                            [disabled]="row.disabled"
+                            [checked]="row.selected"
+                            [indeterminate]="row.indeterminate"
+                            (click)="$event.stopPropagation()"
+                            (checkedChange)="toggleCheck(row)"
+                        />
+                    }
+
+                    <pi-icon [name]="row.icon" [size]="14" class="pi-tree-select-node-icon" />
+                    <span class="pi-tree-select-node-label">{{ row.title }}</span>
+                    @if (!checkable() && row.selected) {
+                        <pi-icon name="check" [size]="14" class="pi-tree-select-check" />
+                    }
+                </div>
+            } @empty {
+                <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
+            }
+        </div>
+    </div>
+}

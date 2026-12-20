@@ -1,0 +1,110 @@
+@if (open() && activeStep(); as step) {
+    <div
+        #layerRef
+        class="pi-tour-layer"
+        animate.enter="pi-backdrop-enter"
+        animate.leave="pi-backdrop-leave"
+    >
+        @if (mask()) {
+            <svg class="pi-tour-mask" aria-hidden="true">
+                <defs>
+                    <mask [id]="maskId">
+                        <rect x="0" y="0" width="100%" height="100%" fill="white" />
+                        @if (spotlight().active) {
+                            <rect
+                                [attr.x]="spotlight().x"
+                                [attr.y]="spotlight().y"
+                                [attr.width]="spotlight().width"
+                                [attr.height]="spotlight().height"
+                                rx="8"
+                                ry="8"
+                                fill="black"
+                            />
+                        }
+                    </mask>
+                </defs>
+                <rect
+                    x="0"
+                    y="0"
+                    width="100%"
+                    height="100%"
+                    class="pi-tour-mask-fill"
+                    [attr.mask]="'url(#' + maskId + ')'"
+                />
+            </svg>
+        }
+
+        @if (spotlight().active) {
+            <div
+                class="pi-tour-highlight"
+                aria-hidden="true"
+                [style.left.px]="spotlight().x"
+                [style.top.px]="spotlight().y"
+                [style.width.px]="spotlight().width"
+                [style.height.px]="spotlight().height"
+            ></div>
+        }
+
+        <div
+            #cardRef
+            role="dialog"
+            aria-modal="true"
+            [attr.aria-label]="step.title"
+            class="pi-tour-card"
+            animate.enter="pi-modal-zoom-enter"
+            animate.leave="pi-modal-zoom-leave"
+            [style.top.px]="cardCoords().top"
+            [style.left.px]="cardCoords().left"
+            [style.transform-origin]="cardCoords().transformOrigin"
+        >
+            <div class="pi-tour-card-header">
+                <span class="pi-tour-step-badge">{{ stepCounterText() }}</span>
+                @if (closable()) {
+                    <button
+                        type="button"
+                        class="pi-tour-close"
+                        [attr.aria-label]="closeAriaLabel()"
+                        (click)="close()"
+                    >
+                        <pi-icon name="x" [size]="15" />
+                    </button>
+                }
+            </div>
+
+            @if (step.cover) {
+                <img [src]="step.cover" [alt]="step.title" class="pi-tour-cover" />
+            }
+
+            <h3 class="pi-tour-title">{{ step.title }}</h3>
+            <p class="pi-tour-desc">{{ step.description }}</p>
+
+            <div class="pi-tour-footer">
+                <div class="pi-tour-dots" role="tablist" aria-label="Tour steps">
+                    @for (dot of stepIndicators(); track dot.index) {
+                        <button
+                            type="button"
+                            role="tab"
+                            [attr.aria-selected]="dot.active"
+                            [attr.aria-label]="dot.title"
+                            class="pi-tour-dot"
+                            [class.pi-tour-dot--active]="dot.active"
+                            [class.pi-tour-dot--completed]="dot.completed"
+                            (click)="goTo(dot.index)"
+                        ></button>
+                    }
+                </div>
+
+                <div class="pi-tour-actions">
+                    @if (!isFirst()) {
+                        <button type="button" pi-button size="sm" variant="default" (click)="prev()">
+                            {{ resolvedPrevText() }}
+                        </button>
+                    }
+                    <button type="button" pi-button size="sm" variant="primary" (click)="next()">
+                        {{ resolvedNextText() }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}

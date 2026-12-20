@@ -128,6 +128,42 @@
         },
         "./styles/components/autocomplete.css": {
             "default": "./styles/components/autocomplete.css"
+        },
+        "./cascader.css": {
+            "default": "./styles/components/cascader.css"
+        },
+        "./styles/components/cascader.css": {
+            "default": "./styles/components/cascader.css"
+        },
+        "./tree-select.css": {
+            "default": "./styles/components/tree-select.css"
+        },
+        "./styles/components/tree-select.css": {
+            "default": "./styles/components/tree-select.css"
+        },
+        "./date-range-picker.css": {
+            "default": "./styles/components/date-range-picker.css"
+        },
+        "./styles/components/date-range-picker.css": {
+            "default": "./styles/components/date-range-picker.css"
+        },
+        "./otp-input.css": {
+            "default": "./styles/components/otp-input.css"
+        },
+        "./styles/components/otp-input.css": {
+            "default": "./styles/components/otp-input.css"
+        },
+        "./color-picker.css": {
+            "default": "./styles/components/color-picker.css"
+        },
+        "./styles/components/color-picker.css": {
+            "default": "./styles/components/color-picker.css"
+        },
+        "./mention.css": {
+            "default": "./styles/components/mention.css"
+        },
+        "./styles/components/mention.css": {
+            "default": "./styles/components/mention.css"
         }
     }
 }

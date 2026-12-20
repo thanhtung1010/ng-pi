@@ -16,7 +16,8 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@ng-pi/base/button';
 import { IconComponent } from '@ng-pi/base/icon';
-import { PiThemePreset } from '@ng-pi/base';
+import { PiThemeDensity, PiThemePreset } from '@ng-pi/base/theme';
+import { IPiCommandGroup, IPiCommandItem, PiCommand } from '@ng-pi/navigation/command';
 import { filter } from 'rxjs';
 import { DOCS_NAV_CATEGORIES, IDocsNavItem } from '../../data/nav';
 import { LanguageService } from '../../services/language.service';
@@ -39,7 +40,15 @@ interface IDocsNavGroupView {
 
 @Component({
     selector: 'docs-shell',
-    imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe, ButtonComponent, IconComponent],
+    imports: [
+        RouterOutlet,
+        RouterLink,
+        RouterLinkActive,
+        TranslatePipe,
+        ButtonComponent,
+        IconComponent,
+        PiCommand,
+    ],
     templateUrl: './docs-shell.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
@@ -58,7 +67,31 @@ export class DocsShellComponent {
     protected readonly categories = DOCS_NAV_CATEGORIES;
     protected readonly mobileMenuOpen = signal(false);
     protected readonly desktopSidebarCollapsed = signal(false);
+    protected readonly commandOpen = signal(false);
     protected readonly sidebarRef = viewChild<ElementRef<HTMLElement>>('sidebarRef');
+
+    protected readonly commandGroups: readonly IPiCommandGroup[] = [
+        {
+            label: 'Guides',
+            items: [
+                { id: '/', label: 'Overview', description: 'Architecture & quick start', icon: 'home' },
+                { id: '/getting-started', label: 'Getting Started', description: 'Install & setup guide', icon: 'rocket' },
+                { id: '/guides/theme', label: 'Theme, Density & Schematics', description: 'Runtime providePiTheme & ng add', icon: 'palette', keywords: ['density', 'preset', 'schematics', 'color'] },
+            ],
+        },
+        ...DOCS_NAV_CATEGORIES.map((category) => ({
+            label: category.name,
+            items: category.items
+                .filter((item): item is IDocsNavItem & { route: string } => Boolean(item.route && item.status === 'ready'))
+                .map((item) => ({
+                    id: item.route,
+                    label: item.title,
+                    description: item.entryPoint ?? item.subtitle,
+                    icon: item.icon ?? 'box',
+                    keywords: [category.name, item.entryPoint ?? ''],
+                })),
+        })),
+    ];
 
     private readonly _collapsibleCategoryNames: ReadonlyArray<string> = DOCS_NAV_CATEGORIES.filter(
         (category) => category.items.length > 1
@@ -195,6 +228,18 @@ export class DocsShellComponent {
 
     protected onSelectPreset(preset: PiThemePreset): void {
         this.themeService.setPreset(preset);
+    }
+
+    protected onSelectDensity(density: PiThemeDensity): void {
+        this.themeService.setDensity(density);
+    }
+
+    protected onOpenCommand(): void {
+        this.commandOpen.set(true);
+    }
+
+    protected onCommandSelect(item: IPiCommandItem): void {
+        void this._router.navigateByUrl(item.id);
     }
 
     protected onToggleLanguage(): void {

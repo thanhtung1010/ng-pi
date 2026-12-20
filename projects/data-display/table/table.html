@@ -1,5 +1,10 @@
 <div class="pi-table-card">
-    <div class="pi-table-scroll">
+    <div
+        #scrollRef
+        class="pi-table-scroll"
+        [style.max-height.px]="virtualScroll() ? virtualHeight() : null"
+        (scroll)="onVirtualScroll($event)"
+    >
         <table #tableRef class="pi-table">
             <thead [class]="theadClasses()">
                 <tr>
@@ -86,7 +91,12 @@
                         </tr>
                     }
                 } @else {
-                    @for (row of pagedRows(); track row.key) {
+                    @if (virtualOffsetTop() > 0) {
+                        <tr class="pi-table-virtual-spacer" aria-hidden="true">
+                            <td [attr.colspan]="totalColSpan()" [style.height.px]="virtualOffsetTop()"></td>
+                        </tr>
+                    }
+                    @for (row of displayedRows(); track row.key) {
                         <tr
                             class="pi-table-row"
                             [class.pi-table-row--selected]="row.selected"
@@ -152,6 +162,11 @@
                             <td [attr.colspan]="totalColSpan()" class="pi-table-empty">
                                 <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
                             </td>
+                        </tr>
+                    }
+                    @if (virtualOffsetBottom() > 0) {
+                        <tr class="pi-table-virtual-spacer" aria-hidden="true">
+                            <td [attr.colspan]="totalColSpan()" [style.height.px]="virtualOffsetBottom()"></td>
                         </tr>
                     }
                 }

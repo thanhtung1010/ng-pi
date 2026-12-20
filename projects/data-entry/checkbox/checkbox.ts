@@ -12,6 +12,11 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormCheckboxControl } from '@angular/forms/signals';
+import {
+    PI_FORM_FIELD_CONTEXT,
+    PiSignalValidationError,
+    providePiFormControlBridge,
+} from '@ng-pi/data-entry/form';
 import { PiCheckboxGroup } from './checkbox-group';
 import { PI_CHECKBOX_SIZE, PI_CHECKBOX_STATUS } from './checkbox.types';
 
@@ -25,12 +30,14 @@ import { PI_CHECKBOX_SIZE, PI_CHECKBOX_STATUS } from './checkbox.types';
             useExisting: forwardRef(() => PiCheckbox),
             multi: true,
         },
+        providePiFormControlBridge(() => PiCheckbox),
     ],
     host: {
         class: 'pi-checkbox-host',
     },
 })
 export class PiCheckbox implements ControlValueAccessor, Omit<FormCheckboxControl, 'value'> {
+    private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
     private readonly _group = inject(PiCheckboxGroup, { optional: true });
 
     readonly checked = model<boolean>(false);
@@ -40,6 +47,7 @@ export class PiCheckbox implements ControlValueAccessor, Omit<FormCheckboxContro
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
+    readonly errors = input<readonly PiSignalValidationError[]>([]);
     readonly status = input<PI_CHECKBOX_STATUS>('');
     readonly size = input<PI_CHECKBOX_SIZE>('md');
     readonly description = input<string | undefined>(undefined);
@@ -75,7 +83,7 @@ export class PiCheckbox implements ControlValueAccessor, Omit<FormCheckboxContro
     protected readonly effectiveStatus = computed<PI_CHECKBOX_STATUS>(() => {
         const status = this.status();
         if (status) return status;
-        return this.invalid() ? 'error' : '';
+        return this.invalid() || this._formField?.isInvalid() ? 'error' : '';
     });
 
     protected readonly showCheckIcon = computed(() => !this.indeterminate() && this.isChecked());

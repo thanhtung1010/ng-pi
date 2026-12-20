@@ -21,7 +21,12 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
-import { PiOverlayService } from '@ng-pi/base/internal/overlay';
+import { PiOverlayService } from '@ng-pi/base/overlay';
+import {
+    PI_FORM_FIELD_CONTEXT,
+    PiSignalValidationError,
+    providePiFormControlBridge,
+} from '@ng-pi/data-entry/form';
 import {
     IPiEditorTextSizeOption,
     PI_EDITOR_STATUS,
@@ -71,12 +76,14 @@ const DEFAULT_TOOLBAR_STATE: IToolbarState = {
             useExisting: forwardRef(() => PiEditorComponent),
             multi: true,
         },
+        providePiFormControlBridge(() => PiEditorComponent),
     ],
     host: {
         class: 'pi-editor-host',
     },
 })
 export class PiEditorComponent implements ControlValueAccessor, FormValueControl<string> {
+    private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _document = inject(DOCUMENT);
     private readonly _overlay = inject(PiOverlayService);
@@ -93,6 +100,7 @@ export class PiEditorComponent implements ControlValueAccessor, FormValueControl
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
+    readonly errors = input<readonly PiSignalValidationError[]>([]);
     readonly minHeight = input<string>('160px');
     readonly maxHeight = input<string | null>(null);
     readonly status = input<PI_EDITOR_STATUS>('default');
@@ -133,7 +141,7 @@ export class PiEditorComponent implements ControlValueAccessor, FormValueControl
     protected readonly isEditable = computed(() => !this.isDisabled() && !this.readonly());
 
     protected readonly effectiveStatus = computed<PI_EDITOR_STATUS>(() => {
-        if (this.status() === 'error' || this.invalid()) return 'error';
+        if (this.status() === 'error' || this.invalid() || this._formField?.isInvalid()) return 'error';
         return 'default';
     });
 

@@ -2,6 +2,7 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from '@angular/aria/menu';
 import {
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     ElementRef,
     computed,
     effect,
@@ -12,8 +13,10 @@ import {
     signal,
     untracked,
     viewChild,
+    viewChildren,
 } from '@angular/core';
-import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@ng-pi/base/internal/overlay';
+import { createRovingKeyManager } from '@ng-pi/base/a11y';
+import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@ng-pi/base/overlay';
 import { IconComponent } from '@ng-pi/base/icon';
 import { IPiDropdownItem } from './dropdown.types';
 
@@ -34,6 +37,7 @@ import { IPiDropdownItem } from './dropdown.types';
             [style.top.px]="coords().top"
             [style.left.px]="coords().left"
             [style.transform-origin]="coords().transformOrigin"
+            (keydown)="onPanelKeyDown($event)"
             (itemSelected)="onAriaItemSelected($event)"
         >
             <ng-template ngMenuContent>
@@ -42,6 +46,7 @@ import { IPiDropdownItem } from './dropdown.types';
                         <div class="pi-dropdown-divider" role="separator"></div>
                     }
                     <button
+                        #dropdownItemBtn
                         type="button"
                         ngMenuItem
                         [value]="item.key"
@@ -69,6 +74,7 @@ import { IPiDropdownItem } from './dropdown.types';
 })
 export class PiDropdown {
     private readonly _overlay = inject(PiOverlayService);
+    private readonly _destroyRef = inject(DestroyRef);
 
     readonly items = input<readonly IPiDropdownItem[]>([]);
     readonly placement = input<PI_OVERLAY_PLACEMENT>('bottom-start');
@@ -103,6 +109,7 @@ export class PiDropdown {
     protected readonly menuTrigger = viewChild(MenuTrigger);
     protected readonly ariaMenu = viewChild<Menu<string>>('ariaMenu');
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
+    protected readonly itemButtons = viewChildren<ElementRef<HTMLButtonElement>>('dropdownItemBtn');
 
     protected readonly renderedItems = computed(() =>
         this.items().map((item) => {
@@ -116,7 +123,17 @@ export class PiDropdown {
         })
     );
 
+    protected readonly keyManager = createRovingKeyManager({
+        items: this.renderedItems,
+        orientation: 'vertical',
+        wrap: true,
+        typeahead: true,
+        isDisabled: (item) => Boolean(item.disabled),
+        getLabel: (item) => item.label,
+    });
+
     constructor() {
+        this._destroyRef.onDestroy(() => this.keyManager.destroy());
         effect(() => {
             const visible = this.ariaMenu()?.visible() ?? false;
             if (untracked(() => this.open()) !== visible) {
@@ -171,5 +188,12 @@ export class PiDropdown {
         const item = this.items().find((i) => i.key === key);
         if (!item || item.disabled) return;
         this.itemSelect.emit(item);
+    }
+
+    protected onPanelKeyDown(event: KeyboardEvent): void {
+        const result = this.keyManager.onKeyDown(event);
+        if (result.handled && result.index >= 0) {
+            this.itemButtons()[result.index]?.nativeElement.focus();
+        }
     }
 }

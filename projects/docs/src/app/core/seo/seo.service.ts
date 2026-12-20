@@ -16,7 +16,7 @@ import { DOCS_NAV_CATEGORIES, IDocsNavCategory, IDocsNavItem } from '../../data/
 import { LanguageService } from '../../services/language.service';
 
 export const SITE_URL = 'https://pi.tfe.id.vn';
-const LIBRARY_VERSION = '1.2.0';
+const LIBRARY_VERSION = '1.5.0';
 
 const CATEGORY_I18N_PREFIX: Record<string, string> = {
     General: 'BASE',
@@ -171,6 +171,18 @@ export class SeoService {
                 isComponentPage: false,
                 categoryName: 'Guide',
                 itemTitle: title,
+            };
+        }
+
+        if (path === '/guides/theme') {
+            return {
+                pageTitle: 'Theme, Density & Schematics',
+                description:
+                    'Configure runtime presets (Modern/Pixel), density scales (Compact/Default/Comfortable), dynamic primary color palettes, and Angular CLI schematics (ng add @ng-pi/base, crud-table).',
+                isRootPage: false,
+                isComponentPage: false,
+                categoryName: 'Guide',
+                itemTitle: 'Theme, Density & Schematics',
             };
         }
 

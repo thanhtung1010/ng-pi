@@ -4,12 +4,18 @@
         "SWITCH_LANGUAGE": "Đổi ngôn ngữ",
         "PRESET_GROUP": "Bộ chủ đề",
         "PRESET_MODERN": "Hiện đại",
-        "PRESET_PIXEL": "Pixel"
+        "PRESET_PIXEL": "Pixel",
+        "DENSITY_GROUP": "Mật độ giao diện",
+        "DENSITY_COMPACT": "Gọn",
+        "DENSITY_DEFAULT": "Mặc định",
+        "DENSITY_COMFORTABLE": "Thoáng",
+        "SEARCH_COMPONENTS": "Tìm thành phần..."
     },
     "NAV": {
         "TITLE": "Điều hướng",
         "OVERVIEW": "Tổng quan",
         "GETTING_STARTED": "Bắt đầu",
+        "THEME_GUIDE": "Chủ đề & Mật độ",
         "EXPAND_ALL": "Mở rộng tất cả danh mục",
         "COLLAPSE_ALL": "Thu gọn tất cả danh mục",
         "CATEGORIES": {

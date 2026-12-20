@@ -2,14 +2,19 @@ import { MenuBar, MenuItem } from '@angular/aria/menu';
 import {
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
+    ElementRef,
     booleanAttribute,
     computed,
+    inject,
     input,
     model,
     output,
     signal,
+    viewChildren,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { createRovingKeyManager } from '@ng-pi/base/a11y';
 import { IconComponent } from '@ng-pi/base/icon';
 import { IPiMenuItem, PI_MENU_MODE } from './menu.types';
 
@@ -23,6 +28,7 @@ import { IPiMenuItem, PI_MENU_MODE } from './menu.types';
     },
 })
 export class PiMenu {
+    private readonly _destroyRef = inject(DestroyRef);
 
     readonly items = input<readonly IPiMenuItem[]>([]);
     readonly mode = input<PI_MENU_MODE>('vertical');
@@ -32,9 +38,13 @@ export class PiMenu {
 
     readonly itemSelect = output<IPiMenuItem>();
 
+    protected readonly menuItemEls = viewChildren<ElementRef<HTMLElement>>('menuItemEl');
     protected readonly expandedKeys = signal<readonly string[]>([]);
 
     protected readonly isHorizontal = computed(() => this.mode() === 'horizontal');
+    private readonly _orientation = computed<'horizontal' | 'vertical'>(() =>
+        this.isHorizontal() ? 'horizontal' : 'vertical'
+    );
 
     protected readonly itemInnerClasses = computed(() =>
         this.isHorizontal() ? 'pi-menu-item-inner pi-menu-item-inner--horizontal' : 'pi-menu-item-inner'
@@ -94,6 +104,26 @@ export class PiMenu {
             };
         });
     });
+
+    protected readonly keyManager = createRovingKeyManager({
+        items: this.renderedItems,
+        orientation: this._orientation,
+        wrap: true,
+        typeahead: true,
+        isDisabled: (item) => Boolean(item.disabled),
+        getLabel: (item) => item.label,
+    });
+
+    constructor() {
+        this._destroyRef.onDestroy(() => this.keyManager.destroy());
+    }
+
+    protected onMenuKeyDown(event: KeyboardEvent): void {
+        const result = this.keyManager.onKeyDown(event);
+        if (result.handled && result.index >= 0) {
+            this.menuItemEls()[result.index]?.nativeElement.focus();
+        }
+    }
 
     protected onItemClick(item: IPiMenuItem & { hasChildren?: boolean }): void {
         if (item.disabled) return;

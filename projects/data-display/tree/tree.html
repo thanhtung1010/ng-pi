@@ -1,13 +1,102 @@
-<div
-    #ariaTree="ngTree"
-    ngTree
-    [multi]="false"
-    [value]="selectedValueArray()"
-    (valueChange)="onAriaValueChange($event)"
-    class="pi-tree"
->
-    <ng-container [ngTemplateOutlet]="treeNodes" [ngTemplateOutletContext]="{ $implicit: renderedTree(), parent: ariaTree }" />
-</div>
+@if (searchable()) {
+    <div class="pi-tree-search">
+        <pi-icon name="search" [size]="14" class="pi-tree-search-icon" />
+        <input
+            type="text"
+            class="pi-tree-search-input"
+            [placeholder]="searchPlaceholder()"
+            [value]="searchQuery()"
+            (input)="onSearchInput($event)"
+        />
+    </div>
+}
+
+@if (virtualScroll()) {
+    <div
+        class="pi-tree pi-tree--virtual"
+        role="tree"
+        tabindex="0"
+        (keydown)="onVirtualKeyDown($event)"
+    >
+        @if (flattenedRows().length > 0) {
+            <pi-virtual-scroll
+                #virtualScrollRef
+                [itemSize]="virtualItemSize()"
+                [viewportHeight]="virtualHeight()"
+                [overscan]="virtualOverscan()"
+                [trackBy]="trackFlatRow"
+            >
+                <div
+                    *piVirtualFor="let row of flattenedRows()"
+                    role="treeitem"
+                    [attr.aria-expanded]="row.hasChildren ? row.isExpanded : null"
+                    [attr.aria-selected]="row.isSelected"
+                    [attr.aria-disabled]="row.disabled ? 'true' : null"
+                    class="pi-tree-item"
+                    [class.pi-tree-item--selected]="row.isSelected"
+                    [class.pi-tree-item--active]="row.isActive"
+                    [style.padding-left.px]="8 + row.indentPx"
+                >
+                    @if (row.hasChildren) {
+                        <button
+                            type="button"
+                            [attr.aria-label]="expandAriaLabel()"
+                            class="pi-tree-expander"
+                            (click)="toggleExpand(row.key); $event.stopPropagation()"
+                        >
+                            <pi-icon name="chevron-right" [size]="14" [class]="row.chevronClasses" />
+                        </button>
+                    } @else {
+                        <span class="pi-tree-expander-spacer"></span>
+                    }
+
+                    @if (checkable()) {
+                        <pi-checkbox
+                            size="sm"
+                            [ariaLabel]="checkAriaLabel()"
+                            [disabled]="row.disabled"
+                            [checked]="row.isChecked"
+                            [indeterminate]="row.isIndeterminate"
+                            (click)="$event.stopPropagation()"
+                            (checkedChange)="toggleCheck(row.node, row.isChecked)"
+                        />
+                    }
+
+                    <button
+                        type="button"
+                        tabindex="-1"
+                        [disabled]="row.disabled"
+                        class="pi-tree-node-btn"
+                        (click)="selectNode(row.node)"
+                    >
+                        <pi-icon [name]="row.iconName" [size]="15" class="pi-tree-node-icon" />
+                        <span class="pi-tree-node-label">{{ row.title }}</span>
+                    </button>
+                </div>
+            </pi-virtual-scroll>
+        } @else {
+            <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
+        }
+    </div>
+} @else {
+    <div
+        #ariaTree="ngTree"
+        ngTree
+        [multi]="false"
+        [value]="selectedValueArray()"
+        (valueChange)="onAriaValueChange($event)"
+        class="pi-tree"
+    >
+        @if (renderedTree().length > 0) {
+            <ng-container
+                [ngTemplateOutlet]="treeNodes"
+                [ngTemplateOutletContext]="{ $implicit: renderedTree(), parent: ariaTree }"
+            />
+        } @else {
+            <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
+        }
+    </div>
+}
 
 <ng-template #treeNodes let-list let-parent="parent">
     @for (row of list; track row.key) {

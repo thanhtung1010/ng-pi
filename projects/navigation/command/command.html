@@ -1,0 +1,81 @@
+@if (open()) {
+    <div
+        #backdropRef
+        class="pi-command-backdrop"
+        animate.enter="pi-backdrop-enter"
+        animate.leave="pi-backdrop-leave"
+    >
+        <div
+            #panelRef
+            role="dialog"
+            aria-modal="true"
+            [attr.aria-label]="ariaLabel()"
+            class="pi-command-panel"
+            animate.enter="pi-modal-zoom-enter"
+            animate.leave="pi-modal-zoom-leave"
+        >
+            <div class="pi-command-header">
+                <pi-icon name="search" [size]="16" class="pi-command-search-icon" />
+                <input
+                    #searchInputRef
+                    type="text"
+                    class="pi-command-input"
+                    [placeholder]="placeholder()"
+                    [value]="query()"
+                    (input)="onSearchInput($event)"
+                    (keydown)="onInputKeyDown($event)"
+                />
+                <kbd class="pi-command-esc-badge">ESC</kbd>
+            </div>
+
+            <div class="pi-command-body" role="listbox">
+                @for (group of groupedView(); track group.key) {
+                    <div class="pi-command-group">
+                        @if (group.label) {
+                            <div class="pi-command-group-label">{{ group.label }}</div>
+                        }
+                        @for (item of group.items; track item.id) {
+                            <button
+                                type="button"
+                                role="option"
+                                [disabled]="item.disabled"
+                                [attr.aria-selected]="item.active"
+                                class="pi-command-item"
+                                [class.pi-command-item--active]="item.active"
+                                [class.pi-command-item--disabled]="item.disabled"
+                                (mouseenter)="onItemHover(item.flatIndex)"
+                                (click)="selectItem(item)"
+                            >
+                                <span class="pi-command-item-main">
+                                    @if (item.icon) {
+                                        <pi-icon [name]="item.icon" [size]="15" class="pi-command-item-icon" />
+                                    }
+                                    <span class="pi-command-item-text">
+                                        <span class="pi-command-item-label">{{ item.label }}</span>
+                                        @if (item.description) {
+                                            <span class="pi-command-item-desc">{{ item.description }}</span>
+                                        }
+                                    </span>
+                                </span>
+                                @if (item.shortcut) {
+                                    <kbd class="pi-command-shortcut">{{ item.shortcut }}</kbd>
+                                }
+                            </button>
+                        }
+                    </div>
+                } @empty {
+                    <div class="pi-command-empty">
+                        <pi-icon name="search" [size]="20" class="pi-command-empty-icon" />
+                        <span>{{ emptyText() }}</span>
+                    </div>
+                }
+            </div>
+
+            <div class="pi-command-footer" aria-hidden="true">
+                <span class="pi-command-hint"><kbd>↑↓</kbd> Navigate</span>
+                <span class="pi-command-hint"><kbd>↵</kbd> Select</span>
+                <span class="pi-command-hint"><kbd>ESC</kbd> Close</span>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,38 @@
+/* ==========================================================================
+   VIRTUAL SCROLL (.pi-virtual-scroll)
+   ========================================================================== */
+.pi-virtual-scroll-host {
+    display: block;
+    width: 100%;
+}
+
+.pi-virtual-scroll {
+    position: relative;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    contain: strict;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pi-scrollbar-thumb) var(--pi-scrollbar-track);
+}
+
+.pi-virtual-scroll-spacer {
+    position: relative;
+    width: 100%;
+    pointer-events: auto;
+}
+
+.pi-virtual-scroll-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    will-change: transform;
+}
+
+.pi-virtual-scroll-item {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+}

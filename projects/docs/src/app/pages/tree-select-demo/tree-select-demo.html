@@ -1,0 +1,30 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-entry/tree-select</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Tree Select</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Dropdown hierarchical selector with single/multiple checkable cascade, live search filtering, roving keyboard navigation, and Signal Forms + CVA support.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Single & Checkable Multiple Selection"
+        description="Search preserves ancestor paths automatically and expands matched branches."
+        [code]="basicCode"
+        defaultExpanded
+    >
+        <div class="grid gap-4 sm:grid-cols-2">
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-secondary">Single Select</div>
+                <pi-tree-select [(value)]="singleNode" [nodes]="treeNodes" defaultExpandAll />
+            </div>
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-secondary">Checkable Multiple</div>
+                <pi-tree-select [(value)]="checkedNodes" [nodes]="treeNodes" checkable defaultExpandAll />
+                <p class="text-xs text-pi-text-muted">Checked: <code class="font-mono">{{ checkedSummary() }}</code></p>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

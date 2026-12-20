@@ -4,6 +4,7 @@ import {
     booleanAttribute,
     computed,
     forwardRef,
+    inject,
     input,
     model,
     output,
@@ -11,6 +12,11 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
+import {
+    PI_FORM_FIELD_CONTEXT,
+    PiSignalValidationError,
+    providePiFormControlBridge,
+} from '@ng-pi/data-entry/form';
 import { PI_CHECKBOX_DIRECTION, PI_CHECKBOX_SIZE } from './checkbox.types';
 
 @Component({
@@ -23,6 +29,7 @@ import { PI_CHECKBOX_DIRECTION, PI_CHECKBOX_SIZE } from './checkbox.types';
             useExisting: forwardRef(() => PiCheckboxGroup),
             multi: true,
         },
+        providePiFormControlBridge(() => PiCheckboxGroup),
     ],
     host: {
         class: 'pi-checkbox-group-host',
@@ -33,6 +40,8 @@ import { PI_CHECKBOX_DIRECTION, PI_CHECKBOX_SIZE } from './checkbox.types';
 export class PiCheckboxGroup
     implements ControlValueAccessor, FormValueControl<ReadonlyArray<string | number>>
 {
+    private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
+
     readonly value = model<ReadonlyArray<string | number>>([]);
     readonly direction = input<PI_CHECKBOX_DIRECTION>('horizontal');
     readonly size = input<PI_CHECKBOX_SIZE>('md');
@@ -40,6 +49,7 @@ export class PiCheckboxGroup
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
+    readonly errors = input<readonly PiSignalValidationError[]>([]);
     readonly status = input<'default' | 'error' | 'warning'>('default');
 
     readonly touch = output<void>();
@@ -49,7 +59,9 @@ export class PiCheckboxGroup
     private _onTouched: () => void = () => undefined;
 
     readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
-    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+    protected readonly isInvalid = computed(
+        () => this.invalid() || this.status() === 'error' || Boolean(this._formField?.isInvalid())
+    );
 
     protected readonly containerClasses = computed(() =>
         this.direction() === 'vertical'

@@ -50,6 +50,41 @@
                 <div class="pi-autocomplete-loading" role="status" aria-live="polite">
                     <pi-icon name="loader" [size]="16" class="pi-spin-icon" />
                 </div>
+            } @else if (virtualScroll()) {
+                <pi-virtual-scroll
+                    #virtualScrollRef
+                    [itemSize]="virtualItemSize()"
+                    [viewportHeight]="virtualHeight()"
+                    [overscan]="virtualOverscan()"
+                    [trackBy]="trackOptionView"
+                >
+                    <button
+                        *piVirtualFor="let opt of optionViews()"
+                        type="button"
+                        role="option"
+                        [id]="opt.id"
+                        [disabled]="opt.disabled"
+                        [attr.data-active]="opt.active ? 'true' : null"
+                        class="pi-autocomplete-option"
+                        (pointerdown)="onOptionPointerDown($event)"
+                        (click)="selectOption(opt.raw)"
+                    >
+                        @if (optionTemplate(); as tpl) {
+                            <ng-container
+                                [ngTemplateOutlet]="tpl"
+                                [ngTemplateOutletContext]="{ $implicit: opt.raw }"
+                            />
+                        } @else {
+                            <span class="pi-autocomplete-option-label">
+                                @if (opt.match) {
+                                    {{ opt.before }}<strong class="pi-autocomplete-match">{{ opt.match }}</strong>{{ opt.after }}
+                                } @else {
+                                    {{ opt.label }}
+                                }
+                            </span>
+                        }
+                    </button>
+                </pi-virtual-scroll>
             } @else {
                 @for (opt of optionViews(); track opt.value) {
                     <button

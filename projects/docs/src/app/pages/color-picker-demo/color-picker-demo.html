@@ -1,0 +1,29 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-entry/color-picker</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Color Picker</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Popover HSV/HEX/RGB color picker with pointer-captured 2D saturation-value pad, hue slider, preset swatches, and Signal Forms + CVA support.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="HEX, RGB & HSV Popover"
+        description="Drag inside the 2D saturation/value canvas, scrub the hue slider, switch formats, or pick a preset swatch."
+        [code]="basicCode"
+        defaultExpanded
+    >
+        <div class="flex flex-wrap items-center gap-6">
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-secondary">Brand Color ({{ format() }})</div>
+                <pi-color-picker [(value)]="brandColor" [(format)]="format" clearable />
+            </div>
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-secondary">RGB Mode</div>
+                <pi-color-picker [(value)]="accentColor" format="rgb" />
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

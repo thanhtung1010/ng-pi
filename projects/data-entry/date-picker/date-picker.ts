@@ -16,7 +16,12 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
-import { PiOverlayService } from '@ng-pi/base/internal/overlay';
+import { PiOverlayService } from '@ng-pi/base/overlay';
+import {
+    PI_FORM_FIELD_CONTEXT,
+    PiSignalValidationError,
+    providePiFormControlBridge,
+} from '@ng-pi/data-entry/form';
 import {
     IPiDatePreset,
     IPiDateRange,
@@ -151,6 +156,7 @@ function buildIsoFromYmd(ymd: string, existingRaw: string | null | undefined): s
             useExisting: forwardRef(() => PiDatePicker),
             multi: true,
         },
+        providePiFormControlBridge(() => PiDatePicker),
     ],
     host: {
         class: 'pi-date-picker-host',
@@ -160,6 +166,7 @@ export class PiDatePicker
     implements ControlValueAccessor, FormValueControl<string | IPiDateRange | null>
 {
     private readonly _overlay = inject(PiOverlayService);
+    private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
 
     readonly mode = input<PI_DATE_PICKER_MODE>('single');
     readonly value = model<string | IPiDateRange | null>(null);
@@ -171,6 +178,7 @@ export class PiDatePicker
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
+    readonly errors = input<readonly PiSignalValidationError[]>([]);
     readonly status = input<'default' | 'error' | 'warning'>('default');
     readonly minDate = input<string | null>(null);
     readonly maxDate = input<string | null>(null);
@@ -266,7 +274,9 @@ export class PiDatePicker
         return startText;
     });
 
-    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+    protected readonly isInvalid = computed(
+        () => this.invalid() || this.status() === 'error' || Boolean(this._formField?.isInvalid())
+    );
 
     protected readonly triggerClasses = computed(() => {
         const classes = ['pi-date-picker-trigger', `pi-date-picker-trigger--${this.size()}`];

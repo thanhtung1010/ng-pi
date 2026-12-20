@@ -1,8 +1,13 @@
 import { Injectable, computed, inject } from '@angular/core';
-import { PiThemePreset, PiThemeService } from '@ng-pi/base';
+import { PiThemeDensity, PiThemePreset, PiThemeService } from '@ng-pi/base/theme';
 
 export interface IDocsThemePresetOption {
     readonly value: PiThemePreset;
+    readonly labelKey: string;
+}
+
+export interface IDocsThemeDensityOption {
+    readonly value: PiThemeDensity;
     readonly labelKey: string;
 }
 
@@ -14,9 +19,15 @@ export class ThemeService {
 
     readonly isDark = this._piTheme.isDark;
     readonly preset = this._piTheme.preset;
+    readonly density = this._piTheme.density;
     readonly presets: readonly IDocsThemePresetOption[] = [
         { value: 'modern', labelKey: 'SHELL.PRESET_MODERN' },
         { value: 'pixel', labelKey: 'SHELL.PRESET_PIXEL' },
+    ];
+    readonly densities: readonly IDocsThemeDensityOption[] = [
+        { value: 'compact', labelKey: 'SHELL.DENSITY_COMPACT' },
+        { value: 'default', labelKey: 'SHELL.DENSITY_DEFAULT' },
+        { value: 'comfortable', labelKey: 'SHELL.DENSITY_COMFORTABLE' },
     ];
     readonly themeIcon = computed(() => (this.isDark() ? 'sun' : 'moon'));
     readonly themeLabel = computed(() =>
@@ -29,5 +40,9 @@ export class ThemeService {
 
     setPreset(preset: PiThemePreset): void {
         this._piTheme.setPreset(preset);
+    }
+
+    setDensity(density: PiThemeDensity): void {
+        this._piTheme.setDensity(density);
     }
 }

@@ -1,0 +1,183 @@
+/* ==========================================================================
+   COMMAND PALETTE (.pi-command)
+   ========================================================================== */
+.pi-command-host {
+    display: contents;
+}
+
+.pi-command-backdrop {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: min(14vh, calc(var(--pi-spacing) * 28));
+    padding-inline: calc(var(--pi-spacing) * 4);
+    background-color: color-mix(in srgb, var(--pi-text) 42%, transparent);
+    backdrop-filter: blur(4px);
+}
+
+.pi-command-panel {
+    width: 100%;
+    max-width: calc(var(--pi-spacing) * 144);
+    border: 1px solid var(--pi-border);
+    border-radius: var(--pi-radius-xl);
+    background-color: var(--pi-surface);
+    color: var(--pi-text);
+    box-shadow: var(--pi-shadow-lg, 0 24px 48px -12px color-mix(in srgb, var(--pi-text) 28%, transparent));
+    overflow: hidden;
+}
+
+.pi-command-header {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 2.5);
+    padding: calc(var(--pi-spacing) * 3.5) calc(var(--pi-spacing) * 4);
+    border-bottom: 1px solid var(--pi-border);
+}
+
+.pi-command-search-icon {
+    flex-shrink: 0;
+    color: var(--pi-text-muted);
+}
+
+.pi-command-input {
+    flex: 1 1 auto;
+    border: 0;
+    background: transparent;
+    color: var(--pi-text);
+    font-size: var(--pi-b1-size);
+    outline: none;
+
+    &::placeholder {
+        color: var(--pi-text-muted);
+    }
+}
+
+.pi-command-esc-badge,
+.pi-command-shortcut {
+    display: inline-flex;
+    align-items: center;
+    padding: calc(var(--pi-spacing) * 0.5) calc(var(--pi-spacing) * 1.5);
+    border: 1px solid var(--pi-border-strong);
+    border-radius: var(--pi-radius-sm);
+    background-color: var(--pi-bg-subtle);
+    color: var(--pi-text-secondary);
+    font-family: var(--pi-font-mono);
+    font-size: var(--pi-c2-size);
+    font-weight: 600;
+}
+
+.pi-command-body {
+    max-height: calc(var(--pi-spacing) * 92);
+    overflow-y: auto;
+    padding: calc(var(--pi-spacing) * 2);
+}
+
+.pi-command-group + .pi-command-group {
+    margin-top: calc(var(--pi-spacing) * 2);
+    padding-top: calc(var(--pi-spacing) * 2);
+    border-top: 1px solid var(--pi-border);
+}
+
+.pi-command-group-label {
+    padding: calc(var(--pi-spacing) * 1) calc(var(--pi-spacing) * 2.5);
+    font-size: var(--pi-c1-size);
+    font-weight: 600;
+    color: var(--pi-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.pi-command-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--pi-spacing) * 3);
+    width: 100%;
+    padding: calc(var(--pi-spacing) * 2.5) calc(var(--pi-spacing) * 3);
+    border: 0;
+    border-radius: var(--pi-radius-md);
+    background: transparent;
+    color: var(--pi-text);
+    font-size: var(--pi-b2-size);
+    text-align: start;
+    cursor: pointer;
+
+    &.pi-command-item--active {
+        background-color: var(--pi-bg-selected);
+        color: var(--pi-highlight);
+    }
+
+    &.pi-command-item--disabled {
+        color: var(--pi-text-disabled);
+        cursor: not-allowed;
+    }
+}
+
+.pi-command-item-main {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 2.5);
+    min-width: 0;
+}
+
+.pi-command-item-icon {
+    flex-shrink: 0;
+    color: var(--pi-text-muted);
+}
+
+.pi-command-item--active .pi-command-item-icon {
+    color: var(--pi-highlight);
+}
+
+.pi-command-item-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pi-command-item-label {
+    font-weight: 500;
+}
+
+.pi-command-item-desc {
+    font-size: var(--pi-c1-size);
+    color: var(--pi-text-muted);
+}
+
+.pi-command-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--pi-spacing) * 2);
+    padding: calc(var(--pi-spacing) * 10);
+    color: var(--pi-text-muted);
+    font-size: var(--pi-b2-size);
+}
+
+.pi-command-footer {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 4);
+    padding: calc(var(--pi-spacing) * 2.5) calc(var(--pi-spacing) * 4);
+    border-top: 1px solid var(--pi-border);
+    background-color: var(--pi-bg-subtle);
+    font-size: var(--pi-c1-size);
+    color: var(--pi-text-muted);
+}
+
+.pi-command-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 1.5);
+
+    & > kbd {
+        padding: 1px calc(var(--pi-spacing) * 1);
+        border: 1px solid var(--pi-border-strong);
+        border-radius: var(--pi-radius-sm);
+        background-color: var(--pi-surface);
+        font-size: var(--pi-c2-size);
+    }
+}

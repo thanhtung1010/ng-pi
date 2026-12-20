@@ -1,0 +1,28 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema",
+    "$id": "NgPiCrudTableSchema",
+    "title": "@ng-pi/base crud-table schematic options",
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string",
+            "description": "Name of the resource / CRUD table component (e.g. users, products).",
+            "$default": {
+                "$source": "argv",
+                "index": 0
+            },
+            "x-prompt": "What resource name should the CRUD table manage? (e.g. users)"
+        },
+        "path": {
+            "type": "string",
+            "default": "src/app",
+            "description": "Directory where the generated component folder will be created."
+        },
+        "virtualScroll": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enable virtual scrolling on PiTable."
+        }
+    },
+    "required": ["name"]
+}

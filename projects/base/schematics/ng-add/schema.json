@@ -1,0 +1,46 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema",
+    "$id": "NgPiNgAddSchema",
+    "title": "@ng-pi/base ng-add options",
+    "type": "object",
+    "properties": {
+        "project": {
+            "type": "string",
+            "description": "Target Angular project name in angular.json."
+        },
+        "preset": {
+            "type": "string",
+            "enum": ["modern", "pixel"],
+            "default": "modern",
+            "description": "Default @ng-pi theme preset.",
+            "x-prompt": {
+                "message": "Which @ng-pi theme preset would you like to use?",
+                "type": "list",
+                "items": [
+                    { "value": "modern", "label": "Modern (clean rounded tokens)" },
+                    { "value": "pixel", "label": "Pixel (retro crisp arcade borders)" }
+                ]
+            }
+        },
+        "density": {
+            "type": "string",
+            "enum": ["compact", "default", "comfortable"],
+            "default": "default",
+            "description": "Default UI density scale.",
+            "x-prompt": {
+                "message": "Choose default spacing density:",
+                "type": "list",
+                "items": [
+                    { "value": "compact", "label": "Compact (dense dashboards)" },
+                    { "value": "default", "label": "Default (4px grid)" },
+                    { "value": "comfortable", "label": "Comfortable (generous touch targets)" }
+                ]
+            }
+        },
+        "primaryColor": {
+            "type": "string",
+            "default": "",
+            "description": "Optional custom primary hex color (e.g. #2563eb)."
+        }
+    }
+}

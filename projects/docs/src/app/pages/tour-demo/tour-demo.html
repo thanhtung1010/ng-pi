@@ -1,0 +1,46 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/feedback/tour</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Tour</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Step-by-step spotlight onboarding overlay built on `PiOverlayService` with SVG target cutouts, auto-repositioning, focus trap, and keyboard navigation.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Interactive Spotlight Walkthrough"
+        description="Launch a 3-step onboarding flow anchored to real interactive buttons below."
+        [code]="basicCode"
+        defaultExpanded
+    >
+        <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+                <button type="button" pi-button variant="primary" icon="compass" (click)="startTour()">
+                    Start Tour
+                </button>
+                <span class="text-xs text-pi-text-muted">{{ statusMessage() }}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 rounded-pi-lg border border-pi-border bg-pi-bg-subtle p-4">
+                <button id="tour-step-create" type="button" pi-button variant="default" icon="plus">
+                    New Project
+                </button>
+                <button id="tour-step-filter" type="button" pi-button variant="default" icon="filter">
+                    Filter Rows
+                </button>
+                <button id="tour-step-publish" type="button" pi-button variant="primary" icon="upload">
+                    Publish Release
+                </button>
+            </div>
+        </div>
+
+        <pi-tour
+            [(open)]="tourOpen"
+            [(current)]="currentStep"
+            [steps]="steps"
+            (finished)="onTourFinished()"
+        />
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

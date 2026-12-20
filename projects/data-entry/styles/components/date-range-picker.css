@@ -1,0 +1,263 @@
+/* ==========================================================================
+   DATE RANGE PICKER (.pi-date-range)
+   ========================================================================== */
+.pi-date-range-picker-host {
+    display: inline-block;
+    width: 100%;
+    vertical-align: middle;
+}
+
+.pi-date-range-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 2);
+    width: 100%;
+    min-height: var(--pi-input-height, 40px);
+    padding-inline: calc(var(--pi-spacing) * 3);
+    border: 1px solid var(--pi-border-strong);
+    border-radius: var(--pi-radius-md);
+    background-color: var(--pi-surface);
+    color: var(--pi-text);
+    font-size: var(--pi-b2-size);
+    cursor: pointer;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+
+    &:hover:not(.pi-date-range-trigger--disabled) {
+        border-color: var(--pi-border-hover);
+    }
+
+    &:focus-visible,
+    &.pi-date-range-trigger--open {
+        outline: none;
+        border-color: var(--pi-primary);
+        box-shadow: 0 0 0 3px var(--pi-sweet);
+    }
+
+    &.pi-date-range-trigger--sm {
+        min-height: var(--pi-control-sm, 32px);
+        font-size: var(--pi-b3-size);
+    }
+
+    &.pi-date-range-trigger--md {
+        min-height: var(--pi-control-md, 36px);
+    }
+
+    &.pi-date-range-trigger--lg {
+        min-height: var(--pi-control-lg, 40px);
+    }
+
+    &.pi-date-range-trigger--error {
+        border-color: var(--pi-error);
+    }
+
+    &.pi-date-range-trigger--warning {
+        border-color: var(--pi-warning);
+    }
+
+    &.pi-date-range-trigger--disabled {
+        background-color: var(--pi-bg-disabled);
+        border-color: var(--pi-border);
+        color: var(--pi-text-disabled);
+        cursor: not-allowed;
+    }
+}
+
+.pi-date-range-icon,
+.pi-date-range-sep {
+    flex-shrink: 0;
+    color: var(--pi-text-muted);
+}
+
+.pi-date-range-part {
+    flex: 1 1 0%;
+    text-align: center;
+    white-space: nowrap;
+
+    &.pi-date-range-part--placeholder {
+        color: var(--pi-text-muted);
+    }
+}
+
+.pi-date-range-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--pi-spacing) * 5);
+    height: calc(var(--pi-spacing) * 5);
+    padding: 0;
+    border: 0;
+    border-radius: var(--pi-radius-sm);
+    background: transparent;
+    color: var(--pi-text-muted);
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--pi-surface-hover);
+        color: var(--pi-text);
+    }
+}
+
+.pi-date-range-panel {
+    position: fixed;
+    display: flex;
+    flex-wrap: wrap;
+    border: 1px solid var(--pi-border);
+    border-radius: var(--pi-radius-lg);
+    background-color: var(--pi-surface);
+    box-shadow: var(--pi-shadow-lg, 0 12px 32px -8px color-mix(in srgb, var(--pi-text) 16%, transparent));
+    overflow: hidden;
+}
+
+.pi-date-range-presets {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--pi-spacing) * 1);
+    min-width: calc(var(--pi-spacing) * 34);
+    padding: calc(var(--pi-spacing) * 3);
+    border-inline-end: 1px solid var(--pi-border);
+    background-color: var(--pi-bg-subtle);
+}
+
+.pi-date-range-preset-btn {
+    padding: calc(var(--pi-spacing) * 1.5) calc(var(--pi-spacing) * 2.5);
+    border: 0;
+    border-radius: var(--pi-radius-sm);
+    background: transparent;
+    color: var(--pi-text);
+    font-size: var(--pi-b3-size);
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--pi-sweet);
+        color: var(--pi-highlight);
+    }
+}
+
+.pi-date-range-calendars {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.pi-date-range-cal {
+    width: calc(var(--pi-spacing) * 68);
+    padding: calc(var(--pi-spacing) * 3);
+
+    & + .pi-date-range-cal {
+        border-inline-start: 1px solid var(--pi-border);
+    }
+}
+
+.pi-date-range-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: calc(var(--pi-spacing) * 2.5);
+}
+
+.pi-date-range-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 0.5);
+}
+
+.pi-date-range-nav-spacer {
+    width: calc(var(--pi-spacing) * 12);
+}
+
+.pi-date-range-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--pi-spacing) * 7);
+    height: calc(var(--pi-spacing) * 7);
+    border: 0;
+    border-radius: var(--pi-radius-sm);
+    background: transparent;
+    color: var(--pi-text-secondary);
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--pi-surface-hover);
+        color: var(--pi-text);
+    }
+}
+
+.pi-date-range-title {
+    font-size: var(--pi-s2-size);
+    font-weight: 600;
+    color: var(--pi-text);
+}
+
+.pi-date-range-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: calc(var(--pi-spacing) * 1);
+}
+
+.pi-date-range-weekday {
+    text-align: center;
+    font-size: var(--pi-c1-size);
+    font-weight: 500;
+    color: var(--pi-text-muted);
+    padding-block: calc(var(--pi-spacing) * 1);
+}
+
+.pi-date-range-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: calc(var(--pi-spacing) * 0.5);
+}
+
+.pi-date-range-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(var(--pi-spacing) * 8);
+    border: 0;
+    border-radius: var(--pi-radius-sm);
+    background: transparent;
+    color: var(--pi-text);
+    font-size: var(--pi-b3-size);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+        background-color: var(--pi-surface-hover);
+    }
+
+    &.pi-date-range-cell--outside {
+        color: var(--pi-text-disabled);
+        opacity: 0.45;
+        cursor: default;
+    }
+
+    &.pi-date-range-cell--disabled {
+        color: var(--pi-text-disabled);
+        cursor: not-allowed;
+        text-decoration: line-through;
+    }
+
+    &.pi-date-range-cell--today {
+        border: 1px solid var(--pi-primary);
+        color: var(--pi-highlight);
+        font-weight: 600;
+    }
+
+    &.pi-date-range-cell--in-range,
+    &.pi-date-range-cell--in-preview {
+        background-color: var(--pi-sweet);
+        color: var(--pi-on-sweet);
+        border-radius: 0;
+    }
+
+    &.pi-date-range-cell--in-preview {
+        border-block: 1px dashed var(--pi-primary);
+    }
+
+    &.pi-date-range-cell--start,
+    &.pi-date-range-cell--end {
+        background-color: var(--pi-primary);
+        color: var(--pi-primary-fg);
+        font-weight: 600;
+    }
+}

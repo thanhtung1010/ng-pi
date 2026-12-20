@@ -9,6 +9,11 @@
             "glob": "**/*.css",
             "input": "styles",
             "output": "styles"
+        },
+        {
+            "glob": "**/*",
+            "input": "schematics",
+            "output": "schematics"
         }
     ]
 }

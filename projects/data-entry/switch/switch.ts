@@ -4,6 +4,7 @@ import {
     booleanAttribute,
     computed,
     forwardRef,
+    inject,
     input,
     model,
     output,
@@ -12,6 +13,11 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormCheckboxControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
+import {
+    PI_FORM_FIELD_CONTEXT,
+    PiSignalValidationError,
+    providePiFormControlBridge,
+} from '@ng-pi/data-entry/form';
 import { PI_SWITCH_SIZE } from './switch.types';
 
 @Component({
@@ -25,18 +31,22 @@ import { PI_SWITCH_SIZE } from './switch.types';
             useExisting: forwardRef(() => PiSwitch),
             multi: true,
         },
+        providePiFormControlBridge(() => PiSwitch),
     ],
     host: {
         class: 'pi-switch-host',
     },
 })
 export class PiSwitch implements ControlValueAccessor, FormCheckboxControl {
+    private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
+
     readonly checked = model<boolean>(false);
     readonly size = input<PI_SWITCH_SIZE>('md');
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
+    readonly errors = input<readonly PiSignalValidationError[]>([]);
     readonly status = input<'default' | 'error' | 'warning'>('default');
     readonly loading = input(false, { transform: booleanAttribute });
     readonly checkedLabel = input<string | undefined>(undefined);
@@ -75,7 +85,9 @@ export class PiSwitch implements ControlValueAccessor, FormCheckboxControl {
     });
 
     protected readonly ariaChecked = computed(() => (this.checked() ? 'true' : 'false'));
-    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+    protected readonly isInvalid = computed(
+        () => this.invalid() || this.status() === 'error' || Boolean(this._formField?.isInvalid())
+    );
 
     protected readonly rootClasses = computed(() => {
         const classes = ['pi-switch', `pi-switch--${this.size()}`];

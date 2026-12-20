@@ -4,6 +4,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     ElementRef,
     TemplateRef,
     booleanAttribute,
@@ -13,20 +14,39 @@ import {
     inject,
     input,
     model,
+    numberAttribute,
     output,
     signal,
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
-import { PiOverlayService } from '@ng-pi/base/internal/overlay';
+import { createRovingKeyManager } from '@ng-pi/base/a11y';
 import { IconComponent } from '@ng-pi/base/icon';
+import { PiOverlayService } from '@ng-pi/base/overlay';
 import { ResultComponent } from '@ng-pi/base/result';
+import { PiVirtualForDirective, PiVirtualScrollComponent } from '@ng-pi/base/virtual-scroll';
+import {
+    PI_FORM_FIELD_CONTEXT,
+    PiSignalValidationError,
+    providePiFormControlBridge,
+} from '@ng-pi/data-entry/form';
 import { IPiSelectOption, PI_SELECT_SIZE } from './select.types';
 
 @Component({
     selector: 'pi-select',
-    imports: [IconComponent, NgTemplateOutlet, ResultComponent, Combobox, ComboboxPopup, ComboboxWidget, Listbox, Option],
+    imports: [
+        IconComponent,
+        NgTemplateOutlet,
+        ResultComponent,
+        Combobox,
+        ComboboxPopup,
+        ComboboxWidget,
+        Listbox,
+        Option,
+        PiVirtualScrollComponent,
+        PiVirtualForDirective,
+    ],
     templateUrl: './select.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -35,6 +55,7 @@ import { IPiSelectOption, PI_SELECT_SIZE } from './select.types';
             useExisting: forwardRef(() => PiSelect),
             multi: true,
         },
+        providePiFormControlBridge(() => PiSelect),
     ],
     host: {
         class: 'pi-select-host',
@@ -44,6 +65,8 @@ export class PiSelect
     implements ControlValueAccessor, FormValueControl<string | readonly string[] | null>
 {
     private readonly _overlay = inject(PiOverlayService);
+    private readonly _destroyRef = inject(DestroyRef);
+    private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
 
     readonly options = input<readonly IPiSelectOption[]>([]);
     readonly value = model<string | readonly string[] | null>(null);
@@ -59,8 +82,13 @@ export class PiSelect
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
     readonly required = input(false, { transform: booleanAttribute });
+    readonly errors = input<readonly PiSignalValidationError[]>([]);
     readonly loading = input(false, { transform: booleanAttribute });
     readonly status = input<'default' | 'error' | 'warning'>('default');
+    readonly virtualScroll = input(false, { transform: booleanAttribute });
+    readonly virtualItemSize = input(36, { transform: numberAttribute });
+    readonly virtualHeight = input(240, { transform: numberAttribute });
+    readonly virtualOverscan = input(4, { transform: numberAttribute });
     readonly optionTemplate = input<TemplateRef<{ $implicit: IPiSelectOption; selected: boolean }> | null>(null);
     readonly tagTemplate = input<TemplateRef<{ $implicit: { value: string; label: string } }> | null>(null);
 
@@ -79,39 +107,10 @@ export class PiSelect
 
     protected readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerRef');
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
+    protected readonly virtualScrollRef = viewChild<PiVirtualScrollComponent>('virtualScrollRef');
 
     private _onChange: (value: string | readonly string[] | null) => void = () => undefined;
     private _onTouched: () => void = () => undefined;
-
-    constructor() {
-
-        effect((onCleanup) => {
-            if (!this.open()) return;
-            const trigger = this.triggerRef()?.nativeElement;
-            const panel = this.panelRef()?.nativeElement;
-            if (!trigger || !panel) return;
-
-            const updatePosition = (): void => {
-                const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
-                this.coords.set({
-                    top: pos.top,
-                    left: pos.left,
-                    width: trigger.offsetWidth,
-                    transformOrigin: pos.transformOrigin,
-                });
-            };
-
-            updatePosition();
-
-            const unbind = this._overlay.bindDismiss({
-                panelEl: panel,
-                triggerEl: trigger,
-                onReposition: updatePosition,
-                onDismiss: () => this.open.set(false),
-            });
-            onCleanup(unbind);
-        });
-    }
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
 
@@ -130,7 +129,9 @@ export class PiSelect
 
     protected readonly hasValue = computed(() => this.selectedArray().length > 0);
 
-    protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
+    protected readonly isInvalid = computed(
+        () => this.invalid() || this.status() === 'error' || Boolean(this._formField?.isInvalid())
+    );
 
     protected readonly triggerClasses = computed(() => {
         const classes = ['pi-select-trigger', `pi-select-trigger--${this.size()}`];
@@ -167,14 +168,100 @@ export class PiSelect
             });
     });
 
+    protected readonly keyManager = createRovingKeyManager({
+        items: this.filteredOptions,
+        orientation: 'vertical',
+        wrap: true,
+        typeahead: true,
+        isDisabled: (opt) => Boolean(opt.disabled),
+        getLabel: (opt) => opt.label,
+        onActiveIndexChange: (idx) => {
+            if (idx >= 0 && this.virtualScroll()) {
+                this.virtualScrollRef()?.ensureIndexVisible(idx);
+            }
+        },
+    });
+
+    protected readonly activeVirtualIndex = computed(() => this.keyManager.activeIndex());
+
+    protected readonly trackOption = (
+        _index: number,
+        opt: IPiSelectOption & { selected: boolean; classes: string }
+    ): string => opt.value;
+
+    constructor() {
+        this._destroyRef.onDestroy(() => this.keyManager.destroy());
+
+        effect((onCleanup) => {
+            if (!this.open()) return;
+            const trigger = this.triggerRef()?.nativeElement;
+            const panel = this.panelRef()?.nativeElement;
+            if (!trigger || !panel) return;
+
+            const updatePosition = (): void => {
+                const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
+                this.coords.set({
+                    top: pos.top,
+                    left: pos.left,
+                    width: trigger.offsetWidth,
+                    transformOrigin: pos.transformOrigin,
+                });
+            };
+
+            updatePosition();
+
+            const unbind = this._overlay.bindDismiss({
+                panelEl: panel,
+                triggerEl: trigger,
+                onReposition: updatePosition,
+                onDismiss: () => this.open.set(false),
+            });
+            onCleanup(unbind);
+        });
+    }
+
     protected onExpandedChange(next: boolean): void {
         if (this.isDisabled()) return;
         this.open.set(next);
         if (next) {
             this.query.set('');
+            const selected = this.selectedArray()[0];
+            if (selected) {
+                this.keyManager.setActiveByPredicate((opt) => opt.value === selected);
+            } else {
+                this.keyManager.reset();
+            }
         } else {
+            this.keyManager.reset();
             this._onTouched();
             this.touch.emit();
+        }
+    }
+
+    protected onVirtualKeyDown(event: KeyboardEvent): void {
+        if (this.isDisabled() || !this.open()) return;
+        if (event.key === 'Enter' || event.key === ' ') {
+            const active = this.keyManager.activeItem();
+            if (active && !active.disabled) {
+                event.preventDefault();
+                this.selectVirtualOption(active);
+            }
+            return;
+        }
+        this.keyManager.onKeyDown(event);
+    }
+
+    protected selectVirtualOption(opt: IPiSelectOption): void {
+        if (this.isDisabled() || opt.disabled) return;
+        if (this.multiple()) {
+            const current = this.selectedArray();
+            const next = current.includes(opt.value)
+                ? current.filter((v) => v !== opt.value)
+                : [...current, opt.value];
+            this._commit(next);
+        } else {
+            this._commit(opt.value);
+            this.open.set(false);
         }
     }
 
@@ -205,6 +292,7 @@ export class PiSelect
     protected onSearchInput(event: Event): void {
         const val = (event.target as HTMLInputElement).value;
         this.query.set(val);
+        this.keyManager.reset();
         this.searchChange.emit(val);
     }
 
@@ -237,7 +325,7 @@ export class PiSelect
         this.value.set(val);
         this._onChange(val);
         this._onTouched();
-            this.touch.emit();
+        this.touch.emit();
     }
 
     writeValue(value: string | readonly string[] | null): void {

@@ -20,7 +20,39 @@
             </a>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-3">
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+            <button
+                type="button"
+                (click)="onOpenCommand()"
+                class="inline-flex h-8 cursor-pointer items-center gap-2 rounded-pi-md border border-pi-border bg-pi-bg-subtle px-2.5 text-xs text-pi-text-secondary transition-colors hover:border-pi-border-hover hover:text-pi-text"
+                [attr.aria-label]="'SHELL.SEARCH_COMPONENTS' | translate"
+            >
+                <pi-icon name="search" [size]="13" />
+                <span class="hidden md:inline">{{ 'SHELL.SEARCH_COMPONENTS' | translate }}</span>
+                <kbd class="rounded border border-pi-border-strong bg-pi-surface px-1 py-0.5 font-mono text-[10px] font-semibold text-pi-text-muted">⌘K</kbd>
+            </button>
+
+            <div
+                role="group"
+                [attr.aria-label]="'SHELL.DENSITY_GROUP' | translate"
+                class="hidden items-center gap-0.5 rounded-pi-md border border-pi-border bg-pi-bg-subtle p-0.5 xl:inline-flex"
+            >
+                @for (item of themeService.densities; track item.value) {
+                    <button
+                        type="button"
+                        (click)="onSelectDensity(item.value)"
+                        class="cursor-pointer rounded-pi-sm px-2 py-1 text-xs font-medium transition-colors"
+                        [class.bg-pi-surface]="themeService.density() === item.value"
+                        [class.text-pi-primary]="themeService.density() === item.value"
+                        [class.font-semibold]="themeService.density() === item.value"
+                        [class.shadow-pi-sm]="themeService.density() === item.value"
+                        [class.text-pi-text-secondary]="themeService.density() !== item.value"
+                    >
+                        {{ item.labelKey | translate }}
+                    </button>
+                }
+            </div>
+
             <div
                 role="group"
                 [attr.aria-label]="'SHELL.PRESET_GROUP' | translate"
@@ -111,6 +143,16 @@
                     >
                         <pi-icon name="rocket" [size]="15" />
                         <span>{{ 'NAV.GETTING_STARTED' | translate }}</span>
+                    </a>
+                    <a
+                        routerLink="/guides/theme"
+                        routerLinkActive="border-pi-sweet-border bg-pi-sweet text-pi-on-sweet font-semibold"
+                        ariaCurrentWhenActive="page"
+                        class="flex items-center gap-2 rounded-pi-md border border-transparent px-3 py-2 text-[13.5px] font-medium text-pi-text-secondary no-underline transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
+                        (click)="onCloseMobileMenu()"
+                    >
+                        <pi-icon name="palette" [size]="15" />
+                        <span>{{ 'NAV.THEME_GUIDE' | translate }}</span>
                     </a>
                 </div>
 
@@ -228,4 +270,11 @@
             </div>
         </main>
     </div>
+
+    <pi-command
+        [(open)]="commandOpen"
+        [groups]="commandGroups"
+        placeholder="Search components, guides, or packages..."
+        (itemSelect)="onCommandSelect($event)"
+    />
 </div>

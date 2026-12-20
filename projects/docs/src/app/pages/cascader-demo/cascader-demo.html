@@ -1,0 +1,34 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-entry/cascader</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Cascader</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Multi-level hierarchical selector with searchable paths, hover expansion, async lazy children, keyboard navigation, and Signal Forms + CVA support.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Searchable, Hover Expand & Lazy Loading"
+        description="Explore nested locations with click/hover expansion, instant search filtering, or async child loading."
+        [code]="basicCode"
+        defaultExpanded
+    >
+        <div class="grid gap-4 sm:grid-cols-3">
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-secondary">Searchable (Click)</div>
+                <pi-cascader [(value)]="location" [options]="options" searchable clearable />
+                <p class="text-xs text-pi-text-muted">Value: <code class="font-mono">{{ locationLabel() }}</code></p>
+            </div>
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-secondary">Hover Expand</div>
+                <pi-cascader [(value)]="hoverPath" [options]="options" expandTrigger="hover" placeholder="Hover to expand..." />
+            </div>
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-secondary">Lazy Load Children</div>
+                <pi-cascader [(value)]="lazyPath" [options]="lazyOptions" [loadData]="loadChildren" placeholder="Click to lazy load..." />
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

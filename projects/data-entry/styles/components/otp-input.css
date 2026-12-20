@@ -1,0 +1,76 @@
+/* ==========================================================================
+   OTP INPUT (.pi-otp)
+   ========================================================================== */
+.pi-otp-input-host {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.pi-otp {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 2);
+}
+
+.pi-otp-slot {
+    width: calc(var(--pi-spacing) * 10);
+    height: calc(var(--pi-spacing) * 10);
+    padding: 0;
+    border: 1px solid var(--pi-border-strong);
+    border-radius: var(--pi-radius-md);
+    background-color: var(--pi-surface);
+    color: var(--pi-text);
+    font-family: var(--pi-font-mono);
+    font-size: var(--pi-s1-size);
+    font-weight: 600;
+    text-align: center;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+
+    &:focus {
+        outline: none;
+        border-color: var(--pi-primary);
+        box-shadow: 0 0 0 3px var(--pi-sweet);
+    }
+
+    &.pi-otp-slot--sm {
+        width: var(--pi-control-sm, 32px);
+        height: var(--pi-control-sm, 32px);
+        font-size: var(--pi-s2-size);
+    }
+
+    &.pi-otp-slot--md {
+        width: var(--pi-control-md, 36px);
+        height: var(--pi-control-md, 36px);
+    }
+
+    &.pi-otp-slot--lg {
+        width: var(--pi-control-lg, 40px);
+        height: var(--pi-control-lg, 40px);
+    }
+
+    &.pi-otp-slot--filled {
+        border-color: var(--pi-border-hover);
+        background-color: var(--pi-bg-subtle);
+    }
+
+    &.pi-otp-slot--error {
+        border-color: var(--pi-error);
+    }
+
+    &.pi-otp-slot--warning {
+        border-color: var(--pi-warning);
+    }
+
+    &.pi-otp-slot--disabled {
+        background-color: var(--pi-bg-disabled);
+        border-color: var(--pi-border);
+        color: var(--pi-text-disabled);
+        cursor: not-allowed;
+    }
+}
+
+.pi-otp-separator {
+    color: var(--pi-text-muted);
+    font-weight: 600;
+    user-select: none;
+}

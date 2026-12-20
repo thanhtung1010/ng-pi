@@ -21,11 +21,14 @@ import {
 } from '@angular/core';
 import { NgControl, ValidationErrors, Validators } from '@angular/forms';
 import { PI_FORM_PARENT } from './form';
+import { PI_FORM_CONTROL_BRIDGE, PiSignalValidationError } from './form-control-bridge';
 
 export interface IPiFormFieldContext {
     readonly controlId: Signal<string>;
     readonly describedBy: Signal<string | null>;
     readonly isInvalid: Signal<boolean>;
+    readonly isDisabled: Signal<boolean>;
+    readonly isTouched: Signal<boolean>;
 }
 
 export const PI_FORM_FIELD_CONTEXT = new InjectionToken<IPiFormFieldContext>(
@@ -55,6 +58,25 @@ const DEFAULT_ERROR_MESSAGES: IPiFormErrorMessages = {
     pattern: 'Invalid format.',
     invalid: 'Invalid value.',
 };
+
+function formatSignalValidationErrors(
+    errors: readonly PiSignalValidationError[] | undefined,
+    overrides: Partial<IPiFormErrorMessages>
+): string {
+    if (!errors || errors.length === 0) return '';
+    const first = errors[0];
+    if (first.message) return first.message;
+    const msgs = { ...DEFAULT_ERROR_MESSAGES, ...overrides };
+    const kind = (first.kind ?? '').toLowerCase();
+    if (kind === 'required') return msgs.required;
+    if (kind === 'email') return msgs.email;
+    if (kind === 'minlength' || kind === 'min_length') return msgs.minlength;
+    if (kind === 'maxlength' || kind === 'max_length') return msgs.maxlength;
+    if (kind === 'min') return msgs.min;
+    if (kind === 'max') return msgs.max;
+    if (kind === 'pattern') return msgs.pattern;
+    return msgs.invalid;
+}
 
 function formatValidationError(
     errors: ValidationErrors | null,
@@ -143,6 +165,7 @@ export class PiFormFieldComponent implements IPiFormFieldContext {
         descendants: true,
     });
     private readonly _ngControl = contentChild(NgControl, { descendants: true });
+    private readonly _bridgeControl = contentChild(PI_FORM_CONTROL_BRIDGE, { descendants: true });
 
     private readonly _controlTick = signal(0);
 
@@ -157,6 +180,7 @@ export class PiFormFieldComponent implements IPiFormFieldContext {
         const classes = ['pi-form-field'];
         if (this.isHorizontal()) classes.push('pi-form-field--horizontal');
         if (this.isInvalid()) classes.push('pi-form-field--invalid');
+        if (this.isDisabled()) classes.push('pi-form-field--disabled');
         return classes.join(' ');
     });
 
@@ -171,14 +195,39 @@ export class PiFormFieldComponent implements IPiFormFieldContext {
     protected readonly isRequired = computed(() => {
         const explicit = this.required();
         if (explicit !== undefined) return explicit;
+        const bridge = this._bridgeControl();
+        if (bridge?.required && bridge.required()) return true;
         this._controlTick();
         const ctrl = this._ngControl()?.control;
         return ctrl ? ctrl.hasValidator(Validators.required) : false;
     });
 
+    readonly isDisabled = computed(() => {
+        const bridge = this._bridgeControl();
+        if (bridge && bridge.disabled()) return true;
+        this._controlTick();
+        return Boolean(this._ngControl()?.control?.disabled);
+    });
+
+    readonly isTouched = computed(() => {
+        const bridge = this._bridgeControl();
+        if (bridge && bridge.touched()) return true;
+        this._controlTick();
+        const ctrl = this._ngControl()?.control;
+        return Boolean(ctrl && (ctrl.touched || ctrl.dirty));
+    });
+
     protected readonly resolvedError = computed(() => {
         const explicit = this.error();
         if (explicit) return explicit;
+
+        const bridge = this._bridgeControl();
+        if (bridge && bridge.invalid() && bridge.touched()) {
+            const signalMsg = formatSignalValidationErrors(bridge.errors?.(), this.errorMessages());
+            if (signalMsg) return signalMsg;
+            return this.errorMessages().invalid ?? DEFAULT_ERROR_MESSAGES.invalid;
+        }
+
         this._controlTick();
         const ctrl = this._ngControl()?.control;
         if (!ctrl || !ctrl.invalid || !(ctrl.touched || ctrl.dirty)) {
@@ -187,7 +236,11 @@ export class PiFormFieldComponent implements IPiFormFieldContext {
         return formatValidationError(ctrl.errors, this.errorMessages());
     });
 
-    readonly isInvalid = computed(() => Boolean(this.resolvedError() || this.hasCustomError()));
+    readonly isInvalid = computed(() => {
+        if (this.resolvedError() || this.hasCustomError()) return true;
+        const bridge = this._bridgeControl();
+        return Boolean(bridge && bridge.invalid() && bridge.touched());
+    });
 
     readonly describedBy = computed<string | null>(() => {
         if (this.isInvalid()) return this.errorId;
@@ -245,15 +298,15 @@ export class PiFormFieldComponent implements IPiFormFieldContext {
 
         afterNextRender(() => {
             if (!isDevMode()) return;
-            if (this._ngControl() || this._customControl()) return;
+            if (this._ngControl() || this._customControl() || this._bridgeControl()) return;
             const hasControlEl = Boolean(
                 this._hostRef.nativeElement.querySelector(
-                    'input, select, textarea, pi-input, pi-textarea, pi-editor, pi-input-number, pi-select, pi-date-picker, pi-time-picker, [role="combobox"], [role="textbox"]'
+                    'input, select, textarea, pi-input, pi-textarea, pi-editor, pi-input-number, pi-select, pi-autocomplete, pi-date-picker, pi-date-range-picker, pi-time-picker, pi-cascader, pi-tree-select, pi-otp-input, pi-color-picker, pi-mention, [role="combobox"], [role="textbox"]'
                 )
             );
             if (!hasControlEl) {
                 console.warn(
-                    '<pi-form-field> requires a form control child (e.g. pi-input, pi-textarea, pi-editor, pi-select, pi-input-number, pi-date-picker, pi-time-picker, or a native input).'
+                    '<pi-form-field> requires a form control child (e.g. pi-input, pi-textarea, pi-select, pi-date-picker, or a native input).'
                 );
             }
         });
