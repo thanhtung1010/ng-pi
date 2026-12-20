@@ -1,0 +1,211 @@
+<div [class]="containerClasses()" [attr.aria-disabled]="isDisabled() ? 'true' : null">
+    <!-- Source panel -->
+    <section class="pi-transfer-panel" [attr.aria-label]="sourceTitle()">
+        <header class="pi-transfer-header">
+            <div class="pi-transfer-header-main">
+                @if (showSelectAll()) {
+                    <pi-checkbox
+                        [checked]="sourceAllChecked()"
+                        [indeterminate]="sourceIndeterminate()"
+                        [disabled]="sourceSelectAllDisabled()"
+                        (checkedChange)="onToggleAll('left', $event)"
+                    />
+                }
+                <span class="pi-transfer-count">{{ sourceCountLabel() }}</span>
+            </div>
+            <span class="pi-transfer-title">{{ sourceTitle() }}</span>
+        </header>
+
+        @if (showSearch()) {
+            <div class="pi-transfer-search">
+                <pi-icon name="search" [size]="14" class="pi-transfer-search-icon" />
+                <input
+                    type="text"
+                    class="pi-transfer-search-input"
+                    [value]="sourceQuery()"
+                    [placeholder]="searchPlaceholder()"
+                    [disabled]="isDisabled()"
+                    (input)="onSearchInput('left', $event)"
+                />
+                @if (sourceQuery()) {
+                    <button
+                        type="button"
+                        class="pi-transfer-search-clear"
+                        aria-label="Clear search"
+                        (click)="onClearSearch('left')"
+                    >
+                        <pi-icon name="x" [size]="12" />
+                    </button>
+                }
+            </div>
+        }
+
+        <div class="pi-transfer-body" [style.height]="listHeight()">
+            @if (sourceRows().length > 0) {
+                <ul class="pi-transfer-list" role="listbox" aria-multiselectable="true">
+                    @for (row of sourceRows(); track row.item.key) {
+                        <li
+                            role="option"
+                            [class]="row.classes"
+                            [attr.aria-selected]="row.selected"
+                            [attr.aria-disabled]="row.disabled ? 'true' : null"
+                            (click)="onRowClick('left', row.item)"
+                        >
+                            <span class="pi-transfer-item-check" (click)="$event.stopPropagation()">
+                                <pi-checkbox
+                                    [checked]="row.selected"
+                                    [disabled]="row.disabled"
+                                    (checkedChange)="onToggleItem('left', row.item, $event)"
+                                />
+                            </span>
+                            <div class="pi-transfer-item-content">
+                                @if (customItemTemplate(); as tpl) {
+                                    <ng-container
+                                        [ngTemplateOutlet]="tpl.templateRef"
+                                        [ngTemplateOutletContext]="row.context"
+                                    />
+                                } @else {
+                                    <span class="pi-transfer-item-title">{{ row.item.title }}</span>
+                                    @if (row.item.description) {
+                                        <span class="pi-transfer-item-desc">{{ row.item.description }}</span>
+                                    }
+                                }
+                            </div>
+                        </li>
+                    }
+                </ul>
+            } @else {
+                <div class="pi-transfer-empty">{{ emptyText() }}</div>
+            }
+        </div>
+    </section>
+
+    <!-- Operation buttons -->
+    <div class="pi-transfer-operations">
+        <button
+            pi-button
+            type="button"
+            variant="primary"
+            size="sm"
+            [disabled]="!canMoveRight()"
+            [attr.aria-label]="moveRightAriaLabel()"
+            (click)="moveToTarget()"
+        >
+            @if (moveRightLabel()) {
+                <span>{{ moveRightLabel() }}</span>
+            }
+            <pi-icon name="chevron-right" [size]="14" />
+        </button>
+
+        @if (!oneWay()) {
+            <button
+                pi-button
+                type="button"
+                variant="primary"
+                size="sm"
+                [disabled]="!canMoveLeft()"
+                [attr.aria-label]="moveLeftAriaLabel()"
+                (click)="moveToSource()"
+            >
+                <pi-icon name="chevron-left" [size]="14" />
+                @if (moveLeftLabel()) {
+                    <span>{{ moveLeftLabel() }}</span>
+                }
+            </button>
+        }
+    </div>
+
+    <!-- Target panel -->
+    <section class="pi-transfer-panel" [attr.aria-label]="targetTitle()">
+        <header class="pi-transfer-header">
+            <div class="pi-transfer-header-main">
+                @if (showSelectAll() && !oneWay()) {
+                    <pi-checkbox
+                        [checked]="targetAllChecked()"
+                        [indeterminate]="targetIndeterminate()"
+                        [disabled]="targetSelectAllDisabled()"
+                        (checkedChange)="onToggleAll('right', $event)"
+                    />
+                }
+                <span class="pi-transfer-count">{{ targetCountLabel() }}</span>
+            </div>
+            <span class="pi-transfer-title">{{ targetTitle() }}</span>
+        </header>
+
+        @if (showSearch()) {
+            <div class="pi-transfer-search">
+                <pi-icon name="search" [size]="14" class="pi-transfer-search-icon" />
+                <input
+                    type="text"
+                    class="pi-transfer-search-input"
+                    [value]="targetQuery()"
+                    [placeholder]="searchPlaceholder()"
+                    [disabled]="isDisabled()"
+                    (input)="onSearchInput('right', $event)"
+                />
+                @if (targetQuery()) {
+                    <button
+                        type="button"
+                        class="pi-transfer-search-clear"
+                        aria-label="Clear search"
+                        (click)="onClearSearch('right')"
+                    >
+                        <pi-icon name="x" [size]="12" />
+                    </button>
+                }
+            </div>
+        }
+
+        <div class="pi-transfer-body" [style.height]="listHeight()">
+            @if (targetRows().length > 0) {
+                <ul class="pi-transfer-list" role="listbox" [attr.aria-multiselectable]="!oneWay()">
+                    @for (row of targetRows(); track row.item.key) {
+                        <li
+                            role="option"
+                            [class]="row.classes"
+                            [attr.aria-selected]="row.selected"
+                            [attr.aria-disabled]="row.disabled ? 'true' : null"
+                            (click)="onRowClick('right', row.item)"
+                        >
+                            @if (!oneWay()) {
+                                <span class="pi-transfer-item-check" (click)="$event.stopPropagation()">
+                                    <pi-checkbox
+                                        [checked]="row.selected"
+                                        [disabled]="row.disabled"
+                                        (checkedChange)="onToggleItem('right', row.item, $event)"
+                                    />
+                                </span>
+                            }
+                            <div class="pi-transfer-item-content">
+                                @if (customItemTemplate(); as tpl) {
+                                    <ng-container
+                                        [ngTemplateOutlet]="tpl.templateRef"
+                                        [ngTemplateOutletContext]="row.context"
+                                    />
+                                } @else {
+                                    <span class="pi-transfer-item-title">{{ row.item.title }}</span>
+                                    @if (row.item.description) {
+                                        <span class="pi-transfer-item-desc">{{ row.item.description }}</span>
+                                    }
+                                }
+                            </div>
+                            @if (oneWay()) {
+                                <button
+                                    type="button"
+                                    class="pi-transfer-item-remove"
+                                    [disabled]="row.disabled"
+                                    [attr.aria-label]="removeItemAriaLabel()"
+                                    (click)="$event.stopPropagation(); onRemoveTargetItem(row.item)"
+                                >
+                                    <pi-icon name="trash-2" [size]="14" />
+                                </button>
+                            }
+                        </li>
+                    }
+                </ul>
+            } @else {
+                <div class="pi-transfer-empty">{{ emptyText() }}</div>
+            }
+        </div>
+    </section>
+</div>

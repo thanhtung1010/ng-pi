@@ -1,0 +1,266 @@
+/* ==========================================================================
+   TRANSFER (.pi-transfer)
+   ========================================================================== */
+.pi-transfer-host {
+    display: block;
+    width: 100%;
+}
+
+.pi-transfer {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 3);
+    width: 100%;
+
+    &.pi-transfer--error {
+        & .pi-transfer-panel {
+            border-color: var(--pi-error);
+        }
+    }
+
+    &.pi-transfer--warning {
+        & .pi-transfer-panel {
+            border-color: var(--pi-warning);
+        }
+    }
+
+    &.pi-transfer--disabled {
+        & .pi-transfer-panel {
+            background-color: var(--pi-bg-disabled);
+            border-color: var(--pi-border);
+        }
+    }
+}
+
+.pi-transfer-panel {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--pi-border-strong);
+    border-radius: var(--pi-radius-md);
+    background-color: var(--pi-surface);
+    overflow: hidden;
+    transition: border-color 150ms ease;
+}
+
+.pi-transfer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--pi-spacing) * 2);
+    min-height: calc(var(--pi-spacing) * 10);
+    padding: calc(var(--pi-spacing) * 2) calc(var(--pi-spacing) * 3);
+    border-bottom: 1px solid var(--pi-border);
+    background-color: var(--pi-bg-subtle);
+}
+
+.pi-transfer-header-main {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 2);
+}
+
+.pi-transfer-count {
+    font-size: var(--pi-b3-size);
+    line-height: var(--pi-b3-lh);
+    color: var(--pi-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.pi-transfer-title {
+    font-size: var(--pi-s2-size);
+    line-height: var(--pi-s2-lh);
+    font-weight: 600;
+    color: var(--pi-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pi-transfer-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: calc(var(--pi-spacing) * 2) calc(var(--pi-spacing) * 3);
+    border-bottom: 1px solid var(--pi-border);
+}
+
+.pi-transfer-search-icon {
+    position: absolute;
+    inset-inline-start: calc(var(--pi-spacing) * 5);
+    color: var(--pi-text-muted);
+    pointer-events: none;
+}
+
+.pi-transfer-search-input {
+    width: 100%;
+    height: var(--pi-control-sm, 32px);
+    padding-block: 0;
+    padding-inline-start: calc(var(--pi-spacing) * 7);
+    padding-inline-end: calc(var(--pi-spacing) * 7);
+    border: 1px solid var(--pi-border-strong);
+    border-radius: var(--pi-radius-sm);
+    background-color: var(--pi-surface);
+    color: var(--pi-text);
+    font-family: var(--pi-font-sans);
+    font-size: var(--pi-b2-size);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+
+    &::placeholder {
+        color: var(--pi-text-muted);
+    }
+
+    &:focus {
+        outline: none;
+        border-color: var(--pi-primary);
+        box-shadow: 0 0 0 3px var(--pi-sweet);
+    }
+
+    &:disabled {
+        background-color: var(--pi-bg-disabled);
+        color: var(--pi-text-disabled);
+        cursor: not-allowed;
+    }
+}
+
+.pi-transfer-search-clear {
+    position: absolute;
+    inset-inline-end: calc(var(--pi-spacing) * 4.5);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--pi-spacing) * 5);
+    height: calc(var(--pi-spacing) * 5);
+    padding: 0;
+    border: none;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--pi-text-muted);
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--pi-bg-muted);
+        color: var(--pi-text);
+    }
+}
+
+.pi-transfer-body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.pi-transfer-list {
+    margin: 0;
+    padding: var(--pi-spacing) 0;
+    list-style: none;
+}
+
+.pi-transfer-item {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 2.5);
+    padding: calc(var(--pi-spacing) * 2) calc(var(--pi-spacing) * 3);
+    cursor: pointer;
+    transition: background-color 120ms ease;
+
+    &:hover:not(.pi-transfer-item--disabled) {
+        background-color: var(--pi-surface-hover);
+    }
+
+    &.pi-transfer-item--selected {
+        background-color: var(--pi-bg-selected);
+    }
+
+    &.pi-transfer-item--disabled {
+        color: var(--pi-text-disabled);
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+}
+
+.pi-transfer-item-check {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.pi-transfer-item-content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pi-transfer-item-title {
+    font-size: var(--pi-b2-size);
+    line-height: var(--pi-b2-lh);
+    color: var(--pi-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pi-transfer-item-desc {
+    font-size: var(--pi-c1-size);
+    line-height: var(--pi-c1-lh);
+    color: var(--pi-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pi-transfer-item-remove {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--pi-spacing) * 6);
+    height: calc(var(--pi-spacing) * 6);
+    padding: 0;
+    border: none;
+    border-radius: var(--pi-radius-sm);
+    background: transparent;
+    color: var(--pi-text-muted);
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+
+    &:hover:not(:disabled) {
+        background-color: var(--pi-error-bg);
+        color: var(--pi-error);
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+}
+
+.pi-transfer-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: calc(var(--pi-spacing) * 6);
+    font-size: var(--pi-b2-size);
+    color: var(--pi-text-muted);
+    text-align: center;
+}
+
+.pi-transfer-operations {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: calc(var(--pi-spacing) * 2);
+}
+
+@media (max-width: 640px) {
+    .pi-transfer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pi-transfer-operations {
+        flex-direction: row;
+        justify-content: center;
+    }
+}

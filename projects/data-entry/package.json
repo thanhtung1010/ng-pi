@@ -170,6 +170,12 @@
         },
         "./styles/components/rate.css": {
             "default": "./styles/components/rate.css"
+        },
+        "./transfer.css": {
+            "default": "./styles/components/transfer.css"
+        },
+        "./styles/components/transfer.css": {
+            "default": "./styles/components/transfer.css"
         }
     }
 }

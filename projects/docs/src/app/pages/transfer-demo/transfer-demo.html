@@ -1,0 +1,46 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-entry/transfer</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Transfer</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Enterprise dual-list shuttle control for assigning items between source and target columns with search filtering, select-all checkboxes, one-way mode, custom templates, and Signal Forms + CVA parity.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Searchable RBAC Permission Transfer"
+        description="Select items in either list, filter by title or description, and move them across panels."
+        [code]="basicCode"
+        defaultExpanded
+    >
+        <div class="space-y-3">
+            <pi-transfer
+                [dataSource]="permissions"
+                [(value)]="assignedKeys"
+                [titles]="['Available Permissions', 'Assigned Permissions']"
+                showSearch
+                (moved)="onMoved($event)"
+            />
+            <p class="text-xs text-pi-text-muted">
+                Target keys: <code class="font-mono">{{ assignedKeysLabel() }}</code>
+                · Last move: <code class="font-mono">{{ lastMove() }}</code>
+            </p>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="One-Way Mode"
+        description="Use oneWay for streamlined selection lists where assigned items can be removed with a single click."
+        [code]="oneWayCode"
+    >
+        <pi-transfer
+            [dataSource]="permissions"
+            [(value)]="oneWayKeys"
+            [titles]="['Catalog', 'Selected']"
+            oneWay
+            listHeight="220px"
+        />
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>
