@@ -1,0 +1,60 @@
+<section
+    [class]="containerClasses()"
+    role="region"
+    aria-roledescription="carousel"
+    [attr.aria-label]="ariaLabel()"
+    tabindex="0"
+    (mouseenter)="onMouseEnter()"
+    (mouseleave)="onMouseLeave()"
+    (focusin)="onFocusIn()"
+    (focusout)="onFocusOut()"
+    (keydown)="onKeyDown($event)"
+>
+    <div
+        class="pi-carousel-viewport"
+        (pointerdown)="onPointerDown($event)"
+        (pointerup)="onPointerUp($event)"
+        (pointercancel)="onPointerCancel()"
+    >
+        <div class="pi-carousel-track" [style.transform]="trackTransform()">
+            <ng-content />
+        </div>
+    </div>
+
+    @if (arrows() && showControls()) {
+        <button
+            type="button"
+            class="pi-carousel-arrow pi-carousel-arrow--prev"
+            aria-label="Previous slide"
+            [disabled]="!canPrev()"
+            (click)="prev()"
+        >
+            <pi-icon name="chevron-left" [size]="18" />
+        </button>
+
+        <button
+            type="button"
+            class="pi-carousel-arrow pi-carousel-arrow--next"
+            aria-label="Next slide"
+            [disabled]="!canNext()"
+            (click)="next()"
+        >
+            <pi-icon name="chevron-right" [size]="18" />
+        </button>
+    }
+
+    @if (dots() && showControls()) {
+        <div class="pi-carousel-dots" role="tablist" aria-label="Slide indicators">
+            @for (dot of dotViews(); track dot.index) {
+                <button
+                    type="button"
+                    role="tab"
+                    [class]="dot.classes"
+                    [attr.aria-selected]="dot.active"
+                    [attr.aria-label]="dot.ariaLabel"
+                    (click)="goTo(dot.index)"
+                ></button>
+            }
+        </div>
+    }
+</section>

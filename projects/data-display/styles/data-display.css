@@ -2826,3 +2826,154 @@
         transition: none;
     }
 }
+
+/* ==========================================================================
+   CAROUSEL (.pi-carousel)
+   ========================================================================== */
+.pi-carousel-host {
+    display: block;
+    width: 100%;
+}
+
+.pi-carousel {
+    position: relative;
+    width: 100%;
+    border-radius: var(--pi-radius-lg);
+    overflow: hidden;
+    outline: none;
+
+    &:focus-visible {
+        box-shadow: 0 0 0 3px var(--pi-sweet);
+    }
+}
+
+.pi-carousel-viewport {
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.pi-carousel-track {
+    display: flex;
+    width: 100%;
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    .pi-carousel--fade & {
+        display: grid;
+        transition: none;
+    }
+}
+
+.pi-carousel-slide {
+    display: block;
+    flex: 0 0 100%;
+    min-width: 100%;
+    box-sizing: border-box;
+
+    .pi-carousel--fade & {
+        grid-area: 1 / 1;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 360ms ease;
+
+        &.pi-carousel-slide--active {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+        }
+    }
+}
+
+.pi-carousel-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--pi-control-sm, 32px);
+    height: var(--pi-control-sm, 32px);
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--pi-primary-fg) 22%, transparent);
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--pi-neutral-900) 48%, transparent);
+    color: var(--pi-primary-fg);
+    cursor: pointer;
+    transition: background-color 150ms ease, opacity 150ms ease;
+
+    &.pi-carousel-arrow--prev {
+        inset-inline-start: calc(var(--pi-spacing) * 3);
+    }
+
+    &.pi-carousel-arrow--next {
+        inset-inline-end: calc(var(--pi-spacing) * 3);
+    }
+
+    &:hover:not(:disabled) {
+        background-color: color-mix(in srgb, var(--pi-neutral-900) 76%, transparent);
+    }
+
+    &:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--pi-primary-subtle);
+    }
+}
+
+.pi-carousel-dots {
+    position: absolute;
+    inset-inline: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--pi-spacing) * 1.5);
+    pointer-events: none;
+
+    .pi-carousel--dots-bottom & {
+        bottom: calc(var(--pi-spacing) * 3);
+    }
+
+    .pi-carousel--dots-top & {
+        top: calc(var(--pi-spacing) * 3);
+    }
+}
+
+.pi-carousel-dot {
+    width: calc(var(--pi-spacing) * 4);
+    height: var(--pi-spacing);
+    padding: 0;
+    border: none;
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--pi-primary-fg) 42%, transparent);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: width 200ms ease, background-color 200ms ease;
+
+    &:hover {
+        background-color: color-mix(in srgb, var(--pi-primary-fg) 75%, transparent);
+    }
+
+    &.pi-carousel-dot--active {
+        width: calc(var(--pi-spacing) * 6);
+        background-color: var(--pi-primary-fg);
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px var(--pi-primary);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pi-carousel-track,
+    .pi-carousel-slide,
+    .pi-carousel-dot {
+        transition: none;
+    }
+}

@@ -141,6 +141,12 @@
         },
         "./styles/components/image.css": {
             "default": "./styles/components/image.css"
+        },
+        "./carousel.css": {
+            "default": "./styles/components/carousel.css"
+        },
+        "./styles/components/carousel.css": {
+            "default": "./styles/components/carousel.css"
         }
     }
 }

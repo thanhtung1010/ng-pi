@@ -1,0 +1,51 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-display/carousel</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Carousel</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Zero-dependency accessible carousel with slide &amp; fade transitions, SSR-safe autoplay with hover/focus pause, pointer swipe gestures, keyboard navigation, arrows, and dot indicators.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Slide Transition & Autoplay"
+        description="Hover or focus to pause autoplay, swipe horizontally, or use ArrowLeft / ArrowRight / Home / End keys."
+        [code]="basicCode"
+        defaultExpanded
+    >
+        <div class="space-y-3">
+            <pi-carousel [(activeIndex)]="activeSlide" autoplay [autoplaySpeed]="4500">
+                @for (slide of slides; track slide.title) {
+                    <pi-carousel-slide>
+                        <div class="flex h-48 flex-col justify-center px-14 text-white" [class]="slide.bgClass">
+                            <h3 class="text-xl font-bold">{{ slide.title }}</h3>
+                            <p class="mt-1.5 max-w-lg text-sm text-white/90">{{ slide.subtitle }}</p>
+                        </div>
+                    </pi-carousel-slide>
+                }
+            </pi-carousel>
+            <p class="text-xs text-pi-text-muted">
+                Active slide index: <code class="font-mono">{{ activeSlide() }}</code>
+            </p>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Fade Effect & Top Dots"
+        description="Switch effect to 'fade' for smooth cross-fade slides with top-aligned indicators."
+        [code]="fadeCode"
+    >
+        <pi-carousel [(activeIndex)]="fadeSlide" effect="fade" dotPosition="top">
+            @for (slide of slides; track slide.title) {
+                <pi-carousel-slide>
+                    <div class="flex h-40 flex-col justify-center px-14 text-white" [class]="slide.bgClass">
+                        <h3 class="text-lg font-bold">{{ slide.title }}</h3>
+                        <p class="mt-1 text-sm text-white/90">{{ slide.subtitle }}</p>
+                    </div>
+                </pi-carousel-slide>
+            }
+        </pi-carousel>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

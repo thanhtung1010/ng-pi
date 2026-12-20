@@ -482,6 +482,12 @@ export const routes: Routes = [
             import('./pages/image-demo/image-demo').then((m) => m.ImageDemoPageComponent),
     },
     {
+        path: 'components/carousel',
+        title: 'Carousel — Pi UI',
+        loadComponent: () =>
+            import('./pages/carousel-demo/carousel-demo').then((m) => m.CarouselDemoPageComponent),
+    },
+    {
         path: 'geo/country-select',
         title: 'Country Select — Pi UI',
         loadComponent: () =>
