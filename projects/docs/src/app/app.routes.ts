@@ -16,6 +16,14 @@ export const routes: Routes = [
             ),
     },
     {
+        path: 'pi-calculator',
+        title: 'Pi Calculator — Pi UI',
+        loadComponent: () =>
+            import('./pages/pi-calculator/pi-calculator.page').then(
+                (m) => m.PiCalculatorPageComponent
+            ),
+    },
+    {
         path: 'components/icon',
         title: 'Icon — Pi UI',
         loadComponent: () =>

@@ -404,4 +404,15 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
             },
         ],
     },
+    {
+        name: 'Pi Calculator',
+        items: [
+            {
+                title: 'Pi Calculator',
+                subtitle: 'BigInt',
+                route: '/pi-calculator',
+                status: 'ready',
+            },
+        ],
+    },
 ];

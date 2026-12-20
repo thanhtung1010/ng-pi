@@ -174,6 +174,18 @@ export class SeoService {
             };
         }
 
+        if (path === '/pi-calculator') {
+            return {
+                pageTitle: 'Pi Calculator',
+                description:
+                    'Compute up to 100,000 decimal places of π off the main thread using Machin’s formula, native BigInt arithmetic, inline Web Worker execution, and 60fps typewriter streaming.',
+                isRootPage: false,
+                isComponentPage: false,
+                categoryName: 'PI CALCULATOR',
+                itemTitle: 'Pi Calculator',
+            };
+        }
+
         const matched = this.findNavItem(path);
         if (matched) {
             const { category, item } = matched;

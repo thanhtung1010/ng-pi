@@ -1,0 +1,201 @@
+<div class="space-y-6">
+    <header class="space-y-2">
+        <div class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-pi-highlight">
+            <pi-icon name="pi" [size]="14" />
+            <span>BigInt Machin Engine · Web Worker</span>
+        </div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">
+            Pi Calculator
+        </h1>
+        <p class="max-w-2xl text-[14.5px] leading-relaxed text-pi-text-secondary">
+            Compute arbitrary-precision digits of π (0 to 100,000 decimal places) off the main thread
+            using Machin's formula with native <code class="rounded-pi-sm bg-pi-bg-subtle px-1.5 py-0.5 text-xs text-pi-text">BigInt</code>
+            arithmetic and 60fps progressive typewriter streaming.
+        </p>
+    </header>
+
+    @if (showHeavyWarning()) {
+        <pi-alert
+            type="warning"
+            showIcon
+            title="High-precision computation (> 1,000 decimals)"
+            description="Generating more than 1,000 decimal places requires heavier BigInt computation in the background Web Worker and will stream progressively once ready."
+        />
+    }
+
+    <section
+        aria-label="Calculator controls"
+        class="rounded-pi-lg border border-pi-border bg-pi-surface p-4 sm:p-5 space-y-5"
+    >
+        <div class="grid gap-4 md:grid-cols-2">
+            <div class="space-y-1.5">
+                <label for="pi-decimals-input" class="block text-xs font-semibold text-pi-text">
+                    Decimal Places (0 – 100,000)
+                </label>
+                <pi-input-number
+                    inputId="pi-decimals-input"
+                    [(value)]="decimals"
+                    [min]="minDecimals"
+                    [max]="maxDecimals"
+                    [step]="1"
+                    [precision]="0"
+                    [separator]="true"
+                    placeholder="Enter decimals (e.g. 1000)"
+                    ariaLabel="Number of Pi decimal places"
+                />
+            </div>
+
+            <div class="space-y-1.5">
+                <label for="pi-search-input" class="block text-xs font-semibold text-pi-text">
+                    Search Digit Sequence
+                </label>
+                <pi-input
+                    inputId="pi-search-input"
+                    [(value)]="searchQuery"
+                    prefixIcon="search"
+                    allowClear
+                    placeholder="e.g. 9265 or 31415"
+                    ariaLabel="Search digit sequence in Pi decimals"
+                />
+                @if (hasSearchQuery()) {
+                    <p
+                        class="text-xs font-medium"
+                        [class.text-pi-success-text]="searchMatch().found"
+                        [class.text-pi-warning-text]="searchHasNonDigits()"
+                        [class.text-pi-text-muted]="!searchMatch().found && !searchHasNonDigits()"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        {{ searchStatusText() }}
+                    </p>
+                }
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-pi-border-subtle pt-4">
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Decimal presets">
+                <span class="me-1 text-xs font-medium text-pi-text-muted">Presets:</span>
+                @for (preset of presetItems(); track preset.value) {
+                    <button
+                        pi-button
+                        type="button"
+                        size="sm"
+                        [variant]="preset.active ? 'primary' : 'default'"
+                        (click)="onSelectPreset(preset.value)"
+                    >
+                        {{ preset.label }}
+                    </button>
+                }
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <pi-switch
+                    inputId="pi-group-digits"
+                    [(checked)]="groupDigits"
+                    size="sm"
+                    ariaLabel="Group digits in 5-digit blocks"
+                />
+                <label
+                    for="pi-group-digits"
+                    class="cursor-pointer select-none text-xs font-medium text-pi-text-secondary"
+                >
+                    5-digit blocks
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <section aria-label="Computation statistics" class="grid gap-4 sm:grid-cols-2">
+        <div class="rounded-pi-lg border border-pi-border bg-pi-surface p-4">
+            <pi-statistic
+                title="Generated Digits"
+                [value]="revealedDecimalCount()"
+                [suffix]="totalDecimalsSuffix()"
+                precision="0"
+            />
+        </div>
+        <div class="rounded-pi-lg border border-pi-border bg-pi-surface p-4">
+            <pi-statistic
+                title="Compute Time (ms)"
+                [value]="durationMs()"
+                precision="2"
+                [loading]="isComputing()"
+            />
+        </div>
+    </section>
+
+    <section
+        aria-label="Pi digits output"
+        class="overflow-hidden rounded-pi-lg border border-pi-border bg-pi-surface"
+    >
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pi-border bg-pi-bg-subtle px-4 py-2.5">
+            <div class="flex items-center gap-2 text-xs font-medium text-pi-text-secondary">
+                @if (isComputing()) {
+                    <pi-icon name="loader-circle" [size]="14" class="animate-spin text-pi-primary" />
+                } @else {
+                    <pi-icon name="sparkles" [size]="14" class="text-pi-primary" />
+                }
+                <span>{{ outputStatusText() }}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+                @if (isStreaming()) {
+                    <button
+                        pi-button
+                        type="button"
+                        size="sm"
+                        variant="default"
+                        [icon]="pauseResumeIcon()"
+                        (click)="onTogglePause()"
+                    >
+                        {{ pauseResumeLabel() }}
+                    </button>
+                    <button
+                        pi-button
+                        type="button"
+                        size="sm"
+                        variant="default"
+                        icon="skip-forward"
+                        (click)="onSkipAnimation()"
+                    >
+                        Skip Animation
+                    </button>
+                }
+                <button
+                    pi-button
+                    type="button"
+                    size="sm"
+                    variant="primary"
+                    [icon]="copyIcon()"
+                    [disabled]="isComputing()"
+                    (click)="onCopy()"
+                >
+                    {{ copyLabel() }}
+                </button>
+            </div>
+        </div>
+
+        <div class="relative">
+            @if (isComputing()) {
+                <div
+                    class="flex min-h-44 flex-col items-center justify-center gap-2.5 px-4 py-10 text-pi-text-secondary"
+                    role="status"
+                    aria-live="polite"
+                >
+                    <pi-icon name="loader-circle" [size]="22" class="animate-spin text-pi-primary" />
+                    <span class="font-mono text-xs">
+                        Running BigInt Machin worker...
+                    </span>
+                </div>
+            } @else {
+                <div
+                    #outputContainer
+                    (scroll)="onOutputScroll()"
+                    class="max-h-104 min-h-44 overflow-y-auto px-4 py-4 font-mono text-sm leading-7 break-all text-pi-text select-all"
+                    tabindex="0"
+                    aria-label="Computed digits of Pi"
+                >{{ displaySegments().before }}@if (displaySegments().match) {<mark class="rounded-pi-sm bg-pi-primary-subtle px-0.5 font-semibold text-pi-primary">{{ displaySegments().match }}</mark>}{{ displaySegments().after }}@if (showCaret()) {<span class="pi-calc-caret ms-0.5 inline-block text-pi-primary" aria-hidden="true">▌</span>}</div>
+            }
+        </div>
+    </section>
+</div>
