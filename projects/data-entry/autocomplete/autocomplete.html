@@ -1,20 +1,20 @@
-<div #triggerRef [class]="triggerClasses()">
+<div #triggerRef [class]="triggerClasses()" (focusout)="onFocusOut($event)">
     <input
         type="text"
-        ngCombobox
-        #combobox="ngCombobox"
+        role="combobox"
+        aria-autocomplete="list"
         class="pi-autocomplete-input"
         [value]="value()"
         [placeholder]="placeholder()"
         [disabled]="isDisabled()"
-        [expanded]="open()"
+        [attr.aria-expanded]="isPanelOpen()"
+        [attr.aria-controls]="isPanelOpen() ? listboxId : null"
+        [attr.aria-activedescendant]="activeDescendantId()"
         [attr.aria-invalid]="isInvalid() ? 'true' : null"
-        (expandedChange)="onExpandedChange($event)"
         (focus)="onFocus()"
         (click)="onInputClick()"
-        (keydown.tab)="onTabKeyDown()"
+        (keydown)="onKeyDown($event)"
         (input)="onInput($event)"
-        (blur)="onBlur($event)"
     />
     @if (loading()) {
         <pi-icon name="loader" [size]="14" class="pi-spin-icon pi-autocomplete-spinner" />
@@ -30,7 +30,7 @@
     }
 </div>
 
-<ng-template ngComboboxPopup [combobox]="combobox">
+@if (isPanelOpen()) {
     <div
         #panelRef
         class="pi-autocomplete-panel"
@@ -42,14 +42,8 @@
         [style.transform-origin]="coords().transformOrigin"
     >
         <div
-            ngComboboxWidget
-            #widgetRef="ngComboboxWidget"
-            ngListbox
-            #listbox="ngListbox"
-            [activeDescendant]="listbox.activeDescendant()"
-            [disabled]="isDisabled()"
-            [value]="ariaSelectedValues()"
-            (valueChange)="onAriaValueChange($event)"
+            [id]="listboxId"
+            role="listbox"
             class="pi-autocomplete-options"
         >
             @if (loading()) {
@@ -60,11 +54,13 @@
                 @for (opt of optionViews(); track opt.value) {
                     <button
                         type="button"
-                        ngOption
-                        [value]="opt.value"
-                        [label]="opt.label"
+                        role="option"
+                        [id]="opt.id"
                         [disabled]="opt.disabled"
+                        [attr.data-active]="opt.active ? 'true' : null"
                         class="pi-autocomplete-option"
+                        (pointerdown)="onOptionPointerDown($event)"
+                        (click)="selectOption(opt.raw)"
                     >
                         @if (optionTemplate(); as tpl) {
                             <ng-container
@@ -79,15 +75,10 @@
                                     {{ opt.label }}
                                 }
                             </span>
-                            @if (opt.selected) {
-                                <pi-icon name="check" [size]="14" class="pi-autocomplete-option-check" />
-                            }
                         }
                     </button>
-                } @empty {
-                    <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
                 }
             }
         </div>
     </div>
-</ng-template>
+}

@@ -10,7 +10,7 @@
             <button
                 type="button"
                 role="slider"
-                class="pi-slider-thumb"
+                [class]="startThumbClasses()"
                 [disabled]="isDisabled()"
                 [style.left.%]="startPercent()"
                 [attr.aria-label]="startAriaLabel()"
@@ -22,6 +22,19 @@
                 (keydown)="onThumbKeyDown($event, 'start')"
                 (blur)="onThumbBlur()"
             >
+                @if (customThumbTemplate(); as tpl) {
+                    <ng-container
+                        [ngTemplateOutlet]="tpl"
+                        [ngTemplateOutletContext]="startThumbContext()"
+                    />
+                } @else if (startThumbIcon(); as iconName) {
+                    <pi-icon
+                        [name]="iconName"
+                        [size]="14"
+                        class="pi-slider-thumb-icon"
+                        aria-hidden="true"
+                    />
+                }
                 @if (showTooltip()) {
                     <span class="pi-slider-tooltip" aria-hidden="true">{{ startValue() }}</span>
                 }
@@ -31,7 +44,7 @@
         <button
             type="button"
             role="slider"
-            class="pi-slider-thumb"
+            [class]="endThumbClasses()"
             [disabled]="isDisabled()"
             [style.left.%]="endPercent()"
             [attr.aria-label]="ariaLabel()"
@@ -43,6 +56,19 @@
             (keydown)="onThumbKeyDown($event, 'end')"
             (blur)="onThumbBlur()"
         >
+            @if (customThumbTemplate(); as tpl) {
+                <ng-container
+                    [ngTemplateOutlet]="tpl"
+                    [ngTemplateOutletContext]="endThumbContext()"
+                />
+            } @else if (endThumbIcon(); as iconName) {
+                <pi-icon
+                    [name]="iconName"
+                    [size]="14"
+                    class="pi-slider-thumb-icon"
+                    aria-hidden="true"
+                />
+            }
             @if (showTooltip()) {
                 <span class="pi-slider-tooltip" aria-hidden="true">{{ endValue() }}</span>
             }

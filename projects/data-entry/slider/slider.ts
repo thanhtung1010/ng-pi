@@ -1,12 +1,15 @@
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
     DestroyRef,
+    Directive,
     ElementRef,
     PLATFORM_ID,
+    TemplateRef,
     booleanAttribute,
     computed,
+    contentChild,
     forwardRef,
     inject,
     input,
@@ -18,10 +21,24 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
-import { IPiSliderMark, PI_SLIDER_VALUE } from './slider.types';
+import { IconComponent } from '@ng-pi/base/icon';
+import {
+    IPiSliderMark,
+    IPiSliderThumbContext,
+    PI_SLIDER_THUMB_ICON,
+    PI_SLIDER_VALUE,
+} from './slider.types';
+
+@Directive({
+    selector: '[piSliderThumb]',
+})
+export class PiSliderThumbDirective {
+    readonly templateRef = inject<TemplateRef<IPiSliderThumbContext>>(TemplateRef);
+}
 
 @Component({
     selector: 'pi-slider',
+    imports: [IconComponent, NgTemplateOutlet],
     templateUrl: './slider.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -54,12 +71,14 @@ export class PiSlider
     readonly status = input<'default' | 'error' | 'warning'>('default');
     readonly showTooltip = input(true, { transform: booleanAttribute });
     readonly marks = input<readonly IPiSliderMark[]>([]);
+    readonly thumbIcon = input<PI_SLIDER_THUMB_ICON | undefined>(undefined);
     readonly ariaLabel = input<string>('Slider');
     readonly startAriaLabel = input<string>('Range start');
 
     readonly touch = output<void>();
 
     protected readonly trackRef = viewChild<ElementRef<HTMLElement>>('trackRef');
+    protected readonly customThumbDir = contentChild(PiSliderThumbDirective);
 
     private readonly _cvaDisabled = signal(false);
     private readonly _dragging = signal(false);
@@ -108,6 +127,48 @@ export class PiSlider
             percent: this._toPercent(m.value),
         }))
     );
+
+    protected readonly customThumbTemplate = computed<TemplateRef<IPiSliderThumbContext> | null>(
+        () => this.customThumbDir()?.templateRef ?? null
+    );
+
+    protected readonly startThumbIcon = computed<string | null>(() => {
+        const icon = this.thumbIcon();
+        if (Array.isArray(icon)) return icon[0] || null;
+        return typeof icon === 'string' && icon ? icon : null;
+    });
+
+    protected readonly endThumbIcon = computed<string | null>(() => {
+        const icon = this.thumbIcon();
+        if (Array.isArray(icon)) return icon[1] || null;
+        return typeof icon === 'string' && icon ? icon : null;
+    });
+
+    protected readonly startThumbClasses = computed(() => {
+        const hasContent = Boolean(this.customThumbTemplate() || this.startThumbIcon());
+        return hasContent
+            ? 'pi-slider-thumb pi-slider-thumb--with-icon pi-slider__thumb--with-icon'
+            : 'pi-slider-thumb';
+    });
+
+    protected readonly endThumbClasses = computed(() => {
+        const hasContent = Boolean(this.customThumbTemplate() || this.endThumbIcon());
+        return hasContent
+            ? 'pi-slider-thumb pi-slider-thumb--with-icon pi-slider__thumb--with-icon'
+            : 'pi-slider-thumb';
+    });
+
+    protected readonly startThumbContext = computed<IPiSliderThumbContext>(() => ({
+        $implicit: this.startValue(),
+        index: 0,
+        thumb: 'start',
+    }));
+
+    protected readonly endThumbContext = computed<IPiSliderThumbContext>(() => ({
+        $implicit: this.endValue(),
+        index: this.range() ? 1 : 0,
+        thumb: 'end',
+    }));
 
     protected readonly rootClasses = computed(() => {
         const classes = ['pi-slider'];

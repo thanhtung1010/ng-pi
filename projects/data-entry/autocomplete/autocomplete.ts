@@ -1,5 +1,3 @@
-import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox';
-import { Listbox, Option } from '@angular/aria/listbox';
 import { NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
@@ -13,6 +11,7 @@ import {
     inject,
     input,
     model,
+    numberAttribute,
     output,
     signal,
     viewChild,
@@ -21,21 +20,13 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiOverlayService } from '@ng-pi/base/internal/overlay';
-import { ResultComponent } from '@ng-pi/base/result';
 import { IPiAutocompleteOption, PI_AUTOCOMPLETE_SIZE } from './autocomplete.types';
+
+let nextAutocompleteId = 0;
 
 @Component({
     selector: 'pi-autocomplete',
-    imports: [
-        IconComponent,
-        NgTemplateOutlet,
-        ResultComponent,
-        Combobox,
-        ComboboxPopup,
-        ComboboxWidget,
-        Listbox,
-        Option,
-    ],
+    imports: [IconComponent, NgTemplateOutlet],
     templateUrl: './autocomplete.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -52,12 +43,18 @@ import { IPiAutocompleteOption, PI_AUTOCOMPLETE_SIZE } from './autocomplete.type
 export class PiAutocomplete implements ControlValueAccessor, FormValueControl<string> {
     private readonly _overlay = inject(PiOverlayService);
 
+    protected readonly listboxId = `pi-autocomplete-listbox-${++nextAutocompleteId}`;
+
     readonly value = model<string>('');
     readonly options = input<readonly (string | IPiAutocompleteOption)[]>([]);
     readonly placeholder = input<string>('');
     readonly emptyText = input<string>('No matching options');
     readonly clearAriaLabel = input<string>('Clear value');
     readonly size = input<PI_AUTOCOMPLETE_SIZE>('md');
+    readonly minLength = input<number | undefined, unknown>(1, {
+        transform: (v: unknown) =>
+            v === undefined || v === null || v === '' ? 1 : numberAttribute(v),
+    });
     readonly filterOptions = input(true, { transform: booleanAttribute });
     readonly clearable = input(false, { transform: booleanAttribute });
     readonly loading = input(false, { transform: booleanAttribute });
@@ -73,6 +70,7 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
     readonly touch = output<void>();
 
     protected readonly open = signal(false);
+    protected readonly activeIndex = signal(-1);
     protected readonly coords = signal({
         top: -9999,
         left: -9999,
@@ -89,10 +87,13 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
 
     constructor() {
         effect((onCleanup) => {
-            if (!this.open()) return;
+            if (!this.isPanelOpen()) return;
             const trigger = this.triggerRef()?.nativeElement;
             const panel = this.panelRef()?.nativeElement;
             if (!trigger || !panel) return;
+
+            // Track option count so repositioning runs when filtered height changes.
+            void this.optionViews().length;
 
             const updatePosition = (): void => {
                 const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
@@ -112,7 +113,7 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
                 triggerEl: trigger,
                 restoreFocus: false,
                 onReposition: updatePosition,
-                onDismiss: () => this.open.set(false),
+                onDismiss: () => this._close(),
             });
             onCleanup(unbind);
         });
@@ -137,34 +138,48 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
         );
     });
 
-    protected readonly optionViews = computed(() => {
-        const currentVal = this.value();
-        const query = currentVal.trim();
-        const lowerQuery = query.toLowerCase();
+    protected readonly canOpen = computed(() => {
+        const minLen = Math.max(0, this.minLength() ?? 1);
+        const queryLen = this.value().trim().length;
+        if (queryLen < minLen) return false;
+        return this.loading() || this.filteredOptions().length > 0;
+    });
 
-        return this.filteredOptions().map((opt) => {
-            const selected = opt.value === currentVal;
+    protected readonly isPanelOpen = computed(
+        () => !this.isDisabled() && this.open() && this.canOpen()
+    );
+
+    protected readonly optionViews = computed(() => {
+        const query = this.value().trim();
+        const lowerQuery = query.toLowerCase();
+        const activeIdx = this.activeIndex();
+
+        return this.filteredOptions().map((opt, idx) => {
+            const id = `${this.listboxId}-opt-${idx}`;
+            const active = idx === activeIdx;
             if (!lowerQuery) {
                 return {
+                    id,
                     raw: opt,
                     value: opt.value,
                     label: opt.label,
                     disabled: opt.disabled ?? false,
-                    selected,
+                    active,
                     before: opt.label,
                     match: '',
                     after: '',
                 };
             }
 
-            const idx = opt.label.toLowerCase().indexOf(lowerQuery);
-            if (idx === -1) {
+            const matchIdx = opt.label.toLowerCase().indexOf(lowerQuery);
+            if (matchIdx === -1) {
                 return {
+                    id,
                     raw: opt,
                     value: opt.value,
                     label: opt.label,
                     disabled: opt.disabled ?? false,
-                    selected,
+                    active,
                     before: opt.label,
                     match: '',
                     after: '',
@@ -172,21 +187,25 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
             }
 
             return {
+                id,
                 raw: opt,
                 value: opt.value,
                 label: opt.label,
                 disabled: opt.disabled ?? false,
-                selected,
-                before: opt.label.slice(0, idx),
-                match: opt.label.slice(idx, idx + query.length),
-                after: opt.label.slice(idx + query.length),
+                active,
+                before: opt.label.slice(0, matchIdx),
+                match: opt.label.slice(matchIdx, matchIdx + query.length),
+                after: opt.label.slice(matchIdx + query.length),
             };
         });
     });
 
-    protected readonly ariaSelectedValues = computed<string[]>(() =>
-        this.value() ? [this.value()] : []
-    );
+    protected readonly activeDescendantId = computed<string | null>(() => {
+        if (!this.isPanelOpen()) return null;
+        const idx = this.activeIndex();
+        const views = this.optionViews();
+        return idx >= 0 && idx < views.length ? views[idx].id : null;
+    });
 
     protected readonly triggerClasses = computed(() => {
         const classes = ['pi-autocomplete-trigger', `pi-autocomplete-trigger--${this.size()}`];
@@ -196,7 +215,7 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
             classes.push('pi-autocomplete-trigger--error');
         } else if (this.status() === 'warning') {
             classes.push('pi-autocomplete-trigger--warning');
-        } else if (this.open()) {
+        } else if (this.isPanelOpen()) {
             classes.push('pi-autocomplete-trigger--open');
         }
         return classes.join(' ');
@@ -218,26 +237,15 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
         this._cvaDisabled.set(isDisabled);
     }
 
-    protected onExpandedChange(next: boolean): void {
-        if (this.isDisabled()) return;
-        this.open.set(next);
-    }
-
     protected onFocus(): void {
-        if (!this.isDisabled()) {
+        if (!this.isDisabled() && this.canOpen()) {
             this.open.set(true);
         }
     }
 
     protected onInputClick(): void {
-        if (!this.isDisabled() && !this.open()) {
+        if (!this.isDisabled() && !this.open() && this.canOpen()) {
             this.open.set(true);
-        }
-    }
-
-    protected onTabKeyDown(): void {
-        if (this.open()) {
-            this.open.set(false);
         }
     }
 
@@ -247,35 +255,93 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
         this.value.set(val);
         this._onChange(val);
         this.searchChange.emit(val);
-        if (!this.open()) {
-            this.open.set(true);
-        }
+        this.activeIndex.set(-1);
+        this.open.set(this.canOpen());
     }
 
-    protected onBlur(event: FocusEvent): void {
-        const related = event.relatedTarget;
-        if (typeof Node !== 'undefined' && related instanceof Node) {
-            const insideTrigger = this.triggerRef()?.nativeElement.contains(related) ?? false;
-            const insidePanel = this.panelRef()?.nativeElement.contains(related) ?? false;
-            if (!insideTrigger && !insidePanel) {
-                this.open.set(false);
+    protected onKeyDown(event: KeyboardEvent): void {
+        if (this.isDisabled()) return;
+
+        switch (event.key) {
+            case 'ArrowDown':
+                if (!this.isPanelOpen()) {
+                    if (this.canOpen()) {
+                        event.preventDefault();
+                        this.open.set(true);
+                        this._moveActive(1);
+                    }
+                    return;
+                }
+                event.preventDefault();
+                this._moveActive(1);
+                return;
+
+            case 'ArrowUp':
+                if (!this.isPanelOpen()) {
+                    if (this.canOpen()) {
+                        event.preventDefault();
+                        this.open.set(true);
+                        this._moveActive(-1);
+                    }
+                    return;
+                }
+                event.preventDefault();
+                this._moveActive(-1);
+                return;
+
+            case 'Enter': {
+                if (!this.isPanelOpen()) return;
+                const idx = this.activeIndex();
+                const views = this.optionViews();
+                if (idx >= 0 && idx < views.length && !views[idx].disabled) {
+                    event.preventDefault();
+                    this.selectOption(views[idx].raw);
+                } else {
+                    this._close();
+                }
+                return;
             }
+
+            case 'Escape':
+                if (this.isPanelOpen()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    this._close();
+                }
+                return;
+
+            case 'Tab':
+                this._close();
+                return;
         }
-        this._onTouched();
-        this.touch.emit();
     }
 
-    protected onAriaValueChange(values: string[]): void {
-        const selectedVal = values[0];
-        if (selectedVal === undefined) return;
-        const match = this.normalizedOptions().find((o) => o.value === selectedVal);
-        const nextText = match?.value ?? selectedVal;
-        this.value.set(nextText);
-        this._onChange(nextText);
-        if (match) {
-            this.optionSelected.emit(match);
+    protected onFocusOut(event: FocusEvent): void {
+        const related = event.relatedTarget as Node | null;
+        const insideTrigger = related
+            ? (this.triggerRef()?.nativeElement.contains(related) ?? false)
+            : false;
+        const insidePanel = related
+            ? (this.panelRef()?.nativeElement.contains(related) ?? false)
+            : false;
+
+        if (!insideTrigger && !insidePanel) {
+            this._close();
+            this._onTouched();
+            this.touch.emit();
         }
-        this.open.set(false);
+    }
+
+    protected onOptionPointerDown(event: PointerEvent): void {
+        event.preventDefault();
+    }
+
+    protected selectOption(option: IPiAutocompleteOption): void {
+        if (this.isDisabled() || option.disabled) return;
+        this.value.set(option.value);
+        this._onChange(option.value);
+        this.optionSelected.emit(option);
+        this._close();
         this._onTouched();
         this.touch.emit();
     }
@@ -286,7 +352,39 @@ export class PiAutocomplete implements ControlValueAccessor, FormValueControl<st
         this.value.set('');
         this._onChange('');
         this.searchChange.emit('');
+        this._close();
         this._onTouched();
         this.touch.emit();
+    }
+
+    private _close(): void {
+        if (this.open()) {
+            this.open.set(false);
+        }
+        if (this.activeIndex() !== -1) {
+            this.activeIndex.set(-1);
+        }
+    }
+
+    private _moveActive(delta: 1 | -1): void {
+        const views = this.optionViews();
+        const len = views.length;
+        if (len === 0) {
+            this.activeIndex.set(-1);
+            return;
+        }
+
+        const current = this.activeIndex();
+        let next = current === -1 ? (delta === 1 ? 0 : len - 1) : (current + delta + len) % len;
+
+        for (let step = 0; step < len; step++) {
+            if (!views[next].disabled) {
+                this.activeIndex.set(next);
+                return;
+            }
+            next = (next + delta + len) % len;
+        }
+
+        this.activeIndex.set(-1);
     }
 }

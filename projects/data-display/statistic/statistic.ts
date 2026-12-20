@@ -162,8 +162,14 @@ export class PiStatistic {
 
         if (typeof numericVal === 'number' && Number.isFinite(numericVal)) {
             const prec = this.precision();
-            const fixed =
-                prec !== undefined ? numericVal.toFixed(Math.max(0, prec)) : String(Math.round(numericVal * 1e6) / 1e6);
+            const resolvedPrecision =
+                prec !== undefined
+                    ? Math.max(0, Math.floor(prec))
+                    : typeof val === 'number' && Number.isFinite(val)
+                      ? this._inferPrecision(val)
+                      : 0;
+            const fixedRaw = numericVal.toFixed(resolvedPrecision);
+            const fixed = Number(fixedRaw) === 0 ? (0).toFixed(resolvedPrecision) : fixedRaw;
             const [intPart, decPart] = fixed.split('.');
             const sep = this.groupSeparator();
             const grouped = sep ? intPart.replace(/\B(?=(\d{3})+(?!\d))/g, sep) : intPart;
@@ -171,6 +177,17 @@ export class PiStatistic {
         }
         return String(val);
     });
+
+    private _inferPrecision(val: number): number {
+        if (!Number.isFinite(val) || Number.isInteger(val)) return 0;
+        const str = String(val);
+        const expIdx = str.indexOf('e-');
+        if (expIdx !== -1) {
+            return Math.min(20, Number.parseInt(str.slice(expIdx + 2), 10) || 0);
+        }
+        const dotIdx = str.indexOf('.');
+        return dotIdx === -1 ? 0 : Math.min(20, str.length - dotIdx - 1);
+    }
 
     private _formatCountdown(target: string | number | Date, now: number): string {
         const targetMs =

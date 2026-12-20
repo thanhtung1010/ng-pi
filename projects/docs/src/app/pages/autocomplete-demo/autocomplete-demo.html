@@ -3,13 +3,13 @@
         <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-entry/autocomplete</div>
         <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Autocomplete</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Free-text combobox built on &#64;angular/aria/combobox + listbox with async loading, custom option templates, Signal Forms, and ControlValueAccessor.
+            Free-text suggestion combobox with configurable minLength, keyboard navigation, custom option templates, Signal Forms, and ControlValueAccessor.
         </p>
     </header>
 
     <docs-demo-card
-        title="Floating Overlay & Query Highlighting"
-        description="Opens in a floating overlay anchored to the input width without shifting card content or code blocks, with bold query matching, ✓ selection indicator, and outside-click / Escape / Tab dismissal."
+        title="Suggestion Filtering & minLength"
+        description="Opens in a floating overlay only when trimmed input reaches minLength and matches exist. Free-text typing never auto-selects an option—press Enter without arrow-key highlighting to keep your typed text."
         [code]="basicCode"
         defaultExpanded
     >
@@ -18,11 +18,14 @@
                 <pi-autocomplete
                     [(value)]="framework"
                     [options]="frameworkOptions"
+                    [minLength]="2"
                     clearable
-                    placeholder="Type to search technologies..."
+                    placeholder="Type 2+ chars (e.g. an, ty) or free text..."
+                    (optionSelected)="onFrameworkSelected($event)"
                 />
                 <p class="text-xs text-pi-text-secondary">
-                    Value: <code class="font-mono text-pi-text">{{ framework() || '—' }}</code>
+                    Typed value: <code class="font-mono text-pi-text">{{ framework() || '—' }}</code>
+                    · Last picked: <code class="font-mono text-pi-text">{{ lastSelected() || '—' }}</code>
                 </p>
             </div>
 
@@ -30,9 +33,11 @@
                 <pi-autocomplete
                     [(value)]="emailQuery"
                     [options]="emailSuggestions()"
+                    [minLength]="0"
+                    clearable
                     size="lg"
                     status="warning"
-                    placeholder="Large warning state..."
+                    placeholder="minLength=0 (opens on focus)..."
                 />
             </div>
         </div>

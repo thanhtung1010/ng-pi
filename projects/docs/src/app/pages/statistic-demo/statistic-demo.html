@@ -18,6 +18,7 @@
                 <pi-statistic
                     title="Active Users"
                     [value]="activeUsers()"
+                    precision="0"
                     animate
                     [duration]="800"
                     trend="up"
@@ -54,7 +55,7 @@
 
             <div class="flex flex-wrap items-center gap-2">
                 <button pi-button size="sm" variant="default" type="button" (click)="bumpUsers()">
-                    +1,250 Users
+                    +1,235 Users
                 </button>
                 <button pi-button size="sm" variant="default" type="button" (click)="toggleLoading()">
                     {{ loading() ? 'Show Values' : 'Toggle Loading' }}

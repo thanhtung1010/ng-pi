@@ -2260,12 +2260,16 @@
 
 .pi-statistic-host {
     display: block;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .pi-statistic {
     display: flex;
     flex-direction: column;
     gap: calc(var(--pi-spacing) * 1);
+    min-width: 0;
+    max-width: 100%;
 
     .pi-statistic-title {
         font-size: 12px;
@@ -2275,13 +2279,21 @@
     }
 
     .pi-statistic-content {
-        display: inline-flex;
+        display: flex;
+        flex-wrap: wrap;
         align-items: baseline;
         gap: calc(var(--pi-spacing) * 1);
+        min-width: 0;
+        max-width: 100%;
         font-size: 24px;
         line-height: 32px;
         font-weight: 600;
         color: var(--pi-text);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .pi-statistic-value {
+        min-width: 0;
         font-variant-numeric: tabular-nums;
     }
 
@@ -2296,8 +2308,10 @@
     .pi-statistic-trend {
         display: inline-flex;
         align-items: center;
+        flex-shrink: 0;
+        white-space: nowrap;
         gap: calc(var(--pi-spacing) * 0.5);
-        margin-left: calc(var(--pi-spacing) * 1.5);
+        margin-left: calc(var(--pi-spacing) * 1);
         padding: calc(var(--pi-spacing) * 0.5) calc(var(--pi-spacing) * 1.5);
         border-radius: var(--pi-radius-full);
         font-size: 12px;

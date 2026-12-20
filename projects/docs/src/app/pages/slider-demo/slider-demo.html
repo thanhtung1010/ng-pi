@@ -49,6 +49,37 @@
     </docs-demo-card>
 
     <docs-demo-card
+        title="Custom Handle Icons"
+        description="Pass an icon name to thumbIcon on a single slider, or a [startIcon, endIcon] tuple on a range slider, to render a 24px handle with a 14px icon."
+        [code]="thumbIconCode"
+    >
+        <div class="space-y-6 py-2">
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs text-pi-text-secondary">
+                    <span>Audio Volume</span>
+                    <span class="font-mono font-semibold text-pi-text">{{ audioLevel() }}%</span>
+                </div>
+                <pi-slider [(value)]="audioLevel" [min]="0" [max]="100" thumbIcon="volume-2" />
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs text-pi-text-secondary">
+                    <span>Climate Range (°C)</span>
+                    <span class="font-mono font-semibold text-pi-text">{{ climateRange() }}</span>
+                </div>
+                <pi-slider
+                    range
+                    [(value)]="climateRange"
+                    [min]="10"
+                    [max]="35"
+                    [step]="1"
+                    [thumbIcon]="climateThumbIcons"
+                />
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
         title="Marks & Validation States"
         description="Display labeled marks below the track and error/warning states."
         [code]="marksCode"

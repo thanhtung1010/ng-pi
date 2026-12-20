@@ -3060,6 +3060,23 @@
             opacity: 1;
             transform: translate(-50%, 0);
         }
+
+        &.pi-slider-thumb--with-icon,
+        &.pi-slider__thumb--with-icon {
+            width: calc(var(--pi-spacing) * 6);
+            height: calc(var(--pi-spacing) * 6);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--pi-color-bg-elevated, var(--pi-surface));
+            border-color: var(--pi-color-primary, var(--pi-primary));
+            color: var(--pi-color-primary, var(--pi-primary));
+        }
+
+        .pi-slider-thumb-icon {
+            pointer-events: none;
+            flex-shrink: 0;
+        }
     }
 
     .pi-slider-tooltip {
@@ -3237,12 +3254,6 @@
             background-color: var(--pi-surface-hover);
         }
 
-        &[aria-selected="true"] {
-            background-color: var(--pi-bg-selected);
-            color: var(--pi-primary);
-            font-weight: 500;
-        }
-
         &:disabled {
             opacity: 0.5;
             cursor: not-allowed;
@@ -3263,11 +3274,6 @@
 
     .pi-autocomplete-match {
         font-weight: 600;
-    }
-
-    .pi-autocomplete-option-check {
-        flex-shrink: 0;
-        color: var(--pi-primary);
     }
 
     .pi-autocomplete-loading {

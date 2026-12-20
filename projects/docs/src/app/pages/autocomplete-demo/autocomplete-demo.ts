@@ -11,6 +11,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 })
 export class AutocompleteDemoPageComponent {
     protected readonly framework = signal('');
+    protected readonly lastSelected = signal<string | null>(null);
     protected readonly emailQuery = signal('');
 
     protected readonly frameworkOptions: readonly IPiAutocompleteOption[] = [
@@ -27,7 +28,7 @@ export class AutocompleteDemoPageComponent {
     ]);
 
     protected readonly basicCode = `import { Component, signal } from '@angular/core';
-import { PiAutocomplete } from '@ng-pi/data-entry/autocomplete';
+import { IPiAutocompleteOption, PiAutocomplete } from '@ng-pi/data-entry/autocomplete';
 
 @Component({
     selector: 'app-autocomplete-demo',
@@ -36,19 +37,31 @@ import { PiAutocomplete } from '@ng-pi/data-entry/autocomplete';
         <pi-autocomplete
             [(value)]="framework"
             [options]="options"
+            [minLength]="2"
             clearable
-            placeholder="Search technologies..."
+            placeholder="Type at least 2 characters (e.g. an, ty)..."
+            (optionSelected)="onSelect($event)"
         />
     \`,
 })
 export class AutocompleteDemoComponent {
     readonly framework = signal('');
+    readonly lastSelected = signal<string | null>(null);
     readonly options = ['Angular', 'TypeScript', 'Tailwind', 'Cloudflare'];
+
+    onSelect(opt: IPiAutocompleteOption): void {
+        this.lastSelected.set(opt.value);
+    }
 }`;
+
+    protected onFrameworkSelected(option: IPiAutocompleteOption): void {
+        this.lastSelected.set(option.value);
+    }
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'model', type: 'string', defaultValue: "''", description: 'Two-way bound free-text input value (FormValueControl + CVA).' },
         { name: 'options', kind: 'input', type: 'readonly (string | IPiAutocompleteOption)[]', defaultValue: '[]', description: 'Suggestion list rendered in the dropdown.' },
+        { name: 'minLength', kind: 'input', type: 'number', defaultValue: '1', description: 'Minimum trimmed query length required before opening suggestions (0 opens on focus).' },
         { name: 'filterOptions', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Automatically filters options by current input text.' },
         { name: 'loading', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Shows a loading spinner during async remote queries.' },
         { name: 'clearable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Shows a clear button when non-empty.' },

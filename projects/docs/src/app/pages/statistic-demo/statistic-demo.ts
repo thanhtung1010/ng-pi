@@ -25,6 +25,7 @@ import { PiStatistic } from '@ng-pi/data-display/statistic';
         <pi-statistic
             title="Active Users"
             [value]="activeUsers()"
+            precision="0"
             animate
             [duration]="800"
             trend="up"
@@ -75,6 +76,6 @@ export class StatisticDemoComponent {
     }
 
     protected bumpUsers(): void {
-        this.activeUsers.update((v) => v + 1250);
+        this.activeUsers.update((v) => v + 1235);
     }
 }
