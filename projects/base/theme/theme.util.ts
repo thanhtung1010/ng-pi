@@ -46,11 +46,27 @@ function mixRgb(a: IRgb, b: IRgb, weight: number): IRgb {
 const WHITE: IRgb = { r: 255, g: 255, b: 255 };
 const BLACK: IRgb = { r: 15, g: 15, b: 20 };
 
+function parseColorInput(input: string): IRgb | null {
+    const hex = parseHexColor(input);
+    if (hex) return hex;
+
+    const rgbMatch = /^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/i.exec(input.trim());
+    if (rgbMatch) {
+        const r = Number.parseInt(rgbMatch[1], 10);
+        const g = Number.parseInt(rgbMatch[2], 10);
+        const b = Number.parseInt(rgbMatch[3], 10);
+        if (r <= 255 && g <= 255 && b <= 255) {
+            return { r, g, b };
+        }
+    }
+    return null;
+}
+
 export function computePrimaryPaletteTokens(
     hex: string,
     resolvedTheme: PiResolvedTheme
 ): Readonly<Record<string, string>> | null {
-    const base = parseHexColor(hex);
+    const base = parseColorInput(hex);
     if (!base) return null;
 
     if (resolvedTheme === 'dark') {

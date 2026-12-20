@@ -1097,11 +1097,12 @@
         }
 
         &.pi-splitter-bar--with-buttons {
-            width: calc(var(--pi-spacing) * 4.5);
+            width: calc(var(--pi-spacing) * 5);
         }
 
         &.pi-splitter-bar--resizable {
             cursor: col-resize;
+            touch-action: none;
 
             &:hover {
                 background-color: color-mix(in srgb, var(--pi-sweet) 70%, transparent);
@@ -1124,7 +1125,7 @@
     .pi-splitter-grip {
         width: 2px;
         height: calc(var(--pi-spacing) * 7);
-        border-radius: 9999px;
+        border-radius: var(--pi-radius-full, 9999px);
         background-color: var(--pi-border-strong);
         transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -1144,7 +1145,7 @@
         cursor: pointer;
         align-items: center;
         justify-content: center;
-        border-radius: 4px;
+        border-radius: calc(var(--pi-spacing) * 1);
         border: 1px solid var(--pi-border-strong);
         background-color: var(--pi-surface);
         color: var(--pi-text-secondary);
@@ -1167,7 +1168,7 @@
             height: calc(var(--pi-spacing) * 2);
 
             &.pi-splitter-bar--with-buttons {
-                height: calc(var(--pi-spacing) * 4.5);
+                height: calc(var(--pi-spacing) * 5);
             }
 
             &.pi-splitter-bar--resizable {
@@ -1571,8 +1572,9 @@
 
     .pi-button,
     .pi-layout-sider,
-    .pi-splitter-gutter,
-    .pi-splitter-panel {
+    .pi-splitter-bar,
+    .pi-splitter-grip,
+    .pi-splitter-collapse-btn {
         transition: none;
     }
 }

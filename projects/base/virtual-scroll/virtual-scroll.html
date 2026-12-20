@@ -10,7 +10,7 @@
         <div class="pi-virtual-scroll-content" [style.transform]="contentTransform()">
             @if (itemTemplate(); as tpl) {
                 @for (row of renderedRows(); track row.key) {
-                    <div class="pi-virtual-scroll-item" [style.height.px]="itemSize()">
+                    <div class="pi-virtual-scroll-item" [style.height.px]="safeItemSize()">
                         <ng-container
                             [ngTemplateOutlet]="tpl"
                             [ngTemplateOutletContext]="row.context"

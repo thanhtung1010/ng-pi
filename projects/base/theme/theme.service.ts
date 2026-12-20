@@ -58,8 +58,10 @@ export class PiThemeService {
     readonly mode = signal<PiThemeMode>(this._defaultMode);
     readonly preset = signal<PiThemePreset>(this._defaultPreset);
     readonly density = signal<PiThemeDensity>(this._defaultDensity);
-    readonly primaryColor = signal<string | null>(this._config?.primaryColor ?? null);
-    readonly radius = signal<number | null>(this._config?.radius ?? null);
+    readonly primaryColor = signal<string | null>(
+        this._normalizePrimaryColor(this._config?.primaryColor)
+    );
+    readonly radius = signal<number | null>(this._normalizeRadius(this._config?.radius));
 
     readonly resolvedTheme = computed<PiResolvedTheme>(() => {
         const current = this.mode();
@@ -78,9 +80,10 @@ export class PiThemeService {
             return;
         }
 
+        const win = this._document.defaultView;
         const mediaQuery =
-            typeof window.matchMedia === 'function'
-                ? window.matchMedia('(prefers-color-scheme: dark)')
+            win && typeof win.matchMedia === 'function'
+                ? win.matchMedia('(prefers-color-scheme: dark)')
                 : null;
 
         this._systemDark.set(mediaQuery?.matches ?? false);
@@ -109,12 +112,16 @@ export class PiThemeService {
             }
         };
 
-        mediaQuery?.addEventListener('change', onMediaChange);
-        window.addEventListener('storage', onStorageChange);
+        if (mediaQuery && typeof mediaQuery.addEventListener === 'function') {
+            mediaQuery.addEventListener('change', onMediaChange);
+        }
+        win?.addEventListener('storage', onStorageChange);
 
         this._destroyRef.onDestroy(() => {
-            mediaQuery?.removeEventListener('change', onMediaChange);
-            window.removeEventListener('storage', onStorageChange);
+            if (mediaQuery && typeof mediaQuery.removeEventListener === 'function') {
+                mediaQuery.removeEventListener('change', onMediaChange);
+            }
+            win?.removeEventListener('storage', onStorageChange);
         });
     }
 
@@ -123,7 +130,7 @@ export class PiThemeService {
 
         if (isPlatformBrowser(this._platformId)) {
             try {
-                if (mode === 'system') {
+                if (mode === this._defaultMode) {
                     localStorage.removeItem(this._storageKey);
                 } else {
                     localStorage.setItem(this._storageKey, mode);
@@ -146,7 +153,7 @@ export class PiThemeService {
 
         if (isPlatformBrowser(this._platformId)) {
             try {
-                if (preset === 'modern') {
+                if (preset === this._defaultPreset) {
                     localStorage.removeItem(this._presetStorageKey);
                 } else {
                     localStorage.setItem(this._presetStorageKey, preset);
@@ -168,7 +175,7 @@ export class PiThemeService {
 
         if (isPlatformBrowser(this._platformId)) {
             try {
-                if (density === 'default') {
+                if (density === this._defaultDensity) {
                     localStorage.removeItem(this._densityStorageKey);
                 } else {
                     localStorage.setItem(this._densityStorageKey, density);
@@ -182,14 +189,12 @@ export class PiThemeService {
     }
 
     setPrimaryColor(hex: string | null): void {
-        this.primaryColor.set(hex && hex.trim() ? hex.trim() : null);
+        this.primaryColor.set(this._normalizePrimaryColor(hex));
         this._applyDomTheme();
     }
 
     setRadius(radiusPx: number | null): void {
-        this.radius.set(
-            radiusPx !== null && Number.isFinite(radiusPx) ? Math.max(0, Math.round(radiusPx)) : null
-        );
+        this.radius.set(this._normalizeRadius(radiusPx));
         this._applyDomTheme();
     }
 
@@ -204,7 +209,27 @@ export class PiThemeService {
     resetCustomTokens(): void {
         this.primaryColor.set(null);
         this.radius.set(null);
-        this.setDensity('default');
+        this.density.set('default');
+        if (isPlatformBrowser(this._platformId)) {
+            try {
+                localStorage.removeItem(this._densityStorageKey);
+            } catch {
+                // Storage unavailable; apply in-memory reset.
+            }
+        }
+        this._applyDomTheme();
+    }
+
+    private _normalizePrimaryColor(hex: string | null | undefined): string | null {
+        if (!hex) return null;
+        const trimmed = hex.trim();
+        return trimmed.length > 0 ? trimmed : null;
+    }
+
+    private _normalizeRadius(radiusPx: number | null | undefined): number | null {
+        return radiusPx !== null && radiusPx !== undefined && Number.isFinite(radiusPx)
+            ? Math.max(0, Math.round(radiusPx))
+            : null;
     }
 
     private _readStoredMode(): PiThemeMode | null {
@@ -287,10 +312,17 @@ export class PiThemeService {
 
         const customRadius = this.radius();
         if (customRadius !== null && preset !== 'pixel') {
-            root.style.setProperty('--pi-radius-sm', `${Math.max(0, customRadius - 2)}px`);
-            root.style.setProperty('--pi-radius-md', `${customRadius}px`);
-            root.style.setProperty('--pi-radius-lg', `${customRadius + 2}px`);
-            root.style.setProperty('--pi-radius-xl', `${customRadius + 6}px`);
+            if (customRadius === 0) {
+                root.style.setProperty('--pi-radius-sm', '0px');
+                root.style.setProperty('--pi-radius-md', '0px');
+                root.style.setProperty('--pi-radius-lg', '0px');
+                root.style.setProperty('--pi-radius-xl', '0px');
+            } else {
+                root.style.setProperty('--pi-radius-sm', `${Math.max(0, customRadius - 2)}px`);
+                root.style.setProperty('--pi-radius-md', `${customRadius}px`);
+                root.style.setProperty('--pi-radius-lg', `${customRadius + 2}px`);
+                root.style.setProperty('--pi-radius-xl', `${customRadius + 6}px`);
+            }
         } else {
             for (const key of PI_RADIUS_OVERRIDE_KEYS) {
                 root.style.removeProperty(key);

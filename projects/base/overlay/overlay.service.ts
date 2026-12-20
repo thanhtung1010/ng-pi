@@ -1,5 +1,5 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { DestroyRef, Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { createFocusTrap, getFocusableElements } from './focus-trap';
 import {
     IOverlayDismissOptions,
@@ -27,13 +27,30 @@ const SCROLLABLE_OVERFLOW_RE = /(auto|scroll|overlay)/;
 export class PiOverlayService {
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _document = inject(DOCUMENT);
+    private readonly _destroyRef = inject(DestroyRef);
     private _scrollLockCount = 0;
     private _previousOverflow = '';
     private _stack: IOverlayStackEntry[] = [];
+    private _trackingCount = 0;
     private _zIndexCounter = 1000;
     private _nextId = 0;
     private _lastClick: { x: number; y: number } | null = null;
     private _lastClickTimer: ReturnType<typeof setTimeout> | null = null;
+
+    private readonly _onDocumentClick = (event: MouseEvent): void => {
+        if (event.clientX === 0 && event.clientY === 0 && event.detail === 0) {
+            this._lastClick = null;
+            return;
+        }
+        this._lastClick = { x: event.clientX, y: event.clientY };
+        if (this._lastClickTimer !== null) {
+            clearTimeout(this._lastClickTimer);
+        }
+        this._lastClickTimer = setTimeout(() => {
+            this._lastClick = null;
+            this._lastClickTimer = null;
+        }, 150);
+    };
 
     private readonly _onDocumentPointerDown = (event: PointerEvent): void => {
         const target = event.target as Node | null;
@@ -83,24 +100,26 @@ export class PiOverlayService {
 
     constructor() {
         if (this.isBrowser) {
-            this._document.addEventListener(
-                'click',
-                (event: MouseEvent) => {
-                    if (event.clientX === 0 && event.clientY === 0 && event.detail === 0) {
-                        this._lastClick = null;
-                        return;
-                    }
-                    this._lastClick = { x: event.clientX, y: event.clientY };
-                    if (this._lastClickTimer !== null) {
-                        clearTimeout(this._lastClickTimer);
-                    }
-                    this._lastClickTimer = setTimeout(() => {
-                        this._lastClick = null;
-                        this._lastClickTimer = null;
-                    }, 150);
-                },
-                { capture: true, passive: true }
-            );
+            this._document.addEventListener('click', this._onDocumentClick, {
+                capture: true,
+                passive: true,
+            });
+            this._destroyRef.onDestroy(() => {
+                if (this._lastClickTimer !== null) {
+                    clearTimeout(this._lastClickTimer);
+                    this._lastClickTimer = null;
+                }
+                this._document.removeEventListener('click', this._onDocumentClick, true);
+                this._document.removeEventListener('pointerdown', this._onDocumentPointerDown, true);
+                this._document.removeEventListener('keydown', this._onDocumentKeyDown, true);
+                this._stack = [];
+                this._trackingCount = 0;
+                this._zIndexCounter = 1000;
+                if (this._scrollLockCount > 0) {
+                    this._scrollLockCount = 0;
+                    this._document.body.style.overflow = this._previousOverflow;
+                }
+            });
         }
     }
 
@@ -155,7 +174,7 @@ export class PiOverlayService {
 
         const preferred: PI_OVERLAY_PLACEMENT = opts.placement ?? 'bottom-start';
         const offset = opts.offset ?? offsetArg;
-        const padding = opts.viewportPadding ?? DEFAULT_VIEWPORT_PADDING;
+        const padding = Math.max(0, opts.viewportPadding ?? DEFAULT_VIEWPORT_PADDING);
         const allowFlip = opts.flip !== false;
         const allowShift = opts.shift !== false;
 
@@ -172,8 +191,9 @@ export class PiOverlayService {
 
         const triggerRect = triggerEl.getBoundingClientRect();
         const panelRect = panelEl.getBoundingClientRect();
-        const vw = this._document.documentElement.clientWidth || window.innerWidth;
-        const vh = this._document.documentElement.clientHeight || window.innerHeight;
+        const win = this._document.defaultView;
+        const vw = this._document.documentElement.clientWidth || win?.innerWidth || 0;
+        const vh = this._document.documentElement.clientHeight || win?.innerHeight || 0;
 
         let finalPlacement = preferred;
         let { top, left } = this._calcCoords(triggerRect, panelRect, finalPlacement, offset);
@@ -225,27 +245,14 @@ export class PiOverlayService {
             const origTop = top;
             const origLeft = left;
 
-            if (triggerRect.right > 0 && triggerRect.left < vw) {
+            if (vw > 0 && triggerRect.right > 0 && triggerRect.left < vw) {
                 const maxLeft = Math.max(padding, vw - panelRect.width - padding);
                 left = Math.max(padding, Math.min(left, maxLeft));
             }
 
-            const isHorizontalAxis =
-                finalPlacement.startsWith('left') || finalPlacement.startsWith('right');
-            if (isHorizontalAxis && triggerRect.bottom > 0 && triggerRect.top < vh) {
+            if (vh > 0 && triggerRect.bottom > 0 && triggerRect.top < vh) {
                 const maxTop = Math.max(padding, vh - panelRect.height - padding);
                 top = Math.max(padding, Math.min(top, maxTop));
-            } else if (
-                !isHorizontalAxis &&
-                triggerRect.bottom > 0 &&
-                triggerRect.top < vh &&
-                panelRect.height < vh - padding * 2
-            ) {
-                if (top < padding) {
-                    top = padding;
-                } else if (top + panelRect.height > vh - padding) {
-                    top = Math.max(padding, vh - panelRect.height - padding);
-                }
             }
 
             shifted = Math.round(origTop) !== Math.round(top) || Math.round(origLeft) !== Math.round(left);
@@ -346,9 +353,11 @@ export class PiOverlayService {
                     this._demoteFromTopLayer(layerEl);
                 }
                 if (this._stack.length === 0) {
-                    this._zIndexCounter = 1000;
                     this._document.removeEventListener('pointerdown', this._onDocumentPointerDown, true);
                     this._document.removeEventListener('keydown', this._onDocumentKeyDown, true);
+                    if (this._trackingCount === 0) {
+                        this._zIndexCounter = 1000;
+                    }
                 }
                 if (!focusTrap && previousActive && previousActive.isConnected) {
                     previousActive.focus({ preventScroll: true });
@@ -358,9 +367,11 @@ export class PiOverlayService {
 
         const focusTrap: IPiFocusTrap | null = trapFocus
             ? this.createFocusTrap(options.panelEl, {
+                  restoreFocus: options.restoreFocus !== false,
                   restoreFocusEl: previousActive,
                   autoFocus: true,
                   allowFocusWithin: (target) => this.isInsideTopOrDescendantOverlay(ref, target),
+                  shouldTrap: () => this._isTopFocusTrap(ref),
               })
             : null;
 
@@ -399,17 +410,55 @@ export class PiOverlayService {
         if (!this.isBrowser) {
             return () => undefined;
         }
-        const ref = this.registerOverlay({
-            panelEl: options.panelEl,
-            triggerEl: options.triggerEl ?? null,
-            closeOnOutsideClick: false,
-            closeOnEscape: options.closeOnEscape ?? false,
-            restoreFocus: false,
-            trackScroll: true,
-            onReposition: options.onReposition,
-            onDismiss: options.onDismiss ?? (() => undefined),
-        });
-        return () => ref.dispose();
+        if (options.closeOnEscape || options.onDismiss) {
+            const ref = this.registerOverlay({
+                panelEl: options.panelEl,
+                triggerEl: options.triggerEl ?? null,
+                closeOnOutsideClick: false,
+                closeOnEscape: options.closeOnEscape ?? false,
+                restoreFocus: false,
+                trackScroll: true,
+                onReposition: options.onReposition,
+                onDismiss: options.onDismiss ?? (() => undefined),
+            });
+            return () => ref.dispose();
+        }
+
+        const panelZIndex = this._zIndexCounter + 1;
+        this._zIndexCounter += 2;
+        this._trackingCount += 1;
+        options.panelEl.style.zIndex = String(panelZIndex);
+        const usedTopLayer = this._promoteToTopLayer(options.panelEl);
+        const unbindTracking = options.onReposition
+            ? this._attachScrollResizeTracking(
+                  options.panelEl,
+                  options.triggerEl ?? null,
+                  options.onReposition
+              )
+            : null;
+
+        let disposed = false;
+        return () => {
+            if (disposed) return;
+            disposed = true;
+            unbindTracking?.();
+            if (usedTopLayer) {
+                this._demoteFromTopLayer(options.panelEl);
+            }
+            this._trackingCount = Math.max(0, this._trackingCount - 1);
+            if (this._stack.length === 0 && this._trackingCount === 0) {
+                this._zIndexCounter = 1000;
+            }
+        };
+    }
+
+    private _isTopFocusTrap(overlayRef: PiOverlayRef): boolean {
+        for (let i = this._stack.length - 1; i >= 0; i--) {
+            if (this._stack[i].trapFocus) {
+                return this._stack[i].id === overlayRef.id;
+            }
+        }
+        return false;
     }
 
     getFocusableElements(container: HTMLElement): HTMLElement[] {
@@ -491,10 +540,10 @@ export class PiOverlayService {
             ) {
                 return;
             }
-            if (rafId !== null && win) {
-                win.cancelAnimationFrame(rafId);
+            if (rafId !== null) {
+                return;
             }
-            if (win) {
+            if (win && typeof win.requestAnimationFrame === 'function') {
                 rafId = win.requestAnimationFrame(runUpdate);
             } else {
                 runUpdate();
@@ -512,6 +561,8 @@ export class PiOverlayService {
         this._document.addEventListener('scroll', onScroll, { capture: true, passive: true });
         win?.addEventListener('scroll', onScroll, { passive: true });
         win?.addEventListener('resize', onResize, { passive: true });
+        win?.visualViewport?.addEventListener('resize', onResize);
+        win?.visualViewport?.addEventListener('scroll', onResize);
 
         let resizeObserver: ResizeObserver | null = null;
         if (typeof ResizeObserver !== 'undefined') {
@@ -524,7 +575,7 @@ export class PiOverlayService {
 
         return () => {
             disposed = true;
-            if (rafId !== null && win) {
+            if (rafId !== null && win && typeof win.cancelAnimationFrame === 'function') {
                 win.cancelAnimationFrame(rafId);
                 rafId = null;
             }
@@ -534,6 +585,8 @@ export class PiOverlayService {
             this._document.removeEventListener('scroll', onScroll, { capture: true });
             win?.removeEventListener('scroll', onScroll);
             win?.removeEventListener('resize', onResize);
+            win?.visualViewport?.removeEventListener('resize', onResize);
+            win?.visualViewport?.removeEventListener('scroll', onResize);
             resizeObserver?.disconnect();
         };
     }

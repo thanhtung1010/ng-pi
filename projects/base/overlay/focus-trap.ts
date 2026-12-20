@@ -10,6 +10,35 @@ export const PI_FOCUSABLE_SELECTOR = [
     '[contenteditable="true"]',
 ].join(', ');
 
+function isElementVisible(el: HTMLElement, ownerDoc: Document): boolean {
+    if (!el.isConnected) return false;
+    if (el.hasAttribute('hidden') || el.closest('[hidden], [inert]')) {
+        return false;
+    }
+
+    const view = ownerDoc.defaultView;
+    if (view && typeof view.getComputedStyle === 'function') {
+        const selfStyle = view.getComputedStyle(el);
+        if (
+            selfStyle.display === 'none' ||
+            selfStyle.visibility === 'hidden' ||
+            selfStyle.visibility === 'collapse'
+        ) {
+            return false;
+        }
+        let ancestor = el.parentElement;
+        while (ancestor && ancestor !== ownerDoc.documentElement) {
+            if (view.getComputedStyle(ancestor).display === 'none') {
+                return false;
+            }
+            ancestor = ancestor.parentElement;
+        }
+        return true;
+    }
+
+    return el.offsetParent !== null || el === ownerDoc.activeElement;
+}
+
 export function getFocusableElements(container: HTMLElement, doc?: Document): HTMLElement[] {
     const ownerDoc = doc ?? container.ownerDocument;
     if (!ownerDoc) return [];
@@ -19,10 +48,7 @@ export function getFocusableElements(container: HTMLElement, doc?: Document): HT
             if (el.hasAttribute('disabled') || el.getAttribute('aria-disabled') === 'true') {
                 return false;
             }
-            if (el.hasAttribute('hidden') || el.closest('[hidden], [inert]')) {
-                return false;
-            }
-            return el.offsetParent !== null || el === ownerDoc.activeElement;
+            return isElementVisible(el, ownerDoc);
         }
     );
 }
@@ -64,13 +90,21 @@ export function createFocusTrap(
     const focusFirst = (): boolean => {
         if (!container.isConnected) return false;
 
-        if (options.initialFocusEl && container.contains(options.initialFocusEl)) {
+        if (
+            options.initialFocusEl &&
+            container.contains(options.initialFocusEl) &&
+            isElementVisible(options.initialFocusEl, doc)
+        ) {
             options.initialFocusEl.focus({ preventScroll: true });
             return true;
         }
 
         const autoFocusEl = container.querySelector<HTMLElement>('[autofocus]:not([disabled])');
-        if (autoFocusEl && autoFocusEl.offsetParent !== null) {
+        if (
+            autoFocusEl &&
+            autoFocusEl.getAttribute('aria-disabled') !== 'true' &&
+            isElementVisible(autoFocusEl, doc)
+        ) {
             autoFocusEl.focus({ preventScroll: true });
             return true;
         }
@@ -91,6 +125,7 @@ export function createFocusTrap(
 
     const onKeyDown = (event: KeyboardEvent): void => {
         if (!active || event.key !== 'Tab') return;
+        if (options.shouldTrap && !options.shouldTrap()) return;
         if (options.allowFocusWithin && options.allowFocusWithin(event.target)) {
             if (!container.contains(event.target as Node | null)) {
                 return;
@@ -125,6 +160,7 @@ export function createFocusTrap(
 
     const onFocusIn = (event: FocusEvent): void => {
         if (!active) return;
+        if (options.shouldTrap && !options.shouldTrap()) return;
         const target = event.target as Node | null;
         if (target && container.contains(target)) return;
         if (options.allowFocusWithin && options.allowFocusWithin(event.target)) return;
@@ -135,8 +171,10 @@ export function createFocusTrap(
         if (active) return;
         active = true;
         previousActive =
-            options.restoreFocusEl ??
-            (doc.activeElement instanceof HTMLElement ? doc.activeElement : null);
+            options.restoreFocus !== false
+                ? (options.restoreFocusEl ??
+                  (doc.activeElement instanceof HTMLElement ? doc.activeElement : null))
+                : null;
 
         doc.addEventListener('keydown', onKeyDown, true);
         doc.addEventListener('focusin', onFocusIn, true);
@@ -161,7 +199,8 @@ export function createFocusTrap(
             addedTabIndex = false;
         }
 
-        const restoreTarget = options.restoreFocusEl ?? previousActive;
+        const restoreTarget =
+            options.restoreFocus !== false ? (options.restoreFocusEl ?? previousActive) : null;
         previousActive = null;
         if (restoreTarget && restoreTarget.isConnected) {
             restoreTarget.focus({ preventScroll: true });

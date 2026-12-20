@@ -51,7 +51,12 @@ export class PiVirtualScrollComponent<T = unknown> {
     private readonly _virtualForDir = contentChild<PiVirtualForDirective<T>>(PiVirtualForDirective);
     private readonly _virtualItemDir = contentChild<PiVirtualItemDirective<T>>(PiVirtualItemDirective);
 
-    private readonly _measuredHeight = signal(320);
+    private readonly _measuredHeight = signal(0);
+
+    protected readonly safeItemSize = computed(() => {
+        const size = this.itemSize();
+        return Number.isFinite(size) && size > 0 ? size : 1;
+    });
 
     protected readonly resolvedItems = computed<readonly T[]>(() => {
         const fromDir = this._virtualForDir()?.piVirtualForOf();
@@ -70,8 +75,12 @@ export class PiVirtualScrollComponent<T = unknown> {
     private readonly _fallbackHeight = computed(() => {
         const h = this.viewportHeight();
         if (typeof h === 'number' && Number.isFinite(h) && h > 0) return h;
-        const parsed = Number.parseFloat(String(h));
-        return Number.isFinite(parsed) && parsed > 0 ? parsed : 320;
+        const str = String(h).trim();
+        if (/^\d+(?:\.\d+)?(?:px)?$/i.test(str)) {
+            const parsed = Number.parseFloat(str);
+            if (Number.isFinite(parsed) && parsed > 0) return parsed;
+        }
+        return 320;
     });
 
     private readonly _effectiveViewportHeight = computed(() => {
@@ -81,7 +90,7 @@ export class PiVirtualScrollComponent<T = unknown> {
 
     private readonly _window = createVirtualScrollWindow<T>({
         items: this.resolvedItems,
-        itemSize: this.itemSize,
+        itemSize: this.safeItemSize,
         overscan: this.overscan,
         viewportHeight: this._effectiveViewportHeight,
     });
@@ -120,8 +129,9 @@ export class PiVirtualScrollComponent<T = unknown> {
             const el = this._viewportRef()?.nativeElement;
             if (!el) return;
 
-            const measure = (): void => {
-                const h = el.clientHeight;
+            const measure = (entries?: ResizeObserverEntry[]): void => {
+                const entryHeight = entries?.[0]?.contentRect?.height ?? 0;
+                const h = el.clientHeight > 0 ? el.clientHeight : entryHeight;
                 if (h > 0) {
                     this._measuredHeight.set(h);
                 }
@@ -131,7 +141,7 @@ export class PiVirtualScrollComponent<T = unknown> {
 
             let observer: ResizeObserver | null = null;
             if (typeof ResizeObserver !== 'undefined') {
-                observer = new ResizeObserver(measure);
+                observer = new ResizeObserver((entries) => measure(entries));
                 observer.observe(el);
             }
 
@@ -150,9 +160,14 @@ export class PiVirtualScrollComponent<T = unknown> {
         const el = this._viewportRef()?.nativeElement;
         if (!el) return;
         const count = this._window.totalCount();
-        const clamped = Math.max(0, Math.min(index, Math.max(0, count - 1)));
-        const top = clamped * Math.max(1, this.itemSize());
-        el.scrollTo({ top, behavior });
+        if (count === 0) {
+            this._scrollElementTo(el, 0, behavior);
+            this._window.scrollTop.set(0);
+            return;
+        }
+        const clamped = Math.max(0, Math.min(index, count - 1));
+        const top = clamped * this.safeItemSize();
+        this._scrollElementTo(el, top, behavior);
         this._window.scrollTop.set(top);
     }
 
@@ -160,8 +175,8 @@ export class PiVirtualScrollComponent<T = unknown> {
         if (!this._isBrowser) return;
         const el = this._viewportRef()?.nativeElement;
         if (!el) return;
-        const clamped = Math.max(0, offset);
-        el.scrollTo({ top: clamped, behavior });
+        const clamped = Number.isFinite(offset) ? Math.max(0, offset) : 0;
+        this._scrollElementTo(el, clamped, behavior);
         this._window.scrollTop.set(clamped);
     }
 
@@ -169,17 +184,21 @@ export class PiVirtualScrollComponent<T = unknown> {
         if (!this._isBrowser) return;
         const el = this._viewportRef()?.nativeElement;
         if (!el) return;
-        const size = Math.max(1, this.itemSize());
-        const itemTop = index * size;
+        const count = this._window.totalCount();
+        if (count === 0) return;
+        const clampedIndex = Math.max(0, Math.min(index, count - 1));
+        const size = this.safeItemSize();
+        const itemTop = clampedIndex * size;
         const itemBottom = itemTop + size;
         const viewTop = el.scrollTop;
-        const viewBottom = viewTop + el.clientHeight;
+        const viewHeight = el.clientHeight > 0 ? el.clientHeight : this._effectiveViewportHeight();
+        const viewBottom = viewTop + viewHeight;
 
         if (itemTop < viewTop) {
             el.scrollTop = itemTop;
             this._window.scrollTop.set(itemTop);
         } else if (itemBottom > viewBottom) {
-            const nextTop = Math.max(0, itemBottom - el.clientHeight);
+            const nextTop = Math.max(0, itemBottom - viewHeight);
             el.scrollTop = nextTop;
             this._window.scrollTop.set(nextTop);
         }
@@ -189,6 +208,14 @@ export class PiVirtualScrollComponent<T = unknown> {
         const target = event.target as HTMLElement | null;
         if (!target) return;
         this._window.scrollTop.set(target.scrollTop);
+    }
+
+    private _scrollElementTo(el: HTMLElement, top: number, behavior: ScrollBehavior): void {
+        if (behavior !== 'auto' && typeof el.scrollTo === 'function') {
+            el.scrollTo({ top, behavior });
+        } else {
+            el.scrollTop = top;
+        }
     }
 }
 

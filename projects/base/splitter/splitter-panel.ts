@@ -25,3 +25,5 @@ export class SplitterPanelComponent {
     readonly collapsible = input(false, { transform: booleanAttribute });
     readonly resizable = input(true, { transform: booleanAttribute });
 }
+
+export { SplitterPanelComponent as PiSplitterPanel };

@@ -1,4 +1,4 @@
-import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -51,6 +51,7 @@ interface ISplitterRenderItem {
 })
 export class SplitterComponent {
     private readonly _platformId = inject(PLATFORM_ID);
+    private readonly _document = inject(DOCUMENT);
     private readonly _destroyRef = inject(DestroyRef);
     private readonly _containerEl = viewChild<ElementRef<HTMLElement>>('containerEl');
     private readonly _panels = contentChildren(SplitterPanelComponent);
@@ -78,6 +79,7 @@ export class SplitterComponent {
             const panels = this._panels();
             const count = panels.length;
             if (count === 0) {
+                this._savedBeforeCollapse.clear();
                 this.sizes.set([]);
                 return;
             }
@@ -87,9 +89,13 @@ export class SplitterComponent {
                 return;
             }
 
+            this._savedBeforeCollapse.clear();
             const totalPx = this._getAvailableTrackSize();
             const parsed: (number | null)[] = panels.map((p) =>
-                this._parseSizeToPercent(p.size(), totalPx)
+                this._parseSizeToPercent(
+                    untracked(() => p.size()),
+                    totalPx
+                )
             );
             const assignedSum = parsed.reduce<number>((sum, val) => sum + (val ?? 0), 0);
             const autoCount = parsed.filter((v) => v === null).length;
@@ -185,15 +191,21 @@ export class SplitterComponent {
 
     protected onBarPointerDown(event: PointerEvent, barIndex: number): void {
         if (!isPlatformBrowser(this._platformId)) return;
+        if (event.button !== undefined && event.button !== 0) return;
         const panels = this._panels();
         if (!panels[barIndex]?.resizable() || !panels[barIndex + 1]?.resizable()) return;
+
+        this._cleanupDrag?.();
+        this._cleanupDrag = null;
 
         event.preventDefault();
         const barEl = event.currentTarget as HTMLElement | null;
         const pointerId = event.pointerId;
+        let captured = false;
         if (barEl && typeof barEl.setPointerCapture === 'function') {
             try {
                 barEl.setPointerCapture(pointerId);
+                captured = true;
             } catch {
                 // Ignore synthetic events without active pointerId.
             }
@@ -201,7 +213,7 @@ export class SplitterComponent {
 
         const totalPx = this._getAvailableTrackSize();
         if (totalPx <= 0) {
-            if (barEl && typeof barEl.releasePointerCapture === 'function') {
+            if (captured && barEl && typeof barEl.releasePointerCapture === 'function') {
                 try {
                     barEl.releasePointerCapture(pointerId);
                 } catch {
@@ -214,17 +226,34 @@ export class SplitterComponent {
         const vertical = this.isVertical();
         const startPos = vertical ? event.clientY : event.clientX;
         const startSizes = [...this.sizes()];
+        const win = this._document.defaultView;
 
         this.draggingBarIndex.set(barIndex);
         this.resizeStart.emit([...startSizes]);
 
+        let ended = false;
+        let lastMoveEvent: PointerEvent | null = null;
+
         const onMove = (moveEvent: PointerEvent) => {
+            if (ended || moveEvent === lastMoveEvent) return;
+            if (
+                pointerId !== undefined &&
+                pointerId !== 0 &&
+                moveEvent.pointerId !== undefined &&
+                moveEvent.pointerId !== 0 &&
+                moveEvent.pointerId !== pointerId
+            ) {
+                return;
+            }
+            lastMoveEvent = moveEvent;
             const currentPos = vertical ? moveEvent.clientY : moveEvent.clientX;
             const deltaPct = ((currentPos - startPos) / totalPx) * 100;
             this._applyDelta(barIndex, startSizes, deltaPct, totalPx);
         };
 
         const onUp = () => {
+            if (ended) return;
+            ended = true;
             this._cleanupDrag?.();
             this._cleanupDrag = null;
             this.draggingBarIndex.set(null);
@@ -232,21 +261,26 @@ export class SplitterComponent {
             this.resizeEnd.emit([...this.sizes()]);
         };
 
-        const target: EventTarget = barEl ?? window;
-        target.addEventListener('pointermove', onMove as EventListener);
-        target.addEventListener('pointerup', onUp as EventListener);
-        target.addEventListener('pointercancel', onUp as EventListener);
         if (barEl) {
+            barEl.addEventListener('pointermove', onMove as EventListener);
+            barEl.addEventListener('pointerup', onUp as EventListener);
+            barEl.addEventListener('pointercancel', onUp as EventListener);
             barEl.addEventListener('lostpointercapture', onUp as EventListener);
+        }
+        if (win) {
+            win.addEventListener('pointermove', onMove as EventListener);
+            win.addEventListener('pointerup', onUp as EventListener);
+            win.addEventListener('pointercancel', onUp as EventListener);
         }
 
         this._cleanupDrag = () => {
-            target.removeEventListener('pointermove', onMove as EventListener);
-            target.removeEventListener('pointerup', onUp as EventListener);
-            target.removeEventListener('pointercancel', onUp as EventListener);
             if (barEl) {
+                barEl.removeEventListener('pointermove', onMove as EventListener);
+                barEl.removeEventListener('pointerup', onUp as EventListener);
+                barEl.removeEventListener('pointercancel', onUp as EventListener);
                 barEl.removeEventListener('lostpointercapture', onUp as EventListener);
-                if (typeof barEl.releasePointerCapture === 'function') {
+                if (captured && typeof barEl.releasePointerCapture === 'function') {
+                    captured = false;
                     try {
                         barEl.releasePointerCapture(pointerId);
                     } catch {
@@ -254,10 +288,16 @@ export class SplitterComponent {
                     }
                 }
             }
+            if (win) {
+                win.removeEventListener('pointermove', onMove as EventListener);
+                win.removeEventListener('pointerup', onUp as EventListener);
+                win.removeEventListener('pointercancel', onUp as EventListener);
+            }
         };
     }
 
     protected onBarKeyDown(event: KeyboardEvent, barIndex: number): void {
+        if (event.target !== event.currentTarget) return;
         const panels = this._panels();
         if (!panels[barIndex]?.resizable() || !panels[barIndex + 1]?.resizable()) return;
 
@@ -281,12 +321,14 @@ export class SplitterComponent {
     protected onCollapsePrev(barIndex: number): void {
         const nextIdx = barIndex + 1;
         const current = [...this.sizes()];
+        if (barIndex < 0 || nextIdx >= current.length) return;
         const prevSize = current[barIndex] ?? 0;
         const nextSize = current[nextIdx] ?? 0;
         const pairTotal = prevSize + nextSize;
 
         if (nextSize <= 0.5) {
-            const restore = Math.min(this._savedBeforeCollapse.get(nextIdx) ?? 30, pairTotal);
+            const fallback = Math.min(30, pairTotal / 2);
+            const restore = Math.min(this._savedBeforeCollapse.get(nextIdx) ?? fallback, pairTotal);
             this._savedBeforeCollapse.delete(nextIdx);
             current[nextIdx] = restore;
             current[barIndex] = Math.max(0, pairTotal - restore);
@@ -300,18 +342,21 @@ export class SplitterComponent {
 
         this.sizes.set(current);
         this._syncPanelModels();
+        this.resize.emit([...current]);
         this.resizeEnd.emit([...current]);
     }
 
     protected onCollapseNext(barIndex: number): void {
         const nextIdx = barIndex + 1;
         const current = [...this.sizes()];
+        if (barIndex < 0 || nextIdx >= current.length) return;
         const prevSize = current[barIndex] ?? 0;
         const nextSize = current[nextIdx] ?? 0;
         const pairTotal = prevSize + nextSize;
 
         if (prevSize <= 0.5) {
-            const restore = Math.min(this._savedBeforeCollapse.get(barIndex) ?? 30, pairTotal);
+            const fallback = Math.min(30, pairTotal / 2);
+            const restore = Math.min(this._savedBeforeCollapse.get(barIndex) ?? fallback, pairTotal);
             this._savedBeforeCollapse.delete(barIndex);
             current[barIndex] = restore;
             current[nextIdx] = Math.max(0, pairTotal - restore);
@@ -325,6 +370,7 @@ export class SplitterComponent {
 
         this.sizes.set(current);
         this._syncPanelModels();
+        this.resize.emit([...current]);
         this.resizeEnd.emit([...current]);
     }
 
@@ -356,6 +402,13 @@ export class SplitterComponent {
         const nextSizes = [...startSizes];
         nextSizes[barIndex] = clampedA;
         nextSizes[barIndex + 1] = clampedB;
+
+        if (clampedA > 0.5) {
+            this._savedBeforeCollapse.delete(barIndex);
+        }
+        if (clampedB > 0.5) {
+            this._savedBeforeCollapse.delete(barIndex + 1);
+        }
 
         this.sizes.set(nextSizes);
         this.resize.emit([...nextSizes]);
@@ -397,18 +450,18 @@ export class SplitterComponent {
         totalPx: number
     ): number | null {
         if (raw === undefined || raw === null || raw === '') return null;
-        if (typeof raw === 'number') return raw;
+        if (typeof raw === 'number') return Number.isNaN(raw) ? null : Math.max(0, raw);
         const trimmed = raw.trim();
         if (trimmed.endsWith('%')) {
             const num = Number.parseFloat(trimmed.slice(0, -1));
-            return Number.isNaN(num) ? null : num;
+            return Number.isNaN(num) ? null : Math.max(0, num);
         }
         if (trimmed.endsWith('px')) {
             const px = Number.parseFloat(trimmed.slice(0, -2));
-            return Number.isNaN(px) || totalPx <= 0 ? null : (px / totalPx) * 100;
+            return Number.isNaN(px) || totalPx <= 0 ? null : Math.max(0, (px / totalPx) * 100);
         }
         const num = Number.parseFloat(trimmed);
-        return Number.isNaN(num) ? null : num;
+        return Number.isNaN(num) ? null : Math.max(0, num);
     }
 }
 

@@ -31,11 +31,13 @@ export interface IOverlayPosition {
 }
 
 export interface IPiFocusTrapOptions {
+    readonly restoreFocus?: boolean;
     readonly restoreFocusEl?: HTMLElement | null;
     readonly initialFocusEl?: HTMLElement | null;
     readonly autoFocus?: boolean;
     readonly document?: Document;
     readonly allowFocusWithin?: (target: EventTarget | null) => boolean;
+    readonly shouldTrap?: () => boolean;
 }
 
 export interface IPiFocusTrap {

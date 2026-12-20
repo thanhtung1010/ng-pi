@@ -30,25 +30,39 @@ export function createVirtualScrollWindow<T>(
     const readScrollTop = options.scrollTop ?? internalScrollTop;
 
     const totalCount = computed(() => options.items().length);
-    const safeItemSize = computed(() => Math.max(1, options.itemSize()));
+    const safeItemSize = computed(() => {
+        const size = options.itemSize();
+        return Number.isFinite(size) && size > 0 ? size : 1;
+    });
     const totalHeight = computed(() => totalCount() * safeItemSize());
 
-    const range = computed<IPiVirtualScrollRange>(() => {
-        const count = totalCount();
-        if (count === 0) {
-            return { start: 0, end: 0 };
-        }
-        const size = safeItemSize();
-        const vh = Math.max(size, options.viewportHeight());
-        const overscan = Math.max(0, options.overscan());
-        const scrollTop = Math.max(0, readScrollTop());
+    const range = computed<IPiVirtualScrollRange>(
+        () => {
+            const count = totalCount();
+            if (count === 0) {
+                return { start: 0, end: 0 };
+            }
+            const size = safeItemSize();
+            const rawVh = options.viewportHeight();
+            const vh = Number.isFinite(rawVh) ? Math.max(size, rawVh) : size;
+            const rawOverscan = options.overscan();
+            const overscan = Number.isFinite(rawOverscan)
+                ? Math.max(0, Math.floor(rawOverscan))
+                : 0;
+            const rawScroll = readScrollTop();
+            const maxScrollTop = Math.max(0, count * size - vh);
+            const scrollTop = Number.isFinite(rawScroll)
+                ? Math.max(0, Math.min(rawScroll, maxScrollTop))
+                : 0;
 
-        const rawStart = Math.floor(scrollTop / size);
-        const visibleCount = Math.ceil(vh / size);
-        const start = Math.max(0, rawStart - overscan);
-        const end = Math.min(count, rawStart + visibleCount + overscan);
-        return { start, end };
-    });
+            const rawStart = Math.floor(scrollTop / size);
+            const rawEnd = Math.ceil((scrollTop + vh) / size);
+            const start = Math.min(count, Math.max(0, rawStart - overscan));
+            const end = Math.min(count, Math.max(start, rawEnd + overscan));
+            return { start, end };
+        },
+        { equal: (a, b) => a.start === b.start && a.end === b.end }
+    );
 
     const visibleItems = computed<readonly IPiVirtualScrollItem<T>[]>(() => {
         const list = options.items();
