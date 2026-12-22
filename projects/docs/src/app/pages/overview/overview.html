@@ -66,7 +66,7 @@
             @for (category of categories; track category.name) {
                 <div class="rounded-pi-xl border border-pi-border bg-pi-surface p-4">
                     <h3 class="text-[11px] font-bold uppercase tracking-wider text-pi-text-muted">
-                        {{ ('NAV.CATEGORIES.' + category.name) | translate }}
+                        {{ category.labelKey | translate }}
                     </h3>
                     <ul class="mt-3 space-y-1.5">
                         @for (item of category.items; track item.title) {

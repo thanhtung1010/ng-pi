@@ -19,17 +19,17 @@
         "EXPAND_ALL": "Expand all categories",
         "COLLAPSE_ALL": "Collapse all categories",
         "CATEGORIES": {
-            "General": "General",
-            "Layout": "Layout",
-            "Navigation": "Navigation",
-            "Data Entry": "Data Entry",
-            "Data Display": "Data Display",
-            "Feedback": "Feedback",
-            "Geo": "Geo",
-            "Specialized": "Specialized",
-            "Pi Editor": "Pi Editor",
-            "Pi Calculator": "PI CALCULATOR",
-            "Pi QR": "Pi QR"
+            "GENERAL": "General",
+            "LAYOUT": "Layout",
+            "NAVIGATION": "Navigation",
+            "DATA_ENTRY": "Data Entry",
+            "DATA_DISPLAY": "Data Display",
+            "FEEDBACK": "Feedback",
+            "GEO": "Geo",
+            "SPECIALIZED": "Specialized",
+            "PI_EDITOR": "Pi Editor",
+            "PI_CALCULATOR": "Pi Calculator",
+            "PI_QR": "Pi QR"
         }
     },
     "STATUS": {

@@ -4,7 +4,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AlertComponent } from '@ng-pi/feedback/alert';
 import { ButtonComponent } from '@ng-pi/base/button';
 import { IconComponent } from '@ng-pi/base/icon';
-import { DOCS_NAV_CATEGORIES } from '../../data/nav';
+import { DOCS_NAV_CATEGORIES, getDocsCategoryLabelKey } from '../../data/nav';
 import { PiDocsCodeBlock } from '../../shared/code-block/docs-code-block';
 
 @Component({
@@ -14,7 +14,10 @@ import { PiDocsCodeBlock } from '../../shared/code-block/docs-code-block';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OverviewPageComponent {
-    protected readonly categories = DOCS_NAV_CATEGORIES;
+    protected readonly categories = DOCS_NAV_CATEGORIES.map((category) => ({
+        ...category,
+        labelKey: getDocsCategoryLabelKey(category.name),
+    }));
 
     protected readonly installSnippet = `npm install @ng-pi/base @ng-pi/navigation @ng-pi/data-entry @ng-pi/data-display @ng-pi/feedback -E
 # Optional Geo package (lazy-loads libphonenumber-js/min on focus/input):

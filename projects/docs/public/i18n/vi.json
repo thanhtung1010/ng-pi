@@ -19,17 +19,17 @@
         "EXPAND_ALL": "Mở rộng tất cả danh mục",
         "COLLAPSE_ALL": "Thu gọn tất cả danh mục",
         "CATEGORIES": {
-            "General": "Tổng quát",
-            "Layout": "Bố cục",
-            "Navigation": "Điều hướng",
-            "Data Entry": "Nhập liệu",
-            "Data Display": "Hiển thị dữ liệu",
-            "Feedback": "Phản hồi",
-            "Geo": "Địa lý (Geo)",
-            "Specialized": "Chuyên biệt",
-            "Pi Editor": "Pi Editor",
-            "Pi Calculator": "PI CALCULATOR",
-            "Pi QR": "Pi QR"
+            "GENERAL": "Tổng quát",
+            "LAYOUT": "Bố cục",
+            "NAVIGATION": "Điều hướng",
+            "DATA_ENTRY": "Nhập liệu",
+            "DATA_DISPLAY": "Hiển thị dữ liệu",
+            "FEEDBACK": "Phản hồi",
+            "GEO": "Địa lý (Geo)",
+            "SPECIALIZED": "Chuyên biệt",
+            "PI_EDITOR": "Pi Editor",
+            "PI_CALCULATOR": "Pi Calculator",
+            "PI_QR": "Pi QR"
         }
     },
     "STATUS": {

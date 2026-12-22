@@ -12,7 +12,12 @@ import { Meta, Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { filter } from 'rxjs';
-import { DOCS_NAV_CATEGORIES, IDocsNavCategory, IDocsNavItem } from '../../data/nav';
+import {
+    DOCS_NAV_CATEGORIES,
+    IDocsNavCategory,
+    IDocsNavItem,
+    getDocsCategoryLabelKey,
+} from '../../data/nav';
 import { LanguageService } from '../../services/language.service';
 
 export const SITE_URL = 'https://pi.tfe.id.vn';
@@ -247,7 +252,7 @@ export class SeoService {
                 description: translatedDesc,
                 isRootPage: false,
                 isComponentPage: true,
-                categoryName: this.translateOrFallback(`NAV.CATEGORIES.${category.name}`, category.name),
+                categoryName: this.translateOrFallback(getDocsCategoryLabelKey(category.name), category.name),
                 itemTitle: translatedTitle,
             };
         }

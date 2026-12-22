@@ -14,6 +14,27 @@ export interface IDocsNavCategory {
     readonly items: readonly IDocsNavItem[];
 }
 
+export const DOCS_CATEGORY_I18N_KEY = {
+    General: 'NAV.CATEGORIES.GENERAL',
+    Layout: 'NAV.CATEGORIES.LAYOUT',
+    Navigation: 'NAV.CATEGORIES.NAVIGATION',
+    'Data Entry': 'NAV.CATEGORIES.DATA_ENTRY',
+    'Data Display': 'NAV.CATEGORIES.DATA_DISPLAY',
+    Feedback: 'NAV.CATEGORIES.FEEDBACK',
+    Geo: 'NAV.CATEGORIES.GEO',
+    Specialized: 'NAV.CATEGORIES.SPECIALIZED',
+    'Pi Editor': 'NAV.CATEGORIES.PI_EDITOR',
+    'Pi Calculator': 'NAV.CATEGORIES.PI_CALCULATOR',
+    'Pi QR': 'NAV.CATEGORIES.PI_QR',
+} as const;
+
+export function getDocsCategoryLabelKey(categoryName: string): string {
+    return (
+        (DOCS_CATEGORY_I18N_KEY as Readonly<Record<string, string>>)[categoryName] ??
+        `NAV.CATEGORIES.${categoryName.trim().toUpperCase().replace(/\s+/g, '_')}`
+    );
+}
+
 export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
     {
         name: 'General',
