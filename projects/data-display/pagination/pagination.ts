@@ -15,6 +15,7 @@ import {
 } from '@angular/core';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiOverlayService } from '@ng-pi/base/internal/overlay';
+import { ALLOWED_NAV_KEYS } from './pagination.constant';
 import { PI_PAGINATION_SIZE } from './pagination.types';
 
 interface IPaginationToken {
@@ -30,18 +31,6 @@ interface IDropdownCoords {
     readonly left: number;
     readonly transformOrigin: string;
 }
-
-const ALLOWED_NAV_KEYS = new Set([
-    'Backspace',
-    'Delete',
-    'Tab',
-    'Escape',
-    'Enter',
-    'ArrowLeft',
-    'ArrowRight',
-    'Home',
-    'End',
-]);
 
 @Component({
     selector: 'pi-pagination',

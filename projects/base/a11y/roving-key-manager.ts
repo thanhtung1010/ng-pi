@@ -1,17 +1,12 @@
-import { Signal, computed, signal } from '@angular/core';
+import { computed, signal } from '@angular/core';
+import { DEFAULT_TYPEAHEAD_DEBOUNCE_MS } from './roving-key-manager.constant';
 import {
     IPiRovingKeyManager,
     IPiRovingKeyManagerOptions,
     IPiRovingKeyResult,
     PI_ROVING_ORIENTATION,
 } from './roving-key-manager.types';
-
-const DEFAULT_TYPEAHEAD_DEBOUNCE_MS = 500;
-
-function readMaybeSignal<V>(value: V | Signal<V> | undefined, fallback: V): V {
-    if (value === undefined) return fallback;
-    return typeof value === 'function' ? (value as Signal<V>)() : value;
-}
+import { readMaybeSignal } from './roving-key-manager.util';
 
 /**
  * Signal-driven roving focus / active-descendant keyboard manager with disabled-item

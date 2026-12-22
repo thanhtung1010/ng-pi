@@ -1,6 +1,11 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { DestroyRef, Injectable, PLATFORM_ID, inject } from '@angular/core';
-import { createFocusTrap, getFocusableElements } from './focus-trap';
+import { createFocusTrap } from './focus-trap';
+import { getFocusableElements } from './focus-trap.util';
+import {
+    DEFAULT_VIEWPORT_PADDING,
+    SCROLLABLE_OVERFLOW_RE,
+} from './overlay.constant';
 import {
     IOverlayDismissOptions,
     IOverlayPosition,
@@ -19,10 +24,6 @@ interface IOverlayStackEntry extends PiOverlayRef {
     readonly trapFocus: boolean;
     readonly onDismiss: () => void;
 }
-
-const DEFAULT_VIEWPORT_PADDING = 8;
-
-const SCROLLABLE_OVERFLOW_RE = /(auto|scroll|overlay)/;
 
 @Injectable({ providedIn: 'root' })
 export class PiOverlayService {

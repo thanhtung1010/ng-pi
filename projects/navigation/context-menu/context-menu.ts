@@ -18,6 +18,7 @@ import {
 } from '@angular/core';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiOverlayService } from '@ng-pi/base/overlay';
+import { CONTEXT_MENU_SUBMENU_OFFSET } from './context-menu.constant';
 import { IPiContextMenuItem, IPiContextMenuSelectEvent } from './context-menu.types';
 
 interface IRenderedMenuItem {
@@ -35,8 +36,6 @@ interface IActiveSubmenuState {
     readonly children: readonly IPiContextMenuItem[];
     readonly anchorEl: HTMLElement | null;
 }
-
-const CONTEXT_MENU_SUBMENU_OFFSET = 4;
 
 @Component({
     selector: 'pi-context-menu',

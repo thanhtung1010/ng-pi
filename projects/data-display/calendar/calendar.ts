@@ -16,6 +16,13 @@ import {
 } from '@angular/core';
 import { ButtonComponent } from '@ng-pi/base/button';
 import { IconComponent } from '@ng-pi/base/icon';
+import { isSameDay, startOfDay } from '@ng-pi/base/utils';
+import {
+    MONTH_NAMES,
+    SHORT_MONTH_NAMES,
+    WEEKDAYS_MON_START,
+    WEEKDAYS_SUN_START,
+} from './calendar.constant';
 import {
     IPiCalendarDateCellContext,
     IPiCalendarMonthCellContext,
@@ -23,39 +30,6 @@ import {
     PI_CALENDAR_FIRST_DAY,
     PI_CALENDAR_MODE,
 } from './calendar.types';
-
-const MONTH_NAMES: readonly string[] = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-];
-
-const SHORT_MONTH_NAMES: readonly string[] = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-];
-
-const WEEKDAYS_SUN_START: readonly string[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const WEEKDAYS_MON_START: readonly string[] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 interface IPiCalendarDayCellView {
     readonly key: string;
@@ -78,18 +52,6 @@ interface IPiCalendarMonthCellView {
     readonly isSelected: boolean;
     readonly classes: string;
     readonly context: IPiCalendarMonthCellContext;
-}
-
-function startOfDay(date: Date): Date {
-    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
-
-function isSameDay(a: Date, b: Date): boolean {
-    return (
-        a.getFullYear() === b.getFullYear() &&
-        a.getMonth() === b.getMonth() &&
-        a.getDate() === b.getDate()
-    );
 }
 
 @Directive({ selector: 'ng-template[piCalendarDateCell]' })

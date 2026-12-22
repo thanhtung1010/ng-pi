@@ -3,8 +3,6 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
-    InjectionToken,
-    Signal,
     TemplateRef,
     booleanAttribute,
     computed,
@@ -12,16 +10,7 @@ import {
     input,
 } from '@angular/core';
 import { IconComponent } from '@ng-pi/base/icon';
-
-export interface IPiCollapseParent {
-    readonly activeKeys: Signal<readonly string[]>;
-    readonly ghost: Signal<boolean>;
-    readonly animated: Signal<boolean>;
-    togglePanel(key: string): void;
-    setPanelOpen(key: string, open: boolean): void;
-}
-
-export const PI_COLLAPSE_PARENT = new InjectionToken<IPiCollapseParent>('PI_COLLAPSE_PARENT');
+import { PI_COLLAPSE_PARENT } from './collapse.constant';
 
 @Component({
     selector: 'pi-collapse-panel',

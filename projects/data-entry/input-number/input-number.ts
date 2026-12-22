@@ -33,12 +33,7 @@ import {
     sanitizeNumericText,
     stripNumberSeparator,
 } from './number-separator.util';
-
-function parseOptionalNumber(v: unknown): number | undefined {
-    if (v === undefined || v === null || v === '') return undefined;
-    const n = numberAttribute(v);
-    return Number.isNaN(n) ? undefined : n;
-}
+import { parseOptionalNumber } from './input-number.util';
 
 @Component({
     selector: 'pi-input-number',

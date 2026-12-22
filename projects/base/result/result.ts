@@ -6,16 +6,7 @@ import {
 } from '@angular/core';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PI_RESULT_SIZE, PI_RESULT_STATUS } from './result.types';
-
-type ICON_RESULT_STATUS = 'empty' | 'success' | 'info' | 'warning' | 'error';
-
-const STATUS_DEFAULT_ICONS: Record<ICON_RESULT_STATUS, string> = {
-    empty: 'inbox',
-    success: 'check',
-    info: 'info',
-    warning: 'circle-alert',
-    error: 'x',
-};
+import { STATUS_DEFAULT_ICONS } from './result.constant';
 
 @Component({
     selector: 'pi-result',

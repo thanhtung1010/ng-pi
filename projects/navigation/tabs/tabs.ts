@@ -22,7 +22,8 @@ import {
 import { Tab, TabList, Tabs } from '@angular/aria/tabs';
 import { createRovingKeyManager } from '@ng-pi/base/a11y';
 import { IconComponent } from '@ng-pi/base/icon';
-import { PI_TABS_PARENT, PiTabPane } from './tab-pane';
+import { PI_TABS_PARENT } from './tabs.constant';
+import { PiTabPane } from './tab-pane';
 import { PI_TABS_ORIENTATION, PI_TABS_SIZE, PI_TABS_TYPE } from './tabs.types';
 
 @Component({

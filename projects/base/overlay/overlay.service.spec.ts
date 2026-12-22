@@ -1,6 +1,7 @@
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { createFocusTrap, getFocusableElements } from './focus-trap';
+import { createFocusTrap } from './focus-trap';
+import { getFocusableElements } from './focus-trap.util';
 import { PiOverlayService } from './overlay.service';
 
 function makeRect(left: number, top: number, width: number, height: number): DOMRect {

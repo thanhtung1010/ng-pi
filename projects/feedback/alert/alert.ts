@@ -10,14 +10,8 @@ import {
 } from '@angular/core';
 import { ButtonComponent } from '@ng-pi/base/button';
 import { IconComponent } from '@ng-pi/base/icon';
+import { TYPE_DEFAULT_ICONS } from './alert.constant';
 import { PI_ALERT_TYPE } from './alert.types';
-
-const TYPE_DEFAULT_ICONS: Record<PI_ALERT_TYPE, string> = {
-    info: 'info',
-    success: 'circle-check',
-    warning: 'circle-alert',
-    error: 'circle-x',
-};
 
 @Component({
     selector: 'pi-alert',

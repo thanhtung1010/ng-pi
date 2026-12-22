@@ -24,37 +24,15 @@ import {
     providePiFormControlBridge,
 } from '@ng-pi/data-entry/form';
 
-const SIZE_CLASSES: Record<'sm' | 'md' | 'lg', string> = {
-    sm: 'h-8 text-xs',
-    md: 'h-9 text-[13px]',
-    lg: 'h-10 text-sm',
-};
-
-const ALLOWED_NAV_KEYS = new Set([
-    'Backspace',
-    'Delete',
-    'Tab',
-    'ArrowLeft',
-    'ArrowRight',
-    'Home',
-    'End',
-]);
-
-function pad2(n: number): string {
-    return n < 10 ? `0${n}` : String(n);
-}
-
-function clampNumber(n: number, min: number, max: number): number {
-    return Math.min(Math.max(n, min), max);
-}
-
-function rangeStrings(count: number, start = 0): readonly string[] {
-    return Array.from({ length: count }, (_, i) => pad2(i + start));
-}
-
-const MINUTES_60 = rangeStrings(60);
-const HOURS_24 = rangeStrings(24);
-const HOURS_12 = rangeStrings(12, 1);
+import { pad2 } from '@ng-pi/base/utils';
+import {
+    ALLOWED_NAV_KEYS,
+    HOURS_12,
+    HOURS_24,
+    MINUTES_60,
+    SIZE_CLASSES,
+} from './time-picker.constant';
+import { clampNumber } from './time-picker.util';
 
 @Component({
     selector: 'pi-time-picker',

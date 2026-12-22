@@ -2,12 +2,12 @@ import { isPlatformBrowser } from '@angular/common';
 import {
     EnvironmentProviders,
     Injectable,
-    InjectionToken,
     PLATFORM_ID,
     inject,
     makeEnvironmentProviders,
     signal,
 } from '@angular/core';
+import { PI_GEO_CONFIG } from './geo.constant';
 import {
     PiCountry,
     PiGeoConfig,
@@ -16,8 +16,6 @@ import {
     PiVnOldProvince,
     PiVnProvince,
 } from './geo.types';
-
-export const PI_GEO_CONFIG = new InjectionToken<PiGeoConfig>('PI_GEO_CONFIG');
 
 export function providePiGeo(config?: PiGeoConfig): EnvironmentProviders {
     return makeEnvironmentProviders([

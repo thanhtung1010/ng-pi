@@ -8,32 +8,9 @@ import {
     signal,
 } from '@angular/core';
 import { IconComponent } from '@ng-pi/base/icon';
+import { ICON_SIZES, PIXEL_SIZES } from './avatar.constant';
 import { PI_AVATAR_SHAPE, PI_AVATAR_SIZE, PI_AVATAR_TONE } from './avatar.types';
-
-const PIXEL_SIZES: Record<PI_AVATAR_SIZE, number> = {
-    sm: 24,
-    md: 32,
-    lg: 40,
-    xl: 48,
-};
-
-const ICON_SIZES: Record<PI_AVATAR_SIZE, number> = {
-    sm: 13,
-    md: 16,
-    lg: 20,
-    xl: 24,
-};
-
-function isSafeAvatarSrc(raw: string | undefined): boolean {
-    if (!raw) return false;
-    const cleaned = raw.replace(/[\u0000-\u001f\u007f]+/g, '').trim().toLowerCase();
-    if (!cleaned) return false;
-    return !(
-        cleaned.startsWith('javascript:') ||
-        cleaned.startsWith('vbscript:') ||
-        cleaned.startsWith('data:text/html')
-    );
-}
+import { isSafeAvatarSrc } from './avatar.util';
 
 @Component({
     selector: 'pi-avatar',

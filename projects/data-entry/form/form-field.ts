@@ -4,9 +4,7 @@ import {
     Component,
     Directive,
     ElementRef,
-    InjectionToken,
     PLATFORM_ID,
-    Signal,
     afterNextRender,
     afterRenderEffect,
     booleanAttribute,
@@ -19,98 +17,21 @@ import {
     isDevMode,
     signal,
 } from '@angular/core';
-import { NgControl, ValidationErrors, Validators } from '@angular/forms';
-import { PI_FORM_PARENT } from './form';
+import { NgControl, Validators } from '@angular/forms';
+import { PI_FORM_PARENT } from './form.constant';
 import { PI_FORM_CONTROL_BRIDGE, PiSignalValidationError } from './form-control-bridge';
-
-export interface IPiFormFieldContext {
-    readonly controlId: Signal<string>;
-    readonly describedBy: Signal<string | null>;
-    readonly isInvalid: Signal<boolean>;
-    readonly isDisabled: Signal<boolean>;
-    readonly isTouched: Signal<boolean>;
-}
-
-export const PI_FORM_FIELD_CONTEXT = new InjectionToken<IPiFormFieldContext>(
-    'PI_FORM_FIELD_CONTEXT'
-);
+import {
+    DEFAULT_ERROR_MESSAGES,
+    IPiFormErrorMessages,
+    IPiFormFieldContext,
+    PI_FORM_FIELD_CONTEXT,
+} from './form-field.constant';
+import {
+    formatSignalValidationErrors,
+    formatValidationError,
+} from './form-field.util';
 
 let nextFormFieldId = 0;
-
-export interface IPiFormErrorMessages {
-    readonly required: string;
-    readonly email: string;
-    readonly minlength: string;
-    readonly maxlength: string;
-    readonly min: string;
-    readonly max: string;
-    readonly pattern: string;
-    readonly invalid: string;
-}
-
-const DEFAULT_ERROR_MESSAGES: IPiFormErrorMessages = {
-    required: 'This field is required.',
-    email: 'Please enter a valid email address.',
-    minlength: 'Input is too short.',
-    maxlength: 'Input is too long.',
-    min: 'Value is too small.',
-    max: 'Value is too large.',
-    pattern: 'Invalid format.',
-    invalid: 'Invalid value.',
-};
-
-function formatSignalValidationErrors(
-    errors: readonly PiSignalValidationError[] | undefined,
-    overrides: Partial<IPiFormErrorMessages>
-): string {
-    if (!errors || errors.length === 0) return '';
-    const first = errors[0];
-    if (first.message) return first.message;
-    const msgs = { ...DEFAULT_ERROR_MESSAGES, ...overrides };
-    const kind = (first.kind ?? '').toLowerCase();
-    if (kind === 'required') return msgs.required;
-    if (kind === 'email') return msgs.email;
-    if (kind === 'minlength' || kind === 'min_length') return msgs.minlength;
-    if (kind === 'maxlength' || kind === 'max_length') return msgs.maxlength;
-    if (kind === 'min') return msgs.min;
-    if (kind === 'max') return msgs.max;
-    if (kind === 'pattern') return msgs.pattern;
-    return msgs.invalid;
-}
-
-function formatValidationError(
-    errors: ValidationErrors | null,
-    overrides: Partial<IPiFormErrorMessages>
-): string {
-    if (!errors) return '';
-    const msgs = { ...DEFAULT_ERROR_MESSAGES, ...overrides };
-    if (errors['required']) return msgs.required;
-    if (errors['email']) return msgs.email;
-    if (errors['minlength']) {
-        if (overrides.minlength) return overrides.minlength;
-        const req = (errors['minlength'] as { requiredLength?: number }).requiredLength;
-        return req ? `Must be at least ${req} characters.` : msgs.minlength;
-    }
-    if (errors['maxlength']) {
-        if (overrides.maxlength) return overrides.maxlength;
-        const req = (errors['maxlength'] as { requiredLength?: number }).requiredLength;
-        return req ? `Must be at most ${req} characters.` : msgs.maxlength;
-    }
-    if (errors['min']) {
-        if (overrides.min) return overrides.min;
-        const min = (errors['min'] as { min?: number }).min;
-        return min !== undefined ? `Value must be at least ${min}.` : msgs.min;
-    }
-    if (errors['max']) {
-        if (overrides.max) return overrides.max;
-        const max = (errors['max'] as { max?: number }).max;
-        return max !== undefined ? `Value must be at most ${max}.` : msgs.max;
-    }
-    if (errors['pattern']) return msgs.pattern;
-    const firstKey = Object.keys(errors)[0];
-    const firstVal = firstKey ? errors[firstKey] : undefined;
-    return typeof firstVal === 'string' ? firstVal : msgs.invalid;
-}
 
 @Directive({ selector: '[piLabel]' })
 export class PiFormFieldLabelDirective {}

@@ -2,24 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { ButtonComponent } from '@ng-pi/base/button';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiMessageService } from './message.service';
+import { PLACEMENT_ORDER, TYPE_ICON } from './message-container.constant';
 import { PI_MESSAGE_TYPE, PiToastPlacement } from './message.types';
-
-const TYPE_ICON: Record<PI_MESSAGE_TYPE, string> = {
-    info: 'info',
-    success: 'circle-check',
-    warning: 'circle-alert',
-    error: 'circle-x',
-    loading: 'loader-circle',
-};
-
-const PLACEMENT_ORDER: readonly PiToastPlacement[] = [
-    'top',
-    'top-left',
-    'top-right',
-    'bottom',
-    'bottom-left',
-    'bottom-right',
-];
 
 @Component({
     selector: 'pi-message-container',

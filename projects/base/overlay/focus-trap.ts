@@ -1,57 +1,5 @@
 import { IPiFocusTrap, IPiFocusTrapOptions } from './overlay.types';
-
-export const PI_FOCUSABLE_SELECTOR = [
-    'a[href]',
-    'button:not([disabled])',
-    'input:not([disabled]):not([type="hidden"])',
-    'select:not([disabled])',
-    'textarea:not([disabled])',
-    '[tabindex]:not([tabindex="-1"])',
-    '[contenteditable="true"]',
-].join(', ');
-
-function isElementVisible(el: HTMLElement, ownerDoc: Document): boolean {
-    if (!el.isConnected) return false;
-    if (el.hasAttribute('hidden') || el.closest('[hidden], [inert]')) {
-        return false;
-    }
-
-    const view = ownerDoc.defaultView;
-    if (view && typeof view.getComputedStyle === 'function') {
-        const selfStyle = view.getComputedStyle(el);
-        if (
-            selfStyle.display === 'none' ||
-            selfStyle.visibility === 'hidden' ||
-            selfStyle.visibility === 'collapse'
-        ) {
-            return false;
-        }
-        let ancestor = el.parentElement;
-        while (ancestor && ancestor !== ownerDoc.documentElement) {
-            if (view.getComputedStyle(ancestor).display === 'none') {
-                return false;
-            }
-            ancestor = ancestor.parentElement;
-        }
-        return true;
-    }
-
-    return el.offsetParent !== null || el === ownerDoc.activeElement;
-}
-
-export function getFocusableElements(container: HTMLElement, doc?: Document): HTMLElement[] {
-    const ownerDoc = doc ?? container.ownerDocument;
-    if (!ownerDoc) return [];
-
-    return Array.from(container.querySelectorAll<HTMLElement>(PI_FOCUSABLE_SELECTOR)).filter(
-        (el) => {
-            if (el.hasAttribute('disabled') || el.getAttribute('aria-disabled') === 'true') {
-                return false;
-            }
-            return isElementVisible(el, ownerDoc);
-        }
-    );
-}
+import { getFocusableElements, isElementVisible } from './focus-trap.util';
 
 /**
  * Creates an SSR-safe focus trap bound to a container element.

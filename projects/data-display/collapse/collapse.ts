@@ -7,7 +7,8 @@ import {
     input,
     model,
 } from '@angular/core';
-import { IPiCollapseParent, PI_COLLAPSE_PARENT } from './collapse-panel';
+import { IPiCollapseParent, PI_COLLAPSE_PARENT } from './collapse.constant';
+import { PiCollapsePanel } from './collapse-panel';
 
 @Component({
     selector: 'pi-collapse',

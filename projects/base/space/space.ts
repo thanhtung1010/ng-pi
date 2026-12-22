@@ -17,19 +17,7 @@ import {
     PI_SPACE_SIZE,
     PI_SPACE_SPLIT,
 } from './space.types';
-
-const SIZE_GAP_CLASSES: Record<PI_SPACE_PRESET_SIZE, string> = {
-    sm: 'pi-space--gap-sm',
-    md: 'pi-space--gap-md',
-    lg: 'pi-space--gap-lg',
-};
-
-const ALIGN_CLASSES: Record<PI_SPACE_ALIGN, string> = {
-    start: 'pi-space--align-start',
-    center: 'pi-space--align-center',
-    end: 'pi-space--align-end',
-    baseline: 'pi-space--align-baseline',
-};
+import { ALIGN_CLASSES, SIZE_GAP_CLASSES } from './space.constant';
 
 @Directive({
     selector: 'ng-template[piSpaceItem]',

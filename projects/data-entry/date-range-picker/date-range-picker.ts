@@ -22,6 +22,11 @@ import {
     PiSignalValidationError,
     providePiFormControlBridge,
 } from '@ng-pi/data-entry/form';
+import { formatYmd } from '@ng-pi/base/utils';
+import {
+    DEFAULT_MONTHS,
+    DEFAULT_WEEKDAYS,
+} from './date-range-picker.constant';
 import {
     IPiDateRangeCell,
     IPiDateRangePreset,
@@ -29,170 +34,13 @@ import {
     PI_DATE_RANGE_PICKER_SIZE,
     PI_DATE_RANGE_PICKER_STATUS,
 } from './date-range-picker.types';
-
-const DEFAULT_WEEKDAYS: readonly string[] = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
-const DEFAULT_MONTHS: readonly string[] = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-];
-
-function pad2(n: number): string {
-    return String(n).padStart(2, '0');
-}
-
-function formatYmd(year: number, monthIndex: number, day: number): string {
-    return `${year}-${pad2(monthIndex + 1)}-${pad2(day)}`;
-}
-
-function parseYmd(
-    iso: string | null | undefined
-): { year: number; month: number; day: number } | null {
-    if (!iso) return null;
-    const trimmed = iso.trim();
-    const match = trimmed.slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    if (!match) return null;
-    const year = Number(match[1]);
-    const month = Number(match[2]) - 1;
-    const day = Number(match[3]);
-    const check = new Date(year, month, day);
-    if (check.getFullYear() !== year || check.getMonth() !== month || check.getDate() !== day) {
-        return null;
-    }
-    return { year, month, day };
-}
-
-function normalizeIsoDate(iso: string | null | undefined): string | null {
-    const parsed = parseYmd(iso);
-    return parsed ? formatYmd(parsed.year, parsed.month, parsed.day) : null;
-}
-
-function addMonths(year: number, month: number, delta: number): { year: number; month: number } {
-    const d = new Date(year, month + delta, 1);
-    return { year: d.getFullYear(), month: d.getMonth() };
-}
-
-function isIsoDateDisabled(
-    iso: string,
-    minDate: string | null,
-    maxDate: string | null,
-    disabledDate: ((iso: string) => boolean) | null
-): boolean {
-    return (
-        Boolean(minDate && iso < minDate) ||
-        Boolean(maxDate && iso > maxDate) ||
-        Boolean(disabledDate && disabledDate(iso))
-    );
-}
-
-function buildMonthGrid(
-    year: number,
-    month: number,
-    todayIso: string,
-    startIso: string | null,
-    endIso: string | null,
-    hoverIso: string | null,
-    minDate: string | null,
-    maxDate: string | null,
-    disabledDate: ((iso: string) => boolean) | null
-): readonly IPiDateRangeCell[] {
-    const firstDayOfWeek = new Date(year, month, 1).getDay();
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const daysInPrev = new Date(year, month, 0).getDate();
-
-    const orderedStart =
-        startIso && endIso && startIso > endIso ? endIso : startIso;
-    const orderedEnd =
-        startIso && endIso && startIso > endIso ? startIso : endIso;
-
-    const previewStart =
-        orderedStart && !orderedEnd && hoverIso
-            ? hoverIso < orderedStart
-                ? hoverIso
-                : orderedStart
-            : null;
-    const previewEnd =
-        orderedStart && !orderedEnd && hoverIso
-            ? hoverIso < orderedStart
-                ? orderedStart
-                : hoverIso
-            : null;
-
-    const cells: IPiDateRangeCell[] = [];
-    for (let slot = 0; slot < 42; slot++) {
-        let cy = year;
-        let cm = month;
-        let cd: number;
-        let inMonth = true;
-
-        if (slot < firstDayOfWeek) {
-            const prev = addMonths(year, month, -1);
-            cy = prev.year;
-            cm = prev.month;
-            cd = daysInPrev - firstDayOfWeek + slot + 1;
-            inMonth = false;
-        } else if (slot >= firstDayOfWeek + daysInMonth) {
-            const next = addMonths(year, month, 1);
-            cy = next.year;
-            cm = next.month;
-            cd = slot - (firstDayOfWeek + daysInMonth) + 1;
-            inMonth = false;
-        } else {
-            cd = slot - firstDayOfWeek + 1;
-        }
-
-        const iso = formatYmd(cy, cm, cd);
-        const disabled = isIsoDateDisabled(iso, minDate, maxDate, disabledDate);
-
-        const isStart = Boolean(inMonth && orderedStart && iso === orderedStart);
-        const isEnd = Boolean(inMonth && orderedEnd && iso === orderedEnd);
-        const inRange = Boolean(
-            inMonth && orderedStart && orderedEnd && iso > orderedStart && iso < orderedEnd
-        );
-        const inPreview = Boolean(
-            inMonth &&
-                previewStart &&
-                previewEnd &&
-                iso >= previewStart &&
-                iso <= previewEnd &&
-                iso !== orderedStart
-        );
-        const isToday = iso === todayIso;
-
-        const classes = ['pi-date-range-cell'];
-        if (!inMonth) classes.push('pi-date-range-cell--outside');
-        if (disabled) classes.push('pi-date-range-cell--disabled');
-        if (isToday) classes.push('pi-date-range-cell--today');
-        if (isStart) classes.push('pi-date-range-cell--start');
-        if (isEnd) classes.push('pi-date-range-cell--end');
-        if (inRange) classes.push('pi-date-range-cell--in-range');
-        if (inPreview) classes.push('pi-date-range-cell--in-preview');
-
-        cells.push({
-            iso,
-            day: cd,
-            inMonth,
-            isToday,
-            isStart,
-            isEnd,
-            inRange,
-            inPreview,
-            disabled,
-            classes: classes.join(' '),
-        });
-    }
-
-    return cells;
-}
+import {
+    addMonths,
+    buildMonthGrid,
+    isIsoDateDisabled,
+    normalizeIsoDate,
+    parseYmd,
+} from './date-range-picker.util';
 
 @Component({
     selector: 'pi-date-range-picker',

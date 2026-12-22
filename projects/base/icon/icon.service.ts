@@ -2,15 +2,7 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import { DEFAULT_PI_ICON_SPRITE_URL, PI_ICON_CONFIG } from './icon.tokens';
-
-const SYMBOL_PRESENTATION_ATTRS = [
-    'viewBox',
-    'fill',
-    'stroke',
-    'stroke-width',
-    'stroke-linecap',
-    'stroke-linejoin',
-] as const;
+import { SYMBOL_PRESENTATION_ATTRS } from './icon.constant';
 
 @Injectable({
     providedIn: 'root',

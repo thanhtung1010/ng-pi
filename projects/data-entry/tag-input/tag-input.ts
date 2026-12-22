@@ -20,13 +20,12 @@ import {
     PiSignalValidationError,
     providePiFormControlBridge,
 } from '@ng-pi/data-entry/form';
+import { PASTE_SPLIT_RE } from './tag-input.constant';
 import {
     IPiTagRejectEvent,
     PI_TAG_INPUT_SIZE,
     PI_TAG_INPUT_STATUS,
 } from './tag-input.types';
-
-const PASTE_SPLIT_RE = /[,;\n\r]+/;
 
 interface IPiTagChipView {
     readonly index: number;

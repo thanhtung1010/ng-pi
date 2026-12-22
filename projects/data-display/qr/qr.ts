@@ -15,6 +15,8 @@ import {
 import { ButtonComponent } from '@ng-pi/base/button';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiSpinComponent } from '@ng-pi/base/loading';
+import { escapeXml as escapeXmlAttr } from '@ng-pi/base/utils';
+import { QUIET_ZONE_MODULES } from './qr.constant';
 import { buildQrSvgPath, encodeQrMatrix } from './qr-encoder';
 import {
     IPiQrMatrix,
@@ -22,38 +24,7 @@ import {
     PI_QR_ERROR_LEVEL,
     PI_QR_STATUS,
 } from './qr.types';
-
-const QUIET_ZONE_MODULES = 2;
-
-function escapeXmlAttr(raw: string): string {
-    return raw
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-}
-
-function isImageUrl(src: string): boolean {
-    const cleaned = src.replace(/[\u0000-\u001f\u007f]+/g, '').trim();
-    if (!cleaned) return false;
-    const lower = cleaned.toLowerCase();
-    if (lower.startsWith('javascript:') || lower.startsWith('vbscript:')) {
-        return false;
-    }
-    if (lower.startsWith('data:')) {
-        return /^data:image\/(png|jpeg|jpg|gif|webp|avif|svg\+xml);/i.test(cleaned);
-    }
-    return (
-        lower.startsWith('http://') ||
-        lower.startsWith('https://') ||
-        lower.startsWith('blob:') ||
-        (cleaned.startsWith('/') && !cleaned.startsWith('//')) ||
-        cleaned.startsWith('./') ||
-        cleaned.startsWith('../') ||
-        /\.(svg|png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(cleaned)
-    );
-}
+import { isImageUrl } from './qr.util';
 
 @Component({
     selector: 'pi-qr',

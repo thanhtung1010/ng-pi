@@ -19,8 +19,8 @@ export {
     findCountryByCode,
     sortCountriesWithPreferred,
 } from './countries.data';
+export { PI_GEO_CONFIG } from './geo.constant';
 export {
-    PI_GEO_CONFIG,
     PiGeoDataService,
     providePiGeo,
 } from './geo-data.service';

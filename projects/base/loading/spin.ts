@@ -9,12 +9,7 @@ import {
 } from '@angular/core';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PI_LOADING_SIZE } from './loading.types';
-
-const SPIN_PIXEL_SIZES: Record<PI_LOADING_SIZE, number> = {
-    sm: 16,
-    md: 24,
-    lg: 36,
-};
+import { SPIN_PIXEL_SIZES } from './spin.constant';
 
 @Component({
     selector: 'pi-spin',

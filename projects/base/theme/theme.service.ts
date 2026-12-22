@@ -3,7 +3,6 @@ import {
     DestroyRef,
     type EnvironmentProviders,
     Injectable,
-    InjectionToken,
     PLATFORM_ID,
     computed,
     inject,
@@ -11,6 +10,7 @@ import {
     provideAppInitializer,
     signal,
 } from '@angular/core';
+import { PI_THEME_CONFIG } from './theme.constant';
 import {
     IPiThemeConfig,
     IPiThemeUpdate,
@@ -38,8 +38,6 @@ import {
     PI_RADIUS_OVERRIDE_KEYS,
     computePrimaryPaletteTokens,
 } from './theme.util';
-
-export const PI_THEME_CONFIG = new InjectionToken<IPiThemeConfig>('PI_THEME_CONFIG');
 
 @Injectable({
     providedIn: 'root',

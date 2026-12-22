@@ -16,15 +16,13 @@ import {
 } from '@angular/core';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiCarouselSlide } from './carousel-slide';
+import { MIN_AUTOPLAY_MS, SWIPE_THRESHOLD_PX } from './carousel.constant';
 import {
     IPiCarouselChangeEvent,
     IPiCarouselDotView,
     PI_CAROUSEL_DOT_POSITION,
     PI_CAROUSEL_EFFECT,
 } from './carousel.types';
-
-const SWIPE_THRESHOLD_PX = 40;
-const MIN_AUTOPLAY_MS = 1000;
 
 @Component({
     selector: 'pi-carousel',

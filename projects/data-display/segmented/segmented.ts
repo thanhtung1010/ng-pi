@@ -20,13 +20,8 @@ import {
 } from '@angular/core';
 import { createRovingKeyManager } from '@ng-pi/base/a11y';
 import { IconComponent } from '@ng-pi/base/icon';
+import { ICON_SIZES } from './segmented.constant';
 import { IPiSegmentedOption, PI_SEGMENTED_SIZE } from './segmented.types';
-
-const ICON_SIZES: Record<PI_SEGMENTED_SIZE, number> = {
-    sm: 14,
-    md: 15,
-    lg: 16,
-};
 
 @Component({
     selector: 'pi-segmented',

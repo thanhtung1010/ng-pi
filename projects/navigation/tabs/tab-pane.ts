@@ -2,20 +2,12 @@ import { TabContent, TabPanel } from '@angular/aria/tabs';
 import {
     ChangeDetectionStrategy,
     Component,
-    InjectionToken,
-    Signal,
     booleanAttribute,
     computed,
     inject,
     input,
 } from '@angular/core';
-
-export interface IPiTabsParent {
-    readonly resolvedActiveKey: Signal<string>;
-    readonly panelEnterClass: Signal<string>;
-}
-
-export const PI_TABS_PARENT = new InjectionToken<IPiTabsParent>('PI_TABS_PARENT');
+import { PI_TABS_PARENT } from './tabs.constant';
 
 @Component({
     selector: 'pi-tab-pane',

@@ -1,0 +1,1 @@
+export const DEFAULT_TYPEAHEAD_DEBOUNCE_MS = 500;

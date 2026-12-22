@@ -19,16 +19,8 @@ import {
     PiSignalValidationError,
     providePiFormControlBridge,
 } from '@ng-pi/data-entry/form';
+import { ICON_SIZE_MAP, MAX_COUNT, MIN_COUNT } from './rate.constant';
 import { IPiRateItemView, PI_RATE_SIZE, PI_RATE_STATUS, PI_RATE_STEP } from './rate.types';
-
-const MIN_COUNT = 1;
-const MAX_COUNT = 20;
-
-const ICON_SIZE_MAP: Readonly<Record<PI_RATE_SIZE, number>> = {
-    sm: 16,
-    md: 20,
-    lg: 28,
-};
 
 @Component({
     selector: 'pi-rate',

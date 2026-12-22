@@ -16,20 +16,13 @@ import {
 } from '@angular/core';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiOverlayService } from '@ng-pi/base/overlay';
+import {
+    INITIAL_TRANSFORM,
+    MAX_SCALE,
+    MIN_SCALE,
+    SCALE_STEP,
+} from './image-lightbox.constant';
 import { IPiImagePreviewItem, IPiImageTransform } from './image.types';
-
-const MIN_SCALE = 0.5;
-const MAX_SCALE = 5;
-const SCALE_STEP = 0.25;
-
-const INITIAL_TRANSFORM: IPiImageTransform = {
-    scale: 1,
-    rotate: 0,
-    flipX: false,
-    flipY: false,
-    translateX: 0,
-    translateY: 0,
-};
 
 @Component({
     selector: 'pi-image-lightbox',

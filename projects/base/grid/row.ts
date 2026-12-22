@@ -5,22 +5,7 @@ import {
     input,
 } from '@angular/core';
 import { PI_ROW_ALIGN, PI_ROW_GUTTER, PI_ROW_JUSTIFY } from './grid.types';
-
-const ROW_ALIGN_CLASSES: Record<PI_ROW_ALIGN, string> = {
-    top: 'pi-row--align-top',
-    middle: 'pi-row--align-middle',
-    bottom: 'pi-row--align-bottom',
-    stretch: 'pi-row--align-stretch',
-};
-
-const ROW_JUSTIFY_CLASSES: Record<PI_ROW_JUSTIFY, string> = {
-    start: 'pi-row--justify-start',
-    center: 'pi-row--justify-center',
-    end: 'pi-row--justify-end',
-    between: 'pi-row--justify-between',
-    around: 'pi-row--justify-around',
-    evenly: 'pi-row--justify-evenly',
-};
+import { ROW_ALIGN_CLASSES, ROW_JUSTIFY_CLASSES } from './row.constant';
 
 @Component({
     selector: 'pi-row',
