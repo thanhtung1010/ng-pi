@@ -24,6 +24,7 @@
             <button
                 #searchTrigger
                 type="button"
+                (focus)="onPreloadCommand()"
                 (click)="onOpenCommand()"
                 class="inline-flex h-8 cursor-pointer items-center gap-2 rounded-pi-md border border-pi-border bg-pi-bg-subtle px-2.5 text-xs text-pi-text-secondary transition-colors hover:border-pi-border-hover hover:text-pi-text"
                 [attr.aria-label]="'SHELL.SEARCH_COMPONENTS' | translate"
@@ -273,7 +274,7 @@
         </main>
     </div>
 
-    @defer (on interaction(searchTrigger); on idle; when commandOpen()) {
+    @defer (on interaction(searchTrigger); when commandLoaded() || commandOpen()) {
         <pi-command
             [(open)]="commandOpen"
             [groups]="commandGroups"

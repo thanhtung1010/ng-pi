@@ -5,7 +5,7 @@
     [class.border-t]="borderless()"
 >
     @if (showToolbar()) {
-        @defer (hydrate on interaction; hydrate on viewport) {
+        @defer (hydrate on interaction) {
             <div class="flex h-9 items-center justify-between border-b border-pi-border bg-pi-bg-subtle px-3">
                 <div class="flex min-w-0 items-center gap-2">
                     <span class="rounded-pi-sm border border-pi-border bg-pi-surface px-1.5 py-0.5 font-mono text-[11px] font-medium text-pi-text-muted">

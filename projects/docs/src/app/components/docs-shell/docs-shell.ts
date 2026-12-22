@@ -70,6 +70,7 @@ export class DocsShellComponent {
     protected readonly categories = DOCS_NAV_CATEGORIES;
     protected readonly mobileMenuOpen = signal(false);
     protected readonly desktopSidebarCollapsed = signal(false);
+    protected readonly commandLoaded = signal(false);
     protected readonly commandOpen = signal(false);
     protected readonly sidebarRef = viewChild<ElementRef<HTMLElement>>('sidebarRef');
 
@@ -237,12 +238,18 @@ export class DocsShellComponent {
         this.themeService.setDensity(density);
     }
 
+    protected onPreloadCommand(): void {
+        this.commandLoaded.set(true);
+    }
+
     protected onOpenCommand(): void {
+        this.commandLoaded.set(true);
         this.commandOpen.set(true);
     }
 
     protected onCommandShortcut(event: Event): void {
         event.preventDefault();
+        this.commandLoaded.set(true);
         this.commandOpen.update((open) => !open);
     }
 

@@ -28,7 +28,7 @@
         [description]="'OVERVIEW.ALERT_DESC' | translate"
     />
 
-    @defer (hydrate on viewport) {
+    @defer (hydrate on interaction) {
         <section class="grid gap-4 md:grid-cols-2">
             <div class="min-w-0 rounded-pi-xl border border-pi-border bg-pi-surface p-5">
                 <h2 class="text-sm font-semibold text-pi-text">{{ 'OVERVIEW.STEP1_TITLE' | translate }}</h2>
@@ -52,7 +52,7 @@
         </section>
     }
 
-    @defer (hydrate on viewport) {
+    @defer (hydrate on interaction) {
         <section class="min-w-0 rounded-pi-xl border border-pi-border bg-pi-surface p-5">
             <h2 class="text-sm font-semibold text-pi-text">{{ 'OVERVIEW.STEP3_TITLE' | translate }}</h2>
             <p class="mt-1 text-xs text-pi-text-secondary">
@@ -64,7 +64,7 @@
         </section>
     }
 
-    @defer (hydrate on viewport) {
+    @defer (hydrate on interaction; hydrate on hover) {
         <section class="space-y-4">
             <h2 class="text-lg font-semibold text-pi-text">{{ 'OVERVIEW.ROADMAP_TITLE' | translate }}</h2>
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
