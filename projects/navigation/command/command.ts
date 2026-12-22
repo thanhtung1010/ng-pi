@@ -13,6 +13,7 @@ import {
     model,
     output,
     signal,
+    untracked,
     viewChild,
 } from '@angular/core';
 import { createRovingKeyManager } from '@ng-pi/base/a11y';
@@ -86,6 +87,7 @@ export class PiCommand {
     readonly emptyText = input<string>('No matching commands found');
     readonly globalShortcut = input(true, { transform: booleanAttribute });
     readonly closeOnSelect = input(true, { transform: booleanAttribute });
+    readonly clearOnClose = input(true, { transform: booleanAttribute });
     readonly ariaLabel = input<string>('Command palette');
 
     readonly itemSelect = output<IPiCommandItem>();
@@ -96,6 +98,7 @@ export class PiCommand {
 
     protected readonly backdropRef = viewChild<ElementRef<HTMLElement>>('backdropRef');
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
+    protected readonly bodyRef = viewChild<ElementRef<HTMLElement>>('bodyRef');
     protected readonly searchInputRef = viewChild<ElementRef<HTMLInputElement>>('searchInputRef');
 
     private readonly _allItems = computed<readonly IPiCommandItem[]>(() => {
@@ -199,10 +202,7 @@ export class PiCommand {
             const backdropEl = this.backdropRef()?.nativeElement ?? null;
             if (!panelEl) return;
 
-            if (!this.useService() || !this._commandService.query()) {
-                this.query.set('');
-            }
-            this.keyManager.moveFirst();
+            untracked(() => this.keyManager.moveFirst());
 
             const overlayRef = this._overlay.registerOverlay({
                 panelEl,
@@ -212,6 +212,8 @@ export class PiCommand {
                 lockScroll: true,
                 trapFocus: true,
                 restoreFocus: true,
+                portal: true,
+                topLayer: false,
                 onDismiss: () => this.close(),
             });
 
@@ -238,8 +240,22 @@ export class PiCommand {
             this._commandService.close();
         }
         this.open.set(false);
-        this.query.set('');
+        if (this.clearOnClose()) {
+            this.query.set('');
+        }
         this.keyManager.reset();
+    }
+
+    protected clearQuery(): void {
+        this.query.set('');
+        if (this.useService()) {
+            this._commandService.setQuery('');
+        }
+        this.searchChange.emit('');
+        this.keyManager.moveFirst();
+        if (this._isBrowser) {
+            this.searchInputRef()?.nativeElement.focus();
+        }
     }
 
     protected onSearchInput(event: Event): void {
@@ -259,6 +275,7 @@ export class PiCommand {
             case 'Home':
             case 'End':
                 this.keyManager.onKeyDown(event);
+                this._scrollActiveItemIntoView();
                 return;
 
             case 'Enter': {
@@ -289,5 +306,17 @@ export class PiCommand {
         if (this.closeOnSelect()) {
             this.close();
         }
+    }
+
+    private _scrollActiveItemIntoView(): void {
+        if (!this._isBrowser) return;
+        queueMicrotask(() => {
+            const container = this.bodyRef()?.nativeElement;
+            if (!container) return;
+            const active = container.querySelector<HTMLElement>('.pi-command-item--active');
+            if (active && typeof active.scrollIntoView === 'function') {
+                active.scrollIntoView({ block: 'nearest' });
+            }
+        });
     }
 }

@@ -11,8 +11,8 @@
             aria-modal="true"
             [attr.aria-label]="ariaLabel()"
             class="pi-command-panel"
-            animate.enter="pi-modal-zoom-enter"
-            animate.leave="pi-modal-zoom-leave"
+            animate.enter="pi-command-panel-enter"
+            animate.leave="pi-command-panel-leave"
         >
             <div class="pi-command-header">
                 <pi-icon name="search" [size]="16" class="pi-command-search-icon" />
@@ -25,10 +25,20 @@
                     (input)="onSearchInput($event)"
                     (keydown)="onInputKeyDown($event)"
                 />
+                @if (query()) {
+                    <button
+                        type="button"
+                        class="pi-command-clear-btn"
+                        aria-label="Clear search"
+                        (click)="clearQuery()"
+                    >
+                        <pi-icon name="x" [size]="14" />
+                    </button>
+                }
                 <kbd class="pi-command-esc-badge">ESC</kbd>
             </div>
 
-            <div class="pi-command-body" role="listbox">
+            <div #bodyRef class="pi-command-body" role="listbox">
                 @for (group of groupedView(); track group.key) {
                     <div class="pi-command-group">
                         @if (group.label) {

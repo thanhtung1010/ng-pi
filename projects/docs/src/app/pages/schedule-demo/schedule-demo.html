@@ -1,0 +1,33 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-display/schedule</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Schedule</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Zero-dependency timetable and event scheduler with Day, Week, Month (+N more popover), and Agenda views, all-day banner row, overlapping event column partitioning, and an SSR-safe current-time line.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Interactive Timetable"
+        description="Switch between Day, Week, Month, and Agenda views or click overlapping events and empty time slots."
+        [code]="basicCode"
+        defaultExpanded
+    >
+        <div class="space-y-3">
+            <pi-schedule
+                [events]="events"
+                [(view)]="currentView"
+                [(date)]="activeDate"
+                [startHour]="7"
+                [endHour]="21"
+                [slotDuration]="60"
+                (eventClick)="onEventClick($event)"
+                (slotClick)="onSlotClick($event)"
+                (rangeChange)="onRangeChange($event)"
+            />
+            <p class="text-xs text-pi-text-muted">{{ lastAction() }}</p>
+        </div>
+    </docs-demo-card>
+
+    <docs-api-table [rows]="apiRows" />
+</div>

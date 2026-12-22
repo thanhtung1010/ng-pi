@@ -87,6 +87,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 - [Image](https://pi.tfe.id.vn/components/image): Lazy-loading image display (`pi-image`) and multi-image gallery (`pi-image-preview-group`) with shimmer placeholder, fallback recovery, and a `PiOverlayService` Lightbox supporting zoom, pan, rotate, flip, and keyboard shortcuts (`@ng-pi/data-display/image`).
 - [Carousel](https://pi.tfe.id.vn/components/carousel): Accessible responsive carousel (`pi-carousel`, `pi-carousel-slide`) with `slide`/`fade` effects, autoplay with hover pause, pointer swipe gestures, arrows, and dot indicators (`@ng-pi/data-display/carousel`).
 - [Calendar](https://pi.tfe.id.vn/components/calendar): Fullscreen and compact card Month/Year calendar (`pi-calendar`) with `[piCalendarDateCell]` / `[piCalendarMonthCell]` custom templates, `disabledDate`, and keyboard grid navigation (`@ng-pi/data-display/calendar`).
+- [Schedule](https://pi.tfe.id.vn/components/schedule): Zero-dependency timetable and event scheduler (`pi-schedule`) with Day, Week, Month (`+N more` popover), and Agenda views, all-day banner, overlapping column partitioning, custom `ng-template[piScheduleEvent]`, and SSR-safe current-time line (`@ng-pi/data-display/schedule`).
 - [PI QR](https://pi.tfe.id.vn/pi-qr): Zero-dependency, SSR-safe ISO/IEC 18004 QR Code generator (`pi-qr`) supporting Versions 1–40, Reed-Solomon `GF(256)` error correction, center icon auto-H upgrade, status overlays, and SVG/PNG export (`@ng-pi/data-display/qr`).
 
 ## Feedback

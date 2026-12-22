@@ -11,13 +11,12 @@ import {
     signal,
 } from '@angular/core';
 import { ButtonComponent } from '@ng-pi/base/button';
-import { IconComponent } from '@ng-pi/base/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PiDocsCodeBlock } from '../../shared/code-block/docs-code-block';
 
 @Component({
     selector: 'docs-demo-card',
-    imports: [ButtonComponent, IconComponent, TranslatePipe, PiDocsCodeBlock],
+    imports: [ButtonComponent, TranslatePipe, PiDocsCodeBlock],
     templateUrl: './demo-card.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {

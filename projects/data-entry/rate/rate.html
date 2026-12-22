@@ -17,38 +17,26 @@
         (blur)="onBlur()"
     >
         @for (item of items(); track item.index) {
-            <div [class]="item.classes" [attr.title]="item.tooltip || null">
-                @if (allowHalf()) {
-                    <span
-                        class="pi-rate-half pi-rate-half--first"
-                        (mouseenter)="onItemHover(item.halfValue)"
-                        (click)="onItemClick(item.halfValue)"
-                    >
-                        @if (hasCharacter()) {
-                            <span class="pi-rate-char" aria-hidden="true">{{ character() }}</span>
-                        } @else {
-                            <svg class="pi-rate-star" viewBox="0 0 24 24" aria-hidden="true">
-                                <path
-                                    d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45 6.13 20.54l1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"
-                                />
-                            </svg>
-                        }
-                    </span>
-                }
-
-                <span
-                    class="pi-rate-full"
-                    (mouseenter)="onItemHover(item.value)"
-                    (click)="onItemClick(item.value)"
-                >
+            <div
+                [class]="item.classes"
+                [style.--pi-rate-fill]="item.fill"
+                [attr.title]="item.tooltip || null"
+                (mousemove)="onItemPointerMove($event, item.index)"
+                (click)="onItemPointerClick($event, item.index)"
+            >
+                <span class="pi-rate-base" aria-hidden="true">
                     @if (hasCharacter()) {
-                        <span class="pi-rate-char" aria-hidden="true">{{ character() }}</span>
+                        <span class="pi-rate-char">{{ character() }}</span>
                     } @else {
-                        <svg class="pi-rate-star" viewBox="0 0 24 24" aria-hidden="true">
-                            <path
-                                d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45 6.13 20.54l1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"
-                            />
-                        </svg>
+                        <pi-icon [name]="icon()" [size]="iconSize()" class="pi-rate-icon" />
+                    }
+                </span>
+
+                <span class="pi-rate-active" aria-hidden="true">
+                    @if (hasCharacter()) {
+                        <span class="pi-rate-char">{{ character() }}</span>
+                    } @else {
+                        <pi-icon [name]="icon()" [size]="iconSize()" class="pi-rate-icon" />
                     }
                 </span>
             </div>

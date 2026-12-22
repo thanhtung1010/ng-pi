@@ -13,18 +13,26 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
+import { IconComponent } from '@ng-pi/base/icon';
 import {
     PI_FORM_FIELD_CONTEXT,
     PiSignalValidationError,
     providePiFormControlBridge,
 } from '@ng-pi/data-entry/form';
-import { IPiRateItemView, PI_RATE_SIZE, PI_RATE_STATUS } from './rate.types';
+import { IPiRateItemView, PI_RATE_SIZE, PI_RATE_STATUS, PI_RATE_STEP } from './rate.types';
 
 const MIN_COUNT = 1;
 const MAX_COUNT = 20;
 
+const ICON_SIZE_MAP: Readonly<Record<PI_RATE_SIZE, number>> = {
+    sm: 16,
+    md: 20,
+    lg: 28,
+};
+
 @Component({
     selector: 'pi-rate',
+    imports: [IconComponent],
     templateUrl: './rate.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -44,10 +52,12 @@ export class PiRate implements ControlValueAccessor, FormValueControl<number> {
 
     readonly value = model<number>(0);
     readonly count = input(5, { transform: numberAttribute });
+    readonly step = input<PI_RATE_STEP>(1);
     readonly allowHalf = input(false, { transform: booleanAttribute });
     readonly allowClear = input(true, { transform: booleanAttribute });
     readonly size = input<PI_RATE_SIZE>('md');
     readonly status = input<PI_RATE_STATUS>('default');
+    readonly icon = input<string>('star');
     readonly character = input<string>('');
     readonly tooltips = input<readonly string[]>([]);
     readonly showTooltipLabel = input(false, { transform: booleanAttribute });
@@ -73,6 +83,16 @@ export class PiRate implements ControlValueAccessor, FormValueControl<number> {
         if (!Number.isFinite(raw)) return 5;
         return Math.max(MIN_COUNT, Math.min(MAX_COUNT, raw));
     });
+
+    protected readonly effectiveStep = computed<PI_RATE_STEP>(() => {
+        const configured = this.step();
+        if (configured === 0.25 || configured === 0.5) {
+            return configured;
+        }
+        return this.allowHalf() ? 0.5 : 1;
+    });
+
+    protected readonly iconSize = computed(() => ICON_SIZE_MAP[this.size()] ?? 20);
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
     protected readonly isInteractive = computed(() => !this.isDisabled() && !this.readonly());
@@ -119,23 +139,25 @@ export class PiRate implements ControlValueAccessor, FormValueControl<number> {
     protected readonly items = computed<readonly IPiRateItemView[]>(() => {
         const total = this.safeCount();
         const current = this.displayValue();
-        const half = this.allowHalf();
         const tips = this.tooltips();
 
         return Array.from({ length: total }, (_, index) => {
             const fullValue = index + 1;
-            const halfValue = index + 0.5;
-            let state: 'full' | 'half' | 'empty' = 'empty';
-            if (current >= fullValue) {
+            const fill = Math.max(0, Math.min(1, current - index));
+            let state: 'full' | 'partial' | 'empty' = 'empty';
+            if (fill >= 1) {
                 state = 'full';
-            } else if (half && current >= halfValue) {
-                state = 'half';
+            } else if (fill > 0) {
+                state = 'partial';
             }
             const classes = ['pi-rate-item', `pi-rate-item--${state}`];
+            if (fill === 0.5) {
+                classes.push('pi-rate-item--half');
+            }
             return {
                 index,
                 value: fullValue,
-                halfValue,
+                fill,
                 state,
                 tooltip: tips[index] ?? '',
                 classes: classes.join(' '),
@@ -159,8 +181,9 @@ export class PiRate implements ControlValueAccessor, FormValueControl<number> {
         this._cvaDisabled.set(isDisabled);
     }
 
-    protected onItemHover(targetValue: number): void {
+    protected onItemPointerMove(event: MouseEvent, index: number): void {
         if (!this.isInteractive()) return;
+        const targetValue = this._valueFromPointerEvent(event, index);
         if (this._hoverValue() !== targetValue) {
             this._hoverValue.set(targetValue);
             this.hoverChange.emit(targetValue);
@@ -174,8 +197,9 @@ export class PiRate implements ControlValueAccessor, FormValueControl<number> {
         }
     }
 
-    protected onItemClick(targetValue: number): void {
+    protected onItemPointerClick(event: MouseEvent, index: number): void {
         if (!this.isInteractive()) return;
+        const targetValue = this._valueFromPointerEvent(event, index);
         const current = this.normalizedValue();
         const next = this.allowClear() && current === targetValue ? 0 : targetValue;
         this._commit(next);
@@ -184,7 +208,7 @@ export class PiRate implements ControlValueAccessor, FormValueControl<number> {
     protected onKeyDown(event: KeyboardEvent): void {
         if (!this.isInteractive()) return;
 
-        const step = this.allowHalf() ? 0.5 : 1;
+        const step = this.effectiveStep();
         const max = this.safeCount();
         const current = this.normalizedValue();
 
@@ -230,6 +254,25 @@ export class PiRate implements ControlValueAccessor, FormValueControl<number> {
         this.touch.emit();
     }
 
+    private _valueFromPointerEvent(event: MouseEvent, index: number): number {
+        const step = this.effectiveStep();
+        if (step === 1) {
+            return index + 1;
+        }
+        const itemEl = event.currentTarget as HTMLElement | null;
+        if (!itemEl) {
+            return index + 1;
+        }
+        const rect = itemEl.getBoundingClientRect();
+        if (rect.width <= 0) {
+            return index + 1;
+        }
+        const rawRatio = (event.clientX - rect.left) / rect.width;
+        const clampedRatio = Math.max(0, Math.min(1, rawRatio));
+        const quantized = Math.max(step, Math.ceil(clampedRatio / step) * step);
+        return this._clampValue(index + Math.min(1, quantized));
+    }
+
     private _commit(nextRaw: number): void {
         const next = this._clampValue(nextRaw);
         if (this.value() !== next) {
@@ -244,6 +287,7 @@ export class PiRate implements ControlValueAccessor, FormValueControl<number> {
         if (!Number.isFinite(raw) || raw <= 0) return 0;
         const max = this.safeCount();
         const clamped = Math.min(max, raw);
-        return this.allowHalf() ? Math.round(clamped * 2) / 2 : Math.round(clamped);
+        const factor = Math.round(1 / this.effectiveStep());
+        return Math.round(clamped * factor) / factor;
     }
 }

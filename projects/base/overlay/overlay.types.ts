@@ -78,6 +78,7 @@ export interface IOverlayDismissOptions {
     readonly restoreFocus?: boolean;
     readonly restoreFocusEl?: HTMLElement | null;
     readonly topLayer?: boolean;
+    readonly portal?: boolean;
     readonly onReposition?: () => void;
     readonly onDismiss: () => void;
 }

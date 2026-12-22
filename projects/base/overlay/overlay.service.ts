@@ -363,7 +363,15 @@ export class PiOverlayService {
                 : null;
 
         const layerEl = options.backdropEl ?? options.panelEl;
-        const usedTopLayer = options.topLayer !== false && this._promoteToTopLayer(layerEl);
+        const mountedInPortal = Boolean(
+            options.portal && this._document.body && layerEl.parentNode !== this._document.body
+        );
+        if (mountedInPortal) {
+            this._document.body.appendChild(layerEl);
+            layerEl.dataset['piPortal'] = 'true';
+        }
+        const usedTopLayer =
+            !options.portal && options.topLayer !== false && this._promoteToTopLayer(layerEl);
 
         const unlockScroll = options.lockScroll ? this.lockBodyScroll() : null;
         const unbindTracking =

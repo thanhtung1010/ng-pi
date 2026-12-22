@@ -1,0 +1,295 @@
+<div class="pi-schedule" [style.height]="hostHeight()">
+    <header class="pi-schedule-toolbar">
+        <div class="pi-schedule-nav">
+            <button type="button" class="pi-schedule-btn" (click)="goToday()">Today</button>
+            <div class="pi-schedule-nav-arrows">
+                <button
+                    type="button"
+                    class="pi-schedule-icon-btn"
+                    aria-label="Previous period"
+                    (click)="navigate(-1)"
+                >
+                    <pi-icon name="chevron-left" [size]="16" />
+                </button>
+                <button
+                    type="button"
+                    class="pi-schedule-icon-btn"
+                    aria-label="Next period"
+                    (click)="navigate(1)"
+                >
+                    <pi-icon name="chevron-right" [size]="16" />
+                </button>
+            </div>
+            <h2 class="pi-schedule-title">{{ rangeTitle() }}</h2>
+        </div>
+
+        <div class="pi-schedule-view-switcher" role="tablist" aria-label="Schedule view">
+            @for (item of views; track item.value) {
+                <button
+                    type="button"
+                    role="tab"
+                    [attr.aria-selected]="view() === item.value"
+                    class="pi-schedule-view-btn"
+                    [class.pi-schedule-view-btn--active]="view() === item.value"
+                    (click)="setView(item.value)"
+                >
+                    {{ item.label }}
+                </button>
+            }
+        </div>
+    </header>
+
+    @if (view() === 'day' || view() === 'week') {
+        <div class="pi-schedule-timegrid">
+            <div
+                class="pi-schedule-day-headers"
+                [style.grid-template-columns]="gridTemplateCols()"
+            >
+                <div class="pi-schedule-gutter-header"></div>
+                @for (col of dayColumns(); track col.key) {
+                    <div
+                        class="pi-schedule-day-header"
+                        [class.pi-schedule-day-header--today]="col.isToday"
+                    >
+                        <span class="pi-schedule-weekday">{{ col.weekdayLabel }}</span>
+                        <span class="pi-schedule-day-num">{{ col.dayNumber }}</span>
+                    </div>
+                }
+            </div>
+
+            @if (hasAnyAllDay()) {
+                <div
+                    class="pi-schedule-allday-row"
+                    [style.grid-template-columns]="gridTemplateCols()"
+                >
+                    <div class="pi-schedule-allday-label">All day</div>
+                    @for (col of dayColumns(); track col.key) {
+                        <div
+                            class="pi-schedule-allday-cell"
+                            (click)="onSlotClick(col.date, 0, 0, true)"
+                        >
+                            @for (ev of col.allDayEvents; track ev.id) {
+                                <button
+                                    type="button"
+                                    class="pi-schedule-allday-pill"
+                                    [style.--pi-schedule-event-color]="ev.color ?? 'var(--pi-primary)'"
+                                    (click)="onEventClick($event, ev)"
+                                >
+                                    @if (eventTemplate(); as tpl) {
+                                        <ng-container
+                                            [ngTemplateOutlet]="tpl.templateRef"
+                                            [ngTemplateOutletContext]="{ $implicit: ev, view: view() }"
+                                        />
+                                    } @else {
+                                        <span class="pi-schedule-pill-text">{{ ev.title }}</span>
+                                    }
+                                </button>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+
+            <div class="pi-schedule-grid-scroll">
+                <div
+                    class="pi-schedule-grid-body"
+                    [style.grid-template-columns]="gridTemplateCols()"
+                >
+                    <div class="pi-schedule-gutter">
+                        @for (slot of timeSlots(); track slot.label) {
+                            <div
+                                class="pi-schedule-gutter-slot"
+                                [style.top.%]="slot.topPct"
+                                [style.height.%]="slot.heightPct"
+                            >
+                                @if (slot.isHourStart) {
+                                    <span class="pi-schedule-time-label">{{ slot.label }}</span>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    @for (col of dayColumns(); track col.key) {
+                        <div
+                            class="pi-schedule-day-col"
+                            [class.pi-schedule-day-col--today]="col.isToday"
+                        >
+                            @for (slot of timeSlots(); track slot.label) {
+                                <div
+                                    class="pi-schedule-slot"
+                                    [class.pi-schedule-slot--hour]="slot.isHourStart"
+                                    [style.top.%]="slot.topPct"
+                                    [style.height.%]="slot.heightPct"
+                                    (click)="onSlotClick(col.date, slot.hour, slot.minute)"
+                                ></div>
+                            }
+
+                            @if (col.isToday && currentTimeTopPct() !== null) {
+                                <div
+                                    class="pi-schedule-now-line"
+                                    [style.top.%]="currentTimeTopPct()"
+                                    aria-hidden="true"
+                                >
+                                    <span class="pi-schedule-now-dot"></span>
+                                </div>
+                            }
+
+                            @for (item of col.positionedEvents; track item.event.id) {
+                                <button
+                                    type="button"
+                                    class="pi-schedule-event"
+                                    [style.top.%]="item.topPct"
+                                    [style.height.%]="item.heightPct"
+                                    [style.left.%]="item.leftPct"
+                                    [style.width.%]="item.widthPct"
+                                    [style.--pi-schedule-event-color]="item.color"
+                                    (click)="onEventClick($event, item.event)"
+                                >
+                                    @if (eventTemplate(); as tpl) {
+                                        <ng-container
+                                            [ngTemplateOutlet]="tpl.templateRef"
+                                            [ngTemplateOutletContext]="{ $implicit: item.event, view: view() }"
+                                        />
+                                    } @else {
+                                        <span class="pi-schedule-event-title">{{ item.event.title }}</span>
+                                        <span class="pi-schedule-event-time">{{ item.timeLabel }}</span>
+                                    }
+                                </button>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    } @else if (view() === 'month') {
+        <div class="pi-schedule-month" (click)="closeOverflow()">
+            <div class="pi-schedule-month-weekdays">
+                @for (wd of weekdayHeaders(); track wd) {
+                    <div class="pi-schedule-month-weekday">{{ wd }}</div>
+                }
+            </div>
+            <div class="pi-schedule-month-grid">
+                @for (cell of monthCells(); track cell.key) {
+                    <div
+                        class="pi-schedule-month-cell"
+                        [class.pi-schedule-month-cell--outside]="!cell.isCurrentMonth"
+                        [class.pi-schedule-month-cell--today]="cell.isToday"
+                        (click)="onSlotClick(cell.date, safeStartHour(), 0)"
+                    >
+                        <div class="pi-schedule-month-cell-head">
+                            <span class="pi-schedule-month-day">{{ cell.dayNumber }}</span>
+                        </div>
+                        <div class="pi-schedule-month-events">
+                            @for (ev of cell.visibleEvents; track ev.id) {
+                                <button
+                                    type="button"
+                                    class="pi-schedule-month-event"
+                                    [style.--pi-schedule-event-color]="ev.color ?? 'var(--pi-primary)'"
+                                    (click)="onEventClick($event, ev)"
+                                >
+                                    @if (eventTemplate(); as tpl) {
+                                        <ng-container
+                                            [ngTemplateOutlet]="tpl.templateRef"
+                                            [ngTemplateOutletContext]="{ $implicit: ev, view: view() }"
+                                        />
+                                    } @else {
+                                        <span class="pi-schedule-month-dot"></span>
+                                        <span class="pi-schedule-pill-text">{{ ev.title }}</span>
+                                    }
+                                </button>
+                            }
+                            @if (cell.overflowCount > 0) {
+                                <button
+                                    type="button"
+                                    class="pi-schedule-more-btn"
+                                    (click)="toggleOverflow($event, cell.key)"
+                                >
+                                    +{{ cell.overflowCount }} more
+                                </button>
+                            }
+                        </div>
+
+                        @if (expandedOverflowKey() === cell.key) {
+                            <div
+                                class="pi-schedule-overflow-popover"
+                                (click)="$event.stopPropagation()"
+                            >
+                                <div class="pi-schedule-overflow-head">
+                                    <span>{{ cell.key }}</span>
+                                    <button
+                                        type="button"
+                                        class="pi-schedule-overflow-close"
+                                        aria-label="Close"
+                                        (click)="closeOverflow()"
+                                    >
+                                        <pi-icon name="x" [size]="12" />
+                                    </button>
+                                </div>
+                                <div class="pi-schedule-overflow-list">
+                                    @for (ev of cell.allEvents; track ev.id) {
+                                        <button
+                                            type="button"
+                                            class="pi-schedule-month-event"
+                                            [style.--pi-schedule-event-color]="ev.color ?? 'var(--pi-primary)'"
+                                            (click)="onEventClick($event, ev)"
+                                        >
+                                            <span class="pi-schedule-month-dot"></span>
+                                            <span class="pi-schedule-pill-text">{{ ev.title }}</span>
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    } @else {
+        <div class="pi-schedule-agenda">
+            @for (group of agendaGroups(); track group.key) {
+                <section
+                    class="pi-schedule-agenda-group"
+                    [class.pi-schedule-agenda-group--today]="group.isToday"
+                >
+                    <div class="pi-schedule-agenda-date">
+                        <span class="pi-schedule-agenda-weekday">{{ group.dayLabel }}</span>
+                        <span class="pi-schedule-agenda-full">{{ group.dateLabel }}</span>
+                    </div>
+                    <div class="pi-schedule-agenda-items">
+                        @for (item of group.events; track item.event.id) {
+                            <button
+                                type="button"
+                                class="pi-schedule-agenda-item"
+                                [style.--pi-schedule-event-color]="item.color"
+                                (click)="onEventClick($event, item.event)"
+                            >
+                                <span class="pi-schedule-agenda-time">{{ item.timeLabel }}</span>
+                                <span class="pi-schedule-agenda-body">
+                                    @if (eventTemplate(); as tpl) {
+                                        <ng-container
+                                            [ngTemplateOutlet]="tpl.templateRef"
+                                            [ngTemplateOutletContext]="{ $implicit: item.event, view: view() }"
+                                        />
+                                    } @else {
+                                        <span class="pi-schedule-agenda-title">{{ item.event.title }}</span>
+                                        @if (item.event.description) {
+                                            <span class="pi-schedule-agenda-desc">{{ item.event.description }}</span>
+                                        }
+                                    }
+                                </span>
+                                @if (item.event.category) {
+                                    <span class="pi-schedule-agenda-badge">{{ item.event.category }}</span>
+                                }
+                            </button>
+                        }
+                    </div>
+                </section>
+            } @empty {
+                <div class="pi-schedule-empty">
+                    <pi-icon name="calendar" [size]="24" />
+                    <span>No events scheduled in this range.</span>
+                </div>
+            }
+        </div>
+    }
+</div>

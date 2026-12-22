@@ -13,7 +13,9 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 export class RateDemoPageComponent {
     protected readonly basicValue = signal(3);
     protected readonly halfValue = signal(3.5);
-    protected readonly customCharValue = signal(4);
+    protected readonly quarterValue = signal(2.75);
+    protected readonly heartValue = signal(4.25);
+    protected readonly boltValue = signal(3.5);
     protected readonly hoveredValue = signal(0);
 
     protected readonly ratingTooltips: readonly string[] = [
@@ -26,25 +28,32 @@ export class RateDemoPageComponent {
 
     protected readonly basicCode = `<pi-rate
     [(value)]="basicValue"
-    [tooltips]="['Terrible', 'Bad', 'Normal', 'Good', 'Wonderful']"
+    [tooltips]="ratingTooltips"
     showTooltipLabel
     (hoverChange)="hoveredValue.set($event)"
 />`;
 
-    protected readonly halfAndSizesCode = `<pi-rate [(value)]="halfValue" allowHalf size="lg" />
-<pi-rate [(value)]="customCharValue" character="♥" size="md" />
-<pi-rate [value]="4" readonly size="sm" />`;
+    protected readonly precisionCode = `<pi-rate [(value)]="basicValue" [step]="1" size="md" />
+<pi-rate [(value)]="halfValue" [step]="0.5" size="lg" />
+<pi-rate [(value)]="quarterValue" [step]="0.25" size="lg" />`;
+
+    protected readonly iconsCode = `<pi-rate [(value)]="heartValue" icon="heart" [step]="0.25" size="lg" />
+<pi-rate [(value)]="boltValue" icon="bolt" [step]="0.5" size="md" />
+<pi-rate [value]="4" readonly size="sm" />
+<pi-rate [value]="3" disabled />`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'model', type: 'number', defaultValue: '0', description: 'Current rating value (FormValueControl + CVA).' },
         { name: 'count', kind: 'input', type: 'number', defaultValue: '5', description: 'Total number of rating items (1–20).' },
-        { name: 'allowHalf', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Enables 0.5-step half-star selection and keyboard stepping.' },
+        { name: 'step', kind: 'input', type: '1 | 0.5 | 0.25', defaultValue: '1', description: 'Selection and keyboard stepping precision rendered via CSS clip-path.' },
+        { name: 'allowHalf', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Backward-compatible alias that sets effective step to 0.5 when step is 1.' },
         { name: 'allowClear', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Allows clicking the active value again to clear back to 0.' },
-        { name: 'size', kind: 'input', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", description: 'Visual star size on the 4px scale.' },
+        { name: 'size', kind: 'input', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", description: 'Visual icon size on the 4px scale.' },
         { name: 'status', kind: 'input', type: "'default' | 'error' | 'warning'", defaultValue: "'default'", description: 'Validation status accent color.' },
-        { name: 'character', kind: 'input', type: 'string', defaultValue: "''", description: 'Optional custom glyph/character instead of the default SVG star.' },
-        { name: 'tooltips', kind: 'input', type: 'readonly string[]', defaultValue: '[]', description: 'Per-star tooltip labels.' },
-        { name: 'showTooltipLabel', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Renders the active or hovered tooltip label inline beside the stars.' },
+        { name: 'icon', kind: 'input', type: 'string', defaultValue: "'star'", description: 'Name of the @ng-pi/base/icon glyph used for base and active layers.' },
+        { name: 'character', kind: 'input', type: 'string', defaultValue: "''", description: 'Optional custom glyph/character override instead of pi-icon.' },
+        { name: 'tooltips', kind: 'input', type: 'readonly string[]', defaultValue: '[]', description: 'Per-item tooltip labels.' },
+        { name: 'showTooltipLabel', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Renders the active or hovered tooltip label inline beside the items.' },
         { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Disables pointer and keyboard interaction.' },
         { name: 'readonly', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Displays rating in read-only mode.' },
         { name: 'hoverChange', kind: 'output', type: 'number', defaultValue: '—', description: 'Emitted when pointer hovers across rating items (0 on leave).' },

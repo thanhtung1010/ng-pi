@@ -3,7 +3,7 @@
         <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-entry/rate</div>
         <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Rate</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Accessible star and custom-character rating control with half-step selection, keyboard slider navigation, inline tooltip labels, and Signal Forms + CVA parity.
+            Accessible rating control powered by <code class="font-mono">&lt;pi-icon&gt;</code> with <code class="font-mono">1</code>, <code class="font-mono">0.5</code>, and <code class="font-mono">0.25</code> precision fills, keyboard slider navigation, inline tooltip labels, and Signal Forms + CVA parity.
         </p>
     </header>
 
@@ -28,20 +28,44 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Half Stars, Custom Character & Sizes"
-        description="Enable allowHalf for 0.5 increments, customize the glyph with character, or display readonly summaries."
-        [code]="halfAndSizesCode"
+        title="Precision Steps (1 / 0.5 / 0.25)"
+        description="Move your pointer across any icon to preview quantized fills rendered with CSS clip-path."
+        [code]="precisionCode"
     >
         <div class="space-y-4">
             <div class="flex flex-wrap items-center gap-3">
-                <span class="w-28 text-xs font-medium text-pi-text-secondary">Half (lg)</span>
-                <pi-rate [(value)]="halfValue" allowHalf size="lg" />
+                <span class="w-28 text-xs font-medium text-pi-text-secondary">Step 1 (md)</span>
+                <pi-rate [(value)]="basicValue" [step]="1" size="md" />
+                <code class="font-mono text-xs text-pi-text-muted">{{ basicValue() }} / 5</code>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="w-28 text-xs font-medium text-pi-text-secondary">Step 0.5 (lg)</span>
+                <pi-rate [(value)]="halfValue" [step]="0.5" size="lg" />
                 <code class="font-mono text-xs text-pi-text-muted">{{ halfValue() }} / 5</code>
             </div>
             <div class="flex flex-wrap items-center gap-3">
-                <span class="w-28 text-xs font-medium text-pi-text-secondary">Custom (md)</span>
-                <pi-rate [(value)]="customCharValue" character="♥" size="md" />
-                <code class="font-mono text-xs text-pi-text-muted">{{ customCharValue() }} / 5</code>
+                <span class="w-28 text-xs font-medium text-pi-text-secondary">Step 0.25 (lg)</span>
+                <pi-rate [(value)]="quarterValue" [step]="0.25" size="lg" />
+                <code class="font-mono text-xs text-pi-text-muted">{{ quarterValue() }} / 5</code>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Custom Icons & States"
+        description="Pass any @ng-pi/base/icon name such as heart or bolt, or render readonly and disabled states."
+        [code]="iconsCode"
+    >
+        <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="w-28 text-xs font-medium text-pi-text-secondary">Heart (0.25)</span>
+                <pi-rate [(value)]="heartValue" icon="heart" [step]="0.25" size="lg" />
+                <code class="font-mono text-xs text-pi-text-muted">{{ heartValue() }} / 5</code>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="w-28 text-xs font-medium text-pi-text-secondary">Bolt (0.5)</span>
+                <pi-rate [(value)]="boltValue" icon="bolt" [step]="0.5" size="md" />
+                <code class="font-mono text-xs text-pi-text-muted">{{ boltValue() }} / 5</code>
             </div>
             <div class="flex flex-wrap items-center gap-3">
                 <span class="w-28 text-xs font-medium text-pi-text-secondary">Readonly (sm)</span>

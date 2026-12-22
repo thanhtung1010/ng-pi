@@ -153,6 +153,12 @@
         },
         "./styles/components/calendar.css": {
             "default": "./styles/components/calendar.css"
+        },
+        "./schedule.css": {
+            "default": "./styles/components/schedule.css"
+        },
+        "./styles/components/schedule.css": {
+            "default": "./styles/components/schedule.css"
         }
     }
 }

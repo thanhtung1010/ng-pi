@@ -400,6 +400,12 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 status: 'ready',
                 entryPoint: '@ng-pi/data-display/calendar',
             },
+            {
+                title: 'Schedule',
+                route: '/components/schedule',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-display/schedule',
+            },
         ],
     },
     {

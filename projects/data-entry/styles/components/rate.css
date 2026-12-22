@@ -68,41 +68,23 @@
 }
 
 .pi-rate-item {
+    --pi-rate-fill: 0;
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: var(--pi-rate-size);
     height: var(--pi-rate-size);
-    color: var(--pi-rate-empty-color);
     cursor: pointer;
-    transition: transform 140ms ease, color 140ms ease;
+    transition: transform 140ms ease;
 
     .pi-rate:not(.pi-rate--disabled):not(.pi-rate--readonly) &:hover {
         transform: scale(1.12);
     }
-
-    &.pi-rate-item--full {
-        & .pi-rate-full {
-            color: var(--pi-rate-active-color);
-        }
-
-        & .pi-rate-half--first {
-            color: var(--pi-rate-active-color);
-            opacity: 1;
-        }
-    }
-
-    &.pi-rate-item--half {
-        & .pi-rate-half--first {
-            color: var(--pi-rate-active-color);
-            opacity: 1;
-        }
-    }
 }
 
-.pi-rate-full,
-.pi-rate-half {
+.pi-rate-base,
+.pi-rate-active {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -111,27 +93,26 @@
     line-height: 1;
 }
 
-.pi-rate-half--first {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    z-index: 1;
-    width: 50%;
-    justify-content: flex-start;
-    overflow: hidden;
-    opacity: 0;
-    transition: color 140ms ease, opacity 140ms ease;
+.pi-rate-base {
+    color: var(--pi-rate-empty-color);
+}
 
-    & .pi-rate-star,
-    & .pi-rate-char {
-        flex-shrink: 0;
+.pi-rate-active {
+    position: absolute;
+    inset: 0;
+    color: var(--pi-rate-active-color);
+    clip-path: inset(0 calc(100% - var(--pi-rate-fill) * 100%) 0 0);
+    pointer-events: none;
+    transition: clip-path 100ms ease, color 140ms ease;
+
+    & .pi-rate-icon svg {
+        fill: currentColor;
     }
 }
 
-.pi-rate-star {
+.pi-rate-icon {
     width: var(--pi-rate-size);
     height: var(--pi-rate-size);
-    fill: currentColor;
 }
 
 .pi-rate-char {

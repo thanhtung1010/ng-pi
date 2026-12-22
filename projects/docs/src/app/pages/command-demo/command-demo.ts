@@ -100,6 +100,7 @@ commandService.open();
         { name: 'items', kind: 'input', type: 'readonly IPiCommandItem[]', defaultValue: '[]', description: 'Flat command items (optional group and action() callback).' },
         { name: 'useService', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Syncs open state, query, and dynamic registrations with root PiCommandService.' },
         { name: 'globalShortcut', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Bind global Cmd+K / Ctrl+K shortcut to toggle palette.' },
+        { name: 'clearOnClose', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Clear search query automatically when the palette closes.' },
         { name: 'itemSelect', kind: 'output', type: 'IPiCommandItem', defaultValue: '—', description: 'Emitted when a command is chosen.' },
         { name: 'PiCommandService', kind: 'method', type: 'open / close / toggle / registerGroup / registerItems', defaultValue: 'root', description: 'Signal-backed imperative command registry with automatic disposer functions.' },
     ];

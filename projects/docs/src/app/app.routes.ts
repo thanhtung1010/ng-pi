@@ -518,6 +518,12 @@ export const routes: Routes = [
             import('./pages/calendar-demo/calendar-demo').then((m) => m.CalendarDemoPageComponent),
     },
     {
+        path: 'components/schedule',
+        title: 'Schedule — Pi UI',
+        loadComponent: () =>
+            import('./pages/schedule-demo/schedule-demo').then((m) => m.ScheduleDemoPageComponent),
+    },
+    {
         path: 'geo/country-select',
         title: 'Country Select — Pi UI',
         loadComponent: () =>

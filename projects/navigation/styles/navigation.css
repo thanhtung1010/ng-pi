@@ -1129,6 +1129,37 @@
 /* ==========================================================================
    COMMAND PALETTE (.pi-command)
    ========================================================================== */
+@keyframes pi-command-panel-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pi-command-panel-leave {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+}
+
+.pi-command-panel-enter {
+    animation: pi-command-panel-enter 160ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.pi-command-panel-leave {
+    animation: pi-command-panel-leave 120ms ease-in both;
+    pointer-events: none;
+}
+
 .pi-command-host {
     display: contents;
 }
@@ -1136,29 +1167,36 @@
 .pi-command-backdrop {
     position: fixed;
     inset: 0;
+    width: 100vw;
+    height: 100vh;
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding-top: min(14vh, calc(var(--pi-spacing) * 28));
+    padding-top: clamp(48px, 12vh, 120px);
     padding-inline: calc(var(--pi-spacing) * 4);
+    box-sizing: border-box;
     background-color: color-mix(in srgb, var(--pi-text) 42%, transparent);
     backdrop-filter: blur(4px);
 }
 
 .pi-command-panel {
-    width: 100%;
-    max-width: calc(var(--pi-spacing) * 144);
+    display: flex;
+    flex-direction: column;
+    width: min(600px, calc(100vw - 32px));
+    max-height: min(520px, 75vh);
     border: 1px solid var(--pi-border);
     border-radius: var(--pi-radius-xl);
     background-color: var(--pi-surface);
     color: var(--pi-text);
     box-shadow: var(--pi-shadow-lg, 0 24px 48px -12px color-mix(in srgb, var(--pi-text) 28%, transparent));
     overflow: hidden;
+    transform-origin: top center;
 }
 
 .pi-command-header {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     gap: calc(var(--pi-spacing) * 2.5);
     padding: calc(var(--pi-spacing) * 3.5) calc(var(--pi-spacing) * 4);
     border-bottom: 1px solid var(--pi-border);
@@ -1171,14 +1209,43 @@
 
 .pi-command-input {
     flex: 1 1 auto;
+    min-width: 0;
     border: 0;
     background: transparent;
     color: var(--pi-text);
     font-size: var(--pi-b1-size);
+    line-height: var(--pi-b1-lh);
     outline: none;
+    text-overflow: ellipsis;
 
     &::placeholder {
         color: var(--pi-text-muted);
+    }
+}
+
+.pi-command-clear-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: calc(var(--pi-spacing) * 6);
+    height: calc(var(--pi-spacing) * 6);
+    padding: 0;
+    border: 0;
+    border-radius: var(--pi-radius-sm);
+    background: transparent;
+    color: var(--pi-text-muted);
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+
+    &:hover {
+        background-color: var(--pi-surface-hover);
+        color: var(--pi-text);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--pi-primary);
+        outline-offset: 1px;
     }
 }
 
@@ -1186,6 +1253,7 @@
 .pi-command-shortcut {
     display: inline-flex;
     align-items: center;
+    flex-shrink: 0;
     padding: calc(var(--pi-spacing) * 0.5) calc(var(--pi-spacing) * 1.5);
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-sm);
@@ -1197,7 +1265,8 @@
 }
 
 .pi-command-body {
-    max-height: calc(var(--pi-spacing) * 92);
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-y: auto;
     padding: calc(var(--pi-spacing) * 2);
 }
@@ -1267,11 +1336,17 @@
 
 .pi-command-item-label {
     font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .pi-command-item-desc {
     font-size: var(--pi-c1-size);
     color: var(--pi-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .pi-command-empty {
@@ -1288,6 +1363,7 @@
 .pi-command-footer {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     gap: calc(var(--pi-spacing) * 4);
     padding: calc(var(--pi-spacing) * 2.5) calc(var(--pi-spacing) * 4);
     border-top: 1px solid var(--pi-border);
@@ -1307,6 +1383,13 @@
         border-radius: var(--pi-radius-sm);
         background-color: var(--pi-surface);
         font-size: var(--pi-c2-size);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pi-command-panel-enter,
+    .pi-command-panel-leave {
+        animation: none;
     }
 }
 

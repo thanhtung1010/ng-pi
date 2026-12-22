@@ -31,10 +31,10 @@
                         type="button"
                         variant="text"
                         size="sm"
+                        [icon]="copyIconName()"
                         (click)="onCopyCode()"
                     >
-                        <pi-icon [name]="copyIconName()" [size]="14" />
-                        <span>{{ copyLabel() | translate }}</span>
+                        {{ copyLabel() | translate }}
                     </button>
                 }
                 <button
