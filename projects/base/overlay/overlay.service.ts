@@ -6,6 +6,7 @@ import {
     IOverlayPosition,
     IOverlayPositionOptions,
     IOverlayTrackingOptions,
+    IOverlayVirtualRect,
     IPiFocusTrap,
     IPiFocusTrapOptions,
     PI_OVERLAY_PLACEMENT,
@@ -167,6 +168,53 @@ export class PiOverlayService {
         preferredOrOptions: PI_OVERLAY_PLACEMENT | IOverlayPositionOptions = 'bottom-start',
         offsetArg = 8
     ): IOverlayPosition {
+        if (!this.isBrowser) {
+            const preferred: PI_OVERLAY_PLACEMENT =
+                typeof preferredOrOptions === 'string'
+                    ? preferredOrOptions
+                    : (preferredOrOptions.placement ?? 'bottom-start');
+            return {
+                top: 0,
+                left: 0,
+                placement: preferred,
+                flipped: false,
+                shifted: false,
+                ...this._getPlacementMeta(preferred),
+            };
+        }
+
+        return this.computePositionFromRect(
+            triggerEl.getBoundingClientRect(),
+            panelEl,
+            preferredOrOptions,
+            offsetArg
+        );
+    }
+
+    computePositionAtPoint(
+        x: number,
+        y: number,
+        panelEl: HTMLElement,
+        preferredOrOptions: PI_OVERLAY_PLACEMENT | IOverlayPositionOptions = 'bottom-start',
+        offsetArg = 0
+    ): IOverlayPosition {
+        const rect: IOverlayVirtualRect = {
+            top: y,
+            left: x,
+            right: x,
+            bottom: y,
+            width: 0,
+            height: 0,
+        };
+        return this.computePositionFromRect(rect, panelEl, preferredOrOptions, offsetArg);
+    }
+
+    computePositionFromRect(
+        triggerRect: IOverlayVirtualRect,
+        panelEl: HTMLElement,
+        preferredOrOptions: PI_OVERLAY_PLACEMENT | IOverlayPositionOptions = 'bottom-start',
+        offsetArg = 8
+    ): IOverlayPosition {
         const opts: IOverlayPositionOptions =
             typeof preferredOrOptions === 'string'
                 ? { placement: preferredOrOptions, offset: offsetArg }
@@ -189,7 +237,6 @@ export class PiOverlayService {
             };
         }
 
-        const triggerRect = triggerEl.getBoundingClientRect();
         const panelRect = panelEl.getBoundingClientRect();
         const win = this._document.defaultView;
         const vw = this._document.documentElement.clientWidth || win?.innerWidth || 0;
@@ -659,7 +706,7 @@ export class PiOverlayService {
     }
 
     private _calcCoords(
-        trigger: DOMRect,
+        trigger: IOverlayVirtualRect,
         panel: DOMRect,
         placement: PI_OVERLAY_PLACEMENT,
         offset: number

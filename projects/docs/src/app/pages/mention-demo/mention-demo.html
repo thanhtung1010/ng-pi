@@ -3,13 +3,13 @@
         <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-entry/mention</div>
         <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Mention</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
-            Textarea or input with configurable trigger prefixes (`@`, `#`) opening an anchored overlay suggestion list with keyboard selection and Signal Forms + CVA support.
+            Textarea or input with configurable trigger prefixes (<code class="font-mono">@</code>, <code class="font-mono">#</code>) opening a caret-anchored suggestion overlay with keyboard selection, custom templates, and Signal Forms + CVA support.
         </p>
     </header>
 
     <docs-demo-card
         title="Multi-Prefix Mention Composer"
-        description="Type @ or # followed by characters, then use Arrow keys and Enter or Tab to insert a mention."
+        description="Type @ or # followed by characters, then use Arrow keys (skipping disabled items) and Enter or Tab to insert a mention right at the caret."
         [code]="basicCode"
         defaultExpanded
     >
@@ -22,6 +22,40 @@
                 (mentionSelect)="onMentionSelect($event)"
             />
             <p class="text-xs text-pi-text-muted">Last mention inserted: <code class="font-mono">{{ lastMention() }}</code></p>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Single-Line &amp; Custom Option Template"
+        description="Use ng-template[piMentionOption] to customize suggestion rows, and toggle loading or size states."
+        [code]="customTplCode"
+    >
+        <div class="max-w-lg space-y-4">
+            <pi-mention
+                [(value)]="singleLine"
+                [options]="people"
+                [multiline]="false"
+                size="lg"
+                placeholder="Single-line input — type @"
+                (mentionSelect)="onMentionSelect($event)"
+            >
+                <ng-template piMentionOption let-opt let-prefix="prefix">
+                    <div class="flex w-full items-center justify-between gap-3">
+                        <span class="font-medium">{{ prefix }}{{ opt.value }}</span>
+                        <span class="text-xs text-pi-text-muted">{{ opt.description }}</span>
+                    </div>
+                </ng-template>
+            </pi-mention>
+
+            <pi-mention
+                [(value)]="loadingDemo"
+                [options]="people"
+                [multiline]="false"
+                [loading]="isLoading()"
+                notFoundContent="No matching team members"
+                placeholder="Simulated async loading — type @"
+                (searchChange)="onAsyncSearch()"
+            />
         </div>
     </docs-demo-card>
 

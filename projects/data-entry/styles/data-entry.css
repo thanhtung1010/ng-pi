@@ -4570,6 +4570,38 @@
         background-color: var(--pi-bg-disabled);
         border-color: var(--pi-border);
     }
+
+    &.pi-mention--sm .pi-mention-control {
+        font-size: var(--pi-b3-size);
+        line-height: var(--pi-b3-lh);
+        padding: calc(var(--pi-spacing) * 1.5) calc(var(--pi-spacing) * 2.5);
+
+        &.pi-mention-control--input {
+            height: calc(var(--pi-spacing) * 8);
+            padding-block: 0;
+        }
+    }
+
+    &.pi-mention--md .pi-mention-control {
+        font-size: var(--pi-b2-size);
+        line-height: var(--pi-b2-lh);
+
+        &.pi-mention-control--input {
+            height: calc(var(--pi-spacing) * 9);
+            padding-block: 0;
+        }
+    }
+
+    &.pi-mention--lg .pi-mention-control {
+        font-size: var(--pi-b1-size);
+        line-height: var(--pi-b1-lh);
+        padding: calc(var(--pi-spacing) * 3) calc(var(--pi-spacing) * 3.5);
+
+        &.pi-mention-control--input {
+            height: calc(var(--pi-spacing) * 10);
+            padding-block: 0;
+        }
+    }
 }
 
 .pi-mention-control {
@@ -4593,13 +4625,15 @@
     }
 
     &.pi-mention-control--input {
-        height: var(--pi-input-height, 40px);
+        height: calc(var(--pi-spacing) * 9);
         padding-block: 0;
     }
 }
 
 .pi-mention-panel {
     position: fixed;
+    z-index: 1050;
+    max-width: calc(var(--pi-spacing) * 80);
     max-height: calc(var(--pi-spacing) * 60);
     overflow-y: auto;
     padding: calc(var(--pi-spacing) * 1.5);
@@ -4635,6 +4669,14 @@
     }
 }
 
+.pi-mention-option-avatar {
+    width: calc(var(--pi-spacing) * 6);
+    height: calc(var(--pi-spacing) * 6);
+    border-radius: 9999px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
 .pi-mention-option-icon {
     flex-shrink: 0;
     color: var(--pi-text-muted);
@@ -4653,6 +4695,31 @@
 .pi-mention-option-desc {
     font-size: var(--pi-c1-size);
     color: var(--pi-text-muted);
+}
+
+.pi-mention-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--pi-spacing) * 2);
+    padding: calc(var(--pi-spacing) * 4);
+    font-size: var(--pi-b3-size);
+    color: var(--pi-text-muted);
+}
+
+.pi-mention-spinner {
+    width: calc(var(--pi-spacing) * 3.5);
+    height: calc(var(--pi-spacing) * 3.5);
+    border: 2px solid var(--pi-border);
+    border-top-color: var(--pi-primary);
+    border-radius: 9999px;
+    animation: pi-mention-spin 650ms linear infinite;
+}
+
+@keyframes pi-mention-spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .pi-mention-empty {

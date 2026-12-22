@@ -94,6 +94,14 @@ export const routes: Routes = [
             import('./pages/command-demo/command-demo').then((m) => m.CommandDemoPageComponent),
     },
     {
+        path: 'components/context-menu',
+        title: 'Context Menu — Pi UI',
+        loadComponent: () =>
+            import('./pages/context-menu-demo/context-menu-demo').then(
+                (m) => m.ContextMenuDemoPageComponent
+            ),
+    },
+    {
         path: 'components/tour',
         title: 'Tour — Pi UI',
         loadComponent: () =>

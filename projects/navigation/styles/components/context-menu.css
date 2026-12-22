@@ -1,0 +1,121 @@
+/* ==========================================================================
+   CONTEXT MENU (.pi-context-menu)
+   ========================================================================== */
+.pi-context-menu-host {
+    display: contents;
+}
+
+.pi-context-menu {
+    position: fixed;
+    z-index: 1050;
+    min-width: calc(var(--pi-spacing) * 48);
+    max-width: calc(var(--pi-spacing) * 72);
+    max-height: calc(100vh - var(--pi-spacing) * 4);
+    overflow-y: auto;
+    border-radius: var(--pi-radius-lg);
+    border: 1px solid var(--pi-border-strong);
+    background-color: var(--pi-surface);
+    padding: calc(var(--pi-spacing) * 1.5);
+    box-shadow: var(--pi-shadow-lg);
+    outline: none;
+
+    .pi-context-menu-divider {
+        margin-block: calc(var(--pi-spacing) * 1);
+        height: 1px;
+        width: 100%;
+        background-color: var(--pi-border);
+    }
+
+    .pi-context-menu-item {
+        display: flex;
+        height: calc(var(--pi-spacing) * 8);
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--pi-spacing) * 4);
+        border: 0;
+        background: transparent;
+        border-radius: var(--pi-radius-sm);
+        padding-inline: calc(var(--pi-spacing) * 2.5);
+        font-family: inherit;
+        font-size: var(--pi-b2-size);
+        line-height: var(--pi-b2-lh);
+        font-weight: 500;
+        text-align: start;
+        cursor: pointer;
+        color: var(--pi-text);
+        outline: none;
+        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover:not(.pi-context-menu-item--disabled):not(.pi-context-menu-item--danger),
+        &:focus-visible:not(.pi-context-menu-item--disabled):not(.pi-context-menu-item--danger),
+        &.pi-context-menu-item--active:not(.pi-context-menu-item--disabled):not(.pi-context-menu-item--danger),
+        &.pi-context-menu-item--submenu-open:not(.pi-context-menu-item--disabled):not(.pi-context-menu-item--danger) {
+            background-color: var(--pi-surface-hover);
+        }
+
+        &.pi-context-menu-item--danger {
+            color: var(--pi-color-danger, var(--pi-error));
+
+            &:hover:not(.pi-context-menu-item--disabled),
+            &:focus-visible:not(.pi-context-menu-item--disabled),
+            &.pi-context-menu-item--active:not(.pi-context-menu-item--disabled) {
+                background-color: var(--pi-error-bg);
+            }
+        }
+
+        &.pi-context-menu-item--disabled {
+            cursor: not-allowed;
+            color: var(--pi-text-disabled);
+        }
+    }
+
+    .pi-context-menu-item-main {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 2);
+    }
+
+    .pi-context-menu-item-icon {
+        flex-shrink: 0;
+        color: var(--pi-text-secondary);
+    }
+
+    .pi-context-menu-item--danger .pi-context-menu-item-icon {
+        color: var(--pi-color-danger, var(--pi-error));
+    }
+
+    .pi-context-menu-item--disabled .pi-context-menu-item-icon {
+        color: var(--pi-text-disabled);
+    }
+
+    .pi-context-menu-item-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .pi-context-menu-item-meta {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 2);
+    }
+
+    .pi-context-menu-item-shortcut {
+        font-family: var(--pi-font-mono);
+        font-size: var(--pi-c2-size);
+        color: var(--pi-text-muted);
+    }
+
+    .pi-context-menu-item--disabled .pi-context-menu-item-shortcut {
+        color: var(--pi-text-disabled);
+    }
+
+    .pi-context-menu-item-arrow {
+        flex-shrink: 0;
+        color: var(--pi-text-muted);
+    }
+}

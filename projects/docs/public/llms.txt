@@ -40,6 +40,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 - [Anchor](https://pi.tfe.id.vn/components/anchor): Scroll-spy anchor navigation (`pi-anchor`) in `line`, `pill`, or `dot` variants (`@ng-pi/navigation/anchor`).
 - [Page Header](https://pi.tfe.id.vn/components/page-header): Page title bar (`pi-page-header`) with optional back button and subtitle (`@ng-pi/navigation/page-header`).
 - [Command](https://pi.tfe.id.vn/components/command): `Cmd+K` / `Ctrl+K` command palette modal (`pi-command`) with grouped actions, fuzzy filtering, and keyboard navigation (`@ng-pi/navigation/command`).
+- [Context Menu](https://pi.tfe.id.vn/components/context-menu): Viewport-aware right-click and `Shift+F10` menu (`[piContextMenu]`, `PiContextMenu`, `PiContextMenuService`) with nested submenus, shortcuts, dividers, and danger items (`@ng-pi/navigation/context-menu`).
 
 ## Data Entry
 
@@ -62,7 +63,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 - [Date Range Picker](https://pi.tfe.id.vn/components/date-range-picker): Dual-calendar range picker (`pi-date-range-picker`) with hover preview range, quick presets, min/max bounds, and Signal Forms + CVA (`@ng-pi/data-entry/date-range-picker`).
 - [OTP Input](https://pi.tfe.id.vn/components/otp-input): Configurable N-digit verification input (`pi-otp-input`) with clipboard paste splitting, auto-advance, backspace navigation, and Signal Forms + CVA (`@ng-pi/data-entry/otp-input`).
 - [Color Picker](https://pi.tfe.id.vn/components/color-picker): Popover HSV/HEX/RGB color picker (`pi-color-picker`) with preset swatches and Signal Forms + CVA (`@ng-pi/data-entry/color-picker`).
-- [Mention](https://pi.tfe.id.vn/components/mention): Textarea/input trigger (`pi-mention`) with `@` and custom prefixes opening an anchored `PiOverlayService` suggestion list (`@ng-pi/data-entry/mention`).
+- [Mention](https://pi.tfe.id.vn/components/mention): Textarea/input trigger (`pi-mention`, `ng-template[piMentionOption]`) with `@` and multi-prefix triggers, caret-anchored `PiOverlayService` suggestion list, `split`, `size`, `loading`, and Signal Forms + CVA (`@ng-pi/data-entry/mention`).
 - [Rate](https://pi.tfe.id.vn/components/rate): Accessible star and custom-character rating control (`pi-rate`) with `allowHalf`, `allowClear`, inline tooltip labels, keyboard slider navigation, and Signal Forms + CVA (`@ng-pi/data-entry/rate`).
 - [Transfer](https://pi.tfe.id.vn/components/transfer): Dual-list shuttle selector (`pi-transfer`) with per-panel search, select-all checkboxes, `oneWay` mode, `[piTransferItem]` templates, and Signal Forms + CVA (`@ng-pi/data-entry/transfer`).
 - [Tag Input](https://pi.tfe.id.vn/components/tag-input): Multi-value chip/tag input (`pi-tag-input`) with delimiter keys, clipboard paste splitting, Backspace removal, duplicate/limit/custom validation, and Signal Forms + CVA (`@ng-pi/data-entry/tag-input`).

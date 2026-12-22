@@ -85,6 +85,12 @@
         },
         "./styles/components/command.css": {
             "default": "./styles/components/command.css"
+        },
+        "./context-menu.css": {
+            "default": "./styles/components/context-menu.css"
+        },
+        "./styles/components/context-menu.css": {
+            "default": "./styles/components/context-menu.css"
         }
     }
 }

@@ -20,6 +20,15 @@ export interface IOverlayPositionOptions {
     readonly shift?: boolean;
 }
 
+export interface IOverlayVirtualRect {
+    readonly top: number;
+    readonly left: number;
+    readonly right: number;
+    readonly bottom: number;
+    readonly width: number;
+    readonly height: number;
+}
+
 export interface IOverlayPosition {
     readonly top: number;
     readonly left: number;

@@ -1,0 +1,69 @@
+<div
+    #panelRef
+    role="menu"
+    tabindex="-1"
+    class="pi-context-menu"
+    [class.pi-context-menu--submenu]="isSubmenu()"
+    [style.top.px]="coords().top"
+    [style.left.px]="coords().left"
+    [style.transform-origin]="coords().transformOrigin"
+    (keydown)="onPanelKeyDown($event)"
+>
+    @for (entry of renderedItems(); track entry.item.key; let idx = $index) {
+        @if (entry.item.divider) {
+            <div class="pi-context-menu-divider" role="separator"></div>
+        } @else {
+            <button
+                #itemBtn
+                type="button"
+                role="menuitem"
+                [attr.tabindex]="entry.isActive ? 0 : -1"
+                [attr.aria-disabled]="entry.item.disabled ? 'true' : null"
+                [attr.aria-haspopup]="entry.hasChildren ? 'menu' : null"
+                [attr.aria-expanded]="entry.hasChildren ? entry.isSubmenuOpen : null"
+                [attr.data-key]="entry.item.key"
+                [disabled]="entry.item.disabled ?? false"
+                [class]="entry.classes"
+                (mouseenter)="onItemMouseEnter(idx, entry.item)"
+                (click)="onItemClick($event, idx, entry.item)"
+            >
+                <span class="pi-context-menu-item-main">
+                    @if (entry.item.icon) {
+                        <pi-icon
+                            [name]="entry.item.icon"
+                            [size]="14"
+                            class="pi-context-menu-item-icon"
+                        />
+                    }
+                    <span class="pi-context-menu-item-label">{{ entry.item.label }}</span>
+                </span>
+                <span class="pi-context-menu-item-meta">
+                    @if (entry.item.shortcut) {
+                        <span class="pi-context-menu-item-shortcut">{{ entry.item.shortcut }}</span>
+                    }
+                    @if (entry.hasChildren) {
+                        <pi-icon
+                            name="chevron-right"
+                            [size]="14"
+                            class="pi-context-menu-item-arrow"
+                        />
+                    }
+                </span>
+            </button>
+        }
+    }
+</div>
+
+@if (activeSubmenu(); as sub) {
+    <pi-context-menu
+        #submenuRef
+        [items]="sub.children"
+        [x]="0"
+        [y]="0"
+        [data]="data()"
+        [anchorEl]="sub.anchorEl"
+        [isSubmenu]="true"
+        (itemSelect)="onSubmenuItemSelect($event)"
+        (submenuClose)="onSubmenuClose()"
+    />
+}

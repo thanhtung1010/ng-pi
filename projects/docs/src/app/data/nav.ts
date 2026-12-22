@@ -144,6 +144,12 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 status: 'ready',
                 entryPoint: '@ng-pi/navigation/command',
             },
+            {
+                title: 'Context Menu',
+                route: '/components/context-menu',
+                status: 'ready',
+                entryPoint: '@ng-pi/navigation/context-menu',
+            },
         ],
     },
     {

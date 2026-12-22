@@ -10,6 +10,7 @@
             [placeholder]="placeholder()"
             [disabled]="isDisabled()"
             [readOnly]="readonly()"
+            [attr.maxlength]="maxLength() ?? null"
             [attr.aria-label]="ariaLabel()"
             [attr.aria-expanded]="isPanelOpen()"
             [attr.aria-controls]="isPanelOpen() ? listboxId : null"
@@ -31,6 +32,7 @@
             [placeholder]="placeholder()"
             [disabled]="isDisabled()"
             [readOnly]="readonly()"
+            [attr.maxlength]="maxLength() ?? null"
             [attr.aria-label]="ariaLabel()"
             [attr.aria-expanded]="isPanelOpen()"
             [attr.aria-controls]="isPanelOpen() ? listboxId : null"
@@ -54,35 +56,54 @@
         animate.leave="pi-unroll-down-leave"
         [style.top.px]="coords().top"
         [style.left.px]="coords().left"
-        [style.width.px]="coords().width"
+        [style.min-width.px]="coords().minWidth"
         [style.transform-origin]="coords().transformOrigin"
     >
-        @for (opt of filteredOptions(); track opt.value) {
-            <button
-                type="button"
-                role="option"
-                [id]="opt.id"
-                [disabled]="opt.disabled"
-                [attr.aria-selected]="opt.active"
-                [attr.data-active]="opt.active ? 'true' : null"
-                class="pi-mention-option"
-                [class.pi-mention-option--active]="opt.active"
-                [class.pi-mention-option--disabled]="opt.disabled"
-                (pointerdown)="onOptionPointerDown($event)"
-                (click)="selectOption(opt)"
-            >
-                @if (opt.icon) {
-                    <pi-icon [name]="opt.icon" [size]="14" class="pi-mention-option-icon" />
-                }
-                <span class="pi-mention-option-text">
-                    <span class="pi-mention-option-label">{{ opt.label }}</span>
-                    @if (opt.description) {
-                        <span class="pi-mention-option-desc">{{ opt.description }}</span>
+        @if (loading()) {
+            <div class="pi-mention-loading" role="status">
+                <span class="pi-mention-spinner" aria-hidden="true"></span>
+                <span>Loading...</span>
+            </div>
+        } @else {
+            @for (opt of filteredOptions(); track opt.value) {
+                <button
+                    type="button"
+                    role="option"
+                    [id]="opt.id"
+                    [disabled]="opt.disabled"
+                    [attr.aria-selected]="opt.active"
+                    [attr.data-active]="opt.active ? 'true' : null"
+                    class="pi-mention-option"
+                    [class.pi-mention-option--active]="opt.active"
+                    [class.pi-mention-option--disabled]="opt.disabled"
+                    (pointerdown)="onOptionPointerDown($event)"
+                    (click)="selectOption(opt)"
+                >
+                    @if (customOptionTemplate(); as tpl) {
+                        <ng-container
+                            *ngTemplateOutlet="tpl; context: { $implicit: opt, prefix: activePrefix() }"
+                        />
+                    } @else {
+                        @if (opt.avatar) {
+                            <img
+                                [src]="opt.avatar"
+                                [alt]="opt.displayLabel"
+                                class="pi-mention-option-avatar"
+                            />
+                        } @else if (opt.icon) {
+                            <pi-icon [name]="opt.icon" [size]="14" class="pi-mention-option-icon" />
+                        }
+                        <span class="pi-mention-option-text">
+                            <span class="pi-mention-option-label">{{ opt.displayLabel }}</span>
+                            @if (opt.description) {
+                                <span class="pi-mention-option-desc">{{ opt.description }}</span>
+                            }
+                        </span>
                     }
-                </span>
-            </button>
-        } @empty {
-            <div class="pi-mention-empty">{{ emptyText() }}</div>
+                </button>
+            } @empty {
+                <div class="pi-mention-empty">{{ resolvedEmptyText() }}</div>
+            }
         }
     </div>
 }
