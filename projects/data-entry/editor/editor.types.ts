@@ -1,30 +1,58 @@
-export type PI_EDITOR_STATUS = 'default' | 'error';
+export const PI_EDITOR_STATUS = {
+    DEFAULT: 'default',
+    ERROR: 'error',
+} as const;
+export type PI_EDITOR_STATUS = (typeof PI_EDITOR_STATUS)[keyof typeof PI_EDITOR_STATUS];
 
-export type PI_EDITOR_TEXT_SIZE_KEY = 'sm' | 'base' | 'lg' | 'h1' | 'h2' | 'h3';
+export const PI_EDITOR_TEXT_SIZE_KEY = {
+    SM: 'sm',
+    BASE: 'base',
+    LG: 'lg',
+    H1: 'h1',
+    H2: 'h2',
+    H3: 'h3',
+} as const;
+export type PI_EDITOR_TEXT_SIZE_KEY =
+    (typeof PI_EDITOR_TEXT_SIZE_KEY)[keyof typeof PI_EDITOR_TEXT_SIZE_KEY];
 
-export type PI_EDITOR_OUTPUT_FORMAT = 'html' | 'json';
+export const PI_EDITOR_OUTPUT_FORMAT = {
+    HTML: 'html',
+    JSON: 'json',
+} as const;
+export type PI_EDITOR_OUTPUT_FORMAT =
+    (typeof PI_EDITOR_OUTPUT_FORMAT)[keyof typeof PI_EDITOR_OUTPUT_FORMAT];
+export const PI_EDITOR_OUTPUT_FORMATS: ReadonlySet<string> = new Set(
+    Object.values(PI_EDITOR_OUTPUT_FORMAT)
+);
+export function isPiEditorOutputFormat(value: unknown): value is PI_EDITOR_OUTPUT_FORMAT {
+    return typeof value === 'string' && PI_EDITOR_OUTPUT_FORMATS.has(value);
+}
 
-export type PI_EDITOR_MARK_TYPE =
-    | 'bold'
-    | 'italic'
-    | 'underline'
-    | 'strike'
-    | 'code'
-    | 'link';
+export const PI_EDITOR_MARK_TYPE = {
+    BOLD: 'bold',
+    ITALIC: 'italic',
+    UNDERLINE: 'underline',
+    STRIKE: 'strike',
+    CODE: 'code',
+    LINK: 'link',
+} as const;
+export type PI_EDITOR_MARK_TYPE = (typeof PI_EDITOR_MARK_TYPE)[keyof typeof PI_EDITOR_MARK_TYPE];
 
-export type PI_EDITOR_NODE_TYPE =
-    | 'doc'
-    | 'paragraph'
-    | 'heading'
-    | 'bulletList'
-    | 'orderedList'
-    | 'listItem'
-    | 'blockquote'
-    | 'codeBlock'
-    | 'horizontalRule'
-    | 'image'
-    | 'text'
-    | 'hardBreak';
+export const PI_EDITOR_NODE_TYPE = {
+    DOC: 'doc',
+    PARAGRAPH: 'paragraph',
+    HEADING: 'heading',
+    BULLET_LIST: 'bulletList',
+    ORDERED_LIST: 'orderedList',
+    LIST_ITEM: 'listItem',
+    BLOCKQUOTE: 'blockquote',
+    CODE_BLOCK: 'codeBlock',
+    HORIZONTAL_RULE: 'horizontalRule',
+    IMAGE: 'image',
+    TEXT: 'text',
+    HARD_BREAK: 'hardBreak',
+} as const;
+export type PI_EDITOR_NODE_TYPE = (typeof PI_EDITOR_NODE_TYPE)[keyof typeof PI_EDITOR_NODE_TYPE];
 
 export interface IPiEditorMarkAttrs {
     readonly href?: string;

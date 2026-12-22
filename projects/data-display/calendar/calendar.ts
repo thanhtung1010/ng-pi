@@ -142,13 +142,13 @@ export class PiCalendar {
 
     protected readonly headerTitle = computed(() => {
         const view = this._viewDate();
-        if (this.mode() === 'year') {
+        if (this.mode() === PI_CALENDAR_MODE.YEAR) {
             return String(view.getFullYear());
         }
         return `${MONTH_NAMES[view.getMonth()] ?? ''} ${view.getFullYear()}`;
     });
 
-    protected readonly isMonthMode = computed(() => this.mode() === 'month');
+    protected readonly isMonthMode = computed(() => this.mode() === PI_CALENDAR_MODE.MONTH);
     protected readonly monthModeBtnClasses = computed(() =>
         this.isMonthMode()
             ? 'pi-calendar-mode-btn pi-calendar-mode-btn--active'
@@ -263,7 +263,7 @@ export class PiCalendar {
     protected prevPanel(): void {
         const current = this._viewDate();
         const next =
-            this.mode() === 'year'
+            this.mode() === PI_CALENDAR_MODE.YEAR
                 ? new Date(current.getFullYear() - 1, current.getMonth(), 1)
                 : new Date(current.getFullYear(), current.getMonth() - 1, 1);
         this._viewDate.set(next);
@@ -273,7 +273,7 @@ export class PiCalendar {
     protected nextPanel(): void {
         const current = this._viewDate();
         const next =
-            this.mode() === 'year'
+            this.mode() === PI_CALENDAR_MODE.YEAR
                 ? new Date(current.getFullYear() + 1, current.getMonth(), 1)
                 : new Date(current.getFullYear(), current.getMonth() + 1, 1);
         this._viewDate.set(next);

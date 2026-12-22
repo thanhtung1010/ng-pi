@@ -37,6 +37,10 @@ stack:
 
 conventions:
   naming: kebab-case files (omit type suffix when folder gives context); PascalCase classes; camelCase vars/fns; UPPER_SNAKE_CASE constants/enums/types; pi- selector prefix
+  types_constants_enums:
+    as_const_default: Define an exported UPPER_SNAKE_CASE `as const` object and derive its union type (`export type PiFoo = (typeof PI_FOO)[keyof typeof PI_FOO];`). Derive runtime validation sets via `new Set(Object.values(PI_FOO))` and export type guards (`isPiFoo(value: unknown): value is PiFoo`) instead of hardcoded string arrays. Use this for all public component/directive `input()` / `model()` / `output()` option sets, runtime allowlists, and serialized JSON/`localStorage`/SSR values so consumers can pass plain string literals in Angular templates (`mode="dark"`, `size="md"`).
+    enum_internal_only: Use TypeScript `enum` only for strictly internal numeric state codes or bitwise flags (`1 << 0`) that never appear on a public component input, HTML template, or serialized JSON boundary (and avoid `enum` if `tsconfig` sets `erasableSyntaxOnly`).
+    do_not_over_abstract: Leave one-off DOM/SVG tag names, CSS classes, WAI-ARIA role literals, and standard DOM event names as plain strings.
   exports: maintain barrel index.ts in every type folder; update tsconfig.json paths when adding new type folders
   packages: ALWAYS use npm install -E (--save-exact)
   testing: new components require a "should create" spec; run tests only when asked

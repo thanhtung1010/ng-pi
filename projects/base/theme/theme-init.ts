@@ -1,4 +1,14 @@
-import { PiThemeDensity, PiThemeMode, PiThemePreset } from './theme.types';
+import {
+    PI_THEME_DENSITY,
+    PI_THEME_MODE,
+    PI_THEME_PRESET,
+    PiThemeDensity,
+    PiThemeMode,
+    PiThemePreset,
+    isPiThemeDensity,
+    isPiThemeMode,
+    isPiThemePreset,
+} from './theme.types';
 
 export const DEFAULT_PI_THEME_STORAGE_KEY = 'pi-theme';
 export const DEFAULT_PI_THEME_PRESET_STORAGE_KEY = 'pi-theme-preset';
@@ -13,14 +23,6 @@ export interface IPiThemeInitScriptOptions {
     readonly defaultDensity?: PiThemeDensity;
     readonly nonce?: string;
 }
-
-const ALLOWED_THEME_MODES: ReadonlySet<string> = new Set(['light', 'dark', 'system']);
-const ALLOWED_THEME_PRESETS: ReadonlySet<string> = new Set(['modern', 'pixel']);
-const ALLOWED_THEME_DENSITIES: ReadonlySet<string> = new Set([
-    'compact',
-    'default',
-    'comfortable',
-]);
 
 function serializeJsString(value: string): string {
     return JSON.stringify(value)
@@ -49,9 +51,9 @@ function escapeAttr(value: string): string {
  * animation frame so initial paint never animates across the page.
  */
 export function getPiThemeInitScript(options: IPiThemeInitScriptOptions = {}): string {
-    const rawDefaultMode = options.defaultMode ?? 'system';
-    const rawDefaultPreset = options.defaultPreset ?? 'modern';
-    const rawDefaultDensity = options.defaultDensity ?? 'default';
+    const rawDefaultMode = options.defaultMode ?? PI_THEME_MODE.SYSTEM;
+    const rawDefaultPreset = options.defaultPreset ?? PI_THEME_PRESET.MODERN;
+    const rawDefaultDensity = options.defaultDensity ?? PI_THEME_DENSITY.DEFAULT;
 
     const storageKey = serializeJsString(options.storageKey ?? DEFAULT_PI_THEME_STORAGE_KEY);
     const presetKey = serializeJsString(
@@ -61,13 +63,13 @@ export function getPiThemeInitScript(options: IPiThemeInitScriptOptions = {}): s
         options.densityStorageKey ?? DEFAULT_PI_THEME_DENSITY_STORAGE_KEY
     );
     const defaultMode = serializeJsString(
-        ALLOWED_THEME_MODES.has(rawDefaultMode) ? rawDefaultMode : 'system'
+        isPiThemeMode(rawDefaultMode) ? rawDefaultMode : PI_THEME_MODE.SYSTEM
     );
     const defaultPreset = serializeJsString(
-        ALLOWED_THEME_PRESETS.has(rawDefaultPreset) ? rawDefaultPreset : 'modern'
+        isPiThemePreset(rawDefaultPreset) ? rawDefaultPreset : PI_THEME_PRESET.MODERN
     );
     const defaultDensity = serializeJsString(
-        ALLOWED_THEME_DENSITIES.has(rawDefaultDensity) ? rawDefaultDensity : 'default'
+        isPiThemeDensity(rawDefaultDensity) ? rawDefaultDensity : PI_THEME_DENSITY.DEFAULT
     );
     const nonceAttr = options.nonce ? ` nonce="${escapeAttr(options.nonce)}"` : '';
 

@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { ButtonComponent } from '@ng-pi/base/button';
 import {
+    PI_THEME_DENSITY,
+    PI_THEME_MODE,
+    PI_THEME_PRESET,
     PiThemeDensity,
     PiThemeMode,
     PiThemePreset,
@@ -45,23 +48,23 @@ export class ThemeDemoPageComponent {
     protected readonly theme = inject(PiThemeService);
 
     protected readonly modeOptions: readonly IThemeModeOption[] = [
-        { value: 'light', label: 'Light' },
-        { value: 'dark', label: 'Dark' },
-        { value: 'system', label: 'System' },
+        { value: PI_THEME_MODE.LIGHT, label: 'Light' },
+        { value: PI_THEME_MODE.DARK, label: 'Dark' },
+        { value: PI_THEME_MODE.SYSTEM, label: 'System' },
     ];
 
     protected readonly densityOptions: readonly IThemeDensityOption[] = [
-        { value: 'compact', label: 'Compact' },
-        { value: 'default', label: 'Default' },
-        { value: 'comfortable', label: 'Comfortable' },
+        { value: PI_THEME_DENSITY.COMPACT, label: 'Compact' },
+        { value: PI_THEME_DENSITY.DEFAULT, label: 'Default' },
+        { value: PI_THEME_DENSITY.COMFORTABLE, label: 'Comfortable' },
     ];
 
     protected readonly presetOptions: readonly IThemePresetOption[] = [
-        { value: 'modern', label: 'Modern' },
-        { value: 'pixel', label: 'Pixel' },
+        { value: PI_THEME_PRESET.MODERN, label: 'Modern' },
+        { value: PI_THEME_PRESET.PIXEL, label: 'Pixel' },
     ];
 
-    protected readonly isPixelPreset = computed(() => this.theme.preset() === 'pixel');
+    protected readonly isPixelPreset = computed(() => this.theme.preset() === PI_THEME_PRESET.PIXEL);
     protected readonly activeColor = computed(() => this.theme.primaryColor() ?? '#6622cc');
     protected readonly activeRadius = computed(() => this.theme.radius() ?? 8);
     protected readonly radiusLabel = computed(() =>

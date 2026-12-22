@@ -1,6 +1,23 @@
-export type PiGeoLocale = 'en' | 'vi';
+export const PI_GEO_LOCALE = {
+    EN: 'en',
+    VI: 'vi',
+} as const;
+export type PiGeoLocale = (typeof PI_GEO_LOCALE)[keyof typeof PI_GEO_LOCALE];
+export const PI_GEO_LOCALES: ReadonlySet<string> = new Set(Object.values(PI_GEO_LOCALE));
+export function isPiGeoLocale(value: unknown): value is PiGeoLocale {
+    return typeof value === 'string' && PI_GEO_LOCALES.has(value);
+}
 
-export type PiGeoStatus = 'default' | 'error' | 'warning';
+export const PI_GEO_STATUS = {
+    DEFAULT: 'default',
+    ERROR: 'error',
+    WARNING: 'warning',
+} as const;
+export type PiGeoStatus = (typeof PI_GEO_STATUS)[keyof typeof PI_GEO_STATUS];
+export const PI_GEO_STATUSES: ReadonlySet<string> = new Set(Object.values(PI_GEO_STATUS));
+export function isPiGeoStatus(value: unknown): value is PiGeoStatus {
+    return typeof value === 'string' && PI_GEO_STATUSES.has(value);
+}
 
 export interface PiCountry {
     readonly code: string;

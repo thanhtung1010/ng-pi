@@ -8,7 +8,11 @@ export type PiToastPlacement =
     | 'bottom-left'
     | 'bottom-right';
 
-export type PiToastCloseReason = 'timeout' | 'manual';
+export const PI_TOAST_CLOSE_REASON = {
+    TIMEOUT: 'timeout',
+    MANUAL: 'manual',
+} as const;
+export type PiToastCloseReason = (typeof PI_TOAST_CLOSE_REASON)[keyof typeof PI_TOAST_CLOSE_REASON];
 
 export interface IPiNotificationArgs {
     readonly placement?: PiToastPlacement;

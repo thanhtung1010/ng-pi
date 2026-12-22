@@ -1,4 +1,15 @@
-export type PI_SCHEDULE_VIEW = 'day' | 'week' | 'month' | 'agenda';
+export const PI_SCHEDULE_VIEW = {
+    DAY: 'day',
+    WEEK: 'week',
+    MONTH: 'month',
+    AGENDA: 'agenda',
+} as const;
+export type PI_SCHEDULE_VIEW = (typeof PI_SCHEDULE_VIEW)[keyof typeof PI_SCHEDULE_VIEW];
+export const PI_SCHEDULE_VIEWS: ReadonlySet<string> = new Set(Object.values(PI_SCHEDULE_VIEW));
+export function isPiScheduleView(value: unknown): value is PI_SCHEDULE_VIEW {
+    return typeof value === 'string' && PI_SCHEDULE_VIEWS.has(value);
+}
+
 export type PI_SCHEDULE_SLOT_DURATION = 30 | 60;
 export type PI_SCHEDULE_FIRST_DAY = 0 | 1;
 

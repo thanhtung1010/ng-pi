@@ -15,10 +15,17 @@ import {
     IPiThemeConfig,
     IPiThemeUpdate,
     PI_DENSITY_TOKEN_MAP,
+    PI_RESOLVED_THEME,
+    PI_THEME_DENSITY,
+    PI_THEME_MODE,
+    PI_THEME_PRESET,
     PiResolvedTheme,
     PiThemeDensity,
     PiThemeMode,
     PiThemePreset,
+    isPiThemeDensity,
+    isPiThemeMode,
+    isPiThemePreset,
 } from './theme.types';
 import {
     DEFAULT_PI_THEME_DENSITY_STORAGE_KEY,
@@ -49,10 +56,11 @@ export class PiThemeService {
     private readonly _densityStorageKey =
         this._config?.densityStorageKey ?? DEFAULT_PI_THEME_DENSITY_STORAGE_KEY;
     private readonly _defaultMode: PiThemeMode =
-        this._config?.defaultMode ?? this._config?.defaultTheme ?? 'system';
+        this._config?.defaultMode ?? this._config?.defaultTheme ?? PI_THEME_MODE.SYSTEM;
     private readonly _defaultPreset: PiThemePreset =
-        this._config?.preset ?? this._config?.defaultPreset ?? 'modern';
-    private readonly _defaultDensity: PiThemeDensity = this._config?.density ?? 'default';
+        this._config?.preset ?? this._config?.defaultPreset ?? PI_THEME_PRESET.MODERN;
+    private readonly _defaultDensity: PiThemeDensity =
+        this._config?.density ?? PI_THEME_DENSITY.DEFAULT;
 
     private readonly _systemDark = signal(false);
 
@@ -66,12 +74,12 @@ export class PiThemeService {
 
     readonly resolvedTheme = computed<PiResolvedTheme>(() => {
         const current = this.mode();
-        if (current === 'system') {
-            return this._systemDark() ? 'dark' : 'light';
+        if (current === PI_THEME_MODE.SYSTEM) {
+            return this._systemDark() ? PI_RESOLVED_THEME.DARK : PI_RESOLVED_THEME.LIGHT;
         }
         return current;
     });
-    readonly isDark = computed(() => this.resolvedTheme() === 'dark');
+    readonly isDark = computed(() => this.resolvedTheme() === PI_RESOLVED_THEME.DARK);
 
     constructor() {
         if (!isPlatformBrowser(this._platformId)) {
@@ -143,7 +151,7 @@ export class PiThemeService {
     }
 
     toggle(): void {
-        const nextMode: PiThemeMode = this.isDark() ? 'light' : 'dark';
+        const nextMode: PiThemeMode = this.isDark() ? PI_THEME_MODE.LIGHT : PI_THEME_MODE.DARK;
         this.setTheme(nextMode);
     }
 
@@ -166,7 +174,9 @@ export class PiThemeService {
     }
 
     cyclePreset(): void {
-        this.setPreset(this.preset() === 'modern' ? 'pixel' : 'modern');
+        this.setPreset(
+            this.preset() === PI_THEME_PRESET.MODERN ? PI_THEME_PRESET.PIXEL : PI_THEME_PRESET.MODERN
+        );
     }
 
     setDensity(density: PiThemeDensity): void {
@@ -234,10 +244,7 @@ export class PiThemeService {
     private _readStoredMode(): PiThemeMode | null {
         try {
             const stored = localStorage.getItem(this._storageKey);
-            if (stored === 'light' || stored === 'dark' || stored === 'system') {
-                return stored;
-            }
-            return null;
+            return isPiThemeMode(stored) ? stored : null;
         } catch {
             return null;
         }
@@ -246,10 +253,7 @@ export class PiThemeService {
     private _readStoredPreset(): PiThemePreset | null {
         try {
             const stored = localStorage.getItem(this._presetStorageKey);
-            if (stored === 'modern' || stored === 'pixel') {
-                return stored;
-            }
-            return null;
+            return isPiThemePreset(stored) ? stored : null;
         } catch {
             return null;
         }
@@ -258,10 +262,7 @@ export class PiThemeService {
     private _readStoredDensity(): PiThemeDensity | null {
         try {
             const stored = localStorage.getItem(this._densityStorageKey);
-            if (stored === 'compact' || stored === 'default' || stored === 'comfortable') {
-                return stored;
-            }
-            return null;
+            return isPiThemeDensity(stored) ? stored : null;
         } catch {
             return null;
         }
@@ -281,7 +282,7 @@ export class PiThemeService {
         if (root.style.colorScheme !== resolved) {
             root.style.colorScheme = resolved;
         }
-        if (preset === 'modern') {
+        if (preset === PI_THEME_PRESET.MODERN) {
             if (root.hasAttribute('data-theme-preset')) {
                 root.removeAttribute('data-theme-preset');
             }
@@ -289,7 +290,7 @@ export class PiThemeService {
             root.setAttribute('data-theme-preset', preset);
         }
 
-        if (density === 'default') {
+        if (density === PI_THEME_DENSITY.DEFAULT) {
             if (root.hasAttribute('data-density')) {
                 root.removeAttribute('data-density');
             }
@@ -321,7 +322,7 @@ export class PiThemeService {
         }
 
         const customRadius = this.radius();
-        if (customRadius !== null && preset !== 'pixel') {
+        if (customRadius !== null && preset !== PI_THEME_PRESET.PIXEL) {
             if (customRadius === 0) {
                 root.style.setProperty('--pi-radius-sm', '0px');
                 root.style.setProperty('--pi-radius-md', '0px');
@@ -340,7 +341,7 @@ export class PiThemeService {
         }
 
         const meta = this._document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
-        const nextScheme = this.mode() === 'system' ? 'light dark' : resolved;
+        const nextScheme = this.mode() === PI_THEME_MODE.SYSTEM ? 'light dark' : resolved;
         if (meta && meta.content !== nextScheme) {
             meta.content = nextScheme;
         }

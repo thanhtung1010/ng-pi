@@ -33,7 +33,7 @@ const INITIAL_HTML =
 })
 export class EditorDemoPageComponent {
     protected readonly htmlContent = signal<PI_EDITOR_VALUE>(INITIAL_HTML);
-    protected readonly formatMode = signal<PI_EDITOR_OUTPUT_FORMAT>('html');
+    protected readonly formatMode = signal<PI_EDITOR_OUTPUT_FORMAT>(PI_EDITOR_OUTPUT_FORMAT.HTML);
     protected readonly formatValue = signal<PI_EDITOR_VALUE>(INITIAL_HTML);
 
     protected readonly formattedPreview = computed(() => {
@@ -48,7 +48,9 @@ export class EditorDemoPageComponent {
     });
 
     protected readonly previewLabel = computed(() =>
-        this.formatMode() === 'json' ? 'Structured JSON Output (IPiEditorDocument)' : 'Sanitized HTML Output'
+        this.formatMode() === PI_EDITOR_OUTPUT_FORMAT.JSON
+            ? 'Structured JSON Output (IPiEditorDocument)'
+            : 'Sanitized HTML Output'
     );
 
     private readonly _formTick = signal(0);
@@ -166,7 +168,7 @@ export class EditorFormComponent {
         if (this.formatMode() === next) return;
         const current = this.formatValue();
         this.formatMode.set(next);
-        if (next === 'json') {
+        if (next === PI_EDITOR_OUTPUT_FORMAT.JSON) {
             this.formatValue.set(
                 typeof current === 'string'
                     ? htmlToPiEditorJson(current)

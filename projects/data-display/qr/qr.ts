@@ -121,7 +121,7 @@ export class PiQrComponent {
         return ic.length > 0 && isImageUrl(ic);
     });
     protected readonly iconBadgeSize = computed(() => this.safeIconSize() + 8);
-    protected readonly hasOverlay = computed(() => this.status() !== 'active');
+    protected readonly hasOverlay = computed(() => this.status() !== PI_QR_STATUS.ACTIVE);
 
     protected readonly rootClasses = computed(() => {
         const classes = ['pi-qr'];

@@ -425,7 +425,7 @@ export class PiEditorComponent implements ControlValueAccessor, FormValueControl
             const cleanHtml = this._normalizeToHtml(value, this._isBrowser);
             this._lastHtml = cleanHtml;
             const nextVal: PI_EDITOR_VALUE =
-                this.outputFormat() === 'html' ? cleanHtml : value;
+                this.outputFormat() === PI_EDITOR_OUTPUT_FORMAT.HTML ? cleanHtml : value;
             this.value.set(nextVal);
             this._syncValueToDom(cleanHtml);
             return;
@@ -434,7 +434,7 @@ export class PiEditorComponent implements ControlValueAccessor, FormValueControl
         const cleanHtml = this._isBrowser ? sanitizeEditorHtml(raw, true) : raw;
         this._lastHtml = cleanHtml;
         const nextVal: PI_EDITOR_VALUE =
-            this.outputFormat() === 'json' ? htmlToPiEditorJson(cleanHtml) : cleanHtml;
+            this.outputFormat() === PI_EDITOR_OUTPUT_FORMAT.JSON ? htmlToPiEditorJson(cleanHtml) : cleanHtml;
         this.value.set(nextVal);
         this._syncValueToDom(cleanHtml);
     }
@@ -489,7 +489,7 @@ export class PiEditorComponent implements ControlValueAccessor, FormValueControl
         if (clean !== this._lastHtml) {
             this._lastHtml = clean;
             const emitted: string | IPiEditorDocument =
-                this.outputFormat() === 'json' ? htmlToPiEditorJson(clean) : clean;
+                this.outputFormat() === PI_EDITOR_OUTPUT_FORMAT.JSON ? htmlToPiEditorJson(clean) : clean;
             this.value.set(emitted);
             this._onChange(emitted);
         }

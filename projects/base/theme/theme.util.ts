@@ -1,4 +1,4 @@
-import { PiResolvedTheme } from './theme.types';
+import { PI_RESOLVED_THEME, PiResolvedTheme } from './theme.types';
 
 interface IRgb {
     readonly r: number;
@@ -69,7 +69,7 @@ export function computePrimaryPaletteTokens(
     const base = parseColorInput(hex);
     if (!base) return null;
 
-    if (resolvedTheme === 'dark') {
+    if (resolvedTheme === PI_RESOLVED_THEME.DARK) {
         const primary = toHex(mixRgb(base, WHITE, 0.14));
         const hover = toHex(mixRgb(base, WHITE, 0.26));
         const active = toHex(mixRgb(base, BLACK, 0.1));

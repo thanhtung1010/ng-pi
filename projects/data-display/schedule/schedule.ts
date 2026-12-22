@@ -268,14 +268,14 @@ export class PiSchedule {
         const currentDate = startOfDay(this.date());
         const firstDay = this.firstDayOfWeek();
 
-        if (currentView === 'day') {
+        if (currentView === PI_SCHEDULE_VIEW.DAY) {
             return {
                 start: currentDate,
                 end: addDays(currentDate, 1),
                 view: currentView,
             };
         }
-        if (currentView === 'week') {
+        if (currentView === PI_SCHEDULE_VIEW.WEEK) {
             const start = startOfWeek(currentDate, firstDay);
             return {
                 start,
@@ -283,7 +283,7 @@ export class PiSchedule {
                 view: currentView,
             };
         }
-        if (currentView === 'month') {
+        if (currentView === PI_SCHEDULE_VIEW.MONTH) {
             const monthStart = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
             const gridStart = startOfWeek(monthStart, firstDay);
             return {
@@ -305,7 +305,7 @@ export class PiSchedule {
         const range = this.visibleRange();
         const d = this.date();
 
-        if (currentView === 'day') {
+        if (currentView === PI_SCHEDULE_VIEW.DAY) {
             return d.toLocaleDateString('en-US', {
                 weekday: 'short',
                 month: 'short',
@@ -313,7 +313,7 @@ export class PiSchedule {
                 year: 'numeric',
             });
         }
-        if (currentView === 'month') {
+        if (currentView === PI_SCHEDULE_VIEW.MONTH) {
             return d.toLocaleDateString('en-US', {
                 month: 'long',
                 year: 'numeric',
@@ -334,13 +334,13 @@ export class PiSchedule {
 
     protected readonly dayColumns = computed<readonly IPiScheduleDayColumn[]>(() => {
         const currentView = this.view();
-        if (currentView !== 'day' && currentView !== 'week') return [];
+        if (currentView !== PI_SCHEDULE_VIEW.DAY && currentView !== PI_SCHEDULE_VIEW.WEEK) return [];
         const range = this.visibleRange();
         const allEvents = this.events();
         const today = this._now();
         const startH = this.safeStartHour();
         const endH = this.safeEndHour();
-        const count = currentView === 'day' ? 1 : 7;
+        const count = currentView === PI_SCHEDULE_VIEW.DAY ? 1 : 7;
 
         return Array.from({ length: count }, (_, idx) => {
             const colDate = addDays(range.start, idx);
@@ -379,7 +379,7 @@ export class PiSchedule {
     });
 
     protected readonly monthCells = computed<readonly IPiScheduleMonthCell[]>(() => {
-        if (this.view() !== 'month') return [];
+        if (this.view() !== PI_SCHEDULE_VIEW.MONTH) return [];
         const range = this.visibleRange();
         const activeMonth = this.date().getMonth();
         const allEvents = this.events();
@@ -407,7 +407,7 @@ export class PiSchedule {
     });
 
     protected readonly agendaGroups = computed<readonly IPiScheduleAgendaGroup[]>(() => {
-        if (this.view() !== 'agenda') return [];
+        if (this.view() !== PI_SCHEDULE_VIEW.AGENDA) return [];
         const range = this.visibleRange();
         const allEvents = this.events();
         const today = this._now();
@@ -440,7 +440,7 @@ export class PiSchedule {
     });
 
     protected readonly gridTemplateCols = computed(() =>
-        this.view() === 'day'
+        this.view() === PI_SCHEDULE_VIEW.DAY
             ? 'var(--pi-schedule-gutter-width) minmax(0, 1fr)'
             : 'var(--pi-schedule-gutter-width) repeat(7, minmax(0, 1fr))'
     );
@@ -483,11 +483,11 @@ export class PiSchedule {
         this.expandedOverflowKey.set(null);
         const current = this.date();
         const v = this.view();
-        if (v === 'day') {
+        if (v === PI_SCHEDULE_VIEW.DAY) {
             this.date.set(addDays(current, direction));
-        } else if (v === 'week') {
+        } else if (v === PI_SCHEDULE_VIEW.WEEK) {
             this.date.set(addDays(current, direction * 7));
-        } else if (v === 'month') {
+        } else if (v === PI_SCHEDULE_VIEW.MONTH) {
             this.date.set(new Date(current.getFullYear(), current.getMonth() + direction, 1));
         } else {
             this.date.set(addDays(current, direction * 30));

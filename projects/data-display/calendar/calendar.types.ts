@@ -1,4 +1,13 @@
-export type PI_CALENDAR_MODE = 'month' | 'year';
+export const PI_CALENDAR_MODE = {
+    MONTH: 'month',
+    YEAR: 'year',
+} as const;
+export type PI_CALENDAR_MODE = (typeof PI_CALENDAR_MODE)[keyof typeof PI_CALENDAR_MODE];
+export const PI_CALENDAR_MODES: ReadonlySet<string> = new Set(Object.values(PI_CALENDAR_MODE));
+export function isPiCalendarMode(value: unknown): value is PI_CALENDAR_MODE {
+    return typeof value === 'string' && PI_CALENDAR_MODES.has(value);
+}
+
 export type PI_CALENDAR_FIRST_DAY = 0 | 1;
 
 export interface IPiCalendarDateCellContext {
