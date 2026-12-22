@@ -28,15 +28,13 @@
         "@angular/core": ">=22.0.0",
         "@ng-pi/base": "^0.0.1"
     },
-    "dependencies": {
-        "tslib": "^2.3.0"
-    },
     "exports": {
-        "./schedule.css": {
-            "default": "./styles/schedule.css"
-        },
-        "./styles/schedule.css": {
-            "default": "./styles/schedule.css"
-        }
+      "./schedule.css": {
+        "default": "./styles/schedule.css"
+      },
+      "./styles/schedule.css": {
+        "default": "./styles/schedule.css"
+      },
+      ".": "./src/index.ts"
     }
 }

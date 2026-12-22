@@ -28,15 +28,13 @@
         "@angular/core": ">=22.0.0",
         "@ng-pi/base": "^0.0.1"
     },
-    "dependencies": {
-        "tslib": "^2.3.0"
-    },
     "exports": {
-        "./qr.css": {
-            "default": "./styles/qr.css"
-        },
-        "./styles/qr.css": {
-            "default": "./styles/qr.css"
-        }
+      "./qr.css": {
+        "default": "./styles/qr.css"
+      },
+      "./styles/qr.css": {
+        "default": "./styles/qr.css"
+      },
+      ".": "./src/index.ts"
     }
 }

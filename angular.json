@@ -14,16 +14,29 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/base/ng-package.json"
+                      "tsConfig": "projects/base/tsconfig.lib.json",
+                        "outputPath": "dist/base",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/base/styles",
+                            "output": "styles"
+                          },
+                          {
+                            "glob": "**/*",
+                            "input": "projects/base/schematics",
+                            "output": "schematics"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/base/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/base/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -43,16 +56,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/navigation/ng-package.json"
+                      "tsConfig": "projects/navigation/tsconfig.lib.json",
+                        "outputPath": "dist/navigation",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/navigation/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/navigation/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/navigation/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -72,16 +93,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/data-entry/ng-package.json"
+                      "tsConfig": "projects/data-entry/tsconfig.lib.json",
+                        "outputPath": "dist/data-entry",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/data-entry/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/data-entry/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/data-entry/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -101,16 +130,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/data-display/ng-package.json"
+                      "tsConfig": "projects/data-display/tsconfig.lib.json",
+                        "outputPath": "dist/data-display",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/data-display/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/data-display/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/data-display/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -130,16 +167,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/feedback/ng-package.json"
+                      "tsConfig": "projects/feedback/tsconfig.lib.json",
+                        "outputPath": "dist/feedback",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/feedback/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/feedback/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/feedback/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -159,16 +204,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/geo/ng-package.json"
+                      "tsConfig": "projects/geo/tsconfig.lib.json",
+                        "outputPath": "dist/geo",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/geo/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/geo/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/geo/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -188,16 +241,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/command/ng-package.json"
+                      "tsConfig": "projects/command/tsconfig.lib.json",
+                        "outputPath": "dist/command",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/command/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/command/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/command/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -217,16 +278,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/editor/ng-package.json"
+                      "tsConfig": "projects/editor/tsconfig.lib.json",
+                        "outputPath": "dist/editor",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/editor/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/editor/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/editor/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -246,16 +315,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/otp-input/ng-package.json"
+                      "tsConfig": "projects/otp-input/tsconfig.lib.json",
+                        "outputPath": "dist/otp-input",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/otp-input/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/otp-input/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/otp-input/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -275,16 +352,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/rate/ng-package.json"
+                      "tsConfig": "projects/rate/tsconfig.lib.json",
+                        "outputPath": "dist/rate",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/rate/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/rate/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/rate/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -304,16 +389,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/transfer/ng-package.json"
+                      "tsConfig": "projects/transfer/tsconfig.lib.json",
+                        "outputPath": "dist/transfer",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/transfer/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/transfer/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/transfer/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -333,16 +426,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/qr/ng-package.json"
+                      "tsConfig": "projects/qr/tsconfig.lib.json",
+                        "outputPath": "dist/qr",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/qr/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/qr/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/qr/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -362,16 +463,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/calendar/ng-package.json"
+                      "tsConfig": "projects/calendar/tsconfig.lib.json",
+                        "outputPath": "dist/calendar",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/calendar/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/calendar/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/calendar/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -391,16 +500,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/schedule/ng-package.json"
+                      "tsConfig": "projects/schedule/tsconfig.lib.json",
+                        "outputPath": "dist/schedule",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/schedule/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/schedule/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/schedule/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -420,16 +537,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/tour/ng-package.json"
+                      "tsConfig": "projects/tour/tsconfig.lib.json",
+                        "outputPath": "dist/tour",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/tour/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/tour/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/tour/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -449,16 +574,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/watermark/ng-package.json"
+                      "tsConfig": "projects/watermark/tsconfig.lib.json",
+                        "outputPath": "dist/watermark",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/watermark/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/watermark/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/watermark/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"
@@ -478,16 +611,24 @@
             "prefix": "pi",
             "architect": {
                 "build": {
-                    "builder": "@angular/build:ng-packagr",
+                    "builder": "@angular/build:library",
                     "options": {
-                        "project": "projects/calculator/ng-package.json"
+                      "tsConfig": "projects/calculator/tsconfig.lib.json",
+                        "outputPath": "dist/calculator",
+                        "assets": [
+                          {
+                            "glob": "**/*.css",
+                            "input": "projects/calculator/styles",
+                            "output": "styles"
+                          }
+                        ]
                     },
                     "configurations": {
                         "production": {
                             "tsConfig": "projects/calculator/tsconfig.lib.prod.json"
                         },
                         "development": {
-                            "tsConfig": "projects/calculator/tsconfig.lib.json"
+                          "compilationMode": "full"
                         }
                     },
                     "defaultConfiguration": "production"

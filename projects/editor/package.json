@@ -31,15 +31,13 @@
         "@ng-pi/base": "^0.0.1",
         "@ng-pi/data-entry": "^0.0.1"
     },
-    "dependencies": {
-        "tslib": "^2.3.0"
-    },
     "exports": {
-        "./editor.css": {
-            "default": "./styles/editor.css"
-        },
-        "./styles/editor.css": {
-            "default": "./styles/editor.css"
-        }
+      "./editor.css": {
+        "default": "./styles/editor.css"
+      },
+      "./styles/editor.css": {
+        "default": "./styles/editor.css"
+      },
+      ".": "./src/index.ts"
     }
 }

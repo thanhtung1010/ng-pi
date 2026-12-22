@@ -32,15 +32,13 @@
         "@ng-pi/data-entry": "^0.0.1",
         "@ng-pi/feedback": "^0.0.1"
     },
-    "dependencies": {
-        "tslib": "^2.3.0"
-    },
     "exports": {
-        "./calculator.css": {
-            "default": "./styles/calculator.css"
-        },
-        "./styles/calculator.css": {
-            "default": "./styles/calculator.css"
-        }
+      "./calculator.css": {
+        "default": "./styles/calculator.css"
+      },
+      "./styles/calculator.css": {
+        "default": "./styles/calculator.css"
+      },
+      ".": "./src/index.ts"
     }
 }
