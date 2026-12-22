@@ -19,6 +19,14 @@ import { providePiGeo } from '@ng-pi/geo';
 import { routes } from './app.routes';
 import { provideDocsSeo } from './core/seo/seo.service';
 
+function ignoreTransitionAbort(promise: Promise<unknown> | undefined): void {
+    promise?.catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === 'AbortError') {
+            return;
+        }
+    });
+}
+
 export const appConfig: ApplicationConfig = {
     providers: [
         provideBrowserGlobalErrorListeners(),
@@ -28,7 +36,12 @@ export const appConfig: ApplicationConfig = {
             withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
             withPreloading(PreloadAllModules),
             withViewTransitions({
+                skipInitialTransition: true,
                 onViewTransitionCreated: ({ transition, from, to }) => {
+                    ignoreTransitionAbort(transition.ready);
+                    ignoreTransitionAbort(transition.finished);
+                    ignoreTransitionAbort(transition.updateCallbackDone);
+
                     const fromPath = from.pathFromRoot
                         .flatMap((r) => r.url.map((s) => s.path))
                         .join('/');

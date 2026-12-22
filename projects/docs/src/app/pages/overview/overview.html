@@ -60,39 +60,6 @@
         </div>
     </section>
 
-    <section class="space-y-3 rounded-pi-xl border border-pi-border bg-pi-surface p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-semibold text-pi-text">
-                Bundle-Size &amp; Coverage Benchmark (~80 components across 59 entry points)
-            </h2>
-            <span class="rounded-full border border-pi-sweet-border bg-pi-sweet px-2.5 py-0.5 text-[11px] font-semibold text-pi-on-sweet">
-                Zero &#64;angular/cdk · RxJS-Optional
-            </span>
-        </div>
-        <div class="overflow-x-auto rounded-pi-lg border border-pi-border">
-            <table class="w-full border-collapse text-left text-xs">
-                <thead class="bg-pi-bg-subtle text-pi-text-muted">
-                    <tr>
-                        <th class="border-b border-pi-border px-3 py-2 font-semibold">Metric</th>
-                        <th class="border-b border-pi-border px-3 py-2 font-semibold text-pi-highlight">&#64;ng-pi</th>
-                        <th class="border-b border-pi-border px-3 py-2 font-semibold">ng-zorro-antd</th>
-                        <th class="border-b border-pi-border px-3 py-2 font-semibold">&#64;angular/material</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-pi-border">
-                    @for (row of bundleBenchmarks; track row.feature) {
-                        <tr>
-                            <td class="px-3 py-2 font-medium text-pi-text">{{ row.feature }}</td>
-                            <td class="px-3 py-2 font-mono font-semibold text-pi-success-text">{{ row.ngPi }}</td>
-                            <td class="px-3 py-2 font-mono text-pi-text-secondary">{{ row.ngZorro }}</td>
-                            <td class="px-3 py-2 font-mono text-pi-text-secondary">{{ row.material }}</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </section>
-
     <section class="space-y-4">
         <h2 class="text-lg font-semibold text-pi-text">{{ 'OVERVIEW.ROADMAP_TITLE' | translate }}</h2>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -1,4 +1,4 @@
-<div #triggerRef [class]="triggerClasses()">
+<div #triggerRef [class]="triggerClasses()" (click)="onTriggerClick()">
     <input
         type="text"
         [value]="inputText()"
@@ -7,7 +7,7 @@
         [readOnly]="!isEditableInput()"
         [attr.aria-invalid]="isInvalid() ? 'true' : null"
         [class]="inputClasses()"
-        (click)="onTriggerInputClick()"
+        (click)="onTriggerInputClick($event)"
         (focus)="onInputFocus()"
         (blur)="onInputBlur()"
         (keydown)="onInputKeyDown($event)"
@@ -18,7 +18,7 @@
         [attr.aria-label]="toggleAriaLabel()"
         [disabled]="isDisabled()"
         class="pi-date-picker-toggle"
-        (click)="toggle()"
+        (click)="toggle($event)"
     >
         <pi-icon name="calendar" [size]="15" />
     </button>

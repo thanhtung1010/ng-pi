@@ -138,13 +138,6 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 entryPoint: '@ng-pi/navigation/page-header',
             },
             {
-                title: 'Command',
-                subtitle: '⌘K',
-                route: '/components/command',
-                status: 'ready',
-                entryPoint: '@ng-pi/navigation/command',
-            },
-            {
                 title: 'Context Menu',
                 route: '/components/context-menu',
                 status: 'ready',
@@ -166,12 +159,6 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 route: '/components/textarea',
                 status: 'ready',
                 entryPoint: '@ng-pi/data-entry/textarea',
-            },
-            {
-                title: 'Editor',
-                route: '/components/editor',
-                status: 'ready',
-                entryPoint: '@ng-pi/data-entry/editor',
             },
             {
                 title: 'Form',
@@ -258,12 +245,6 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 entryPoint: '@ng-pi/data-entry/date-range-picker',
             },
             {
-                title: 'OTP Input',
-                route: '/components/otp-input',
-                status: 'ready',
-                entryPoint: '@ng-pi/data-entry/otp-input',
-            },
-            {
                 title: 'Color Picker',
                 route: '/components/color-picker',
                 status: 'ready',
@@ -274,18 +255,6 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 route: '/components/mention',
                 status: 'ready',
                 entryPoint: '@ng-pi/data-entry/mention',
-            },
-            {
-                title: 'Rate',
-                route: '/components/rate',
-                status: 'ready',
-                entryPoint: '@ng-pi/data-entry/rate',
-            },
-            {
-                title: 'Transfer',
-                route: '/components/transfer',
-                status: 'ready',
-                entryPoint: '@ng-pi/data-entry/transfer',
             },
             {
                 title: 'Tag Input',
@@ -394,18 +363,6 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 status: 'ready',
                 entryPoint: '@ng-pi/data-display/carousel',
             },
-            {
-                title: 'Calendar',
-                route: '/components/calendar',
-                status: 'ready',
-                entryPoint: '@ng-pi/data-display/calendar',
-            },
-            {
-                title: 'Schedule',
-                route: '/components/schedule',
-                status: 'ready',
-                entryPoint: '@ng-pi/data-display/schedule',
-            },
         ],
     },
     {
@@ -459,18 +416,6 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 status: 'ready',
                 entryPoint: '@ng-pi/base/result',
             },
-            {
-                title: 'Tour',
-                route: '/components/tour',
-                status: 'ready',
-                entryPoint: '@ng-pi/feedback/tour',
-            },
-            {
-                title: 'Watermark',
-                route: '/components/watermark',
-                status: 'ready',
-                entryPoint: '@ng-pi/feedback/watermark',
-            },
         ],
     },
     {
@@ -505,6 +450,73 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 route: '/geo/vn-address-converter',
                 status: 'ready',
                 entryPoint: '@ng-pi/geo/vn-address-converter',
+            },
+        ],
+    },
+    {
+        name: 'Specialized',
+        items: [
+            {
+                title: 'Command',
+                subtitle: '⌘K',
+                route: '/components/command',
+                status: 'ready',
+                entryPoint: '@ng-pi/navigation/command',
+            },
+            {
+                title: 'OTP Input',
+                route: '/components/otp-input',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-entry/otp-input',
+            },
+            {
+                title: 'Rate',
+                route: '/components/rate',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-entry/rate',
+            },
+            {
+                title: 'Transfer',
+                route: '/components/transfer',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-entry/transfer',
+            },
+            {
+                title: 'Calendar',
+                route: '/components/calendar',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-display/calendar',
+            },
+            {
+                title: 'Schedule',
+                route: '/components/schedule',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-display/schedule',
+            },
+            {
+                title: 'Tour',
+                route: '/components/tour',
+                status: 'ready',
+                entryPoint: '@ng-pi/feedback/tour',
+            },
+            {
+                title: 'Watermark',
+                route: '/components/watermark',
+                status: 'ready',
+                entryPoint: '@ng-pi/feedback/watermark',
+            },
+        ],
+    },
+    {
+        name: 'PI EDITOR',
+        items: [
+            {
+                title: 'PI EDITOR',
+                subtitle: 'Rich Text',
+                route: '/components/editor',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-entry/editor',
+                icon: 'file-text',
             },
         ],
     },

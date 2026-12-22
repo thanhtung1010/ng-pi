@@ -34,6 +34,15 @@ const ROUTE_I18N_KEY_OVERRIDES: Record<string, string> = {
     '/components/steps': 'DATA_ENTRY.STEPS',
     '/components/loading': 'BASE.LOADING',
     '/components/result': 'BASE.RESULT',
+    '/components/editor': 'DATA_ENTRY.EDITOR',
+    '/components/command': 'NAV_DEMO.COMMAND',
+    '/components/otp-input': 'DATA_ENTRY.OTP_INPUT',
+    '/components/rate': 'DATA_ENTRY.RATE',
+    '/components/transfer': 'DATA_ENTRY.TRANSFER',
+    '/components/calendar': 'DATA_DISPLAY.CALENDAR',
+    '/components/schedule': 'DATA_DISPLAY.SCHEDULE',
+    '/components/tour': 'FEEDBACK.TOUR',
+    '/components/watermark': 'FEEDBACK.WATERMARK',
     '/geo/vn-address-converter': 'GEO.VN_CONVERTER',
 };
 

@@ -17,6 +17,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@ng-pi/base/button';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiThemeDensity, PiThemePreset } from '@ng-pi/base/theme';
+import { PiTooltipDirective } from '@ng-pi/data-display/tooltip';
 import { IPiCommandGroup, IPiCommandItem, PiCommand } from '@ng-pi/navigation/command';
 import { filter } from 'rxjs';
 import { DOCS_NAV_CATEGORIES, IDocsNavItem } from '../../data/nav';
@@ -48,6 +49,7 @@ interface IDocsNavGroupView {
         ButtonComponent,
         IconComponent,
         PiCommand,
+        PiTooltipDirective,
     ],
     templateUrl: './docs-shell.html',
     changeDetection: ChangeDetectionStrategy.OnPush,

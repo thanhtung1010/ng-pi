@@ -1,6 +1,6 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/data-entry/editor</div>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-entry/editor</div>
         <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">{{ 'DATA_ENTRY.EDITOR.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
             {{ 'DATA_ENTRY.EDITOR.DESC' | translate }}
@@ -30,6 +30,48 @@
                     Sanitized HTML Output
                 </div>
                 <pre class="overflow-x-auto font-mono text-xs text-pi-text">{{ htmlContent() || '(empty)' }}</pre>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="HTML ↔ JSON Format Switcher & Live Output Preview"
+        description="Switch outputFormat between sanitized HTML string and structured IPiEditorDocument JSON without losing content."
+        [code]="formatSwitcherCode"
+    >
+        <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+                <button
+                    pi-button
+                    size="sm"
+                    [variant]="formatMode() === 'html' ? 'primary' : 'default'"
+                    type="button"
+                    (click)="setFormatMode('html')"
+                >
+                    HTML
+                </button>
+                <button
+                    pi-button
+                    size="sm"
+                    [variant]="formatMode() === 'json' ? 'primary' : 'default'"
+                    type="button"
+                    (click)="setFormatMode('json')"
+                >
+                    JSON (IPiEditorDocument)
+                </button>
+            </div>
+
+            <pi-editor
+                [outputFormat]="formatMode()"
+                [(value)]="formatValue"
+                placeholder="Edit content to see live HTML or JSON output..."
+            />
+
+            <div class="rounded-pi-md border border-pi-border bg-pi-bg-subtle p-3.5">
+                <div class="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-pi-text-muted">
+                    {{ previewLabel() }}
+                </div>
+                <pre class="max-h-72 overflow-auto font-mono text-xs text-pi-text">{{ formattedPreview() }}</pre>
             </div>
         </div>
     </docs-demo-card>

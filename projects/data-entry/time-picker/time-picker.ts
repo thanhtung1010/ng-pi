@@ -215,18 +215,24 @@ export class PiTimePicker implements ControlValueAccessor, FormValueControl<stri
         return classes.join(' ');
     });
 
-    protected toggle(): void {
+    protected toggle(event?: Event): void {
+        event?.stopPropagation();
         if (this.isDisabled()) return;
         this.open.update((v) => !v);
     }
 
-    protected onTriggerInputClick(): void {
+    protected onTriggerClick(): void {
         if (this.isDisabled()) return;
         if (!this.allowInput()) {
             this.open.update((v) => !v);
         } else if (!this.open()) {
             this.open.set(true);
         }
+    }
+
+    protected onTriggerInputClick(event?: Event): void {
+        event?.stopPropagation();
+        this.onTriggerClick();
     }
 
     protected onInputFocus(): void {

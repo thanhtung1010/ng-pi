@@ -13,9 +13,14 @@ export const PI_EDITOR_ALLOWED_TAGS: ReadonlySet<string> = new Set([
     'h1',
     'h2',
     'h3',
+    'h4',
+    'h5',
+    'h6',
     'blockquote',
     'code',
     'pre',
+    'hr',
+    'img',
     'a',
     'span',
     'div',
@@ -48,9 +53,9 @@ export const PI_EDITOR_ALLOWED_CLASSES: ReadonlySet<string> = new Set([
     'pi-text-xl',
 ]);
 
-const VOID_TAGS: ReadonlySet<string> = new Set(['br']);
+const VOID_TAGS: ReadonlySet<string> = new Set(['br', 'hr', 'img']);
 
-function isSafeHref(rawHref: string): boolean {
+export function isSafeEditorHref(rawHref: string): boolean {
     const trimmed = rawHref.trim();
     if (!trimmed) return false;
     if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
@@ -61,6 +66,21 @@ function isSafeHref(rawHref: string): boolean {
             parsed.protocol === 'http:' ||
             parsed.protocol === 'mailto:'
         );
+    } catch {
+        return false;
+    }
+}
+
+export function isSafeEditorImageSrc(rawSrc: string): boolean {
+    const trimmed = rawSrc.trim();
+    if (!trimmed) return false;
+    if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
+    if (/^data:image\/(png|jpeg|jpg|gif|webp);base64,[a-z0-9+/=]+$/i.test(trimmed)) {
+        return true;
+    }
+    try {
+        const parsed = new URL(trimmed);
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
     } catch {
         return false;
     }
@@ -96,12 +116,35 @@ function sanitizeNodeInto(node: Node, targetParent: Node, doc: Document): void {
     }
 
     if (PI_EDITOR_ALLOWED_TAGS.has(tag)) {
+        if (tag === 'img') {
+            const src = el.getAttribute('src');
+            if (!src || !isSafeEditorImageSrc(src)) {
+                return;
+            }
+            const cleanImg = doc.createElement('img');
+            cleanImg.setAttribute('src', src.trim());
+            const alt = el.getAttribute('alt');
+            if (alt !== null) {
+                cleanImg.setAttribute('alt', alt);
+            }
+            const title = el.getAttribute('title');
+            if (title) {
+                cleanImg.setAttribute('title', title);
+            }
+            targetParent.appendChild(cleanImg);
+            return;
+        }
+
         const cleanEl = doc.createElement(tag);
         const classAttr = el.getAttribute('class');
         if (classAttr) {
             const validClasses = classAttr
                 .split(/\s+/)
-                .filter((token) => PI_EDITOR_ALLOWED_CLASSES.has(token));
+                .filter(
+                    (token) =>
+                        PI_EDITOR_ALLOWED_CLASSES.has(token) ||
+                        (tag === 'code' && /^language-[\w-]+$/.test(token))
+                );
             if (validClasses.length > 0) {
                 cleanEl.setAttribute('class', validClasses.join(' '));
             }
@@ -109,7 +152,7 @@ function sanitizeNodeInto(node: Node, targetParent: Node, doc: Document): void {
 
         if (tag === 'a') {
             const href = el.getAttribute('href');
-            if (href && isSafeHref(href)) {
+            if (href && isSafeEditorHref(href)) {
                 cleanEl.setAttribute('href', href.trim());
                 cleanEl.setAttribute('rel', 'noopener noreferrer');
             }

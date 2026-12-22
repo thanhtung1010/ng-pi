@@ -78,6 +78,8 @@ export class PiSelect
     readonly multiple = input(false, { transform: booleanAttribute });
     readonly searchable = input(false, { transform: booleanAttribute });
     readonly clearable = input(false, { transform: booleanAttribute });
+    readonly showSelectedIcon = input(true, { transform: booleanAttribute });
+    readonly autoSelectFirst = input(false, { transform: booleanAttribute });
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
     readonly touched = input(false, { transform: booleanAttribute });
@@ -111,6 +113,7 @@ export class PiSelect
 
     private _onChange: (value: string | readonly string[] | null) => void = () => undefined;
     private _onTouched: () => void = () => undefined;
+    private _suppressAutoSelectClose = false;
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
 
@@ -225,6 +228,18 @@ export class PiSelect
         this.open.set(next);
         if (next) {
             this.query.set('');
+            if (!this.multiple() && this.autoSelectFirst() && !this.hasValue()) {
+                const firstEnabled = this.options().find((opt) => !opt.disabled);
+                if (firstEnabled) {
+                    this._suppressAutoSelectClose = true;
+                    this._commit(firstEnabled.value);
+                    this.keyManager.setActiveByPredicate((opt) => opt.value === firstEnabled.value);
+                    queueMicrotask(() => {
+                        this._suppressAutoSelectClose = false;
+                    });
+                    return;
+                }
+            }
             const selected = this.selectedArray()[0];
             if (selected) {
                 this.keyManager.setActiveByPredicate((opt) => opt.value === selected);
@@ -301,10 +316,14 @@ export class PiSelect
         if (this.multiple()) {
             this._commit(values);
         } else {
-            const next = values[0] ?? this.selectedArray()[0] ?? null;
-            if (next !== null) {
-                this._commit(next);
+            if (values.length === 0) {
+                return;
             }
+            const next = values[0];
+            if (this._suppressAutoSelectClose && next === this.selectedArray()[0]) {
+                return;
+            }
+            this._commit(next);
             this.open.set(false);
         }
     }

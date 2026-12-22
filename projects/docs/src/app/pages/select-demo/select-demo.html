@@ -16,5 +16,27 @@
         </div>
     </docs-demo-card>
 
+    <docs-demo-card
+        title="Selection UX Options (showSelectedIcon & autoSelectFirst)"
+        description="Hide the selected checkmark icon or auto-select the first non-disabled option while keeping the dropdown open."
+    >
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div class="space-y-1.5">
+                <span class="text-xs font-medium text-pi-text-secondary">showSelectedIcon="false"</span>
+                <pi-select [options]="options" [(value)]="noIconVal" [showSelectedIcon]="false" clearable />
+            </div>
+            <div class="space-y-1.5">
+                <span class="text-xs font-medium text-pi-text-secondary">autoSelectFirst="true" (current: {{ autoSelectVal() ?? 'empty' }})</span>
+                <pi-select
+                    [options]="options"
+                    [(value)]="autoSelectVal"
+                    [autoSelectFirst]="true"
+                    clearable
+                    placeholder="Click to auto-select first"
+                />
+            </div>
+        </div>
+    </docs-demo-card>
+
     <docs-api-table [rows]="apiRows" />
 </div>

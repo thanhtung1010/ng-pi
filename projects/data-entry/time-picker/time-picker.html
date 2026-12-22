@@ -1,4 +1,4 @@
-<div #triggerRef [class]="triggerClasses()">
+<div #triggerRef [class]="triggerClasses()" (click)="onTriggerClick()">
     <input
         #inputRef
         type="text"
@@ -9,7 +9,7 @@
         [readOnly]="!allowInput()"
         [attr.aria-invalid]="isInvalid() ? 'true' : null"
         [class]="inputClasses()"
-        (click)="onTriggerInputClick()"
+        (click)="onTriggerInputClick($event)"
         (focus)="onInputFocus()"
         (blur)="onInputBlur()"
         (keydown)="onInputKeyDown($event)"
@@ -20,7 +20,7 @@
         [attr.aria-label]="toggleAriaLabel()"
         [disabled]="isDisabled()"
         class="pi-time-picker-toggle"
-        (click)="toggle()"
+        (click)="toggle($event)"
     >
         <pi-icon name="clock" [size]="15" />
     </button>

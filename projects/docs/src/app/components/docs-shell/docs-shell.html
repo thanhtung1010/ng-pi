@@ -113,9 +113,10 @@
                     </span>
                     <button
                         type="button"
-                        class="inline-flex size-7 cursor-pointer items-center justify-center rounded-pi-sm border border-transparent text-pi-text-muted transition-colors hover:border-pi-border hover:bg-pi-surface-hover hover:text-pi-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pi-primary"
+                        class="-me-1.75 inline-flex size-7 cursor-pointer items-center justify-center rounded-pi-sm border border-transparent text-pi-text-muted transition-colors hover:border-pi-border hover:bg-pi-surface-hover hover:text-pi-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pi-primary"
                         [attr.aria-label]="toggleAllLabelKey() | translate"
-                        [attr.title]="toggleAllLabelKey() | translate"
+                        [piTooltip]="toggleAllLabelKey() | translate"
+                        piTooltipPlacement="bottom-end"
                         (click)="onToggleAllCategories()"
                     >
                         <pi-icon [name]="toggleAllIcon()" [size]="14" />

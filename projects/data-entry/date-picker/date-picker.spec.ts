@@ -42,4 +42,21 @@ describe('PiDatePicker', () => {
         expect(inputEl.value).toBe('31/12/2026');
         expect(fixture.componentInstance.value()).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
     });
+
+    it('should open calendar panel when clicking outer trigger wrapper or toggle icon button', () => {
+        const triggerEl = fixture.nativeElement.querySelector('.pi-date-picker-trigger') as HTMLElement;
+        triggerEl.click();
+        fixture.detectChanges();
+
+        expect(fixture.nativeElement.querySelector('.pi-date-picker-panel')).toBeTruthy();
+
+        const toggleBtn = fixture.nativeElement.querySelector('.pi-date-picker-toggle') as HTMLButtonElement;
+        toggleBtn.click();
+        fixture.detectChanges();
+        expect(fixture.nativeElement.querySelector('.pi-date-picker-panel')).toBeNull();
+
+        toggleBtn.click();
+        fixture.detectChanges();
+        expect(fixture.nativeElement.querySelector('.pi-date-picker-panel')).toBeTruthy();
+    });
 });

@@ -123,7 +123,7 @@
                             } @else {
                                 <span class="pi-select-option-label">{{ opt.label }}</span>
                             }
-                            @if (opt.selected) {
+                            @if (opt.selected && showSelectedIcon()) {
                                 <pi-icon name="check" [size]="14" class="pi-select-option-check" />
                             }
                         </button>
@@ -153,7 +153,7 @@
                             } @else {
                                 <span class="pi-select-option-label">{{ opt.label }}</span>
                             }
-                            @if (opt.selected) {
+                            @if (opt.selected && showSelectedIcon()) {
                                 <pi-icon name="check" [size]="14" class="pi-select-option-check" />
                             }
                         </button>

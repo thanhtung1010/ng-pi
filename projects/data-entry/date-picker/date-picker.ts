@@ -371,17 +371,23 @@ export class PiDatePicker
         return cells;
     });
 
-    protected toggle(): void {
+    protected toggle(event?: Event): void {
+        event?.stopPropagation();
         if (!this.isDisabled()) this.open.update((v) => !v);
     }
 
-    protected onTriggerInputClick(): void {
+    protected onTriggerClick(): void {
         if (this.isDisabled()) return;
         if (!this.isEditableInput()) {
             this.open.update((v) => !v);
         } else if (!this.open()) {
             this.open.set(true);
         }
+    }
+
+    protected onTriggerInputClick(event?: Event): void {
+        event?.stopPropagation();
+        this.onTriggerClick();
     }
 
     protected onInputFocus(): void {

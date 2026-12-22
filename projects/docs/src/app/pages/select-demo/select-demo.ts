@@ -13,6 +13,8 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 export class SelectDemoPageComponent {
     protected readonly singleVal = signal<string | null>('ng');
     protected readonly multiVal = signal<readonly string[]>(['ng', 'tw']);
+    protected readonly noIconVal = signal<string | null>('tw');
+    protected readonly autoSelectVal = signal<string | null>(null);
 
     protected readonly options: readonly IPiSelectOption[] = [
         { value: 'ng', label: 'Angular 22' },
@@ -36,6 +38,8 @@ import { IPiSelectOption, PiSelect } from '@ng-pi/data-entry/select';
 export class SelectExampleComponent {
     protected readonly singleVal = signal<string | null>('ng');
     protected readonly multiVal = signal<readonly string[]>(['ng', 'tw']);
+    protected readonly noIconVal = signal<string | null>('tw');
+    protected readonly autoSelectVal = signal<string | null>(null);
     protected readonly options: readonly IPiSelectOption[] = [
         { value: 'ng', label: 'Angular 22' },
         { value: 'tw', label: 'Tailwind CSS v4' },
@@ -50,5 +54,7 @@ export class SelectExampleComponent {
         { name: 'multiple', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_ENTRY.SELECT.API.MULTIPLE' },
         { name: 'searchable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_ENTRY.SELECT.API.SEARCHABLE' },
         { name: 'clearable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_ENTRY.SELECT.API.CLEARABLE' },
+        { name: 'showSelectedIcon', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Show or hide the checkmark icon next to selected options.' },
+        { name: 'autoSelectFirst', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'In single-select mode, auto-select the first enabled option when opening an empty select while keeping the panel open.' },
     ];
 }

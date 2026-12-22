@@ -28,10 +28,14 @@ import {
     providePiFormControlBridge,
 } from '@ng-pi/data-entry/form';
 import {
+    IPiEditorDocument,
     IPiEditorTextSizeOption,
+    PI_EDITOR_OUTPUT_FORMAT,
     PI_EDITOR_STATUS,
     PI_EDITOR_TEXT_SIZE_KEY,
+    PI_EDITOR_VALUE,
 } from './editor.types';
+import { htmlToPiEditorJson, isPiEditorDocument, piEditorJsonToHtml } from './editor-json';
 import { createSafeTextFragment, sanitizeEditorHtml } from './sanitize-html';
 
 const TEXT_SIZE_OPTIONS: readonly IPiEditorTextSizeOption[] = [
@@ -82,7 +86,7 @@ const DEFAULT_TOOLBAR_STATE: IToolbarState = {
         class: 'pi-editor-host',
     },
 })
-export class PiEditorComponent implements ControlValueAccessor, FormValueControl<string> {
+export class PiEditorComponent implements ControlValueAccessor, FormValueControl<PI_EDITOR_VALUE> {
     private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _document = inject(DOCUMENT);
@@ -93,7 +97,8 @@ export class PiEditorComponent implements ControlValueAccessor, FormValueControl
     private readonly _sizeTriggerRef = viewChild<ElementRef<HTMLElement>>('sizeTriggerRef');
     private readonly _sizePanelRef = viewChild<ElementRef<HTMLElement>>('sizePanelRef');
 
-    readonly value = model<string>('');
+    readonly value = model<PI_EDITOR_VALUE>('');
+    readonly outputFormat = input<PI_EDITOR_OUTPUT_FORMAT>('html');
     readonly placeholder = input<string>('Write something...');
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly readonly = input(false, { transform: booleanAttribute });
@@ -134,8 +139,9 @@ export class PiEditorComponent implements ControlValueAccessor, FormValueControl
     private readonly _cvaDisabled = signal(false);
     private readonly _toolbarState = signal<IToolbarState>(DEFAULT_TOOLBAR_STATE);
 
-    private _onChange: (value: string) => void = () => undefined;
+    private _onChange: (value: PI_EDITOR_VALUE) => void = () => undefined;
     private _onTouched: () => void = () => undefined;
+    private _lastHtml = '';
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
     protected readonly isEditable = computed(() => !this.isDisabled() && !this.readonly());
@@ -199,22 +205,25 @@ export class PiEditorComponent implements ControlValueAccessor, FormValueControl
 
     constructor() {
         afterNextRender(() => {
-            const clean = sanitizeEditorHtml(this.value(), true);
-            if (clean !== this.value()) {
-                this.value.set(clean);
+            const val = this.value();
+            const cleanHtml = this._normalizeToHtml(val, true);
+            if (typeof val === 'string' && cleanHtml !== val) {
+                this.value.set(cleanHtml);
             }
-            this._syncValueToDom(clean);
+            this._lastHtml = cleanHtml;
+            this._syncValueToDom(cleanHtml);
         });
 
         // Boundary 4 (external model/value updates): always sanitize before writing to DOM
         effect(() => {
             const val = this.value();
             if (!this._isBrowser) return;
-            const clean = sanitizeEditorHtml(val, true);
-            if (clean !== val) {
-                this.value.set(clean);
+            const cleanHtml = this._normalizeToHtml(val, true);
+            if (typeof val === 'string' && cleanHtml !== val) {
+                this.value.set(cleanHtml);
             }
-            this._syncValueToDom(clean);
+            this._lastHtml = cleanHtml;
+            this._syncValueToDom(cleanHtml);
         });
 
         effect((onCleanup) => {
@@ -411,14 +420,26 @@ export class PiEditorComponent implements ControlValueAccessor, FormValueControl
         this._refreshToolbarState();
     }
 
-    writeValue(value: string | null): void {
-        const raw = value ?? '';
-        const clean = this._isBrowser ? sanitizeEditorHtml(raw, true) : raw;
-        this.value.set(clean);
-        this._syncValueToDom(clean);
+    writeValue(value: PI_EDITOR_VALUE): void {
+        if (isPiEditorDocument(value)) {
+            const cleanHtml = this._normalizeToHtml(value, this._isBrowser);
+            this._lastHtml = cleanHtml;
+            const nextVal: PI_EDITOR_VALUE =
+                this.outputFormat() === 'html' ? cleanHtml : value;
+            this.value.set(nextVal);
+            this._syncValueToDom(cleanHtml);
+            return;
+        }
+        const raw = typeof value === 'string' ? value : '';
+        const cleanHtml = this._isBrowser ? sanitizeEditorHtml(raw, true) : raw;
+        this._lastHtml = cleanHtml;
+        const nextVal: PI_EDITOR_VALUE =
+            this.outputFormat() === 'json' ? htmlToPiEditorJson(cleanHtml) : cleanHtml;
+        this.value.set(nextVal);
+        this._syncValueToDom(cleanHtml);
     }
 
-    registerOnChange(fn: (value: string) => void): void {
+    registerOnChange(fn: (value: PI_EDITOR_VALUE) => void): void {
         this._onChange = fn;
     }
 
@@ -428,6 +449,18 @@ export class PiEditorComponent implements ControlValueAccessor, FormValueControl
 
     setDisabledState(isDisabled: boolean): void {
         this._cvaDisabled.set(isDisabled);
+    }
+
+    private _normalizeToHtml(value: PI_EDITOR_VALUE, isBrowser: boolean): string {
+        if (!value) return '';
+        if (isPiEditorDocument(value)) {
+            const rendered = piEditorJsonToHtml(value);
+            return isBrowser ? sanitizeEditorHtml(rendered, true) : rendered;
+        }
+        if (typeof value === 'string') {
+            return isBrowser ? sanitizeEditorHtml(value, true) : value;
+        }
+        return '';
     }
 
     private _commitFromDom(): void {
@@ -442,7 +475,8 @@ export class PiEditorComponent implements ControlValueAccessor, FormValueControl
             clean === '<br>' ||
             clean === '<p><br></p>' ||
             clean === '<div><br></div>' ||
-            (editorEl.textContent?.trim() === '' && !/<(ul|ol|blockquote|h1|h2|h3)\b/i.test(clean));
+            (editorEl.textContent?.trim() === '' &&
+                !/<(ul|ol|blockquote|h1|h2|h3|h4|h5|h6|pre|hr|img)\b/i.test(clean));
 
         if (isEmptyContent) {
             clean = '';
@@ -452,9 +486,12 @@ export class PiEditorComponent implements ControlValueAccessor, FormValueControl
             editorEl.innerHTML = clean;
         }
 
-        if (clean !== this.value()) {
-            this.value.set(clean);
-            this._onChange(clean);
+        if (clean !== this._lastHtml) {
+            this._lastHtml = clean;
+            const emitted: string | IPiEditorDocument =
+                this.outputFormat() === 'json' ? htmlToPiEditorJson(clean) : clean;
+            this.value.set(emitted);
+            this._onChange(emitted);
         }
 
         this._refreshToolbarState();

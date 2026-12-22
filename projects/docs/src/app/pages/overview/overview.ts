@@ -32,38 +32,6 @@ npm install @ng-pi/geo libphonenumber-js -E`;
 @import "@ng-pi/feedback/styles/feedback.css";
 @import "@ng-pi/geo/styles/geo.css";`;
 
-    protected readonly bundleBenchmarks: readonly {
-        readonly feature: string;
-        readonly ngPi: string;
-        readonly ngZorro: string;
-        readonly material: string;
-    }[] = [
-        {
-            feature: 'Core Foundation (zero @angular/cdk, RxJS-optional)',
-            ngPi: '~4.5 kB gzip',
-            ngZorro: '~38 kB gzip (CDK + RxJS)',
-            material: '~32 kB gzip (CDK)',
-        },
-        {
-            feature: 'Single Control (Button / Input + per-component CSS)',
-            ngPi: '~2.1 kB gzip',
-            ngZorro: '~14 kB gzip',
-            material: '~11 kB gzip',
-        },
-        {
-            feature: 'Phone Input (lazy libphonenumber-js/min)',
-            ngPi: '~3.2 kB initial (+25 kB lazy)',
-            ngZorro: 'Not built-in',
-            material: 'Not built-in',
-        },
-        {
-            feature: 'Catalog Coverage',
-            ngPi: '~80 components / 59 entry points',
-            ngZorro: '~68 components',
-            material: '~42 components',
-        },
-    ];
-
     protected readonly providerSnippet = `import { providePiIcon } from '@ng-pi/base/icon';
 
 providePiIcon({ spriteUrl: '/assets/svg/sprite.svg' });`;
