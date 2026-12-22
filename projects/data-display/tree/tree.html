@@ -11,40 +11,49 @@
     </div>
 }
 
-@if (virtualScroll()) {
+@if (isVirtualMode()) {
     <div
-        class="pi-tree pi-tree--virtual"
+        [class]="treeClasses()"
         role="tree"
         tabindex="0"
-        (keydown)="onVirtualKeyDown($event)"
+        [attr.aria-multiselectable]="multiple() ? 'true' : null"
+        (keydown)="onTreeKeyDown($event)"
     >
         @if (flattenedRows().length > 0) {
             <pi-virtual-scroll
                 #virtualScrollRef
                 [itemSize]="virtualItemSize()"
-                [viewportHeight]="virtualHeight()"
+                [viewportHeight]="resolvedVirtualHeight()"
                 [overscan]="virtualOverscan()"
                 [trackBy]="trackFlatRow"
             >
                 <div
                     *piVirtualFor="let row of flattenedRows()"
                     role="treeitem"
-                    [attr.aria-expanded]="row.hasChildren ? row.isExpanded : null"
+                    [attr.aria-level]="row.depth + 1"
+                    [attr.aria-expanded]="row.isExpandable ? row.isExpanded : null"
                     [attr.aria-selected]="row.isSelected"
+                    [attr.aria-checked]="checkable() ? (row.isIndeterminate ? 'mixed' : row.isChecked) : null"
                     [attr.aria-disabled]="row.disabled ? 'true' : null"
                     class="pi-tree-item"
                     [class.pi-tree-item--selected]="row.isSelected"
                     [class.pi-tree-item--active]="row.isActive"
+                    [class.pi-tree-item--disabled]="row.disabled"
                     [style.padding-left.px]="8 + row.indentPx"
                 >
-                    @if (row.hasChildren) {
+                    @if (row.isExpandable) {
                         <button
                             type="button"
+                            tabindex="-1"
                             [attr.aria-label]="expandAriaLabel()"
                             class="pi-tree-expander"
-                            (click)="toggleExpand(row.key); $event.stopPropagation()"
+                            (click)="toggleExpand(row); $event.stopPropagation()"
                         >
-                            <pi-icon name="chevron-right" [size]="14" [class]="row.chevronClasses" />
+                            @if (row.isLoading) {
+                                <span class="pi-tree-spinner" aria-hidden="true"></span>
+                            } @else {
+                                <pi-icon name="chevron-right" [size]="14" [class]="row.chevronClasses" />
+                            }
                         </button>
                     } @else {
                         <span class="pi-tree-expander-spacer"></span>
@@ -54,7 +63,7 @@
                         <pi-checkbox
                             size="sm"
                             [ariaLabel]="checkAriaLabel()"
-                            [disabled]="row.disabled"
+                            [disabled]="row.checkboxDisabled"
                             [checked]="row.isChecked"
                             [indeterminate]="row.isIndeterminate"
                             (click)="$event.stopPropagation()"
@@ -67,10 +76,27 @@
                         tabindex="-1"
                         [disabled]="row.disabled"
                         class="pi-tree-node-btn"
-                        (click)="selectNode(row.node)"
+                        (click)="selectNode(row.node, $event)"
                     >
-                        <pi-icon [name]="row.iconName" [size]="15" class="pi-tree-node-icon" />
-                        <span class="pi-tree-node-label">{{ row.title }}</span>
+                        @if (showIcon()) {
+                            <pi-icon [name]="row.iconName" [size]="15" class="pi-tree-node-icon" />
+                        }
+                        @if (customNodeTemplate(); as customTpl) {
+                            <ng-container
+                                [ngTemplateOutlet]="customTpl.templateRef"
+                                [ngTemplateOutletContext]="row.templateContext"
+                            />
+                        } @else {
+                            <span class="pi-tree-node-label">
+                                @for (part of row.titleParts; track $index) {
+                                    @if (part.match) {
+                                        <mark class="pi-tree-highlight">{{ part.text }}</mark>
+                                    } @else {
+                                        {{ part.text }}
+                                    }
+                                }
+                            </span>
+                        }
                     </button>
                 </div>
             </pi-virtual-scroll>
@@ -80,17 +106,16 @@
     </div>
 } @else {
     <div
-        #ariaTree="ngTree"
-        ngTree
-        [multi]="false"
-        [value]="selectedValueArray()"
-        (valueChange)="onAriaValueChange($event)"
-        class="pi-tree"
+        [class]="treeClasses()"
+        role="tree"
+        tabindex="0"
+        [attr.aria-multiselectable]="multiple() ? 'true' : null"
+        (keydown)="onTreeKeyDown($event)"
     >
         @if (renderedTree().length > 0) {
             <ng-container
                 [ngTemplateOutlet]="treeNodes"
-                [ngTemplateOutletContext]="{ $implicit: renderedTree(), parent: ariaTree }"
+                [ngTemplateOutletContext]="{ $implicit: renderedTree() }"
             />
         } @else {
             <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
@@ -98,30 +123,34 @@
     </div>
 }
 
-<ng-template #treeNodes let-list let-parent="parent">
+<ng-template #treeNodes let-list>
     @for (row of list; track row.key) {
         <div
-            #treeItem="ngTreeItem"
-            ngTreeItem
-            [parent]="parent"
-            [value]="row.key"
-            [label]="row.title"
-            [disabled]="row.disabled"
-            [selectable]="selectable()"
-            [expanded]="row.isExpanded"
-            (expandedChange)="onAriaExpandedChange(row.key, $event)"
+            role="treeitem"
+            [attr.aria-level]="row.depth + 1"
+            [attr.aria-expanded]="row.isExpandable ? row.isExpanded : null"
+            [attr.aria-selected]="row.isSelected"
+            [attr.aria-checked]="checkable() ? (row.isIndeterminate ? 'mixed' : row.isChecked) : null"
+            [attr.aria-disabled]="row.disabled ? 'true' : null"
             class="pi-tree-item"
             [class.pi-tree-item--selected]="row.isSelected"
+            [class.pi-tree-item--active]="activeRowKey() === row.key"
+            [class.pi-tree-item--disabled]="row.disabled"
             [style.padding-left.px]="8 + row.indentPx"
         >
-            @if (row.hasChildren) {
+            @if (row.isExpandable) {
                 <button
                     type="button"
+                    tabindex="-1"
                     [attr.aria-label]="expandAriaLabel()"
                     class="pi-tree-expander"
-                    (click)="toggleExpand(row.key); $event.stopPropagation()"
+                    (click)="toggleExpand(row); $event.stopPropagation()"
                 >
-                    <pi-icon name="chevron-right" [size]="14" [class]="row.chevronClasses" />
+                    @if (row.isLoading) {
+                        <span class="pi-tree-spinner" aria-hidden="true"></span>
+                    } @else {
+                        <pi-icon name="chevron-right" [size]="14" [class]="row.chevronClasses" />
+                    }
                 </button>
             } @else {
                 <span class="pi-tree-expander-spacer"></span>
@@ -131,7 +160,7 @@
                 <pi-checkbox
                     size="sm"
                     [ariaLabel]="checkAriaLabel()"
-                    [disabled]="row.disabled"
+                    [disabled]="row.checkboxDisabled"
                     [checked]="row.isChecked"
                     [indeterminate]="row.isIndeterminate"
                     (click)="$event.stopPropagation()"
@@ -144,14 +173,31 @@
                 tabindex="-1"
                 [disabled]="row.disabled"
                 class="pi-tree-node-btn"
-                (click)="selectNode(row.node)"
+                (click)="selectNode(row.node, $event)"
             >
-                <pi-icon
-                    [name]="row.iconName"
-                    [size]="15"
-                    class="pi-tree-node-icon"
-                />
-                <span class="pi-tree-node-label">{{ row.title }}</span>
+                @if (showIcon()) {
+                    <pi-icon
+                        [name]="row.iconName"
+                        [size]="15"
+                        class="pi-tree-node-icon"
+                    />
+                }
+                @if (customNodeTemplate(); as customTpl) {
+                    <ng-container
+                        [ngTemplateOutlet]="customTpl.templateRef"
+                        [ngTemplateOutletContext]="row.templateContext"
+                    />
+                } @else {
+                    <span class="pi-tree-node-label">
+                        @for (part of row.titleParts; track $index) {
+                            @if (part.match) {
+                                <mark class="pi-tree-highlight">{{ part.text }}</mark>
+                            } @else {
+                                {{ part.text }}
+                            }
+                        }
+                    </span>
+                }
             </button>
         </div>
 
@@ -163,10 +209,9 @@
                 [attr.inert]="!row.isExpanded ? '' : null"
             >
                 <div class="pi-tree-subtree-overflow" role="group">
-                    <ng-template ngTreeItemGroup [ownedBy]="treeItem" #group="ngTreeItemGroup"></ng-template>
                     <ng-container
                         [ngTemplateOutlet]="treeNodes"
-                        [ngTemplateOutletContext]="{ $implicit: row.children, parent: group }"
+                        [ngTemplateOutletContext]="{ $implicit: row.children }"
                     />
                 </div>
             </div>

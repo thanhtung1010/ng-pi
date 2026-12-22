@@ -114,7 +114,7 @@ All controls implement both `ControlValueAccessor` and Angular Signal Forms (`Fo
 - **Tag (`@ng-pi/data-display/tag`)**: `TagComponent` (`pi-tag`: `variant`, `appearance`, `size`, `closable`, `checkable`, `checked` model, `closed`).
 - **Timeline (`@ng-pi/data-display/timeline`)**: `PiTimeline` (`pi-timeline`: `items`, `animated`).
 - **Tooltip (`@ng-pi/data-display/tooltip`)**: `PiTooltip` (`pi-tooltip`: `text`, `placement`) and `PiTooltipDirective` (`[piTooltip]`, `[piTooltipPlacement]`).
-- **Tree (`@ng-pi/data-display/tree`)**: `PiTree` (`pi-tree`: `nodes`, `checkable`, `selectable`, `expandedKeys` model, `checkedKeys` model, `selectedKey` model).
+- **Tree (`@ng-pi/data-display/tree`)**: `PiTree` (`pi-tree`: `nodes`, `checkable`, `checkStrictly`, `selectable`, `multiple`, `searchValue`, `showLine`, `showIcon`, `virtualHeight`, `loadData`, `ng-template[piTreeNode]`, `expandedKeys` model, `checkedKeys` model, `selectedKeys` model, `nodeClick`, `expandChange`, `checkChange`, `selectChange`).
 - **Tree SVG (`@ng-pi/data-display/tree-svg`)**: `PiTreeSvgComponent` (`pi-tree-svg`: `nodes`, `orientation`, `zoomable`, `pannable`, `nodeTemplate`, `selectedId` model, `nodeClick`, `nodeHover`).
 
 ---
@@ -153,7 +153,7 @@ Configure lazy datasets with `providePiGeo(config)` (`countriesUrl`, `nationalit
 
 ### Enterprise Components
 - `@ng-pi/data-entry/cascader` (`PiCascader`, route `/components/cascader`): Multi-level hierarchical option selector with lazy `loadData`, `searchable`, `expandTrigger: 'click' | 'hover'`, `[formField]` + CVA.
-- `@ng-pi/data-entry/tree-select` (`PiTreeSelect`, route `/components/tree-select`): Dropdown tree picker with single/multiple checkable selection, search filtering, and `PiOverlayService` positioning.
+- `@ng-pi/data-entry/tree-select` (`PiTreeSelect`, route `/components/tree-select`): Dropdown tree picker with single/multiple checkable selection, `checkStrictly`, `maxTagCount`, `virtualHeight`, search filtering, `openChange`/`cleared` outputs, and `PiOverlayService` positioning.
 - `@ng-pi/data-entry/date-range-picker` (`PiDateRangePicker`, route `/components/date-range-picker`): Dual-calendar range picker with hover preview range, quick presets, min/max bounds, and `[formField]` + CVA.
 - `@ng-pi/data-entry/otp-input` (`PiOtpInput`, route `/components/otp-input`): Configurable N-digit verification input (`length = input(6)`) with clipboard paste splitting, auto-advance, backspace navigation, and `[formField]` + CVA.
 - `@ng-pi/data-entry/color-picker` (`PiColorPicker`, route `/components/color-picker`): Popover HSV/HEX/RGB color picker with 2D pointer-captured pad, hue slider, preset swatches, and `[formField]` + CVA.

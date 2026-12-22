@@ -20,6 +20,7 @@ import { createRovingKeyManager } from '@ng-pi/base/a11y';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiOverlayService } from '@ng-pi/base/overlay';
 import { ResultComponent } from '@ng-pi/base/result';
+import { PiVirtualForDirective, PiVirtualScrollComponent } from '@ng-pi/base/virtual-scroll';
 import { PiCheckbox } from '@ng-pi/data-entry/checkbox';
 import {
     PI_FORM_FIELD_CONTEXT,
@@ -29,6 +30,7 @@ import {
 import {
     IPiFlatTreeSelectRow,
     IPiTreeSelectNode,
+    PI_TREE_SELECT_DEFAULT_ITEM_HEIGHT,
     PI_TREE_SELECT_SIZE,
     PI_TREE_SELECT_STATUS,
 } from './tree-select.types';
@@ -46,11 +48,11 @@ function collectNodeMap(
     return map;
 }
 
-function collectDescendantKeys(node: IPiTreeSelectNode): string[] {
+function collectCheckableDescendantKeys(node: IPiTreeSelectNode): string[] {
     const keys: string[] = [];
     for (const child of node.children ?? []) {
-        if (!child.disabled) keys.push(child.key);
-        keys.push(...collectDescendantKeys(child));
+        if (!child.disabled && !child.disableCheckbox) keys.push(child.key);
+        keys.push(...collectCheckableDescendantKeys(child));
     }
     return keys;
 }
@@ -74,9 +76,33 @@ function filterTreeNodes(
     return matched;
 }
 
+function reconcileAncestors(
+    nodes: readonly IPiTreeSelectNode[],
+    checkedSet: Set<string>
+): void {
+    for (const node of nodes) {
+        if (!node.children?.length) continue;
+        reconcileAncestors(node.children, checkedSet);
+        if (node.disabled || node.disableCheckbox) continue;
+        const descendants = collectCheckableDescendantKeys(node);
+        if (descendants.length === 0) continue;
+        if (descendants.every((k) => checkedSet.has(k))) {
+            checkedSet.add(node.key);
+        } else {
+            checkedSet.delete(node.key);
+        }
+    }
+}
+
 @Component({
     selector: 'pi-tree-select',
-    imports: [IconComponent, PiCheckbox, ResultComponent],
+    imports: [
+        IconComponent,
+        PiCheckbox,
+        ResultComponent,
+        PiVirtualScrollComponent,
+        PiVirtualForDirective,
+    ],
     templateUrl: './tree-select.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -101,15 +127,18 @@ export class PiTreeSelect
     readonly nodes = input<readonly IPiTreeSelectNode[]>([]);
     readonly value = model<string | readonly string[] | null>(null);
     readonly expandedKeys = model<readonly string[]>([]);
-    readonly placeholder = input<string>('Select node...');
+    readonly placeholder = input<string>('Select...');
     readonly searchPlaceholder = input<string>('Search tree...');
     readonly emptyText = input<string>('No matching nodes');
     readonly clearAriaLabel = input<string>('Clear selection');
     readonly multiple = input(false, { transform: booleanAttribute });
     readonly checkable = input(false, { transform: booleanAttribute });
-    readonly searchable = input(true, { transform: booleanAttribute });
+    readonly checkStrictly = input(false, { transform: booleanAttribute });
+    readonly searchable = input(false, { transform: booleanAttribute });
     readonly clearable = input(true, { transform: booleanAttribute });
+    readonly maxTagCount = input<number | undefined>(undefined);
     readonly defaultExpandAll = input(false, { transform: booleanAttribute });
+    readonly virtualHeight = input<number | null>(null);
     readonly size = input<PI_TREE_SELECT_SIZE>('md');
     readonly status = input<PI_TREE_SELECT_STATUS>('default');
     readonly disabled = input(false, { transform: booleanAttribute });
@@ -119,6 +148,8 @@ export class PiTreeSelect
     readonly errors = input<readonly PiSignalValidationError[]>([]);
 
     readonly searchChange = output<string>();
+    readonly openChange = output<boolean>();
+    readonly cleared = output<void>();
     readonly touch = output<void>();
 
     protected readonly open = signal(false);
@@ -134,6 +165,7 @@ export class PiTreeSelect
 
     protected readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerRef');
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
+    protected readonly virtualScrollRef = viewChild<PiVirtualScrollComponent>('virtualScrollRef');
 
     private _onChange: (value: string | readonly string[] | null) => void = () => undefined;
     private _onTouched: () => void = () => undefined;
@@ -143,6 +175,18 @@ export class PiTreeSelect
         () => this.invalid() || this.status() === 'error' || Boolean(this._formField?.isInvalid())
     );
     protected readonly isMultipleMode = computed(() => this.multiple() || this.checkable());
+
+    protected readonly isVirtualMode = computed(() => {
+        const vh = this.virtualHeight();
+        return vh !== null && vh > 0;
+    });
+
+    protected readonly resolvedVirtualHeight = computed(() => {
+        const vh = this.virtualHeight();
+        return vh !== null && vh > 0 ? vh : 240;
+    });
+
+    protected readonly virtualItemSize = PI_TREE_SELECT_DEFAULT_ITEM_HEIGHT;
 
     protected readonly selectedKeys = computed<readonly string[]>(() => {
         const v = this.value();
@@ -162,6 +206,24 @@ export class PiTreeSelect
         }));
     });
 
+    protected readonly visibleTags = computed(() => {
+        const items = this.selectedItems();
+        const max = this.maxTagCount();
+        if (max === undefined || max < 0 || items.length <= max) {
+            return items;
+        }
+        return items.slice(0, max);
+    });
+
+    protected readonly overflowTagCount = computed(() => {
+        const total = this.selectedItems().length;
+        const max = this.maxTagCount();
+        if (max === undefined || max < 0 || total <= max) {
+            return 0;
+        }
+        return total - max;
+    });
+
     protected readonly triggerClasses = computed(() => {
         const classes = ['pi-tree-select-trigger', `pi-tree-select-trigger--${this.size()}`];
         if (this.isDisabled()) {
@@ -176,6 +238,9 @@ export class PiTreeSelect
         return classes.join(' ');
     });
 
+    protected readonly trackFlatRow = (_index: number, row: IPiFlatTreeSelectRow): string =>
+        row.key;
+
     protected readonly flatRows = computed<readonly IPiFlatTreeSelectRow[]>(() => {
         const q = this.query().trim().toLowerCase();
         const filtered = filterTreeNodes(this.nodes(), q);
@@ -183,25 +248,30 @@ export class PiTreeSelect
         const selectedSet = new Set(this.selectedKeys());
         const expandAll = this.defaultExpandAll() || q.length > 0;
         const isCheckable = this.checkable();
+        const isStrictly = this.checkStrictly();
         const activeIdx = this._activeRowIndex();
 
         const rows: IPiFlatTreeSelectRow[] = [];
-        const walk = (list: readonly IPiTreeSelectNode[], depth: number): void => {
+        const walk = (list: readonly IPiTreeSelectNode[], depth: number, parentKey: string | null): void => {
             for (const node of list) {
                 const hasChildren = Boolean(node.children?.length);
                 const expanded = expandAll || expandedSet.has(node.key);
-                const descendants = isCheckable ? collectDescendantKeys(node) : [];
-                const checkedDesc = isCheckable
-                    ? descendants.filter((k) => selectedSet.has(k)).length
-                    : 0;
+                const descendants =
+                    isCheckable && !isStrictly ? collectCheckableDescendantKeys(node) : [];
+                const checkedDesc =
+                    isCheckable && !isStrictly
+                        ? descendants.filter((k) => selectedSet.has(k)).length
+                        : 0;
                 const selected =
                     selectedSet.has(node.key) ||
                     (isCheckable &&
+                        !isStrictly &&
                         hasChildren &&
                         descendants.length > 0 &&
                         checkedDesc === descendants.length);
                 const indeterminate =
                     isCheckable &&
+                    !isStrictly &&
                     !selected &&
                     hasChildren &&
                     checkedDesc > 0 &&
@@ -219,10 +289,12 @@ export class PiTreeSelect
                     title: node.title,
                     icon: node.icon || (hasChildren ? 'folder' : 'file-text'),
                     depth,
+                    parentKey,
                     indentPx: depth * 20,
                     hasChildren,
                     expanded,
                     disabled: Boolean(node.disabled),
+                    checkboxDisabled: Boolean(node.disabled || node.disableCheckbox),
                     selected,
                     indeterminate,
                     active,
@@ -230,12 +302,12 @@ export class PiTreeSelect
                 });
 
                 if (hasChildren && expanded && node.children) {
-                    walk(node.children, depth + 1);
+                    walk(node.children, depth + 1, node.key);
                 }
             }
         };
 
-        walk(filtered, 0);
+        walk(filtered, 0, null);
         return rows;
     });
 
@@ -246,7 +318,12 @@ export class PiTreeSelect
         typeahead: false,
         isDisabled: (row) => row.disabled,
         getLabel: (row) => row.title,
-        onActiveIndexChange: (idx) => this._activeRowIndex.set(idx),
+        onActiveIndexChange: (idx) => {
+            this._activeRowIndex.set(idx);
+            if (idx >= 0 && this.isVirtualMode()) {
+                this.virtualScrollRef()?.ensureIndexVisible(idx);
+            }
+        },
     });
 
     constructor() {
@@ -306,6 +383,7 @@ export class PiTreeSelect
             this.query.set('');
             this.keyManager.reset();
             this.open.set(true);
+            this.openChange.emit(true);
         }
     }
 
@@ -314,6 +392,7 @@ export class PiTreeSelect
         this.open.set(false);
         this.query.set('');
         this.keyManager.reset();
+        this.openChange.emit(false);
         this._onTouched();
         this.touch.emit();
     }
@@ -336,7 +415,9 @@ export class PiTreeSelect
     protected selectRow(row: IPiFlatTreeSelectRow): void {
         if (this.isDisabled() || row.disabled) return;
         if (this.checkable()) {
-            this.toggleCheck(row);
+            if (!row.checkboxDisabled) {
+                this.toggleCheck(row);
+            }
             return;
         }
         if (this.multiple()) {
@@ -353,12 +434,18 @@ export class PiTreeSelect
 
     protected toggleCheck(row: IPiFlatTreeSelectRow, event?: Event): void {
         event?.stopPropagation();
-        if (this.isDisabled() || row.disabled) return;
+        if (this.isDisabled() || row.checkboxDisabled) return;
         const set = new Set(this.selectedKeys());
-        const targets = [row.key, ...collectDescendantKeys(row.node)];
-        for (const k of targets) {
-            if (row.selected) set.delete(k);
-            else set.add(k);
+        if (this.checkStrictly()) {
+            if (row.selected) set.delete(row.key);
+            else set.add(row.key);
+        } else {
+            const targets = [row.key, ...collectCheckableDescendantKeys(row.node)];
+            for (const k of targets) {
+                if (row.selected) set.delete(k);
+                else set.add(k);
+            }
+            reconcileAncestors(this.nodes(), set);
         }
         this._commit(Array.from(set));
     }
@@ -373,6 +460,7 @@ export class PiTreeSelect
         event.stopPropagation();
         if (this.isDisabled()) return;
         this._commit(this.isMultipleMode() ? [] : null);
+        this.cleared.emit();
     }
 
     protected onKeyDown(event: KeyboardEvent): void {
@@ -385,20 +473,41 @@ export class PiTreeSelect
             return;
         }
 
+        const rows = this.flatRows();
         if (event.key === 'ArrowRight') {
             const active = this.keyManager.activeItem();
-            if (active && active.hasChildren && !active.expanded) {
+            if (!active) {
+                if (rows.length > 0) {
+                    event.preventDefault();
+                    this.keyManager.setActiveIndex(0);
+                }
+                return;
+            }
+            if (active.hasChildren && !active.expanded) {
                 event.preventDefault();
                 this.toggleExpand(active.key);
+            } else if (active.hasChildren && active.expanded) {
+                const idx = rows.findIndex((r) => r.key === active.key);
+                if (idx >= 0 && idx + 1 < rows.length && rows[idx + 1].parentKey === active.key) {
+                    event.preventDefault();
+                    this.keyManager.setActiveIndex(idx + 1);
+                }
             }
             return;
         }
 
         if (event.key === 'ArrowLeft') {
             const active = this.keyManager.activeItem();
-            if (active && active.hasChildren && active.expanded) {
+            if (!active) return;
+            if (active.hasChildren && active.expanded) {
                 event.preventDefault();
                 this.toggleExpand(active.key);
+            } else if (active.parentKey) {
+                const parentIdx = rows.findIndex((r) => r.key === active.parentKey);
+                if (parentIdx >= 0) {
+                    event.preventDefault();
+                    this.keyManager.setActiveIndex(parentIdx);
+                }
             }
             return;
         }

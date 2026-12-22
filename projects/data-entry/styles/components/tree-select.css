@@ -87,6 +87,11 @@
     color: var(--pi-on-sweet);
     font-size: var(--pi-b3-size);
     font-weight: 500;
+
+    &.pi-tree-select-tag--overflow {
+        background-color: var(--pi-bg-muted);
+        color: var(--pi-text-secondary);
+    }
 }
 
 .pi-tree-select-tag-close {

@@ -1,2 +1,1 @@
-export * from './tree.types';
-export * from './tree';
+export * from './public-api';

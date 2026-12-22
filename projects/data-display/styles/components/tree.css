@@ -1,11 +1,20 @@
 /* ==========================================================================
    TREE (.pi-tree)
    ========================================================================== */
+.pi-tree-host {
+    display: block;
+}
+
 .pi-tree {
     border-radius: var(--pi-radius-lg);
     border: 1px solid var(--pi-border);
     background-color: var(--pi-bg-subtle);
     padding: calc(var(--pi-spacing) * 2);
+
+    &:focus-visible {
+        outline: 2px solid var(--pi-primary);
+        outline-offset: 2px;
+    }
 
     .pi-tree-item {
         display: flex;
@@ -14,12 +23,12 @@
         gap: calc(var(--pi-spacing) * 2);
         border-radius: var(--pi-radius-md);
         padding-inline: calc(var(--pi-spacing) * 2);
-        font-size: 13px;
+        font-size: var(--pi-b2-size);
         color: var(--pi-text);
         transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
             color 150ms cubic-bezier(0.4, 0, 0.2, 1);
 
-        &:hover:not(.pi-tree-item--selected) {
+        &:hover:not(.pi-tree-item--selected):not(.pi-tree-item--disabled) {
             background-color: var(--pi-surface-hover);
         }
 
@@ -27,6 +36,16 @@
             background-color: var(--pi-bg-selected);
             font-weight: 600;
             color: var(--pi-primary);
+        }
+
+        &.pi-tree-item--active {
+            outline: 2px solid var(--pi-primary);
+            outline-offset: -2px;
+        }
+
+        &.pi-tree-item--disabled {
+            color: var(--pi-text-disabled);
+            cursor: not-allowed;
         }
     }
 
@@ -70,6 +89,20 @@
         }
     }
 
+    .pi-tree-spinner {
+        display: inline-block;
+        width: calc(var(--pi-spacing) * 3.5);
+        height: calc(var(--pi-spacing) * 3.5);
+        border: 2px solid var(--pi-border-strong);
+        border-top-color: var(--pi-primary);
+        border-radius: 9999px;
+        animation: pi-tree-spin 700ms linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+
     .pi-tree-node-btn {
         display: flex;
         min-width: 0;
@@ -100,6 +133,13 @@
         white-space: nowrap;
     }
 
+    .pi-tree-highlight {
+        background-color: var(--pi-warning-bg);
+        color: var(--pi-warning-text);
+        border-radius: var(--pi-radius-sm);
+        padding-inline: 1px;
+    }
+
     .pi-tree-subtree {
         display: grid;
         grid-template-rows: 0fr;
@@ -123,6 +163,12 @@
 
     .pi-tree-subtree-overflow {
         overflow: hidden;
+    }
+
+    &.pi-tree--line .pi-tree-subtree-overflow {
+        position: relative;
+        margin-left: calc(var(--pi-spacing) * 4);
+        border-left: 1px dashed var(--pi-border-strong);
     }
 }
 
@@ -151,7 +197,8 @@
     outline: none;
 }
 
-.pi-tree-item--active {
-    outline: 2px solid var(--pi-primary);
-    outline-offset: -2px;
+@keyframes pi-tree-spin {
+    to {
+        transform: rotate(360deg);
+    }
 }

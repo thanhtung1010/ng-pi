@@ -13,6 +13,11 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 export class TreeSelectDemoPageComponent {
     protected readonly singleNode = signal<string | readonly string[] | null>('fe-angular');
     protected readonly checkedNodes = signal<string | readonly string[] | null>(['fe-angular', 'fe-css']);
+    protected readonly limitedNodes = signal<string | readonly string[] | null>([
+        'fe-angular',
+        'fe-css',
+        'be-api',
+    ]);
 
     protected readonly checkedSummary = computed(() => {
         const val = this.checkedNodes();
@@ -66,7 +71,11 @@ export class TreeSelectDemoPageComponent {
         { name: 'value', kind: 'model', type: 'string | readonly string[] | null', defaultValue: 'null', description: 'Selected key or array of keys (FormValueControl + CVA).' },
         { name: 'multiple', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Allow selecting multiple nodes.' },
         { name: 'checkable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Show cascading checkboxes with indeterminate states.' },
-        { name: 'searchable', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Filter tree nodes while preserving matching ancestors.' },
+        { name: 'checkStrictly', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Keep parent and child check states independent.' },
+        { name: 'searchable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Filter tree nodes while preserving matching ancestors.' },
+        { name: 'maxTagCount', kind: 'input', type: 'number | undefined', defaultValue: 'undefined', description: 'Collapse extra selected tags into a +N overflow indicator.' },
+        { name: 'virtualHeight', kind: 'input', type: 'number | null', defaultValue: 'null', description: 'Enable @ng-pi/base/virtual-scroll inside dropdown panel.' },
         { name: 'defaultExpandAll', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Expand all branches by default.' },
+        { name: 'openChange / cleared', kind: 'output', type: 'boolean / void', defaultValue: '—', description: 'Emitted when dropdown toggles or selection is cleared.' },
     ];
 }

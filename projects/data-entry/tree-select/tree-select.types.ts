@@ -1,12 +1,17 @@
 export type PI_TREE_SELECT_SIZE = 'sm' | 'md' | 'lg';
 export type PI_TREE_SELECT_STATUS = 'default' | 'error' | 'warning';
 
-export interface IPiTreeSelectNode {
+export const PI_TREE_SELECT_DEFAULT_ITEM_HEIGHT = 34;
+
+export interface IPiTreeSelectNode<T = unknown> {
     readonly key: string;
     readonly title: string;
     readonly icon?: string;
     readonly disabled?: boolean;
-    readonly children?: readonly IPiTreeSelectNode[];
+    readonly disableCheckbox?: boolean;
+    readonly isLeaf?: boolean;
+    readonly data?: T;
+    readonly children?: readonly IPiTreeSelectNode<T>[];
 }
 
 export interface IPiFlatTreeSelectRow {
@@ -15,10 +20,12 @@ export interface IPiFlatTreeSelectRow {
     readonly title: string;
     readonly icon: string;
     readonly depth: number;
+    readonly parentKey: string | null;
     readonly indentPx: number;
     readonly hasChildren: boolean;
     readonly expanded: boolean;
     readonly disabled: boolean;
+    readonly checkboxDisabled: boolean;
     readonly selected: boolean;
     readonly indeterminate: boolean;
     readonly active: boolean;
