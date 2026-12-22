@@ -1,8 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal, viewChild } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@ng-pi/base/button';
 import { PiSwitch } from '@ng-pi/data-entry/switch';
-import { IPiTableColumn, IPiTableSort, PiTable } from '@ng-pi/data-display/table';
+import {
+    IPiTableColumn,
+    IPiTableColumnResizeEvent,
+    IPiTableExpandEvent,
+    IPiTableSort,
+    PI_TABLE_ROW_KEY,
+    PiTable,
+    PiTableExpandDirective,
+} from '@ng-pi/data-display/table';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -15,6 +23,7 @@ interface IDemoMemberRow extends Record<string, unknown> {
     readonly region: string;
     readonly status: string;
     readonly updated: string;
+    readonly bio: string;
 }
 
 const STATUS_PRIORITY: Record<string, number> = {
@@ -23,9 +32,21 @@ const STATUS_PRIORITY: Record<string, number> = {
     Suspended: 3,
 };
 
+const DEPARTMENTS = ['Core UI', 'Design Systems', 'Platform Ops', 'Docs & DX', 'Reliability', 'AppSec'];
+const REGIONS = ['us-west-2', 'ap-southeast-1', 'eu-central-1', 'eu-west-1', 'us-east-1', 'ap-northeast-1'];
+const STATUSES = ['Active', 'Pending', 'Suspended'];
+
 @Component({
     selector: 'docs-table-demo-page',
-    imports: [DemoCardComponent, ApiTableComponent, PiTable, ButtonComponent, PiSwitch, TranslatePipe],
+    imports: [
+        DemoCardComponent,
+        ApiTableComponent,
+        PiTable,
+        PiTableExpandDirective,
+        ButtonComponent,
+        PiSwitch,
+        TranslatePipe,
+    ],
     templateUrl: './table-demo.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -38,6 +59,17 @@ export class TableDemoPageComponent {
     protected readonly pageSize = signal(5);
     protected readonly sortState = signal<readonly IPiTableSort[]>([]);
 
+    // Expandable rows demo state
+    protected readonly expandRowByClick = signal(false);
+    protected readonly expandedRowKeys = signal<readonly PI_TABLE_ROW_KEY[]>(['1']);
+    protected readonly lastExpandSummary = signal('Row 1 expanded');
+
+    // Resizable + Pinned + CSV Export demo state
+    private readonly _resizeExportTable = viewChild<PiTable>('resizeExportTable');
+    protected readonly lastResizeSummary = signal('Drag any column edge to resize');
+    protected readonly exportSelectedKeys = signal<readonly string[]>(['1', '3']);
+    protected readonly lastExportCount = signal<number | null>(null);
+
     protected readonly columns: readonly IPiTableColumn[] = [
         { key: 'name', title: 'Name', sortable: true, fixed: 'left', width: '160px' },
         { key: 'role', title: 'Role', sortable: true, width: '170px' },
@@ -48,20 +80,53 @@ export class TableDemoPageComponent {
         { key: 'updated', title: 'Last Active', sortable: false, fixed: 'right', width: '140px' },
     ];
 
-    private readonly _rawData: readonly IDemoMemberRow[] = [
-        { id: '1', name: 'Elena Vance', role: 'Staff Engineer', department: 'Core UI', region: 'us-west-2', score: 98, status: 'Active', updated: '2 mins ago' },
-        { id: '2', name: 'Marcus Chen', role: 'Product Designer', department: 'Design Systems', region: 'ap-southeast-1', score: 91, status: 'Pending', updated: '1 hour ago' },
-        { id: '3', name: 'Priya Nair', role: 'Release Manager', department: 'Platform Ops', region: 'eu-central-1', score: 84, status: 'Suspended', updated: '3 days ago' },
-        { id: '4', name: 'Lucas Weber', role: 'Frontend Lead', department: 'Docs & DX', region: 'eu-west-1', score: 95, status: 'Active', updated: '5 hours ago' },
-        { id: '5', name: 'Sofia Alvarez', role: 'QA Architect', department: 'Reliability', region: 'us-east-1', score: 89, status: 'Active', updated: '12 mins ago' },
-        { id: '6', name: 'Kenji Sato', role: 'Security Lead', department: 'AppSec', region: 'ap-northeast-1', score: 96, status: 'Active', updated: '35 mins ago' },
-        { id: '7', name: 'Hannah Brooks', role: 'Tech Writer', department: 'Documentation', region: 'us-west-1', score: 82, status: 'Pending', updated: '2 days ago' },
-        { id: '8', name: 'Noah Patel', role: 'Systems Engineer', department: 'Runtime', region: 'eu-west-2', score: 88, status: 'Active', updated: '4 hours ago' },
+    protected readonly virtualColumns: readonly IPiTableColumn[] = [
+        { key: 'id', title: 'ID', fixed: 'left', width: '90px' },
+        { key: 'name', title: 'Engineer', width: '180px' },
+        { key: 'department', title: 'Department', width: '160px' },
+        { key: 'region', title: 'Region', width: '150px' },
+        { key: 'score', title: 'Score', width: '100px' },
+        { key: 'status', title: 'Status', fixed: 'right', width: '120px' },
     ];
+
+    protected readonly resizableColumns: readonly IPiTableColumn[] = [
+        { key: 'name', title: 'Name', fixed: 'left', width: '160px', minWidth: 110, maxWidth: 280 },
+        { key: 'role', title: 'Role', width: '180px', minWidth: 120, maxWidth: 320 },
+        { key: 'department', title: 'Department', width: '160px', minWidth: 100 },
+        { key: 'region', title: 'Region', width: '150px' },
+        { key: 'score', title: 'Score', width: '110px', minWidth: 80, maxWidth: 180 },
+        { key: 'status', title: 'Status', width: '130px' },
+        { key: 'updated', title: 'Last Active', fixed: 'right', width: '140px', minWidth: 100 },
+    ];
+
+    protected readonly rawData: readonly IDemoMemberRow[] = [
+        { id: '1', name: 'Elena Vance', role: 'Staff Engineer', department: 'Core UI', region: 'us-west-2', score: 98, status: 'Active', updated: '2 mins ago', bio: 'Leads zero-dependency Angular component architecture and design token governance.' },
+        { id: '2', name: 'Marcus Chen', role: 'Product Designer', department: 'Design Systems', region: 'ap-southeast-1', score: 91, status: 'Pending', updated: '1 hour ago', bio: 'Owns typography scales, spacing rhythm, and accessible contrast palettes.' },
+        { id: '3', name: 'Priya Nair', role: 'Release Manager', department: 'Platform Ops', region: 'eu-central-1', score: 84, status: 'Suspended', updated: '3 days ago', bio: 'Coordinates automated publishing, changelog generation, and semver releases.' },
+        { id: '4', name: 'Lucas Weber', role: 'Frontend Lead', department: 'Docs & DX', region: 'eu-west-1', score: 95, status: 'Active', updated: '5 hours ago', bio: 'Maintains static prerendered docs, interactive playgrounds, and AI indexes.' },
+        { id: '5', name: 'Sofia Alvarez', role: 'QA Architect', department: 'Reliability', region: 'us-east-1', score: 89, status: 'Active', updated: '12 mins ago', bio: 'Builds Vitest suites, visual regressions, and SSR hydration smoke tests.' },
+        { id: '6', name: 'Kenji Sato', role: 'Security Lead', department: 'AppSec', region: 'ap-northeast-1', score: 96, status: 'Active', updated: '35 mins ago', bio: 'Audits DOM sanitization, CSP compliance, and third-party dependency hygiene.' },
+        { id: '7', name: 'Hannah Brooks', role: 'Tech Writer', department: 'Documentation', region: 'us-west-1', score: 82, status: 'Pending', updated: '2 days ago', bio: 'Authors migration guides, API references, and accessibility checklists.' },
+        { id: '8', name: 'Noah Patel', role: 'Systems Engineer', department: 'Runtime', region: 'eu-west-2', score: 88, status: 'Active', updated: '4 hours ago', bio: 'Optimizes zoneless signal reactivity, virtual scrolling, and bundle budgets.' },
+    ];
+
+    protected readonly expandableData: readonly IDemoMemberRow[] = this.rawData.slice(0, 5);
+
+    protected readonly virtualData: readonly Record<string, unknown>[] = Array.from(
+        { length: 10000 },
+        (_, i) => ({
+            id: `#${i + 1}`,
+            name: `Engineer ${i + 1}`,
+            department: DEPARTMENTS[i % DEPARTMENTS.length],
+            region: REGIONS[i % REGIONS.length],
+            score: 70 + (i % 31),
+            status: STATUSES[i % STATUSES.length],
+        })
+    );
 
     protected readonly sortedData = computed(() => {
         const sorts = this.sortState();
-        const list = [...this._rawData];
+        const list = [...this.rawData];
         if (sorts.length === 0) return list;
 
         return list.sort((a, b) => {
@@ -83,10 +148,37 @@ export class TableDemoPageComponent {
 
     protected readonly sortStateLabel = computed(() => {
         const sorts = this.sortState();
-        return sorts.length > 0
-            ? JSON.stringify(sorts)
-            : '[]';
+        return sorts.length > 0 ? JSON.stringify(sorts) : '[]';
     });
+
+    protected onExpandChange(event: IPiTableExpandEvent): void {
+        const name = String(event.row['name'] ?? '');
+        this.lastExpandSummary.set(
+            `${name} ${event.expanded ? 'expanded' : 'collapsed'} (${event.keys.length} open)`
+        );
+    }
+
+    protected onColumnResize(event: IPiTableColumnResizeEvent): void {
+        this.lastResizeSummary.set(`Resized "${event.key}" to ${event.width}px`);
+    }
+
+    protected exportCsv(onlySelected = false): void {
+        const table = this._resizeExportTable();
+        if (!table) return;
+        const csv = table.exportCsv({
+            filename: onlySelected ? 'ng-pi-selected-members.csv' : 'ng-pi-members.csv',
+            onlySelected,
+        });
+        const lineCount = Math.max(0, csv.split('\r\n').length - 1);
+        this.lastExportCount.set(lineCount);
+    }
+
+    protected onMultiSortChange(enabled: boolean): void {
+        this.multiSort.set(enabled);
+        if (!enabled && this.sortState().length > 1) {
+            this.sortState.set(this.sortState().slice(0, 1));
+        }
+    }
 
     protected readonly code = `import { Component, signal } from '@angular/core';
 import { IPiTableColumn, IPiTableSort, PiTable } from '@ng-pi/data-display/table';
@@ -128,25 +220,44 @@ export class TableExampleComponent {
     ];
 }`;
 
-    protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'columns', kind: 'input', type: 'readonly IPiTableColumn[]', defaultValue: '[]', description: 'DATA_DISPLAY.TABLE.API_COLUMNS' },
-        { name: 'data', kind: 'input', type: 'readonly Record<string, unknown>[]', defaultValue: '[]', description: 'DATA_DISPLAY.TABLE.API_DATA' },
-        { name: 'selectable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_SELECTABLE' },
-        { name: 'loading', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_LOADING' },
-        { name: 'page / pageSize', kind: 'model', type: 'number / number', defaultValue: '1 / 10', description: 'DATA_DISPLAY.TABLE.API_PAGE' },
-        { name: 'showPagination', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'DATA_DISPLAY.TABLE.API_SHOW_PAGINATION' },
-        { name: 'sort', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_SORT' },
-        { name: 'multiSort', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_MULTI_SORT' },
-        { name: 'sortState', kind: 'model', type: 'readonly IPiTableSort[]', defaultValue: '[]', description: 'DATA_DISPLAY.TABLE.API_SORT_STATE' },
-        { name: 'sortChange', kind: 'output', type: 'readonly IPiTableSort[]', defaultValue: '—', description: 'DATA_DISPLAY.TABLE.API_SORT_CHANGE' },
-    ];
+    protected readonly virtualCode = `<pi-table
+    [columns]="virtualColumns"
+    [data]="virtualData"
+    [virtualScroll]="true"
+    [stickyHeader]="true"
+    [rowHeight]="44"
+    [scrollHeight]="360"
+    [showPagination]="false"
+/>`;
 
-    protected onMultiSortChange(enabled: boolean): void {
-        this.multiSort.set(enabled);
-        if (!enabled && this.sortState().length > 1) {
-            this.sortState.set(this.sortState().slice(0, 1));
-        }
-    }
+    protected readonly expandCode = `<pi-table
+    [columns]="columns"
+    [data]="rows"
+    [(expandedRowKeys)]="expandedRowKeys"
+    [expandRowByClick]="expandRowByClick()"
+    (expandChange)="onExpandChange($event)"
+>
+    <ng-template piTableExpand let-row let-index="index">
+        <div class="text-xs text-pi-text-secondary">
+            <strong>#{{ index + 1 }} {{ row['name'] }}</strong> — {{ row['bio'] }}
+        </div>
+    </ng-template>
+</pi-table>`;
+
+    protected readonly resizeExportCode = `<button pi-button size="sm" type="button" (click)="tableRef.exportCsv({ filename: 'members.csv' })">
+    Export CSV
+</button>
+<pi-table
+    #tableRef
+    [columns]="resizableColumns"
+    [data]="rows"
+    selectable
+    [(selectedKeys)]="selectedKeys"
+    [resizableColumns]="true"
+    [stickyHeader]="true"
+    [showPagination]="false"
+    (columnResize)="onColumnResize($event)"
+/>`;
 
     protected readonly enterpriseCode = `import { Component, signal } from '@angular/core';
 import {
@@ -183,4 +294,28 @@ export class EnterpriseTableComponent {
         console.log('Fetch page', event.page, event.pageSize);
     }
 }`;
+
+    protected readonly apiRows: readonly IApiTableRow[] = [
+        { name: 'columns', kind: 'input', type: 'readonly IPiTableColumn[]', defaultValue: '[]', description: 'DATA_DISPLAY.TABLE.API_COLUMNS' },
+        { name: 'data', kind: 'input', type: 'readonly Record<string, unknown>[]', defaultValue: '[]', description: 'DATA_DISPLAY.TABLE.API_DATA' },
+        { name: 'selectable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_SELECTABLE' },
+        { name: 'loading', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_LOADING' },
+        { name: 'page / pageSize', kind: 'model', type: 'number / number', defaultValue: '1 / 10', description: 'DATA_DISPLAY.TABLE.API_PAGE' },
+        { name: 'showPagination', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'DATA_DISPLAY.TABLE.API_SHOW_PAGINATION' },
+        { name: 'sort', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_SORT' },
+        { name: 'multiSort', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_MULTI_SORT' },
+        { name: 'sortState', kind: 'model', type: 'readonly IPiTableSort[]', defaultValue: '[]', description: 'DATA_DISPLAY.TABLE.API_SORT_STATE' },
+        { name: 'sortChange', kind: 'output', type: 'readonly IPiTableSort[]', defaultValue: '—', description: 'DATA_DISPLAY.TABLE.API_SORT_CHANGE' },
+        { name: 'virtualScroll', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Enables zero-CDK signal-driven virtual window scrolling.' },
+        { name: 'rowHeight', kind: 'input', type: 'number', defaultValue: '44', description: 'Row height in pixels used by virtual scrolling (falls back to virtualItemSize).' },
+        { name: 'scrollHeight', kind: 'input', type: 'number | string | null', defaultValue: 'null', description: 'Maximum vertical scroll height (px or CSS length) for virtual/sticky tables.' },
+        { name: 'stickyHeader', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Keeps the table header pinned to the top during vertical scrolling.' },
+        { name: 'expandedRowKeys', kind: 'model', type: 'readonly (string | number)[]', defaultValue: '[]', description: 'Two-way bound keys of currently expanded detail rows.' },
+        { name: 'expandRowByClick', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Toggles row expansion when clicking anywhere on the row.' },
+        { name: 'expandChange', kind: 'output', type: 'IPiTableExpandEvent', defaultValue: '—', description: 'Emitted when a row expands or collapses with { row, expanded, keys }.' },
+        { name: 'resizableColumns', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Enables pointer-drag resize handles on header cells (clamped by minWidth/maxWidth).' },
+        { name: 'columnResize', kind: 'output', type: 'IPiTableColumnResizeEvent', defaultValue: '—', description: 'Emitted when a column resize ends with { key, width }.' },
+        { name: 'piTableExpand', kind: 'slot', type: 'ng-template[piTableExpand]', defaultValue: '—', description: 'Detail row template with context { $implicit: row, row, index }.' },
+        { name: 'exportCsv(options?)', kind: 'method', type: '(options?: IPiTableCsvExportOptions) => string', defaultValue: '—', description: 'RFC 4180 CSV exporter with UTF-8 BOM, column filtering, onlySelected, and browser download guard.' },
+    ];
 }

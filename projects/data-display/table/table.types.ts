@@ -1,6 +1,7 @@
 export type PI_TABLE_SORT_DIR = 'asc' | 'desc' | null;
 export type PI_TABLE_SORT_DIRECTION = 'asc' | 'desc';
 export type PI_TABLE_FIXED_POS = 'left' | 'right';
+export type PI_TABLE_ROW_KEY = string | number;
 
 export interface IPiTableSort {
     readonly key: string;
@@ -12,6 +13,25 @@ export interface IPiTablePageEvent {
     readonly pageSize: number;
 }
 
+export interface IPiTableExpandEvent<T = Record<string, unknown>> {
+    readonly row: T;
+    readonly expanded: boolean;
+    readonly keys: readonly PI_TABLE_ROW_KEY[];
+}
+
+export interface IPiTableColumnResizeEvent {
+    readonly key: string;
+    readonly width: number;
+}
+
+export interface IPiTableCsvExportOptions {
+    readonly filename?: string;
+    readonly includeHeaders?: boolean;
+    readonly onlySelected?: boolean;
+    readonly columns?: readonly string[];
+    readonly includeBom?: boolean;
+}
+
 export type IPiTableFilterState = Readonly<Record<string, unknown>>;
 
 export interface IPiTableColumn {
@@ -20,6 +40,9 @@ export interface IPiTableColumn {
     readonly sortable?: boolean;
     readonly width?: string;
     readonly fixed?: PI_TABLE_FIXED_POS;
+    readonly resizable?: boolean;
+    readonly minWidth?: number;
+    readonly maxWidth?: number;
 }
 
 export interface IPiTableCellContext<T = Record<string, unknown>> {

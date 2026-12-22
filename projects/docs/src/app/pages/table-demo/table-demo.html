@@ -39,6 +39,91 @@
     </docs-demo-card>
 
     <docs-demo-card
+        title="10,000-Row Virtual Scroll + Sticky Header"
+        description="Zero-CDK signal-driven virtual window rendering 10,000 rows smoothly with pinned left/right columns and a sticky header."
+        [code]="virtualCode"
+    >
+        <pi-table
+            [columns]="virtualColumns"
+            [data]="virtualData"
+            [virtualScroll]="true"
+            [stickyHeader]="true"
+            [rowHeight]="44"
+            [scrollHeight]="360"
+            [showPagination]="false"
+        />
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Expandable Detail Rows"
+        description="Project ng-template[piTableExpand] to automatically add an accessible expand/collapse chevron column and toggleable detail rows."
+        [code]="expandCode"
+    >
+        <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs text-pi-text-muted">
+                    Status: <span class="font-mono text-pi-text">{{ lastExpandSummary() }}</span>
+                </div>
+                <pi-switch [(checked)]="expandRowByClick" size="sm">Expand row by click</pi-switch>
+            </div>
+            <pi-table
+                [columns]="columns"
+                [data]="expandableData"
+                [(expandedRowKeys)]="expandedRowKeys"
+                [expandRowByClick]="expandRowByClick()"
+                [showPagination]="false"
+                (expandChange)="onExpandChange($event)"
+            >
+                <ng-template piTableExpand let-row let-index="index">
+                    <div class="space-y-1 text-xs text-pi-text-secondary">
+                        <div class="font-semibold text-pi-text">
+                            #{{ index + 1 }} {{ row['name'] }} — {{ row['role'] }}
+                        </div>
+                        <p>{{ row['bio'] }}</p>
+                    </div>
+                </ng-template>
+            </pi-table>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Resizable &amp; Pinned Columns + CSV Export"
+        description="Drag column header edges to resize within minWidth/maxWidth bounds, scroll horizontally for pinned edge shadows, and export RFC 4180 CSV with UTF-8 BOM."
+        [code]="resizeExportCode"
+    >
+        <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-3 text-xs text-pi-text-muted">
+                    <span class="font-mono text-pi-text">{{ lastResizeSummary() }}</span>
+                    @if (lastExportCount() !== null) {
+                        <span>Exported <strong class="text-pi-text">{{ lastExportCount() }}</strong> rows</span>
+                    }
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button pi-button size="sm" variant="default" type="button" (click)="exportCsv(true)">
+                        Export Selected ({{ exportSelectedKeys().length }})
+                    </button>
+                    <button pi-button size="sm" variant="primary" type="button" (click)="exportCsv(false)">
+                        Export CSV
+                    </button>
+                </div>
+            </div>
+            <pi-table
+                #resizeExportTable
+                [columns]="resizableColumns"
+                [data]="rawData"
+                selectable
+                [(selectedKeys)]="exportSelectedKeys"
+                [resizableColumns]="true"
+                [stickyHeader]="true"
+                [scrollHeight]="320"
+                [showPagination]="false"
+                (columnResize)="onColumnResize($event)"
+            />
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
         title="Custom Cell / Header Templates &amp; Server-Side Pagination"
         description="Use [piTableCell], [piTableHeader], [serverSide], and [total] for remote data tables."
         [code]="enterpriseCode"

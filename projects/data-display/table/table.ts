@@ -29,11 +29,15 @@ import { createVirtualScrollWindow } from '@ng-pi/base/virtual-scroll';
 import {
     IPiTableCellContext,
     IPiTableColumn,
+    IPiTableColumnResizeEvent,
+    IPiTableCsvExportOptions,
     IPiTableExpandContext,
+    IPiTableExpandEvent,
     IPiTableFilterState,
     IPiTableHeaderContext,
     IPiTablePageEvent,
     IPiTableSort,
+    PI_TABLE_ROW_KEY,
     PI_TABLE_SORT_DIRECTION,
 } from './table.types';
 
@@ -55,12 +59,71 @@ export class PiTableExpandDirective {
 }
 
 const DEFAULT_FIXED_COL_WIDTH_PX = 140;
+const DEFAULT_MIN_COL_WIDTH_PX = 64;
+const EXPAND_COL_WIDTH_PX = 44;
 const SELECTION_COL_WIDTH_PX = 48;
+const UTF8_BOM = '\uFEFF';
+const CSV_DEFAULT_FILENAME = 'export.csv';
+
+interface IActiveColumnResize {
+    readonly col: IPiTableColumn;
+    readonly startX: number;
+    readonly startWidth: number;
+    readonly pointerId: number;
+}
 
 function parsePixelWidth(width: string | undefined): number {
     if (!width) return DEFAULT_FIXED_COL_WIDTH_PX;
     const parsed = Number.parseFloat(width);
     return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_FIXED_COL_WIDTH_PX;
+}
+
+function parseOptionalNumber(value: unknown): number | undefined {
+    if (value === undefined || value === null || value === '') return undefined;
+    const parsed = numberAttribute(value);
+    return Number.isFinite(parsed) ? parsed : undefined;
+}
+
+function normalizeScrollHeight(value: number | string | null): string | null {
+    if (value === null || value === undefined || value === '') return null;
+    if (typeof value === 'number') {
+        return Number.isFinite(value) && value > 0 ? `${value}px` : null;
+    }
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+    return /^\d+(\.\d+)?$/.test(trimmed) ? `${trimmed}px` : trimmed;
+}
+
+function parseViewportPixelHeight(value: number | string | null): number | null {
+    if (value === null || value === undefined || value === '') return null;
+    if (typeof value === 'number') {
+        return Number.isFinite(value) && value > 0 ? value : null;
+    }
+    const trimmed = value.trim();
+    const match = /^(\d+(?:\.\d+)?)(px)?$/i.exec(trimmed);
+    if (!match) return null;
+    const parsed = Number.parseFloat(match[1]);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+}
+
+function clampColumnWidth(width: number, col: IPiTableColumn): number {
+    const min =
+        col.minWidth !== undefined && Number.isFinite(col.minWidth) && col.minWidth > 0
+            ? col.minWidth
+            : DEFAULT_MIN_COL_WIDTH_PX;
+    const max =
+        col.maxWidth !== undefined && Number.isFinite(col.maxWidth) && col.maxWidth >= min
+            ? col.maxWidth
+            : Number.POSITIVE_INFINITY;
+    return Math.round(Math.min(max, Math.max(min, width)));
+}
+
+function escapeCsvCell(value: unknown): string {
+    const str = value === null || value === undefined ? '' : String(value);
+    if (/[",\r\n]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
 }
 
 @Component({
@@ -94,9 +157,16 @@ export class PiTable {
     readonly total = input<number | undefined>(undefined);
     readonly expandable = input(false, { transform: booleanAttribute });
     readonly expandedKeys = model<readonly string[]>([]);
+    readonly expandedRowKeys = model<readonly PI_TABLE_ROW_KEY[]>([]);
+    readonly expandRowByClick = input(false, { transform: booleanAttribute });
     readonly stickyHeader = input(false, { transform: booleanAttribute });
+    readonly resizableColumns = input(false, { transform: booleanAttribute });
     readonly filters = model<IPiTableFilterState>({});
     readonly virtualScroll = input(false, { transform: booleanAttribute });
+    readonly rowHeight = input<number | undefined, number | string | undefined>(undefined, {
+        transform: parseOptionalNumber,
+    });
+    readonly scrollHeight = input<number | string | null>(null);
     readonly virtualItemSize = input(44, { transform: numberAttribute });
     readonly virtualHeight = input(420, { transform: numberAttribute });
     readonly virtualOverscan = input(5, { transform: numberAttribute });
@@ -105,6 +175,8 @@ export class PiTable {
     readonly paginationChange = output<IPiTablePageEvent>();
     readonly filterChange = output<IPiTableFilterState>();
     readonly rowClick = output<Record<string, unknown>>();
+    readonly expandChange = output<IPiTableExpandEvent>();
+    readonly columnResize = output<IPiTableColumnResizeEvent>();
 
     private readonly _cellTemplates = contentChildren(PiTableCellDirective);
     private readonly _headerTemplates = contentChildren(PiTableHeaderDirective);
@@ -127,6 +199,22 @@ export class PiTable {
             ? 'pi-table-thead pi-table-thead--sticky'
             : 'pi-table-thead'
     );
+    protected readonly effectivePagination = computed(
+        () => this.showPagination() && !this.virtualScroll()
+    );
+    protected readonly effectiveRowHeight = computed(
+        () => this.rowHeight() ?? this.virtualItemSize()
+    );
+    protected readonly scrollMaxHeight = computed<string | null>(() => {
+        const explicit = normalizeScrollHeight(this.scrollHeight());
+        if (explicit) return explicit;
+        return this.virtualScroll() ? `${this.virtualHeight()}px` : null;
+    });
+    protected readonly scrollClasses = computed(() =>
+        this.stickyHeader() || this.virtualScroll() || this.scrollMaxHeight() !== null
+            ? 'pi-table-scroll pi-table-scroll--y'
+            : 'pi-table-scroll'
+    );
 
     private readonly _cellTemplateMap = computed(() => {
         const map = new Map<string, TemplateRef<IPiTableCellContext>>();
@@ -146,19 +234,39 @@ export class PiTable {
 
     protected readonly scrollRef = viewChild<ElementRef<HTMLElement>>('scrollRef');
     protected readonly tableRef = viewChild<ElementRef<HTMLTableElement>>('tableRef');
+    protected readonly expandHeaderCell =
+        viewChild<ElementRef<HTMLTableCellElement>>('expandHeaderCell');
     protected readonly selectionHeaderCell =
         viewChild<ElementRef<HTMLTableCellElement>>('selectionHeaderCell');
     protected readonly headerCells = viewChildren<ElementRef<HTMLTableCellElement>>('headerCell');
 
-    private readonly _virtualViewportHeight = signal(420);
+    private readonly _virtualViewportHeight = signal(0);
+    private readonly _resizedWidths = signal<Readonly<Record<string, number>>>({});
+    protected readonly resizingColumnKey = signal<string | null>(null);
+    protected readonly isScrolledLeft = signal(false);
+    protected readonly isScrolledRight = signal(false);
+    private _activeResize: IActiveColumnResize | null = null;
 
     private readonly _measuredWidths = signal<{
+        expand: number;
         selection: number;
         cols: readonly number[];
     } | null>(null);
 
     protected readonly hasLeftFixed = computed(() =>
         this.columns().some((col) => col.fixed === 'left')
+    );
+
+    protected readonly expandHeaderClasses = computed(() =>
+        this.hasLeftFixed()
+            ? 'pi-table-expand-th pi-table-sticky-left-th'
+            : 'pi-table-expand-th'
+    );
+
+    protected readonly expandCellBaseClasses = computed(() =>
+        this.hasLeftFixed()
+            ? 'pi-table-expand-td pi-table-sticky-left-td'
+            : 'pi-table-expand-td'
     );
 
     protected readonly selectionHeaderClasses = computed(() =>
@@ -173,16 +281,29 @@ export class PiTable {
             : 'pi-table-selection-td'
     );
 
+    protected readonly selectionLeftOffset = computed<string | null>(() => {
+        if (!this.selectable() || !this.hasLeftFixed()) return null;
+        if (!this.hasExpandColumn()) return '0px';
+        const expandWidth = this._measuredWidths()?.expand ?? EXPAND_COL_WIDTH_PX;
+        return `${expandWidth}px`;
+    });
+
     protected readonly columnMeta = computed(() => {
         const cols = this.columns();
         const masterSort = this.sort();
+        const masterResizable = this.resizableColumns();
+        const resized = this._resizedWidths();
+        const scrolledLeft = this.isScrolledLeft();
+        const scrolledRight = this.isScrolledRight();
         const sortMap = new Map<string, PI_TABLE_SORT_DIRECTION>();
         for (const s of this.sortState()) {
             sortMap.set(s.key, s.direction);
         }
 
         const measured = this._measuredWidths();
+        const expandWidth = measured?.expand ?? EXPAND_COL_WIDTH_PX;
         const selectionWidth = measured?.selection ?? SELECTION_COL_WIDTH_PX;
+        const expandPinned = this.hasExpandColumn() && this.hasLeftFixed();
         const selectionPinned = this.selectable() && this.hasLeftFixed();
 
         const leftOffsets = new Array<number | null>(cols.length).fill(null);
@@ -190,11 +311,11 @@ export class PiTable {
         let lastLeftIdx = -1;
         let firstRightIdx = -1;
 
-        let accLeft = selectionPinned ? selectionWidth : 0;
+        let accLeft = (expandPinned ? expandWidth : 0) + (selectionPinned ? selectionWidth : 0);
         for (let i = 0; i < cols.length; i++) {
             if (cols[i].fixed === 'left') {
                 leftOffsets[i] = accLeft;
-                const w = measured?.cols[i] ?? parsePixelWidth(cols[i].width);
+                const w = resized[cols[i].key] ?? measured?.cols[i] ?? parsePixelWidth(cols[i].width);
                 accLeft += w;
                 lastLeftIdx = i;
             }
@@ -204,7 +325,7 @@ export class PiTable {
         for (let i = cols.length - 1; i >= 0; i--) {
             if (cols[i].fixed === 'right') {
                 rightOffsets[i] = accRight;
-                const w = measured?.cols[i] ?? parsePixelWidth(cols[i].width);
+                const w = resized[cols[i].key] ?? measured?.cols[i] ?? parsePixelWidth(cols[i].width);
                 accRight += w;
                 firstRightIdx = i;
             }
@@ -214,6 +335,7 @@ export class PiTable {
 
         return cols.map((col, idx) => {
             const isSortable = masterSort && col.sortable !== false;
+            const isResizable = col.resizable === true || (masterResizable && col.resizable !== false);
             const activeDir = isSortable ? (sortMap.get(col.key) ?? null) : null;
             const ariaSort: 'ascending' | 'descending' | 'none' | null = isSortable
                 ? activeDir === 'asc'
@@ -245,9 +367,13 @@ export class PiTable {
 
             let edgeShadow = '';
             if (idx === lastLeftIdx) {
-                edgeShadow = 'pi-table-edge-left';
+                edgeShadow = scrolledLeft
+                    ? 'pi-table-edge-left pi-table-edge-left--active'
+                    : 'pi-table-edge-left';
             } else if (idx === firstRightIdx) {
-                edgeShadow = 'pi-table-edge-right';
+                edgeShadow = scrolledRight
+                    ? 'pi-table-edge-right pi-table-edge-right--active'
+                    : 'pi-table-edge-right';
             }
 
             const headerClasses = isFixed
@@ -258,13 +384,20 @@ export class PiTable {
                 ? `pi-table-td pi-table-sticky-td ${edgeShadow}`.trim()
                 : 'pi-table-td';
 
+            const explicitWidth = resized[col.key];
+            const widthStyle =
+                explicitWidth !== undefined
+                    ? `${explicitWidth}px`
+                    : (col.width ?? (isFixed ? `${DEFAULT_FIXED_COL_WIDTH_PX}px` : null));
+
             return {
                 col,
                 isSortable,
+                isResizable,
                 ariaSort,
                 headerTemplate: headerMap.get(col.key) ?? null,
                 headerContext: { $implicit: col, column: col } as IPiTableHeaderContext,
-                width: col.width ?? (isFixed ? `${DEFAULT_FIXED_COL_WIDTH_PX}px` : null),
+                width: widthStyle,
                 leftStyle: isFixedLeft ? `${leftPx}px` : null,
                 rightStyle: isFixedRight ? `${rightPx}px` : null,
                 isFixed,
@@ -304,22 +437,64 @@ export class PiTable {
         }));
     });
 
-    protected readonly pagedRows = computed(() => {
-        const rows =
-            this.showPagination() && !this.serverSide()
-                ? this.data().slice(
-                      (this.currentPage() - 1) * Math.max(1, this.pageSize()),
-                      this.currentPage() * Math.max(1, this.pageSize())
-                  )
-                : this.data();
+    private readonly _sourceRows = computed(() => {
+        const raw = this.data();
+        if (this.effectivePagination() && !this.serverSide()) {
+            const size = Math.max(1, this.pageSize());
+            const start = (this.currentPage() - 1) * size;
+            return raw.slice(start, start + size);
+        }
+        return raw;
+    });
+
+    private readonly _effectiveExpandedKeySet = computed(() => {
+        const set = new Set<string>();
+        for (const k of this.expandedKeys()) {
+            set.add(String(k));
+        }
+        for (const k of this.expandedRowKeys()) {
+            set.add(String(k));
+        }
+        return set;
+    });
+
+    private readonly _effectiveViewportHeight = computed(() => {
+        const measured = this._virtualViewportHeight();
+        if (measured > 0) return measured;
+        return parseViewportPixelHeight(this.scrollHeight()) ?? this.virtualHeight();
+    });
+
+    private readonly _virtualWindow = createVirtualScrollWindow({
+        items: this._sourceRows,
+        itemSize: this.effectiveRowHeight,
+        overscan: this.virtualOverscan,
+        viewportHeight: this._effectiveViewportHeight,
+    });
+
+    private readonly _visibleEntries = computed(() => {
+        if (this.virtualScroll()) {
+            return this._virtualWindow.visibleItems().map((v) => ({
+                row: v.item,
+                index: v.index,
+            }));
+        }
+        return this._sourceRows().map((row, index) => ({ row, index }));
+    });
+
+    protected readonly displayedRows = computed(() => {
+        const entries = this._visibleEntries();
         const keyField = this.rowKey();
         const selected = new Set(this.selectedKeys());
-        const expanded = new Set(this.expandedKeys());
+        const expanded = this._effectiveExpandedKeySet();
         const meta = this.columnMeta();
         const cellMap = this._cellTemplateMap();
+        const hasLeft = this.hasLeftFixed();
+        const expandBase = this.expandCellBaseClasses();
+        const selectionBase = this.selectionCellBaseClasses();
 
-        return rows.map((row, idx) => {
-            const rk = String(row[keyField] ?? idx);
+        return entries.map(({ row, index }) => {
+            const rawKey = row[keyField];
+            const rk = String(rawKey ?? index);
             const isSelected = selected.has(rk);
             const isExpanded = expanded.has(rk);
             const stickyBg = isSelected
@@ -328,14 +503,16 @@ export class PiTable {
 
             return {
                 key: rk,
+                rawKey: (typeof rawKey === 'string' || typeof rawKey === 'number'
+                    ? rawKey
+                    : rk) as PI_TABLE_ROW_KEY,
                 raw: row,
-                index: idx,
+                index,
                 selected: isSelected,
                 expanded: isExpanded,
-                expandContext: { $implicit: row, row, index: idx } as IPiTableExpandContext,
-                selectionCellClasses: this.hasLeftFixed()
-                    ? `${this.selectionCellBaseClasses()} ${stickyBg}`
-                    : this.selectionCellBaseClasses(),
+                expandContext: { $implicit: row, row, index } as IPiTableExpandContext,
+                expandCellClasses: hasLeft ? `${expandBase} ${stickyBg}` : expandBase,
+                selectionCellClasses: hasLeft ? `${selectionBase} ${stickyBg}` : selectionBase,
                 cells: meta.map((m) => ({
                     key: m.col.key,
                     value: String(row[m.col.key] ?? ''),
@@ -344,7 +521,7 @@ export class PiTable {
                         $implicit: row[m.col.key],
                         row,
                         column: m.col,
-                        index: idx,
+                        index,
                     } as IPiTableCellContext,
                     meta: m,
                     classes: m.isFixed
@@ -353,22 +530,6 @@ export class PiTable {
                 })),
             };
         });
-    });
-
-    private readonly _virtualWindow = createVirtualScrollWindow({
-        items: this.pagedRows,
-        itemSize: this.virtualItemSize,
-        overscan: this.virtualOverscan,
-        viewportHeight: computed(() =>
-            this._virtualViewportHeight() > 0 ? this._virtualViewportHeight() : this.virtualHeight()
-        ),
-    });
-
-    protected readonly displayedRows = computed(() => {
-        if (!this.virtualScroll()) {
-            return this.pagedRows();
-        }
-        return this._virtualWindow.visibleItems().map((v) => v.item);
     });
 
     protected readonly virtualOffsetTop = computed(() =>
@@ -380,13 +541,24 @@ export class PiTable {
     );
 
     protected readonly allSelected = computed(() => {
-        const rows = this.pagedRows();
-        return rows.length > 0 && rows.every((r) => r.selected);
+        const rows = this._sourceRows();
+        if (rows.length === 0) return false;
+        const selected = new Set(this.selectedKeys());
+        const keyField = this.rowKey();
+        return rows.every((row, idx) => selected.has(String(row[keyField] ?? idx)));
     });
 
     protected readonly indeterminate = computed(() => {
-        const rows = this.pagedRows();
-        const count = rows.filter((r) => r.selected).length;
+        const rows = this._sourceRows();
+        if (rows.length === 0) return false;
+        const selected = new Set(this.selectedKeys());
+        const keyField = this.rowKey();
+        let count = 0;
+        for (let i = 0; i < rows.length; i++) {
+            if (selected.has(String(rows[i][keyField] ?? i))) {
+                count++;
+            }
+        }
         return count > 0 && count < rows.length;
     });
 
@@ -394,9 +566,12 @@ export class PiTable {
         afterRenderEffect(() => {
             this.columns();
             this.selectable();
+            this.hasExpandColumn();
             this.data();
             this.loading();
+            this._resizedWidths();
             this._measureHeaderWidths();
+            this._updateScrollShadows();
         });
 
         effect((onCleanup) => {
@@ -407,8 +582,11 @@ export class PiTable {
 
             const observer = new ResizeObserver(() => {
                 this._measureHeaderWidths();
-                if (scrollEl && scrollEl.clientHeight > 0) {
-                    this._virtualViewportHeight.set(scrollEl.clientHeight);
+                if (scrollEl) {
+                    if (scrollEl.clientHeight > 0) {
+                        this._virtualViewportHeight.set(scrollEl.clientHeight);
+                    }
+                    this._updateScrollShadows(scrollEl);
                 }
             });
             if (tableEl) observer.observe(tableEl);
@@ -416,10 +594,26 @@ export class PiTable {
                 if (scrollEl.clientHeight > 0) {
                     this._virtualViewportHeight.set(scrollEl.clientHeight);
                 }
+                this._updateScrollShadows(scrollEl);
                 observer.observe(scrollEl);
             }
             onCleanup(() => observer.disconnect());
         });
+    }
+
+    private _updateScrollShadows(el?: HTMLElement): void {
+        if (!this._isBrowser) return;
+        const scrollEl = el ?? this.scrollRef()?.nativeElement;
+        if (!scrollEl) return;
+
+        const left = scrollEl.scrollLeft > 0;
+        const right = scrollEl.scrollLeft + scrollEl.clientWidth < scrollEl.scrollWidth - 1;
+        if (this.isScrolledLeft() !== left) {
+            this.isScrolledLeft.set(left);
+        }
+        if (this.isScrolledRight() !== right) {
+            this.isScrolledRight.set(right);
+        }
     }
 
     private _measureHeaderWidths(): void {
@@ -428,9 +622,14 @@ export class PiTable {
         const ths = this.headerCells();
         if (ths.length !== cols.length) return;
 
+        const rawExpandWidth =
+            this.expandHeaderCell()?.nativeElement.getBoundingClientRect().width ?? 0;
+        const expandWidth = rawExpandWidth > 0 ? rawExpandWidth : EXPAND_COL_WIDTH_PX;
+
+        const rawSelectionWidth =
+            this.selectionHeaderCell()?.nativeElement.getBoundingClientRect().width ?? 0;
         const selectionWidth =
-            this.selectionHeaderCell()?.nativeElement.getBoundingClientRect().width ??
-            SELECTION_COL_WIDTH_PX;
+            rawSelectionWidth > 0 ? rawSelectionWidth : SELECTION_COL_WIDTH_PX;
 
         const colWidths = ths.map((ref, idx) => {
             const w = ref.nativeElement.getBoundingClientRect().width;
@@ -440,6 +639,7 @@ export class PiTable {
         const prev = this._measuredWidths();
         if (
             prev &&
+            Math.abs(prev.expand - expandWidth) <= 0.25 &&
             Math.abs(prev.selection - selectionWidth) <= 0.25 &&
             prev.cols.length === colWidths.length &&
             prev.cols.every((w, i) => Math.abs(w - colWidths[i]) <= 0.25)
@@ -448,6 +648,7 @@ export class PiTable {
         }
 
         this._measuredWidths.set({
+            expand: expandWidth,
             selection: selectionWidth,
             cols: colWidths,
         });
@@ -482,7 +683,8 @@ export class PiTable {
     }
 
     protected toggleAll(): void {
-        const rowKeys = this.pagedRows().map((r) => r.key);
+        const keyField = this.rowKey();
+        const rowKeys = this._sourceRows().map((row, idx) => String(row[keyField] ?? idx));
         if (this.allSelected()) {
             const set = new Set(rowKeys);
             this.selectedKeys.update((cur) => cur.filter((k) => !set.has(k)));
@@ -499,16 +701,117 @@ export class PiTable {
         );
     }
 
-    protected toggleExpand(key: string, event: Event): void {
+    private _setExpanded(
+        key: string,
+        rawKey: PI_TABLE_ROW_KEY,
+        row: Record<string, unknown>
+    ): void {
+        const isCurrentlyExpanded = this._effectiveExpandedKeySet().has(key);
+        const nextExpanded = !isCurrentlyExpanded;
+
+        const nextLegacyKeys = nextExpanded
+            ? Array.from(new Set([...this.expandedKeys(), key]))
+            : this.expandedKeys().filter((k) => String(k) !== key);
+
+        const nextRowKeys = nextExpanded
+            ? this.expandedRowKeys().some((k) => String(k) === key)
+                ? this.expandedRowKeys()
+                : [...this.expandedRowKeys(), rawKey]
+            : this.expandedRowKeys().filter((k) => String(k) !== key);
+
+        this.expandedKeys.set(nextLegacyKeys);
+        this.expandedRowKeys.set(nextRowKeys);
+        this.expandChange.emit({
+            row,
+            expanded: nextExpanded,
+            keys: nextRowKeys,
+        });
+    }
+
+    protected toggleExpand(
+        key: string,
+        rawKey: PI_TABLE_ROW_KEY,
+        row: Record<string, unknown>,
+        event: Event
+    ): void {
         event.stopPropagation();
-        const cur = this.expandedKeys();
-        this.expandedKeys.set(
-            cur.includes(key) ? cur.filter((k) => k !== key) : [...cur, key]
+        this._setExpanded(key, rawKey, row);
+    }
+
+    protected onRowClick(
+        key: string,
+        rawKey: PI_TABLE_ROW_KEY,
+        row: Record<string, unknown>
+    ): void {
+        this.rowClick.emit(row);
+        if (this.expandRowByClick() && this.hasExpandColumn()) {
+            this._setExpanded(key, rawKey, row);
+        }
+    }
+
+    protected onResizeStart(event: PointerEvent, col: IPiTableColumn): void {
+        if (!this._isBrowser) return;
+        event.preventDefault();
+        event.stopPropagation();
+
+        const handle = event.currentTarget as HTMLElement | null;
+        const th = handle?.closest('th');
+        const measuredWidth = th?.getBoundingClientRect().width ?? 0;
+        const startWidth =
+            measuredWidth > 0
+                ? measuredWidth
+                : (this._resizedWidths()[col.key] ?? parsePixelWidth(col.width));
+
+        try {
+            handle?.setPointerCapture?.(event.pointerId);
+        } catch {
+            // Synthetic events in tests may not support pointer capture
+        }
+
+        this._activeResize = {
+            col,
+            startX: event.clientX,
+            startWidth,
+            pointerId: event.pointerId,
+        };
+        this.resizingColumnKey.set(col.key);
+    }
+
+    protected onResizeMove(event: PointerEvent): void {
+        const active = this._activeResize;
+        if (!active || active.pointerId !== event.pointerId) return;
+
+        const nextWidth = clampColumnWidth(
+            active.startWidth + (event.clientX - active.startX),
+            active.col
+        );
+        this._resizedWidths.update((prev) =>
+            prev[active.col.key] === nextWidth
+                ? prev
+                : { ...prev, [active.col.key]: nextWidth }
         );
     }
 
-    protected onRowClick(row: Record<string, unknown>): void {
-        this.rowClick.emit(row);
+    protected onResizeEnd(event: PointerEvent): void {
+        const active = this._activeResize;
+        if (!active || active.pointerId !== event.pointerId) return;
+
+        const handle = event.currentTarget as HTMLElement | null;
+        try {
+            if (handle?.hasPointerCapture?.(event.pointerId)) {
+                handle.releasePointerCapture(event.pointerId);
+            }
+        } catch {
+            // Ignore pointer release errors on synthetic events
+        }
+
+        const finalWidth =
+            this._resizedWidths()[active.col.key] ??
+            clampColumnWidth(active.startWidth, active.col);
+
+        this._activeResize = null;
+        this.resizingColumnKey.set(null);
+        this.columnResize.emit({ key: active.col.key, width: finalWidth });
     }
 
     protected onPageModelChange(nextPage: number): void {
@@ -521,16 +824,77 @@ export class PiTable {
         this.paginationChange.emit({ page: this.page(), pageSize: nextSize });
     }
 
-    protected onVirtualScroll(event: Event): void {
-        if (!this.virtualScroll()) return;
+    protected onScroll(event: Event): void {
         const target = event.target as HTMLElement | null;
         if (!target) return;
-        this._virtualWindow.scrollTop.set(target.scrollTop);
+        this._updateScrollShadows(target);
+        if (this.virtualScroll()) {
+            this._virtualWindow.scrollTop.set(target.scrollTop);
+        }
     }
 
     setFilter(key: string, value: unknown): void {
         const next: Record<string, unknown> = { ...this.filters(), [key]: value };
         this.filters.set(next);
         this.filterChange.emit(next);
+    }
+
+    exportCsv(options?: IPiTableCsvExportOptions): string {
+        const filename = options?.filename ?? CSV_DEFAULT_FILENAME;
+        const includeHeaders = options?.includeHeaders ?? true;
+        const onlySelected = options?.onlySelected ?? false;
+        const includeBom = options?.includeBom ?? true;
+        const requestedCols = options?.columns;
+
+        const allCols = this.columns();
+        const exportCols = requestedCols
+            ? requestedCols
+                  .map((key) => allCols.find((c) => c.key === key))
+                  .filter((c): c is IPiTableColumn => Boolean(c))
+            : allCols;
+
+        const keyField = this.rowKey();
+        const allRows = this.data();
+        const rows = onlySelected
+            ? (() => {
+                  const selectedSet = new Set(this.selectedKeys());
+                  return allRows.filter((row, idx) =>
+                      selectedSet.has(String(row[keyField] ?? idx))
+                  );
+              })()
+            : allRows;
+
+        const lines: string[] = [];
+        if (includeHeaders) {
+            lines.push(exportCols.map((col) => escapeCsvCell(col.title)).join(','));
+        }
+        for (const row of rows) {
+            lines.push(exportCols.map((col) => escapeCsvCell(row[col.key])).join(','));
+        }
+
+        const csvContent = `${includeBom ? UTF8_BOM : ''}${lines.join('\r\n')}`;
+
+        if (
+            this._isBrowser &&
+            typeof Blob !== 'undefined' &&
+            typeof URL !== 'undefined' &&
+            typeof URL.createObjectURL === 'function' &&
+            typeof document !== 'undefined'
+        ) {
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            try {
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } finally {
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        return csvContent;
     }
 }

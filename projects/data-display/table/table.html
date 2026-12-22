@@ -1,18 +1,27 @@
 <div class="pi-table-card">
     <div
         #scrollRef
-        class="pi-table-scroll"
-        [style.max-height.px]="virtualScroll() ? virtualHeight() : null"
-        (scroll)="onVirtualScroll($event)"
+        [class]="scrollClasses()"
+        [style.max-height]="scrollMaxHeight()"
+        (scroll)="onScroll($event)"
     >
         <table #tableRef class="pi-table">
             <thead [class]="theadClasses()">
                 <tr>
                     @if (hasExpandColumn()) {
-                        <th class="pi-table-expand-th" aria-label="Expand row"></th>
+                        <th
+                            #expandHeaderCell
+                            [class]="expandHeaderClasses()"
+                            [style.left]="hasLeftFixed() ? '0px' : null"
+                            aria-label="Expand row"
+                        ></th>
                     }
                     @if (selectable()) {
-                        <th #selectionHeaderCell [class]="selectionHeaderClasses()">
+                        <th
+                            #selectionHeaderCell
+                            [class]="selectionHeaderClasses()"
+                            [style.left]="selectionLeftOffset()"
+                        >
                             <pi-checkbox
                                 size="sm"
                                 ariaLabel="Select all rows"
@@ -59,6 +68,20 @@
                             } @else {
                                 <span>{{ m.col.title }}</span>
                             }
+                            @if (m.isResizable) {
+                                <span
+                                    class="pi-table-resize-handle"
+                                    [class.pi-table-resize-handle--active]="resizingColumnKey() === m.col.key"
+                                    role="separator"
+                                    aria-orientation="vertical"
+                                    [attr.aria-label]="'Resize ' + m.col.title + ' column'"
+                                    (pointerdown)="onResizeStart($event, m.col)"
+                                    (pointermove)="onResizeMove($event)"
+                                    (pointerup)="onResizeEnd($event)"
+                                    (pointercancel)="onResizeEnd($event)"
+                                    (click)="$event.stopPropagation()"
+                                ></span>
+                            }
                         </th>
                     }
                 </tr>
@@ -68,11 +91,15 @@
                     @for (sk of skeletonRows(); track sk.key) {
                         <tr>
                             @if (hasExpandColumn()) {
-                                <td class="pi-table-expand-td"></td>
+                                <td
+                                    [class]="hasLeftFixed() ? 'pi-table-expand-td pi-table-sticky-left-td pi-table-sticky-bg' : 'pi-table-expand-td'"
+                                    [style.left]="hasLeftFixed() ? '0px' : null"
+                                ></td>
                             }
                             @if (selectable()) {
                                 <td
                                     [class]="hasLeftFixed() ? 'pi-table-selection-td pi-table-sticky-left-td pi-table-sticky-bg' : 'pi-table-selection-td'"
+                                    [style.left]="selectionLeftOffset()"
                                 >
                                     <div class="pi-skeleton pi-table-skeleton-box"></div>
                                 </td>
@@ -100,16 +127,22 @@
                         <tr
                             class="pi-table-row"
                             [class.pi-table-row--selected]="row.selected"
-                            (click)="onRowClick(row.raw)"
+                            [class.pi-table-row--expandable]="expandRowByClick() && hasExpandColumn()"
+                            [style.height.px]="virtualScroll() ? effectiveRowHeight() : null"
+                            (click)="onRowClick(row.key, row.rawKey, row.raw)"
                         >
                             @if (hasExpandColumn()) {
-                                <td class="pi-table-expand-td">
+                                <td
+                                    [class]="row.expandCellClasses"
+                                    [style.left]="hasLeftFixed() ? '0px' : null"
+                                    (click)="$event.stopPropagation()"
+                                >
                                     <button
                                         type="button"
                                         class="pi-table-expand-btn"
                                         [attr.aria-expanded]="row.expanded"
                                         aria-label="Toggle row details"
-                                        (click)="toggleExpand(row.key, $event)"
+                                        (click)="toggleExpand(row.key, row.rawKey, row.raw, $event)"
                                     >
                                         <pi-icon
                                             [name]="row.expanded ? 'chevron-down' : 'chevron-right'"
@@ -119,7 +152,11 @@
                                 </td>
                             }
                             @if (selectable()) {
-                                <td [class]="row.selectionCellClasses" (click)="$event.stopPropagation()">
+                                <td
+                                    [class]="row.selectionCellClasses"
+                                    [style.left]="selectionLeftOffset()"
+                                    (click)="$event.stopPropagation()"
+                                >
                                     <pi-checkbox
                                         size="sm"
                                         ariaLabel="Select row"
@@ -174,7 +211,7 @@
         </table>
     </div>
 
-    @if (showPagination()) {
+    @if (effectivePagination()) {
         <div class="pi-table-footer">
             <span class="pi-table-total">{{ totalPrefixText() }} {{ totalCount() }} {{ totalSuffixText() }}</span>
             <div class="pi-table-pagination">
