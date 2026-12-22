@@ -34,7 +34,7 @@ const ROUTE_I18N_KEY_OVERRIDES: Record<string, string> = {
     '/components/steps': 'DATA_ENTRY.STEPS',
     '/components/loading': 'BASE.LOADING',
     '/components/result': 'BASE.RESULT',
-    '/components/editor': 'DATA_ENTRY.EDITOR',
+    '/pi-editor': 'DATA_ENTRY.EDITOR',
     '/components/command': 'NAV_DEMO.COMMAND',
     '/components/otp-input': 'DATA_ENTRY.OTP_INPUT',
     '/components/rate': 'DATA_ENTRY.RATE',
@@ -202,20 +202,20 @@ export class SeoService {
                     'Compute up to 100,000 decimal places of π off the main thread using Machin’s formula, native BigInt arithmetic, inline Web Worker execution, and 60fps typewriter streaming.',
                 isRootPage: false,
                 isComponentPage: false,
-                categoryName: 'PI CALCULATOR',
+                categoryName: 'Pi Calculator',
                 itemTitle: 'Pi Calculator',
             };
         }
 
         if (path === '/pi-qr') {
             return {
-                pageTitle: 'PI QR',
+                pageTitle: 'Pi QR',
                 description:
                     'Zero-dependency, SSR-safe ISO/IEC 18004 QR Code component (pi-qr, @ng-pi/data-display/qr) supporting Versions 1–40, GF(256) Reed-Solomon error correction, center icon auto-H upgrade, status overlays, and SVG/PNG download.',
                 isRootPage: false,
                 isComponentPage: true,
-                categoryName: 'PI QR',
-                itemTitle: 'PI QR',
+                categoryName: 'Pi QR',
+                itemTitle: 'Pi QR',
             };
         }
 

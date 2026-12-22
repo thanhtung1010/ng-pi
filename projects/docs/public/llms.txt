@@ -46,7 +46,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 
 - [Input](https://pi.tfe.id.vn/components/input): Text, password, search, and addon input (`pi-input`) implementing `ControlValueAccessor` and `FormValueControl` (`@ng-pi/data-entry/input`).
 - [Textarea](https://pi.tfe.id.vn/components/textarea): Multi-line text input (`pi-textarea`) with auto-size and character count (`@ng-pi/data-entry/textarea`).
-- [Editor](https://pi.tfe.id.vn/components/editor): Sanitized rich text editor (`pi-editor`) with formatting toolbar and prose styles (`@ng-pi/data-entry/editor`).
+- [Pi Editor](https://pi.tfe.id.vn/pi-editor): Sanitized rich text editor (`pi-editor`) with formatting toolbar and prose styles (`@ng-pi/data-entry/editor`).
 - [Form](https://pi.tfe.id.vn/components/form): Vertical/horizontal form wrapper (`pi-form`) and validation field (`pi-form-field`) with automatic `NgControl` error display (`@ng-pi/data-entry/form`).
 - [Input Number](https://pi.tfe.id.vn/components/input-number): Numeric input (`pi-input-number`) with steppers, precision, thousand separators, and `input[piNumberSeparator]` (`@ng-pi/data-entry/input-number`).
 - [Checkbox](https://pi.tfe.id.vn/components/checkbox): Checkbox (`pi-checkbox`) and group (`pi-checkbox-group`) with indeterminate state (`@ng-pi/data-entry/checkbox`).
@@ -88,7 +88,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the catego
 - [Carousel](https://pi.tfe.id.vn/components/carousel): Accessible responsive carousel (`pi-carousel`, `pi-carousel-slide`) with `slide`/`fade` effects, autoplay with hover pause, pointer swipe gestures, arrows, and dot indicators (`@ng-pi/data-display/carousel`).
 - [Calendar](https://pi.tfe.id.vn/components/calendar): Fullscreen and compact card Month/Year calendar (`pi-calendar`) with `[piCalendarDateCell]` / `[piCalendarMonthCell]` custom templates, `disabledDate`, and keyboard grid navigation (`@ng-pi/data-display/calendar`).
 - [Schedule](https://pi.tfe.id.vn/components/schedule): Zero-dependency timetable and event scheduler (`pi-schedule`) with Day, Week, Month (`+N more` popover), and Agenda views, all-day banner, overlapping column partitioning, custom `ng-template[piScheduleEvent]`, and SSR-safe current-time line (`@ng-pi/data-display/schedule`).
-- [PI QR](https://pi.tfe.id.vn/pi-qr): Zero-dependency, SSR-safe ISO/IEC 18004 QR Code generator (`pi-qr`) supporting Versions 1–40, Reed-Solomon `GF(256)` error correction, center icon auto-H upgrade, status overlays, and SVG/PNG export (`@ng-pi/data-display/qr`).
+- [Pi QR](https://pi.tfe.id.vn/pi-qr): Zero-dependency, SSR-safe ISO/IEC 18004 QR Code generator (`pi-qr`) supporting Versions 1–40, Reed-Solomon `GF(256)` error correction, center icon auto-H upgrade, status overlays, and SVG/PNG export (`@ng-pi/data-display/qr`).
 
 ## Feedback
 

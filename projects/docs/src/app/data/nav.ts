@@ -508,12 +508,12 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
         ],
     },
     {
-        name: 'PI EDITOR',
+        name: 'Pi Editor',
         items: [
             {
-                title: 'PI EDITOR',
+                title: 'Pi Editor',
                 subtitle: 'Rich Text',
-                route: '/components/editor',
+                route: '/pi-editor',
                 status: 'ready',
                 entryPoint: '@ng-pi/data-entry/editor',
                 icon: 'file-text',
@@ -533,10 +533,10 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
         ],
     },
     {
-        name: 'PI QR',
+        name: 'Pi QR',
         items: [
             {
-                title: 'PI QR',
+                title: 'Pi QR',
                 subtitle: 'SVG',
                 route: '/pi-qr',
                 status: 'ready',

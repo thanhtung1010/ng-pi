@@ -124,8 +124,14 @@ export const routes: Routes = [
             ),
     },
     {
+        path: 'pi-editor',
+        title: 'Pi Editor — Pi UI',
+        loadComponent: () =>
+            import('./pages/editor-demo/editor-demo').then((m) => m.EditorDemoPageComponent),
+    },
+    {
         path: 'pi-qr',
-        title: 'PI QR — Pi UI',
+        title: 'Pi QR — Pi UI',
         loadComponent: () =>
             import('./pages/pi-qr/pi-qr.page').then((m) => m.PiQrPageComponent),
     },
@@ -213,9 +219,8 @@ export const routes: Routes = [
     },
     {
         path: 'components/editor',
-        title: 'Editor — Pi UI',
-        loadComponent: () =>
-            import('./pages/editor-demo/editor-demo').then((m) => m.EditorDemoPageComponent),
+        redirectTo: 'pi-editor',
+        pathMatch: 'full',
     },
     {
         path: 'components/checkbox',
