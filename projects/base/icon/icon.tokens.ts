@@ -15,6 +15,13 @@ export interface IPiIconConfig {
     readonly baseUrl?: string;
     readonly symbolPrefix?: string;
     readonly defaultSize?: number | string;
+    /**
+     * When `true`, injects `<link rel="preload" as="fetch" crossorigin="anonymous">`
+     * for each configured sprite URL if not already present in `<head>`.
+     * For zero-delay downloads before Angular bootstraps, also place the preload
+     * link statically in `index.html`.
+     */
+    readonly preload?: boolean;
 }
 
 export const PI_ICON_CONFIG = new InjectionToken<IPiIconConfig>('PI_ICON_CONFIG');

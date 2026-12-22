@@ -10,6 +10,8 @@
         <base href="/" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light dark" />
+        <script>(function(){try{var d=document.documentElement;d.setAttribute('data-pi-no-transition','');var m=localStorage.getItem('pi-theme');if(m!=='light'&&m!=='dark'&&m!=='system')m='system';var r=m==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.setAttribute('data-theme',r);d.style.colorScheme=r;var meta=document.querySelector('meta[name="color-scheme"]');if(meta)meta.content=m==='system'?'light dark':r;var p=localStorage.getItem('pi-theme-preset');if(p!=='modern'&&p!=='pixel')p='modern';if(p==='modern'){d.removeAttribute('data-theme-preset');}else{d.setAttribute('data-theme-preset',p);}var s=localStorage.getItem('pi-theme-density');if(s!=='compact'&&s!=='default'&&s!=='comfortable')s='default';if(s==='default'){d.removeAttribute('data-density');}else{d.setAttribute('data-density',s);}var done=function(){d.removeAttribute('data-pi-no-transition');};if(window.requestAnimationFrame){window.requestAnimationFrame(done);}else{setTimeout(done,0);}}catch(e){}})();</script>
+        <link rel="preload" href="/assets/svg/sprite.svg" as="fetch" crossorigin="anonymous" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link

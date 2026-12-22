@@ -21,15 +21,16 @@ import {
     PiThemePreset,
 } from './theme.types';
 import {
+    DEFAULT_PI_THEME_DENSITY_STORAGE_KEY,
+    DEFAULT_PI_THEME_PRESET_STORAGE_KEY,
+    DEFAULT_PI_THEME_STORAGE_KEY,
+} from './theme-init';
+import {
     PI_DENSITY_OVERRIDE_KEYS,
     PI_PRIMARY_OVERRIDE_KEYS,
     PI_RADIUS_OVERRIDE_KEYS,
     computePrimaryPaletteTokens,
 } from './theme.util';
-
-const DEFAULT_STORAGE_KEY = 'pi-theme';
-const DEFAULT_PRESET_STORAGE_KEY = 'pi-theme-preset';
-const DEFAULT_DENSITY_STORAGE_KEY = 'pi-theme-density';
 
 export const PI_THEME_CONFIG = new InjectionToken<IPiThemeConfig>('PI_THEME_CONFIG');
 
@@ -42,11 +43,11 @@ export class PiThemeService {
     private readonly _destroyRef = inject(DestroyRef);
     private readonly _config = inject(PI_THEME_CONFIG, { optional: true });
 
-    private readonly _storageKey = this._config?.storageKey ?? DEFAULT_STORAGE_KEY;
+    private readonly _storageKey = this._config?.storageKey ?? DEFAULT_PI_THEME_STORAGE_KEY;
     private readonly _presetStorageKey =
-        this._config?.presetStorageKey ?? DEFAULT_PRESET_STORAGE_KEY;
+        this._config?.presetStorageKey ?? DEFAULT_PI_THEME_PRESET_STORAGE_KEY;
     private readonly _densityStorageKey =
-        this._config?.densityStorageKey ?? DEFAULT_DENSITY_STORAGE_KEY;
+        this._config?.densityStorageKey ?? DEFAULT_PI_THEME_DENSITY_STORAGE_KEY;
     private readonly _defaultMode: PiThemeMode =
         this._config?.defaultMode ?? this._config?.defaultTheme ?? 'system';
     private readonly _defaultPreset: PiThemePreset =
@@ -73,10 +74,8 @@ export class PiThemeService {
     readonly isDark = computed(() => this.resolvedTheme() === 'dark');
 
     constructor() {
-        // Apply SSR-safe initial attributes and CSS variables on DOCUMENT immediately
-        this._applyDomTheme();
-
         if (!isPlatformBrowser(this._platformId)) {
+            this._applyDomTheme();
             return;
         }
 
@@ -276,20 +275,31 @@ export class PiThemeService {
         const preset = this.preset();
         const density = this.density();
 
-        root.setAttribute('data-theme', resolved);
+        if (root.getAttribute('data-theme') !== resolved) {
+            root.setAttribute('data-theme', resolved);
+        }
+        if (root.style.colorScheme !== resolved) {
+            root.style.colorScheme = resolved;
+        }
         if (preset === 'modern') {
-            root.removeAttribute('data-theme-preset');
-        } else {
+            if (root.hasAttribute('data-theme-preset')) {
+                root.removeAttribute('data-theme-preset');
+            }
+        } else if (root.getAttribute('data-theme-preset') !== preset) {
             root.setAttribute('data-theme-preset', preset);
         }
 
         if (density === 'default') {
-            root.removeAttribute('data-density');
+            if (root.hasAttribute('data-density')) {
+                root.removeAttribute('data-density');
+            }
             for (const key of PI_DENSITY_OVERRIDE_KEYS) {
                 root.style.removeProperty(key);
             }
         } else {
-            root.setAttribute('data-density', density);
+            if (root.getAttribute('data-density') !== density) {
+                root.setAttribute('data-density', density);
+            }
             const tokens = PI_DENSITY_TOKEN_MAP[density];
             root.style.setProperty('--pi-spacing', tokens.spacing);
             root.style.setProperty('--pi-control-sm', tokens.controlSm);
@@ -330,8 +340,9 @@ export class PiThemeService {
         }
 
         const meta = this._document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
-        if (meta) {
-            meta.content = this.mode() === 'system' ? 'light dark' : resolved;
+        const nextScheme = this.mode() === 'system' ? 'light dark' : resolved;
+        if (meta && meta.content !== nextScheme) {
+            meta.content = nextScheme;
         }
     }
 }

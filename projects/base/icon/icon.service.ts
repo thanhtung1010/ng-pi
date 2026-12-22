@@ -214,7 +214,32 @@ export class IconService {
     }
 
     private async _loadInitialSprites(urls: readonly string[]): Promise<void> {
+        if (this._config?.preload) {
+            for (const url of urls) {
+                this._ensurePreloadLink(this.resolveUrl(url));
+            }
+        }
         await Promise.all(urls.map((url) => this.registerSprite(url)));
+    }
+
+    private _ensurePreloadLink(resolvedUrl: string): void {
+        if (!resolvedUrl || !isPlatformBrowser(this._platformId)) {
+            return;
+        }
+        const head = this._document.head;
+        if (!head) {
+            return;
+        }
+        const selector = `link[rel="preload"][href="${resolvedUrl.replace(/"/g, '\\"')}"]`;
+        if (head.querySelector(selector)) {
+            return;
+        }
+        const link = this._document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'fetch';
+        link.crossOrigin = 'anonymous';
+        link.href = resolvedUrl;
+        head.appendChild(link);
     }
 
     private async _loadAndRegisterIcon(name: string, resolvedPath: string): Promise<void> {

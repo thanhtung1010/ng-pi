@@ -1,3 +1,4 @@
+import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PiQrComponent } from './qr';
 import { buildQrSvgPath, encodeQrMatrix, selectQrMode } from './qr-encoder';
@@ -80,5 +81,25 @@ describe('PiQrComponent', () => {
         expect(btn).toBeTruthy();
         btn?.click();
         expect(refreshed).toBe(1);
+    });
+
+    it('should render deterministically on SSR (PLATFORM_ID = server) and guard download()', () => {
+        TestBed.configureTestingModule({
+            providers: [{ provide: PLATFORM_ID, useValue: 'server' }],
+        });
+
+        const fixture = TestBed.createComponent(PiQrComponent);
+        fixture.componentRef.setInput('value', 'https://pi.tfe.id.vn/pi-qr');
+        fixture.componentRef.setInput('icon', '/logo.svg');
+        fixture.detectChanges();
+
+        const svg = fixture.nativeElement.querySelector('svg.pi-qr-svg');
+        const path = fixture.nativeElement.querySelector('svg.pi-qr-svg path');
+        expect(svg).toBeTruthy();
+        expect(path?.getAttribute('d')).toBeTruthy();
+        expect(fixture.componentInstance.effectiveErrorLevel()).toBe('H');
+        expect(fixture.componentInstance.matrix().version).toBe(4);
+        expect(() => fixture.componentInstance.download('pi-qr', 'png')).not.toThrow();
+        expect(() => fixture.componentInstance.download('pi-qr', 'svg')).not.toThrow();
     });
 });

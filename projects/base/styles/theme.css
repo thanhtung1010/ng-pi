@@ -1258,3 +1258,9 @@
     --pi-control-lg: 44px;
     --pi-input-height: 44px;
 }
+
+/* Prevent theme-change transitions during SSR pre-paint boot */
+[data-pi-no-transition],
+[data-pi-no-transition] * {
+    transition: none !important;
+}

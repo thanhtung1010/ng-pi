@@ -8,7 +8,12 @@ import {
     viewChild,
 } from '@angular/core';
 import { ButtonComponent } from '@ng-pi/base/button';
-import { PI_QR_ERROR_LEVEL, PI_QR_STATUS, PiQrComponent } from '@ng-pi/data-display/qr';
+import {
+    PI_QR_ERROR_LEVEL,
+    PI_QR_STATUS,
+    PiQrComponent,
+    encodeQrMatrix,
+} from '@ng-pi/data-display/qr';
 import { IPiSegmentedOption, PiSegmented } from '@ng-pi/data-display/segmented';
 import { PiColorPicker } from '@ng-pi/data-entry/color-picker';
 import { InputComponent } from '@ng-pi/data-entry/input';
@@ -74,14 +79,15 @@ export class PiQrPageComponent {
     );
 
     protected readonly matrixMeta = computed(() => {
-        const qr = this.liveQrRef();
-        if (!qr) return null;
-        const m = qr.matrix();
+        const effectiveLevel: PI_QR_ERROR_LEVEL = this.resolvedCenterIcon()
+            ? 'H'
+            : this.errorLevel();
+        const m = encodeQrMatrix(this.qrValue(), effectiveLevel);
         return {
             version: m.version,
             grid: `${m.size}×${m.size}`,
             mode: m.mode,
-            effectiveLevel: qr.effectiveErrorLevel(),
+            effectiveLevel,
         };
     });
 

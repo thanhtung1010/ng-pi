@@ -104,6 +104,25 @@ ng add @ng-pi/base
 # Scaffold a Signal-based CRUD table using PiTable, PiModal & PiForm
 ng g @ng-pi/base:crud-table users`;
 
+    protected readonly ssrInitCode = `import { PI_THEME_INIT_SCRIPT, getPiThemeInitScript } from '@ng-pi/base/theme';
+
+// Default storage keys ('pi-theme', 'pi-theme-preset', 'pi-theme-density')
+console.log(PI_THEME_INIT_SCRIPT);
+
+// Or customize keys, defaults, and CSP nonce before placing in <head>:
+const scriptTag = getPiThemeInitScript({
+    storageKey: 'my-theme',
+    presetStorageKey: 'my-preset',
+    densityStorageKey: 'my-density',
+    defaultMode: 'system',
+    defaultPreset: 'modern',
+    defaultDensity: 'default',
+    nonce: 'your-csp-nonce',
+});
+
+// Preload your icon sprite in <head> alongside stylesheets:
+// <link rel="preload" href="/assets/svg/sprite.svg" as="fetch" crossorigin="anonymous" />`;
+
     protected readonly apiRows: readonly IApiTableRow[] = [
         {
             name: 'preset',

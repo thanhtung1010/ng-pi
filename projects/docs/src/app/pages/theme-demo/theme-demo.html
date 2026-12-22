@@ -104,6 +104,16 @@
     </docs-demo-card>
 
     <docs-demo-card
+        title="Zero-Flash SSR Setup"
+        description="Apply persisted mode, preset, and density before First Paint to eliminate theme FOUC on cold reloads."
+        [code]="ssrInitCode"
+    >
+        <p class="text-sm text-pi-text-secondary">
+            Paste the synchronous <code class="font-mono text-pi-highlight">PI_THEME_INIT_SCRIPT</code> (or customized <code class="font-mono text-pi-highlight">getPiThemeInitScript()</code>) in <code class="font-mono">&lt;head&gt;</code> before your stylesheets. It sets <code class="font-mono">data-theme</code>, <code class="font-mono">data-theme-preset</code>, <code class="font-mono">data-density</code>, and <code class="font-mono">colorScheme</code> at 0ms while temporarily setting <code class="font-mono">data-pi-no-transition</code> until the next animation frame.
+        </p>
+    </docs-demo-card>
+
+    <docs-demo-card
         title="Angular CLI Schematics"
         description="Automate stylesheet registration, provider injection, and Signal-based CRUD scaffolding."
         [code]="schematicsCode"

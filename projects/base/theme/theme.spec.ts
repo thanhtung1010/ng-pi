@@ -1,5 +1,9 @@
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import {
+    PI_THEME_INIT_SCRIPT,
+    getPiThemeInitScript,
+} from './theme-init';
 import { PiThemeService, providePiTheme } from './theme.service';
 import {
     PI_DENSITY_OVERRIDE_KEYS,
@@ -244,5 +248,68 @@ describe('PiThemeService (runtime theme, preset & density)', () => {
         expect(dark?.['--pi-primary']).toBeTruthy();
         expect(dark?.['--pi-primary']).not.toBe(light?.['--pi-primary']);
         expect(computePrimaryPaletteTokens('not-a-color', 'light')).toBeNull();
+    });
+
+    it('should generate default and custom pre-paint theme init scripts', () => {
+        expect(PI_THEME_INIT_SCRIPT).toContain('<script>');
+        expect(PI_THEME_INIT_SCRIPT).toContain('</script>');
+        expect(PI_THEME_INIT_SCRIPT).toContain('"pi-theme"');
+        expect(PI_THEME_INIT_SCRIPT).toContain('"pi-theme-preset"');
+        expect(PI_THEME_INIT_SCRIPT).toContain('"pi-theme-density"');
+        expect(PI_THEME_INIT_SCRIPT).toContain('data-pi-no-transition');
+        expect(PI_THEME_INIT_SCRIPT).toContain('colorScheme');
+
+        const customScript = getPiThemeInitScript({
+            storageKey: 'my-theme',
+            presetStorageKey: 'my-preset',
+            densityStorageKey: 'my-density',
+            defaultMode: 'dark',
+            defaultPreset: 'pixel',
+            defaultDensity: 'compact',
+            nonce: 'abc123',
+        });
+
+        expect(customScript).toContain('nonce="abc123"');
+        expect(customScript).toContain('"my-theme"');
+        expect(customScript).toContain('"my-preset"');
+        expect(customScript).toContain('"my-density"');
+
+        // Execute the inner script and verify DOM attributes match
+        localStorage.removeItem('my-theme');
+        localStorage.removeItem('my-preset');
+        localStorage.removeItem('my-density');
+        const innerJs = customScript.replace(/^<script[^>]*>/, '').replace(/<\/script>$/, '');
+        new Function(innerJs)();
+
+        const root = document.documentElement;
+        expect(root.getAttribute('data-theme')).toBe('dark');
+        expect(root.style.colorScheme).toBe('dark');
+        expect(root.getAttribute('data-theme-preset')).toBe('pixel');
+        expect(root.getAttribute('data-density')).toBe('compact');
+        expect(root.hasAttribute('data-pi-no-transition')).toBe(true);
+    });
+
+    it('should hydrate cleanly without redundant setAttribute when attributes match init script', () => {
+        const root = document.documentElement;
+        localStorage.setItem('pi-theme', 'dark');
+        localStorage.setItem('pi-theme-preset', 'pixel');
+        localStorage.setItem('pi-theme-density', 'compact');
+        root.setAttribute('data-theme', 'dark');
+        root.style.colorScheme = 'dark';
+        root.setAttribute('data-theme-preset', 'pixel');
+        root.setAttribute('data-density', 'compact');
+
+        const setAttrSpy = vi.spyOn(root, 'setAttribute');
+
+        TestBed.configureTestingModule({
+            providers: [providePiTheme()],
+        });
+
+        const svc = TestBed.inject(PiThemeService);
+        expect(svc.mode()).toBe('dark');
+        expect(svc.resolvedTheme()).toBe('dark');
+        expect(svc.preset()).toBe('pixel');
+        expect(svc.density()).toBe('compact');
+        expect(setAttrSpy).not.toHaveBeenCalled();
     });
 });
