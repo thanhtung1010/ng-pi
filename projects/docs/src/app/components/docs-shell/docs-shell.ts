@@ -241,6 +241,7 @@ export class DocsShellComponent {
     }
 
     protected onCommandSelect(item: IPiCommandItem): void {
+        this.commandOpen.set(false);
         void this._router.navigateByUrl(item.id);
     }
 

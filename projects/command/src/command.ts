@@ -257,15 +257,15 @@ export class PiCommand {
 
     protected selectItem(item: IPiCommandItem): void {
         if (item.disabled) return;
+        if (this.closeOnSelect()) {
+            this.close();
+        }
         if (this.useService()) {
             this._commandService.execute(item);
         } else {
             item.action?.();
         }
         this.itemSelect.emit(item);
-        if (this.closeOnSelect()) {
-            this.close();
-        }
     }
 
     private _scrollActiveItemIntoView(): void {
