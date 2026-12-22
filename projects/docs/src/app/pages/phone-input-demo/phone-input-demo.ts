@@ -48,6 +48,21 @@ export class PhoneInputExampleComponent {
     protected readonly phoneMeta = signal<PiPhoneValue | null>(null);
 }`;
 
+    protected readonly statesCode = `import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { PiPhoneInput } from '@ng-pi/geo/phone-input';
+
+@Component({
+    selector: 'app-phone-input-states',
+    imports: [FormsModule, PiPhoneInput],
+    template: \`
+        <pi-phone-input defaultCountry="SG" status="error" placeholder="Phone number" />
+        <pi-phone-input defaultCountry="US" status="warning" placeholder="Phone number" />
+        <pi-phone-input defaultCountry="VN" ngModel="+84901234567" disabled />
+    \`,
+})
+export class PhoneInputStatesComponent {}`;
+
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'defaultCountry', kind: 'input', type: 'string', defaultValue: "'VN'", description: 'Initial ISO country code for dial-code prefix and formatting.' },
         { name: 'locale', kind: 'input', type: "'en' | 'vi'", defaultValue: "'en'", description: 'Display language for country dropdown.' },

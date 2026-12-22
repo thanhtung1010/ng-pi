@@ -125,6 +125,62 @@ export class TreeBasicComponent {
     ];
 }`;
 
+    protected readonly lazyCode = `import { Component } from '@angular/core';
+import { IPiTreeNode, PiTree, PiTreeNodeDirective } from '@ng-pi/data-display/tree';
+
+@Component({
+    selector: 'app-tree-lazy',
+    imports: [PiTree, PiTreeNodeDirective],
+    template: \`
+        <pi-tree [nodes]="asyncNodes" [loadData]="loadChildren" showIcon>
+            <ng-template piTreeNode let-node let-loading="loading">
+                <span class="font-medium">{{ node.title }}</span>
+                @if (loading) {
+                    <span class="ml-2 text-xs">Loading...</span>
+                }
+            </ng-template>
+        </pi-tree>
+    \`,
+})
+export class TreeLazyComponent {
+    protected readonly asyncNodes: readonly IPiTreeNode[] = [
+        { key: 'lazy-root', title: 'Lazy Root (click expand)' },
+    ];
+
+    protected readonly loadChildren = async (
+        node: IPiTreeNode
+    ): Promise<readonly IPiTreeNode[]> =>
+        new Promise((resolve) => {
+            setTimeout(() => {
+                resolve([
+                    { key: \`\${node.key}-1\`, title: \`\${node.title} / Child A\`, isLeaf: true },
+                    { key: \`\${node.key}-2\`, title: \`\${node.title} / Child B\`, isLeaf: true },
+                ]);
+            }, 300);
+        });
+}`;
+
+    protected readonly virtualCode = `import { Component } from '@angular/core';
+import { IPiTreeNode, PiTree } from '@ng-pi/data-display/tree';
+
+@Component({
+    selector: 'app-tree-virtual',
+    imports: [PiTree],
+    template: \`
+        <pi-tree [nodes]="virtualNodes" [virtualHeight]="200" showIcon />
+    \`,
+})
+export class TreeVirtualComponent {
+    protected readonly virtualNodes: readonly IPiTreeNode[] = Array.from(
+        { length: 200 },
+        (_, i) => ({
+            key: \`v-\${i}\`,
+            title: \`Virtual Node #\${i + 1}\`,
+            isLeaf: true,
+        })
+    );
+}`;
+
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'nodes', kind: 'input', type: 'readonly IPiTreeNode[]', defaultValue: '[]', description: 'DATA_DISPLAY.TREE.API_NODES' },
         { name: 'checkable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TREE.API_CHECKABLE' },

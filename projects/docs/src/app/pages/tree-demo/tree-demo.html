@@ -40,7 +40,7 @@
         </div>
     </docs-demo-card>
 
-    <docs-demo-card title="Lazy Loading & Custom Template" description="Async loadData with custom ng-template[piTreeNode] rendering.">
+    <docs-demo-card title="Lazy Loading & Custom Template" description="Async loadData with custom ng-template[piTreeNode] rendering." [code]="lazyCode">
         <div class="max-w-md">
             <pi-tree [nodes]="asyncNodes" [loadData]="loadChildren" showIcon>
                 <ng-template piTreeNode let-node let-loading="loading">
@@ -53,7 +53,7 @@
         </div>
     </docs-demo-card>
 
-    <docs-demo-card title="Virtual Scroll (200 nodes)" description="Powered by @ng-pi/base/virtual-scroll when virtualHeight is set.">
+    <docs-demo-card title="Virtual Scroll (200 nodes)" description="Powered by @ng-pi/base/virtual-scroll when virtualHeight is set." [code]="virtualCode">
         <div class="max-w-md">
             <pi-tree [nodes]="virtualNodes" [virtualHeight]="200" showIcon />
         </div>

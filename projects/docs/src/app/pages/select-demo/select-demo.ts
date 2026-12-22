@@ -38,6 +38,37 @@ import { IPiSelectOption, PiSelect } from '@ng-pi/data-entry/select';
 export class SelectExampleComponent {
     protected readonly singleVal = signal<string | null>('ng');
     protected readonly multiVal = signal<readonly string[]>(['ng', 'tw']);
+    protected readonly options: readonly IPiSelectOption[] = [
+        { value: 'ng', label: 'Angular 22' },
+        { value: 'tw', label: 'Tailwind CSS v4' },
+        { value: 'ts', label: 'TypeScript 5.8' },
+        { value: 'legacy', label: 'Legacy Mode', disabled: true },
+    ];
+}`;
+
+    protected readonly uxOptionsCode = `import { Component, signal } from '@angular/core';
+import { IPiSelectOption, PiSelect } from '@ng-pi/data-entry/select';
+
+@Component({
+    selector: 'app-select-ux-example',
+    imports: [PiSelect],
+    template: \`
+        <pi-select
+            [options]="options"
+            [(value)]="noIconVal"
+            [showSelectedIcon]="false"
+            clearable
+        />
+        <pi-select
+            [options]="options"
+            [(value)]="autoSelectVal"
+            [autoSelectFirst]="true"
+            clearable
+            placeholder="Click to auto-select first"
+        />
+    \`,
+})
+export class SelectUxExampleComponent {
     protected readonly noIconVal = signal<string | null>('tw');
     protected readonly autoSelectVal = signal<string | null>(null);
     protected readonly options: readonly IPiSelectOption[] = [
