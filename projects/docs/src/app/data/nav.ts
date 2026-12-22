@@ -22,7 +22,14 @@ export const DOCS_CATEGORY_I18N_KEY = {
     'Data Display': 'NAV.CATEGORIES.DATA_DISPLAY',
     Feedback: 'NAV.CATEGORIES.FEEDBACK',
     Geo: 'NAV.CATEGORIES.GEO',
-    Specialized: 'NAV.CATEGORIES.SPECIALIZED',
+    'Pi Command': 'NAV.CATEGORIES.PI_COMMAND',
+    'Pi OTP Input': 'NAV.CATEGORIES.PI_OTP_INPUT',
+    'Pi Rate': 'NAV.CATEGORIES.PI_RATE',
+    'Pi Transfer': 'NAV.CATEGORIES.PI_TRANSFER',
+    'Pi Calendar': 'NAV.CATEGORIES.PI_CALENDAR',
+    'Pi Schedule': 'NAV.CATEGORIES.PI_SCHEDULE',
+    'Pi Tour': 'NAV.CATEGORIES.PI_TOUR',
+    'Pi Watermark': 'NAV.CATEGORIES.PI_WATERMARK',
     'Pi Editor': 'NAV.CATEGORIES.PI_EDITOR',
     'Pi Calculator': 'NAV.CATEGORIES.PI_CALCULATOR',
     'Pi QR': 'NAV.CATEGORIES.PI_QR',
@@ -475,56 +482,106 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
         ],
     },
     {
-        name: 'Specialized',
+        name: 'Pi Command',
         items: [
             {
-                title: 'Command',
+                title: 'Pi Command',
                 subtitle: '⌘K',
                 route: '/components/command',
                 status: 'ready',
                 entryPoint: '@ng-pi/navigation/command',
+                icon: 'command',
             },
+        ],
+    },
+    {
+        name: 'Pi OTP Input',
+        items: [
             {
-                title: 'OTP Input',
+                title: 'Pi OTP Input',
+                subtitle: 'OTP',
                 route: '/components/otp-input',
                 status: 'ready',
                 entryPoint: '@ng-pi/data-entry/otp-input',
+                icon: 'key-round',
             },
+        ],
+    },
+    {
+        name: 'Pi Rate',
+        items: [
             {
-                title: 'Rate',
+                title: 'Pi Rate',
+                subtitle: 'Rating',
                 route: '/components/rate',
                 status: 'ready',
                 entryPoint: '@ng-pi/data-entry/rate',
+                icon: 'star',
             },
+        ],
+    },
+    {
+        name: 'Pi Transfer',
+        items: [
             {
-                title: 'Transfer',
+                title: 'Pi Transfer',
+                subtitle: 'Dual List',
                 route: '/components/transfer',
                 status: 'ready',
                 entryPoint: '@ng-pi/data-entry/transfer',
+                icon: 'arrow-left-right',
             },
+        ],
+    },
+    {
+        name: 'Pi Calendar',
+        items: [
             {
-                title: 'Calendar',
+                title: 'Pi Calendar',
+                subtitle: 'Month',
                 route: '/components/calendar',
                 status: 'ready',
                 entryPoint: '@ng-pi/data-display/calendar',
+                icon: 'calendar',
             },
+        ],
+    },
+    {
+        name: 'Pi Schedule',
+        items: [
             {
-                title: 'Schedule',
+                title: 'Pi Schedule',
+                subtitle: 'Timeline',
                 route: '/components/schedule',
                 status: 'ready',
                 entryPoint: '@ng-pi/data-display/schedule',
+                icon: 'calendar-clock',
             },
+        ],
+    },
+    {
+        name: 'Pi Tour',
+        items: [
             {
-                title: 'Tour',
+                title: 'Pi Tour',
+                subtitle: 'Guide',
                 route: '/components/tour',
                 status: 'ready',
                 entryPoint: '@ng-pi/feedback/tour',
+                icon: 'compass',
             },
+        ],
+    },
+    {
+        name: 'Pi Watermark',
+        items: [
             {
-                title: 'Watermark',
+                title: 'Pi Watermark',
+                subtitle: 'Canvas',
                 route: '/components/watermark',
                 status: 'ready',
                 entryPoint: '@ng-pi/feedback/watermark',
+                icon: 'stamp',
             },
         ],
     },
