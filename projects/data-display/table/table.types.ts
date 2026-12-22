@@ -30,6 +30,7 @@ export interface IPiTableCsvExportOptions {
     readonly onlySelected?: boolean;
     readonly columns?: readonly string[];
     readonly includeBom?: boolean;
+    readonly sanitizeFormulas?: boolean;
 }
 
 export type IPiTableFilterState = Readonly<Record<string, unknown>>;

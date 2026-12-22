@@ -29,21 +29,59 @@ export class TransferDemoPageComponent {
         this.lastMove.set(`${event.direction}: [${event.moveKeys.join(', ')}]`);
     }
 
-    protected readonly basicCode = `<pi-transfer
-    [dataSource]="permissions"
-    [(value)]="assignedKeys"
-    [titles]="['Available Permissions', 'Assigned Permissions']"
-    showSearch
-    (moved)="onMoved($event)"
-/>`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import { IPiTransferItem, IPiTransferMoveEvent, PiTransfer } from '@ng-pi/data-entry/transfer';
 
-    protected readonly oneWayCode = `<pi-transfer
-    [dataSource]="permissions"
-    [(value)]="oneWayKeys"
-    [titles]="['Catalog', 'Selected']"
-    oneWay
-    listHeight="220px"
-/>`;
+@Component({
+    selector: 'app-transfer-basic',
+    imports: [PiTransfer],
+    template: \`
+        <pi-transfer
+            [dataSource]="permissions"
+            [(value)]="assignedKeys"
+            [titles]="['Available Permissions', 'Assigned Permissions']"
+            showSearch
+            (moved)="onMoved($event)"
+        />
+    \`,
+})
+export class TransferBasicComponent {
+    readonly assignedKeys = signal<readonly string[]>(['users:read', 'billing:read']);
+    readonly lastMove = signal('—');
+    readonly permissions: readonly IPiTransferItem[] = [
+        { key: 'users:read', title: 'Read Users', description: 'List and inspect user profiles' },
+        { key: 'users:write', title: 'Write Users', description: 'Create and update user records' },
+        { key: 'billing:read', title: 'View Billing', description: 'Read invoices and subscriptions' },
+    ];
+
+    onMoved(event: IPiTransferMoveEvent): void {
+        this.lastMove.set(\`\${event.direction}: [\${event.moveKeys.join(', ')}]\`);
+    }
+}`;
+
+    protected readonly oneWayCode = `import { Component, signal } from '@angular/core';
+import { IPiTransferItem, PiTransfer } from '@ng-pi/data-entry/transfer';
+
+@Component({
+    selector: 'app-transfer-one-way',
+    imports: [PiTransfer],
+    template: \`
+        <pi-transfer
+            [dataSource]="permissions"
+            [(value)]="oneWayKeys"
+            [titles]="['Catalog', 'Selected']"
+            oneWay
+            listHeight="220px"
+        />
+    \`,
+})
+export class TransferOneWayComponent {
+    readonly oneWayKeys = signal<readonly string[]>(['users:read']);
+    readonly permissions: readonly IPiTransferItem[] = [
+        { key: 'users:read', title: 'Read Users' },
+        { key: 'audit:export', title: 'Export Audit Logs' },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'model', type: 'readonly string[]', defaultValue: '[]', description: 'Keys assigned to the target panel (FormValueControl + CVA).' },

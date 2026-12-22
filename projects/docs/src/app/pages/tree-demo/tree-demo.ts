@@ -75,18 +75,55 @@ export class TreeDemoPageComponent {
         this.searchValue.set((event.target as HTMLInputElement).value);
     }
 
-    protected readonly code = `<pi-tree
-    [nodes]="nodes"
-    checkable
-    [checkStrictly]="checkStrictly()"
-    [showLine]="showLine()"
-    [showIcon]="showIcon()"
-    [animated]="animated()"
-    [searchValue]="searchValue()"
-    [(expandedKeys)]="expandedKeys"
-    [(checkedKeys)]="checkedKeys"
-    [(selectedKeys)]="selectedKeys"
-/>`;
+    protected readonly code = `import { Component, signal } from '@angular/core';
+import { IPiTreeNode, PiTree } from '@ng-pi/data-display/tree';
+
+@Component({
+    selector: 'app-tree-basic',
+    imports: [PiTree],
+    template: \`
+        <pi-tree
+            [nodes]="nodes"
+            checkable
+            [checkStrictly]="checkStrictly()"
+            [showLine]="showLine()"
+            [showIcon]="showIcon()"
+            [animated]="animated()"
+            [searchValue]="searchValue()"
+            [(expandedKeys)]="expandedKeys"
+            [(checkedKeys)]="checkedKeys"
+            [(selectedKeys)]="selectedKeys"
+        />
+    \`,
+})
+export class TreeBasicComponent {
+    readonly expandedKeys = signal<readonly string[]>(['projects', 'ui']);
+    readonly checkedKeys = signal<readonly string[]>(['button']);
+    readonly selectedKeys = signal<readonly string[]>(['button']);
+    readonly checkStrictly = signal(false);
+    readonly showLine = signal(true);
+    readonly showIcon = signal(true);
+    readonly animated = signal(true);
+    readonly searchValue = signal('');
+
+    readonly nodes: readonly IPiTreeNode[] = [
+        {
+            key: 'projects',
+            title: 'projects',
+            children: [
+                {
+                    key: 'ui',
+                    title: 'ui',
+                    children: [
+                        { key: 'button', title: 'button.ts' },
+                        { key: 'tabs', title: 'tabs.ts' },
+                    ],
+                },
+            ],
+        },
+        { key: 'design', title: 'design' },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'nodes', kind: 'input', type: 'readonly IPiTreeNode[]', defaultValue: '[]', description: 'DATA_DISPLAY.TREE.API_NODES' },

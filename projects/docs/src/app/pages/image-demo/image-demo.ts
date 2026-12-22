@@ -63,34 +63,75 @@ export class ImageDemoPageComponent {
 
     protected readonly activeGalleryIndex = signal(0);
 
-    protected readonly basicCode = `<pi-image
-    [src]="heroPoster"
-    alt="@ng-pi Design System"
-    [width]="320"
-    [height]="200"
-    radius="lg"
-/>`;
+    protected readonly basicCode = `import { Component } from '@angular/core';
+import { PiImage } from '@ng-pi/data-display/image';
 
-    protected readonly galleryCode = `<pi-image-preview-group [(currentIndex)]="activeGalleryIndex">
-    @for (item of gallery; track item.alt) {
-        <pi-image [src]="item.src" [alt]="item.alt" [width]="180" [height]="112" />
-    }
-</pi-image-preview-group>`;
+@Component({
+    selector: 'app-image-basic',
+    imports: [PiImage],
+    template: \`
+        <pi-image
+            [src]="heroPoster"
+            alt="@ng-pi Design System"
+            [width]="320"
+            [height]="200"
+            radius="lg"
+        />
+    \`,
+})
+export class ImageBasicComponent {
+    readonly heroPoster = 'https://pi.tfe.id.vn/og-cover.png';
+}`;
 
-    protected readonly fallbackCode = `<pi-image
-    src="https://invalid.example.invalid/404.png"
-    [fallback]="fallbackPoster"
-    alt="Recovered via fallback"
-    [width]="220"
-    [height]="138"
-/>
-<pi-image
-    src="https://invalid.example.invalid/404.png"
-    alt="Broken image placeholder"
-    [width]="220"
-    [height]="138"
-    [preview]="false"
-/>`;
+    protected readonly galleryCode = `import { Component, signal } from '@angular/core';
+import { PiImage, PiImagePreviewGroup } from '@ng-pi/data-display/image';
+
+@Component({
+    selector: 'app-image-gallery',
+    imports: [PiImage, PiImagePreviewGroup],
+    template: \`
+        <pi-image-preview-group [(currentIndex)]="activeGalleryIndex">
+            @for (item of gallery; track item.alt) {
+                <pi-image [src]="item.src" [alt]="item.alt" [width]="180" [height]="112" />
+            }
+        </pi-image-preview-group>
+    \`,
+})
+export class ImageGalleryComponent {
+    readonly activeGalleryIndex = signal(0);
+    readonly gallery = [
+        { src: '/assets/slide-1.png', alt: 'Signal Primitives' },
+        { src: '/assets/slide-2.png', alt: 'Zero-CDK Overlay Engine' },
+        { src: '/assets/slide-3.png', alt: 'Virtual Scroll Viewport' },
+    ] as const;
+}`;
+
+    protected readonly fallbackCode = `import { Component } from '@angular/core';
+import { PiImage } from '@ng-pi/data-display/image';
+
+@Component({
+    selector: 'app-image-fallback',
+    imports: [PiImage],
+    template: \`
+        <pi-image
+            src="https://invalid.example.invalid/404.png"
+            [fallback]="fallbackPoster"
+            alt="Recovered via fallback"
+            [width]="220"
+            [height]="138"
+        />
+        <pi-image
+            src="https://invalid.example.invalid/404.png"
+            alt="Broken image placeholder"
+            [width]="220"
+            [height]="138"
+            [preview]="false"
+        />
+    \`,
+})
+export class ImageFallbackComponent {
+    readonly fallbackPoster = '/assets/fallback.png';
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'src', kind: 'input', type: 'string', defaultValue: "''", description: 'Image source URL or data URI.' },

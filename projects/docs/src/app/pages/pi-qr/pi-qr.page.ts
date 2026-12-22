@@ -160,11 +160,32 @@ export class QrExampleComponent {
     }
 }`;
 
-    protected readonly statusCode = `<pi-qr value="https://pi.tfe.id.vn" status="active" />
-<pi-qr value="https://pi.tfe.id.vn" status="loading" />
-<pi-qr value="https://pi.tfe.id.vn" status="expired" (refresh)="onRefresh()" />
-<pi-qr value="https://pi.tfe.id.vn" status="scanned" />
-<pi-qr value="https://pi.tfe.id.vn" icon="sparkles" />`;
+    protected readonly statusCode = `import { Component, signal } from '@angular/core';
+import { PI_QR_STATUS, PiQrComponent } from '@ng-pi/data-display/qr';
+
+@Component({
+    selector: 'app-qr-status',
+    imports: [PiQrComponent],
+    template: \`
+        <pi-qr value="https://pi.tfe.id.vn" status="active" />
+        <pi-qr value="https://pi.tfe.id.vn" status="loading" />
+        <pi-qr
+            value="https://pi.tfe.id.vn"
+            [status]="expiredStatus()"
+            (refresh)="onRefresh()"
+        />
+        <pi-qr value="https://pi.tfe.id.vn" status="scanned" />
+        <pi-qr value="https://pi.tfe.id.vn" icon="sparkles" />
+    \`,
+})
+export class QrStatusComponent {
+    readonly expiredStatus = signal<PI_QR_STATUS>('expired');
+
+    onRefresh(): void {
+        this.expiredStatus.set('loading');
+        setTimeout(() => this.expiredStatus.set('active'), 700);
+    }
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'input', type: 'string (required)', defaultValue: '—', description: 'Text, URL, or payload encoded into the QR matrix.' },

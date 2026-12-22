@@ -207,10 +207,19 @@ export class IconService {
         }
 
         return raw
-            .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
-            .replace(/<foreignObject[\s\S]*?>[\s\S]*?<\/foreignObject>/gi, '')
-            .replace(/\son[a-z]+\s*=\s*(['"])[\s\S]*?\1/gi, '')
-            .replace(/\s(href|xlink:href)\s*=\s*(['"])\s*javascript:[\s\S]*?\2/gi, '');
+            .replace(
+                /<(script|foreignObject|iframe|object|embed|style|animate|set|handler|listener|link|meta|base)\b[\s\S]*?<\/\1>/gi,
+                ''
+            )
+            .replace(
+                /<(script|foreignObject|iframe|object|embed|style|animate|set|handler|listener|link|meta|base)\b[^>]*\/?>/gi,
+                ''
+            )
+            .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+            .replace(
+                /\s(href|xlink:href|src|data)\s*=\s*(?:"\s*(?:javascript|vbscript|data:text\/html)[^"]*"|'\s*(?:javascript|vbscript|data:text\/html)[^']*'|\s*(?:javascript|vbscript|data:text\/html)[^\s>]+)/gi,
+                ''
+            );
     }
 
     private async _loadInitialSprites(urls: readonly string[]): Promise<void> {
@@ -391,7 +400,9 @@ export class IconService {
     }
 
     private _stripUnsafeNodesAndAttributes(root: Element): void {
-        const unsafeNodes = root.querySelectorAll('script, foreignObject, iframe, object, embed');
+        const unsafeNodes = root.querySelectorAll(
+            'script, foreignObject, iframe, object, embed, style, animate, set, handler, listener, link, meta, base'
+        );
         for (const node of Array.from(unsafeNodes)) {
             node.remove();
         }
@@ -400,12 +411,29 @@ export class IconService {
         for (const el of allElements) {
             for (const attr of Array.from(el.attributes)) {
                 const name = attr.name.toLowerCase();
-                const value = attr.value.trim().toLowerCase();
+                // Remove ASCII control chars & whitespace when inspecting URL protocols
+                const normalizedValue = attr.value
+                    .replace(/[\u0000-\u0020\u007f]+/g, '')
+                    .toLowerCase();
                 if (name.startsWith('on')) {
                     el.removeAttribute(attr.name);
                 } else if (
-                    (name === 'href' || name === 'xlink:href') &&
-                    (value.startsWith('javascript:') || value.startsWith('data:text/html'))
+                    name === 'href' ||
+                    name === 'xlink:href' ||
+                    name === 'src' ||
+                    name === 'data'
+                ) {
+                    if (
+                        normalizedValue.startsWith('javascript:') ||
+                        normalizedValue.startsWith('vbscript:') ||
+                        normalizedValue.startsWith('data:text/html') ||
+                        normalizedValue.startsWith('data:image/svg+xml')
+                    ) {
+                        el.removeAttribute(attr.name);
+                    }
+                } else if (
+                    name === 'style' &&
+                    /expression\s*\(|javascript:|vbscript:|data:text\/html/i.test(normalizedValue)
                 ) {
                     el.removeAttribute(attr.name);
                 }

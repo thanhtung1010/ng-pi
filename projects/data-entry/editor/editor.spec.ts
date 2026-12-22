@@ -56,6 +56,28 @@ describe('PiEditorComponent, sanitizeEditorHtml & JSON converters', () => {
         expect(clean).toContain('<a href="https://angular.dev" rel="noopener noreferrer">Good</a>');
     });
 
+    it('should strip svg, math, form, style, srcdoc, vbscript:, and control-char obfuscated URLs', () => {
+        const dirty =
+            '<svg onload="alert(1)"><script>alert(2)</script></svg>' +
+            '<math><mtext>x</mtext></math>' +
+            '<form action="https://evil.test"><input name="pw"></form>' +
+            '<style>body{display:none}</style>' +
+            '<iframe srcdoc="<script>alert(3)</script>"></iframe>' +
+            '<a href="java\tscript:alert(4)" target="_blank">Ctrl</a>' +
+            '<a href="vbscript:msgbox(1)">Vb</a>' +
+            '<img src="data:text/html,<script>alert(5)</script>" alt="x">';
+        const clean = sanitizeEditorHtml(dirty, true);
+
+        expect(clean).not.toContain('<svg');
+        expect(clean).not.toContain('<math');
+        expect(clean).not.toContain('<form');
+        expect(clean).not.toContain('<style');
+        expect(clean).not.toContain('srcdoc');
+        expect(clean).not.toContain('javascript:');
+        expect(clean).not.toContain('vbscript:');
+        expect(clean).not.toContain('data:text/html');
+    });
+
     it('should sanitize values passed through writeValue', () => {
         fixture.componentInstance.writeValue('<script>alert(1)</script><p><b>Hello</b></p>');
         fixture.detectChanges();

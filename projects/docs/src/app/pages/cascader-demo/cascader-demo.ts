@@ -78,22 +78,82 @@ export class CascaderDemoPageComponent {
         ];
     };
 
-    protected readonly basicCode = `<pi-cascader
-    [(value)]="location"
-    [options]="options"
-    searchable
-    clearable
-    placeholder="Select location"
-/>
-<pi-cascader [(value)]="hoverPath" [options]="options" expandTrigger="hover" />
-<pi-cascader [(value)]="lazyPath" [options]="lazyOptions" [loadData]="loadChildren" />`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import { IPiCascaderOption, PiCascader } from '@ng-pi/data-entry/cascader';
 
-    protected readonly statesCode = `<pi-cascader [(value)]="partialPath" [options]="options" changeOnSelect separator=" > " />
-<pi-cascader [options]="options" size="sm" placeholder="Small (32px)" />
-<pi-cascader [options]="options" size="lg" placeholder="Large (40px)" />
-<pi-cascader [options]="options" disabled placeholder="Disabled" />
-<pi-cascader [options]="options" status="error" placeholder="Error state" />
-<pi-cascader [options]="options" status="warning" placeholder="Warning state" />`;
+@Component({
+    selector: 'app-cascader-basic',
+    imports: [PiCascader],
+    template: \`
+        <pi-cascader
+            [(value)]="location"
+            [options]="options"
+            searchable
+            clearable
+            placeholder="Select location"
+        />
+        <pi-cascader [(value)]="hoverPath" [options]="options" expandTrigger="hover" />
+        <pi-cascader [(value)]="lazyPath" [options]="lazyOptions" [loadData]="loadChildren" />
+    \`,
+})
+export class CascaderBasicComponent {
+    readonly location = signal<readonly string[] | null>(['vn', 'hcm', 'd1']);
+    readonly hoverPath = signal<readonly string[] | null>(null);
+    readonly lazyPath = signal<readonly string[] | null>(null);
+
+    readonly options: readonly IPiCascaderOption[] = [
+        {
+            value: 'vn',
+            label: 'Vietnam',
+            children: [
+                {
+                    value: 'hcm',
+                    label: 'Ho Chi Minh City',
+                    children: [
+                        { value: 'd1', label: 'District 1' },
+                        { value: 'td', label: 'Thu Duc City' },
+                    ],
+                },
+            ],
+        },
+    ];
+
+    readonly lazyOptions: readonly IPiCascaderOption[] = [
+        { value: 'cloud', label: 'Cloud Infrastructure', isLeaf: false },
+        { value: 'data', label: 'Data & Analytics', isLeaf: false },
+    ];
+
+    readonly loadChildren = async (opt: IPiCascaderOption): Promise<readonly IPiCascaderOption[]> => [
+        { value: \`\${opt.value}-us\`, label: \`\${opt.label} — US East\`, isLeaf: true },
+        { value: \`\${opt.value}-ap\`, label: \`\${opt.label} — Asia Pacific\`, isLeaf: true },
+    ];
+}`;
+
+    protected readonly statesCode = `import { Component, signal } from '@angular/core';
+import { IPiCascaderOption, PiCascader } from '@ng-pi/data-entry/cascader';
+
+@Component({
+    selector: 'app-cascader-states',
+    imports: [PiCascader],
+    template: \`
+        <pi-cascader [(value)]="partialPath" [options]="options" changeOnSelect separator=" > " />
+        <pi-cascader [options]="options" size="sm" placeholder="Small (32px)" />
+        <pi-cascader [options]="options" size="lg" placeholder="Large (40px)" />
+        <pi-cascader [options]="options" disabled placeholder="Disabled" />
+        <pi-cascader [options]="options" status="error" placeholder="Error state" />
+        <pi-cascader [options]="options" status="warning" placeholder="Warning state" />
+    \`,
+})
+export class CascaderStatesComponent {
+    readonly partialPath = signal<readonly string[] | null>(['vn', 'hn']);
+    readonly options: readonly IPiCascaderOption[] = [
+        {
+            value: 'vn',
+            label: 'Vietnam',
+            children: [{ value: 'hn', label: 'Hanoi', children: [{ value: 'hk', label: 'Hoan Kiem' }] }],
+        },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'options', kind: 'input', type: 'readonly IPiCascaderOption[]', defaultValue: '[]', description: 'Hierarchical option tree.' },

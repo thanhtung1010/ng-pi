@@ -268,4 +268,49 @@ describe('PiTable', () => {
             ['Name,"Note, ""Detail""",City', 'Bob,"Line 1\nLine 2",Đà Nẵng'].join('\r\n')
         );
     });
+
+    it('should neutralize CSV formula injection payloads by default and allow opting out', () => {
+        fixture.componentRef.setInput('columns', [
+            { key: 'label', title: 'Label' },
+            { key: 'payload', title: 'Payload' },
+        ]);
+        fixture.componentRef.setInput('data', [
+            { id: '1', label: 'cmd', payload: "=CMD|' /C calc'!A0" },
+            { id: '2', label: 'plus', payload: '+1+1' },
+            { id: '3', label: 'minus', payload: '-2' },
+            { id: '4', label: 'at', payload: '@SUM(A1:A2)' },
+            { id: '5', label: 'ws', payload: '  =HYPERLINK("https://evil.test")' },
+            { id: '6', label: 'tab', payload: '\t=1+2' },
+        ]);
+        fixture.detectChanges();
+
+        const safeCsv = fixture.componentInstance.exportCsv({ includeBom: false });
+        expect(safeCsv).toBe(
+            [
+                'Label,Payload',
+                `cmd,'=CMD|' /C calc'!A0`,
+                `plus,'+1+1`,
+                `minus,'-2`,
+                `at,'@SUM(A1:A2)`,
+                `ws,"'  =HYPERLINK(""https://evil.test"")"`,
+                `tab,'\t=1+2`,
+            ].join('\r\n')
+        );
+
+        const rawCsv = fixture.componentInstance.exportCsv({
+            includeBom: false,
+            sanitizeFormulas: false,
+        });
+        expect(rawCsv).toContain("cmd,=CMD|' /C calc'!A0");
+    });
+
+    it('should reject prototype pollution keys in setFilter', () => {
+        fixture.componentInstance.setFilter('__proto__', { polluted: true });
+        fixture.componentInstance.setFilter('constructor', 'evil');
+        fixture.componentInstance.setFilter('prototype', 'evil');
+        fixture.componentInstance.setFilter('status', 'active');
+
+        expect(fixture.componentInstance.filters()).toEqual({ status: 'active' });
+        expect(({} as Record<string, unknown>)['polluted']).toBeUndefined();
+    });
 });

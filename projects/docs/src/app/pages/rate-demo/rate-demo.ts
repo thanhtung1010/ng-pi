@@ -26,21 +26,68 @@ export class RateDemoPageComponent {
         'Wonderful',
     ];
 
-    protected readonly basicCode = `<pi-rate
-    [(value)]="basicValue"
-    [tooltips]="ratingTooltips"
-    showTooltipLabel
-    (hoverChange)="hoveredValue.set($event)"
-/>`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import { PiRate } from '@ng-pi/data-entry/rate';
 
-    protected readonly precisionCode = `<pi-rate [(value)]="basicValue" [step]="1" size="md" />
-<pi-rate [(value)]="halfValue" [step]="0.5" size="lg" />
-<pi-rate [(value)]="quarterValue" [step]="0.25" size="lg" />`;
+@Component({
+    selector: 'app-rate-basic',
+    imports: [PiRate],
+    template: \`
+        <pi-rate
+            [(value)]="basicValue"
+            [tooltips]="ratingTooltips"
+            showTooltipLabel
+            (hoverChange)="hoveredValue.set($event)"
+        />
+    \`,
+})
+export class RateBasicComponent {
+    readonly basicValue = signal(3);
+    readonly hoveredValue = signal(0);
+    readonly ratingTooltips: readonly string[] = [
+        'Terrible',
+        'Bad',
+        'Normal',
+        'Good',
+        'Wonderful',
+    ];
+}`;
 
-    protected readonly iconsCode = `<pi-rate [(value)]="heartValue" icon="heart" [step]="0.25" size="lg" />
-<pi-rate [(value)]="boltValue" icon="bolt" [step]="0.5" size="md" />
-<pi-rate [value]="4" readonly size="sm" />
-<pi-rate [value]="3" disabled />`;
+    protected readonly precisionCode = `import { Component, signal } from '@angular/core';
+import { PiRate } from '@ng-pi/data-entry/rate';
+
+@Component({
+    selector: 'app-rate-precision',
+    imports: [PiRate],
+    template: \`
+        <pi-rate [(value)]="basicValue" [step]="1" size="md" />
+        <pi-rate [(value)]="halfValue" [step]="0.5" size="lg" />
+        <pi-rate [(value)]="quarterValue" [step]="0.25" size="lg" />
+    \`,
+})
+export class RatePrecisionComponent {
+    readonly basicValue = signal(3);
+    readonly halfValue = signal(3.5);
+    readonly quarterValue = signal(2.75);
+}`;
+
+    protected readonly iconsCode = `import { Component, signal } from '@angular/core';
+import { PiRate } from '@ng-pi/data-entry/rate';
+
+@Component({
+    selector: 'app-rate-icons',
+    imports: [PiRate],
+    template: \`
+        <pi-rate [(value)]="heartValue" icon="heart" [step]="0.25" size="lg" />
+        <pi-rate [(value)]="boltValue" icon="bolt" [step]="0.5" size="md" />
+        <pi-rate [value]="4" readonly size="sm" />
+        <pi-rate [value]="3" disabled />
+    \`,
+})
+export class RateIconsComponent {
+    readonly heartValue = signal(4.25);
+    readonly boltValue = signal(3.5);
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'model', type: 'number', defaultValue: '0', description: 'Current rating value (FormValueControl + CVA).' },

@@ -38,22 +38,68 @@ export class MentionDemoPageComponent {
         setTimeout(() => this.isLoading.set(false), 350);
     }
 
-    protected readonly basicCode = `<pi-mention
-    [(value)]="comment"
-    [options]="people"
-    [prefix]="['@', '#']"
-    placeholder="Type @ or # to mention someone..."
-    (mentionSelect)="onMentionSelect($event)"
-/>`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import {
+    IPiMentionOption,
+    IPiMentionSelectEvent,
+    PiMention,
+} from '@ng-pi/data-entry/mention';
 
-    protected readonly customTplCode = `<pi-mention [(value)]="singleLine" [options]="people" [multiline]="false" size="lg">
-    <ng-template piMentionOption let-opt let-prefix="prefix">
-        <div class="flex items-center justify-between gap-3 w-full">
-            <span class="font-medium">{{ prefix }}{{ opt.value }}</span>
-            <span class="text-xs text-pi-text-muted">{{ opt.description }}</span>
-        </div>
-    </ng-template>
-</pi-mention>`;
+@Component({
+    selector: 'app-mention-basic',
+    imports: [PiMention],
+    template: \`
+        <pi-mention
+            [(value)]="comment"
+            [options]="people"
+            [prefix]="['@', '#']"
+            placeholder="Type @ or # to mention someone..."
+            (mentionSelect)="onMentionSelect($event)"
+        />
+    \`,
+})
+export class MentionBasicComponent {
+    readonly comment = signal('Reviewing v1.5.0 with @alice ');
+    readonly lastMention = signal('—');
+    readonly people: readonly IPiMentionOption[] = [
+        { value: 'alice', label: 'Alice Nguyen', description: 'Design Systems Lead', icon: 'user' },
+        { value: 'bob', label: 'Bob Tran', description: 'Angular Architect', icon: 'user' },
+        { value: 'frontend', label: 'Frontend Guild', description: 'Channel', icon: 'users' },
+    ];
+
+    onMentionSelect(evt: IPiMentionSelectEvent): void {
+        this.lastMention.set(\`\${evt.prefix}\${evt.option.value}\`);
+    }
+}`;
+
+    protected readonly customTplCode = `import { Component, signal } from '@angular/core';
+import {
+    IPiMentionOption,
+    PiMention,
+    PiMentionOptionDirective,
+} from '@ng-pi/data-entry/mention';
+
+@Component({
+    selector: 'app-mention-custom',
+    imports: [PiMention, PiMentionOptionDirective],
+    template: \`
+        <pi-mention [(value)]="singleLine" [options]="people" [multiline]="false" size="lg">
+            <ng-template piMentionOption let-opt let-prefix="prefix">
+                <div class="flex items-center justify-between gap-3 w-full">
+                    <span class="font-medium">{{ prefix }}{{ opt.value }}</span>
+                    <span class="text-xs text-pi-text-muted">{{ opt.description }}</span>
+                </div>
+            </ng-template>
+        </pi-mention>
+    \`,
+})
+export class MentionCustomComponent {
+    readonly singleLine = signal('');
+    readonly people: readonly IPiMentionOption[] = [
+        { value: 'alice', label: 'Alice Nguyen', description: 'Design Systems Lead', icon: 'user' },
+        { value: 'bob', label: 'Bob Tran', description: 'Angular Architect', icon: 'user' },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'model', type: 'string', defaultValue: "''", description: 'Text content with mentions (FormValueControl + CVA).' },

@@ -99,17 +99,59 @@ export class ScheduleDemoPageComponent {
         },
     ];
 
-    protected readonly basicCode = `<pi-schedule
-    [events]="events"
-    [(view)]="currentView"
-    [(date)]="activeDate"
-    [startHour]="7"
-    [endHour]="21"
-    [slotDuration]="60"
-    (eventClick)="onEventClick($event)"
-    (slotClick)="onSlotClick($event)"
-    (rangeChange)="onRangeChange($event)"
-/>`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import {
+    IPiScheduleEvent,
+    IPiScheduleRangeChange,
+    IPiScheduleSlotClick,
+    PI_SCHEDULE_VIEW,
+    PiSchedule,
+} from '@ng-pi/data-display/schedule';
+
+@Component({
+    selector: 'app-schedule-basic',
+    imports: [PiSchedule],
+    template: \`
+        <pi-schedule
+            [events]="events"
+            [(view)]="currentView"
+            [(date)]="activeDate"
+            [startHour]="7"
+            [endHour]="21"
+            [slotDuration]="60"
+            (eventClick)="onEventClick($event)"
+            (slotClick)="onSlotClick($event)"
+            (rangeChange)="onRangeChange($event)"
+        />
+    \`,
+})
+export class ScheduleBasicComponent {
+    readonly currentView = signal<PI_SCHEDULE_VIEW>('week');
+    readonly activeDate = signal(new Date());
+    readonly lastAction = signal('');
+    readonly events: readonly IPiScheduleEvent[] = [
+        {
+            id: 'standup',
+            title: 'Daily Standup',
+            start: new Date(2026, 11, 22, 9, 0),
+            end: new Date(2026, 11, 22, 9, 45),
+            category: 'Team',
+            color: 'var(--pi-info)',
+        },
+    ];
+
+    onEventClick(event: IPiScheduleEvent): void {
+        this.lastAction.set(\`Clicked: \${event.title}\`);
+    }
+
+    onSlotClick(slot: IPiScheduleSlotClick): void {
+        this.lastAction.set(\`Slot: \${slot.date.toDateString()}\`);
+    }
+
+    onRangeChange(range: IPiScheduleRangeChange): void {
+        this.lastAction.set(\`Range: \${range.view}\`);
+    }
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'events', kind: 'input', type: 'readonly IPiScheduleEvent[]', defaultValue: '[]', description: 'List of timed or all-day schedule events.' },

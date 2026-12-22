@@ -31,12 +31,37 @@ export class DateRangePickerDemoPageComponent {
         { label: 'Q4 2026', value: { start: '2026-10-01', end: '2026-12-31' } },
     ];
 
-    protected readonly basicCode = `<pi-date-range-picker
-    [(value)]="range"
-    [presets]="presets"
-    minDate="2026-01-01"
-    maxDate="2027-12-31"
-/>`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import {
+    IPiDateRangePreset,
+    IPiDateRangeValue,
+    PiDateRangePicker,
+} from '@ng-pi/data-entry/date-range-picker';
+
+@Component({
+    selector: 'app-date-range-picker-basic',
+    imports: [PiDateRangePicker],
+    template: \`
+        <pi-date-range-picker
+            [(value)]="range"
+            [presets]="presets"
+            minDate="2026-01-01"
+            maxDate="2027-12-31"
+        />
+    \`,
+})
+export class DateRangePickerBasicComponent {
+    readonly range = signal<IPiDateRangeValue | null>({
+        start: '2026-12-10',
+        end: '2026-12-20',
+    });
+
+    readonly presets: readonly IPiDateRangePreset[] = [
+        { label: 'Last 7 days', value: { start: '2026-12-14', end: '2026-12-20' } },
+        { label: 'This month', value: { start: '2026-12-01', end: '2026-12-31' } },
+        { label: 'Q4 2026', value: { start: '2026-10-01', end: '2026-12-31' } },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'model', type: 'IPiDateRangeValue | null', defaultValue: 'null', description: 'Selected { start, end } ISO date range (FormValueControl + CVA).' },

@@ -14,23 +14,46 @@ export class WatermarkDemoPageComponent {
     protected readonly multiLines: readonly string[] = ['@ng-pi Confidential', '2026-12-20'];
     protected readonly customRotate = signal(-18);
 
-    protected readonly basicCode = `<pi-watermark content="@ng-pi UI">
-    <div class="h-52 rounded-lg border border-pi-border bg-pi-bg-subtle p-6">
-        Protected report preview content...
-    </div>
-</pi-watermark>`;
+    protected readonly basicCode = `import { Component } from '@angular/core';
+import { PiWatermark } from '@ng-pi/feedback/watermark';
 
-    protected readonly multiLineCode = `<pi-watermark
-    [content]="['@ng-pi Confidential', '2026-12-20']"
-    [rotate]="-18"
-    [gap]="[90, 80]"
-    [opacity]="0.22"
-    antiTamper
->
-    <div class="h-56 rounded-lg border border-pi-border bg-pi-surface p-6">
-        Try deleting .pi-watermark-layer in DevTools — MutationObserver restores it immediately!
-    </div>
-</pi-watermark>`;
+@Component({
+    selector: 'app-watermark-basic',
+    imports: [PiWatermark],
+    template: \`
+        <pi-watermark content="@ng-pi UI">
+            <div class="h-52 rounded-lg border border-pi-border bg-pi-bg-subtle p-6">
+                Protected report preview content...
+            </div>
+        </pi-watermark>
+    \`,
+})
+export class WatermarkBasicComponent {}`;
+
+    protected readonly multiLineCode = `import { Component, signal } from '@angular/core';
+import { PiWatermark } from '@ng-pi/feedback/watermark';
+
+@Component({
+    selector: 'app-watermark-multi-line',
+    imports: [PiWatermark],
+    template: \`
+        <pi-watermark
+            [content]="multiLines"
+            [rotate]="customRotate()"
+            [gap]="[90, 80]"
+            [opacity]="0.22"
+            antiTamper
+        >
+            <div class="h-56 rounded-lg border border-pi-border bg-pi-surface p-6">
+                Try deleting .pi-watermark-layer in DevTools — MutationObserver restores it immediately!
+            </div>
+        </pi-watermark>
+    \`,
+})
+export class WatermarkMultiLineComponent {
+    readonly multiLines: readonly string[] = ['@ng-pi Confidential', '2026-12-20'];
+    readonly customRotate = signal(-18);
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'content', kind: 'input', type: 'string | readonly string[]', defaultValue: "''", description: 'Single-line or multi-line watermark text rendered as a crisp staggered SVG tile.' },

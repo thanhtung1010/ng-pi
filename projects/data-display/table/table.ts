@@ -118,8 +118,38 @@ function clampColumnWidth(width: number, col: IPiTableColumn): number {
     return Math.round(Math.min(max, Math.max(min, width)));
 }
 
-function escapeCsvCell(value: unknown): string {
-    const str = value === null || value === undefined ? '' : String(value);
+const UNSAFE_OBJECT_KEYS: ReadonlySet<string> = new Set([
+    '__proto__',
+    'constructor',
+    'prototype',
+]);
+
+function readSafeProperty(obj: Record<string, unknown>, key: string): unknown {
+    if (UNSAFE_OBJECT_KEYS.has(key) || !Object.prototype.hasOwnProperty.call(obj, key)) {
+        return undefined;
+    }
+    return obj[key];
+}
+
+function neutralizeCsvFormula(str: string): string {
+    // Match optional leading horizontal whitespace followed by spreadsheet formula triggers
+    // (=, +, -, @) or leading tab / carriage return.
+    if (/^[\s\u00a0]*[=+\-@\t\r]/.test(str)) {
+        return `'${str}`;
+    }
+    return str;
+}
+
+function sanitizeDownloadFilename(filename: string): string {
+    const cleaned = filename
+        .replace(/[\u0000-\u001f\u007f\\/]+/g, '_')
+        .trim();
+    return cleaned || CSV_DEFAULT_FILENAME;
+}
+
+function escapeCsvCell(value: unknown, sanitizeFormulas = true): string {
+    const raw = value === null || value === undefined ? '' : String(value);
+    const str = sanitizeFormulas ? neutralizeCsvFormula(raw) : raw;
     if (/[",\r\n]/.test(str)) {
         return `"${str.replace(/"/g, '""')}"`;
     }
@@ -834,16 +864,20 @@ export class PiTable {
     }
 
     setFilter(key: string, value: unknown): void {
+        if (UNSAFE_OBJECT_KEYS.has(key)) {
+            return;
+        }
         const next: Record<string, unknown> = { ...this.filters(), [key]: value };
         this.filters.set(next);
         this.filterChange.emit(next);
     }
 
     exportCsv(options?: IPiTableCsvExportOptions): string {
-        const filename = options?.filename ?? CSV_DEFAULT_FILENAME;
+        const filename = sanitizeDownloadFilename(options?.filename ?? CSV_DEFAULT_FILENAME);
         const includeHeaders = options?.includeHeaders ?? true;
         const onlySelected = options?.onlySelected ?? false;
         const includeBom = options?.includeBom ?? true;
+        const sanitizeFormulas = options?.sanitizeFormulas ?? true;
         const requestedCols = options?.columns;
 
         const allCols = this.columns();
@@ -859,17 +893,23 @@ export class PiTable {
             ? (() => {
                   const selectedSet = new Set(this.selectedKeys());
                   return allRows.filter((row, idx) =>
-                      selectedSet.has(String(row[keyField] ?? idx))
+                      selectedSet.has(String(readSafeProperty(row, keyField) ?? idx))
                   );
               })()
             : allRows;
 
         const lines: string[] = [];
         if (includeHeaders) {
-            lines.push(exportCols.map((col) => escapeCsvCell(col.title)).join(','));
+            lines.push(
+                exportCols.map((col) => escapeCsvCell(col.title, sanitizeFormulas)).join(',')
+            );
         }
         for (const row of rows) {
-            lines.push(exportCols.map((col) => escapeCsvCell(row[col.key])).join(','));
+            lines.push(
+                exportCols
+                    .map((col) => escapeCsvCell(readSafeProperty(row, col.key), sanitizeFormulas))
+                    .join(',')
+            );
         }
 
         const csvContent = `${includeBom ? UTF8_BOM : ''}${lines.join('\r\n')}`;

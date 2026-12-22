@@ -20,22 +20,51 @@ export class OtpInputDemoPageComponent {
         this.lastCompleted.set(val);
     }
 
-    protected readonly basicCode = `<pi-otp-input
-    [(value)]="code"
-    [length]="6"
-    [separatorIndex]="3"
-    (completed)="onComplete($event)"
-/>
-<pi-otp-input [(value)]="pin" [length]="4" mask />
-<pi-otp-input [(value)]="alphanumericCode" [length]="4" type="alphanumeric" />`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import { PiOtpInput } from '@ng-pi/data-entry/otp-input';
 
-    protected readonly statesCode = `<pi-otp-input [length]="4" size="sm" value="1234" />
-<pi-otp-input [length]="4" size="md" value="1234" />
-<pi-otp-input [length]="4" size="lg" value="1234" />
-<pi-otp-input [length]="4" value="1234" disabled />
-<pi-otp-input [length]="4" value="1234" readonly />
-<pi-otp-input [length]="4" value="12" status="error" />
-<pi-otp-input [length]="4" value="12" status="warning" />`;
+@Component({
+    selector: 'app-otp-basic',
+    imports: [PiOtpInput],
+    template: \`
+        <pi-otp-input
+            [(value)]="code"
+            [length]="6"
+            [separatorIndex]="3"
+            (completed)="onComplete($event)"
+        />
+        <pi-otp-input [(value)]="pin" [length]="4" mask />
+        <pi-otp-input [(value)]="alphanumericCode" [length]="4" type="alphanumeric" />
+    \`,
+})
+export class OtpBasicComponent {
+    readonly code = signal('314159');
+    readonly pin = signal('');
+    readonly alphanumericCode = signal('A7B9');
+    readonly lastCompleted = signal<string | null>(null);
+
+    onComplete(val: string): void {
+        this.lastCompleted.set(val);
+    }
+}`;
+
+    protected readonly statesCode = `import { Component } from '@angular/core';
+import { PiOtpInput } from '@ng-pi/data-entry/otp-input';
+
+@Component({
+    selector: 'app-otp-states',
+    imports: [PiOtpInput],
+    template: \`
+        <pi-otp-input [length]="4" size="sm" value="1234" />
+        <pi-otp-input [length]="4" size="md" value="1234" />
+        <pi-otp-input [length]="4" size="lg" value="1234" />
+        <pi-otp-input [length]="4" value="1234" disabled />
+        <pi-otp-input [length]="4" value="1234" readonly />
+        <pi-otp-input [length]="4" value="12" status="error" />
+        <pi-otp-input [length]="4" value="12" status="warning" />
+    \`,
+})
+export class OtpStatesComponent {}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'model', type: 'string', defaultValue: "''", description: 'Concatenated OTP string (FormValueControl + CVA).' },

@@ -32,6 +32,20 @@ function formatDimension(value: string | number | null): string | null {
     return typeof value === 'number' ? `${value}px` : value;
 }
 
+function sanitizeImageUrl(raw: string): string {
+    const cleaned = raw.replace(/[\u0000-\u001f\u007f]+/g, '').trim();
+    if (!cleaned) return '';
+    const lower = cleaned.toLowerCase();
+    if (
+        lower.startsWith('javascript:') ||
+        lower.startsWith('vbscript:') ||
+        lower.startsWith('data:text/html')
+    ) {
+        return '';
+    }
+    return cleaned;
+}
+
 @Component({
     selector: 'pi-image',
     imports: [IconComponent, PiImageLightbox],
@@ -72,13 +86,13 @@ export class PiImage {
 
     protected readonly activeSrc = computed(() => {
         if (this._usedFallback()) {
-            return this.fallback();
+            return sanitizeImageUrl(this.fallback());
         }
-        return this.src();
+        return sanitizeImageUrl(this.src());
     });
 
     protected readonly resolvedPreviewSrc = computed(
-        () => this.previewSrc() || this.activeSrc()
+        () => sanitizeImageUrl(this.previewSrc()) || this.activeSrc()
     );
 
     protected readonly resolvedWidth = computed(() => formatDimension(this.width()));

@@ -220,44 +220,124 @@ export class TableExampleComponent {
     ];
 }`;
 
-    protected readonly virtualCode = `<pi-table
-    [columns]="virtualColumns"
-    [data]="virtualData"
-    [virtualScroll]="true"
-    [stickyHeader]="true"
-    [rowHeight]="44"
-    [scrollHeight]="360"
-    [showPagination]="false"
-/>`;
+    protected readonly virtualCode = `import { Component } from '@angular/core';
+import { IPiTableColumn, PiTable } from '@ng-pi/data-display/table';
 
-    protected readonly expandCode = `<pi-table
-    [columns]="columns"
-    [data]="rows"
-    [(expandedRowKeys)]="expandedRowKeys"
-    [expandRowByClick]="expandRowByClick()"
-    (expandChange)="onExpandChange($event)"
->
-    <ng-template piTableExpand let-row let-index="index">
-        <div class="text-xs text-pi-text-secondary">
-            <strong>#{{ index + 1 }} {{ row['name'] }}</strong> — {{ row['bio'] }}
-        </div>
-    </ng-template>
-</pi-table>`;
+@Component({
+    selector: 'app-table-virtual',
+    imports: [PiTable],
+    template: \`
+        <pi-table
+            [columns]="virtualColumns"
+            [data]="virtualData"
+            [virtualScroll]="true"
+            [stickyHeader]="true"
+            [rowHeight]="44"
+            [scrollHeight]="360"
+            [showPagination]="false"
+        />
+    \`,
+})
+export class TableVirtualComponent {
+    readonly virtualColumns: readonly IPiTableColumn[] = [
+        { key: 'id', title: 'ID', width: '90px' },
+        { key: 'name', title: 'Member', width: '200px' },
+        { key: 'department', title: 'Department', width: '160px' },
+    ];
+    readonly virtualData = Array.from({ length: 10000 }, (_, i) => ({
+        id: \`#\${i + 1}\`,
+        name: \`Engineer \${i + 1}\`,
+        department: i % 2 === 0 ? 'Core UI' : 'Platform Ops',
+    }));
+}`;
 
-    protected readonly resizeExportCode = `<button pi-button size="sm" type="button" (click)="tableRef.exportCsv({ filename: 'members.csv' })">
-    Export CSV
-</button>
-<pi-table
-    #tableRef
-    [columns]="resizableColumns"
-    [data]="rows"
-    selectable
-    [(selectedKeys)]="selectedKeys"
-    [resizableColumns]="true"
-    [stickyHeader]="true"
-    [showPagination]="false"
-    (columnResize)="onColumnResize($event)"
-/>`;
+    protected readonly expandCode = `import { Component, signal } from '@angular/core';
+import {
+    IPiTableColumn,
+    IPiTableExpandEvent,
+    PI_TABLE_ROW_KEY,
+    PiTable,
+    PiTableExpandDirective,
+} from '@ng-pi/data-display/table';
+
+@Component({
+    selector: 'app-table-expand',
+    imports: [PiTable, PiTableExpandDirective],
+    template: \`
+        <pi-table
+            [columns]="columns"
+            [data]="rows"
+            [(expandedRowKeys)]="expandedRowKeys"
+            [expandRowByClick]="expandRowByClick()"
+            (expandChange)="onExpandChange($event)"
+        >
+            <ng-template piTableExpand let-row let-index="index">
+                <div class="text-xs text-pi-text-secondary">
+                    <strong>#{{ index + 1 }} {{ row['name'] }}</strong> — {{ row['bio'] }}
+                </div>
+            </ng-template>
+        </pi-table>
+    \`,
+})
+export class TableExpandComponent {
+    readonly expandedRowKeys = signal<readonly PI_TABLE_ROW_KEY[]>([]);
+    readonly expandRowByClick = signal(true);
+    readonly columns: readonly IPiTableColumn[] = [
+        { key: 'name', title: 'Name' },
+        { key: 'role', title: 'Role' },
+    ];
+    readonly rows = [
+        { id: '1', name: 'Elena Vance', role: 'Staff Engineer', bio: 'Core UI architecture.' },
+    ];
+
+    onExpandChange(event: IPiTableExpandEvent): void {
+        console.log(event.row['name'], event.expanded, event.keys);
+    }
+}`;
+
+    protected readonly resizeExportCode = `import { Component, signal } from '@angular/core';
+import { ButtonComponent } from '@ng-pi/base/button';
+import {
+    IPiTableColumn,
+    IPiTableColumnResizeEvent,
+    PiTable,
+} from '@ng-pi/data-display/table';
+
+@Component({
+    selector: 'app-table-resize-export',
+    imports: [ButtonComponent, PiTable],
+    template: \`
+        <button pi-button size="sm" type="button" (click)="tableRef.exportCsv({ filename: 'members.csv' })">
+            Export CSV
+        </button>
+        <pi-table
+            #tableRef
+            [columns]="resizableColumns"
+            [data]="rows"
+            selectable
+            [(selectedKeys)]="selectedKeys"
+            [resizableColumns]="true"
+            [stickyHeader]="true"
+            [showPagination]="false"
+            (columnResize)="onColumnResize($event)"
+        />
+    \`,
+})
+export class TableResizeExportComponent {
+    readonly selectedKeys = signal<readonly string[]>([]);
+    readonly resizableColumns: readonly IPiTableColumn[] = [
+        { key: 'name', title: 'Member', resizable: true, width: '200px', fixed: 'left' },
+        { key: 'role', title: 'Role', resizable: true, width: '180px' },
+    ];
+    readonly rows = [
+        { id: '1', name: 'Elena Vance', role: 'Staff Engineer' },
+        { id: '2', name: 'Marcus Chen', role: 'Product Designer' },
+    ];
+
+    onColumnResize(event: IPiTableColumnResizeEvent): void {
+        console.log(\`Resized \${event.key} to \${event.width}px\`);
+    }
+}`;
 
     protected readonly enterpriseCode = `import { Component, signal } from '@angular/core';
 import {

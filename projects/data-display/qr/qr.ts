@@ -25,16 +25,33 @@ import {
 
 const QUIET_ZONE_MODULES = 2;
 
+function escapeXmlAttr(raw: string): string {
+    return raw
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
 function isImageUrl(src: string): boolean {
+    const cleaned = src.replace(/[\u0000-\u001f\u007f]+/g, '').trim();
+    if (!cleaned) return false;
+    const lower = cleaned.toLowerCase();
+    if (lower.startsWith('javascript:') || lower.startsWith('vbscript:')) {
+        return false;
+    }
+    if (lower.startsWith('data:')) {
+        return /^data:image\/(png|jpeg|jpg|gif|webp|avif|svg\+xml);/i.test(cleaned);
+    }
     return (
-        src.startsWith('http://') ||
-        src.startsWith('https://') ||
-        src.startsWith('data:') ||
-        src.startsWith('blob:') ||
-        src.startsWith('/') ||
-        src.startsWith('./') ||
-        src.startsWith('../') ||
-        /\.(svg|png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(src)
+        lower.startsWith('http://') ||
+        lower.startsWith('https://') ||
+        lower.startsWith('blob:') ||
+        (cleaned.startsWith('/') && !cleaned.startsWith('//')) ||
+        cleaned.startsWith('./') ||
+        cleaned.startsWith('../') ||
+        /\.(svg|png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(cleaned)
     );
 }
 
@@ -120,7 +137,11 @@ export class PiQrComponent {
     download(filename = 'pi-qr', format: PI_QR_DOWNLOAD_FORMAT = 'png'): void {
         if (!isPlatformBrowser(this._platformId)) return;
 
-        const cleanName = filename.replace(/\.(svg|png)$/i, '') || 'pi-qr';
+        const cleanName =
+            filename
+                .replace(/\.(svg|png)$/i, '')
+                .replace(/[\u0000-\u001f\u007f\\/]+/g, '_')
+                .trim() || 'pi-qr';
         const svgMarkup = this._buildStandaloneSvgMarkup();
 
         if (format === 'svg') {
@@ -184,8 +205,8 @@ export class PiQrComponent {
 
         return [
             `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${vb} ${vb}" shape-rendering="crispEdges">`,
-            `<rect width="${vb}" height="${vb}" fill="${bg}"/>`,
-            `<path d="${pathData}" fill="${fg}"/>`,
+            `<rect width="${vb}" height="${vb}" fill="${escapeXmlAttr(bg)}"/>`,
+            `<path d="${escapeXmlAttr(pathData)}" fill="${escapeXmlAttr(fg)}"/>`,
             `</svg>`,
         ].join('');
     }

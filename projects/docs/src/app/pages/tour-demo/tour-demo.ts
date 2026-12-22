@@ -50,14 +50,47 @@ export class TourDemoPageComponent {
         this.statusMessage.set('Tour dismissed.');
     }
 
-    protected readonly basicCode = `<button pi-button variant="primary" (click)="startTour()">Start Tour</button>
-<pi-tour
-    [(open)]="tourOpen"
-    [(current)]="currentStep"
-    [steps]="steps"
-    (finished)="onTourFinished()"
-    (closed)="onTourClosed()"
-/>`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { IPiTourStep, PiTour } from '@ng-pi/feedback/tour';
+
+@Component({
+    selector: 'app-tour-basic',
+    imports: [ButtonComponent, PiTour],
+    template: \`
+        <button pi-button variant="primary" (click)="startTour()">Start Tour</button>
+        <pi-tour
+            [(open)]="tourOpen"
+            [(current)]="currentStep"
+            [steps]="steps"
+            (finished)="onTourFinished()"
+            (closed)="onTourClosed()"
+        />
+    \`,
+})
+export class TourBasicComponent {
+    readonly tourOpen = signal(false);
+    readonly currentStep = signal(0);
+    readonly statusMessage = signal('');
+    readonly steps: readonly IPiTourStep[] = [
+        { target: '#tour-step-create', title: '1. Create Records', description: 'Primary toolbar action.' },
+        { target: '#tour-step-filter', title: '2. Filter Data', description: 'Slice large datasets.' },
+        { target: '#tour-step-publish', title: '3. Publish', description: 'Ship your changes.' },
+    ];
+
+    startTour(): void {
+        this.currentStep.set(0);
+        this.tourOpen.set(true);
+    }
+
+    onTourFinished(): void {
+        this.statusMessage.set('Tour completed!');
+    }
+
+    onTourClosed(): void {
+        this.statusMessage.set('Tour dismissed.');
+    }
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'open', kind: 'model', type: 'boolean', defaultValue: 'false', description: 'Shows or hides the spotlight tour.' },

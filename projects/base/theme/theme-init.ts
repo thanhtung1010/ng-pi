@@ -14,6 +14,32 @@ export interface IPiThemeInitScriptOptions {
     readonly nonce?: string;
 }
 
+const ALLOWED_THEME_MODES: ReadonlySet<string> = new Set(['light', 'dark', 'system']);
+const ALLOWED_THEME_PRESETS: ReadonlySet<string> = new Set(['modern', 'pixel']);
+const ALLOWED_THEME_DENSITIES: ReadonlySet<string> = new Set([
+    'compact',
+    'default',
+    'comfortable',
+]);
+
+function serializeJsString(value: string): string {
+    return JSON.stringify(value)
+        .replace(/</g, '\\u003c')
+        .replace(/>/g, '\\u003e')
+        .replace(/&/g, '\\u0026')
+        .replace(/\u2028/g, '\\u2028')
+        .replace(/\u2029/g, '\\u2029');
+}
+
+function escapeAttr(value: string): string {
+    return value
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
 /**
  * Generates a zero-dependency, synchronous inline `<script>` string that applies
  * persisted theme mode, preset, density, and `colorScheme` on `<html>` before
@@ -23,16 +49,26 @@ export interface IPiThemeInitScriptOptions {
  * animation frame so initial paint never animates across the page.
  */
 export function getPiThemeInitScript(options: IPiThemeInitScriptOptions = {}): string {
-    const storageKey = JSON.stringify(options.storageKey ?? DEFAULT_PI_THEME_STORAGE_KEY);
-    const presetKey = JSON.stringify(
+    const rawDefaultMode = options.defaultMode ?? 'system';
+    const rawDefaultPreset = options.defaultPreset ?? 'modern';
+    const rawDefaultDensity = options.defaultDensity ?? 'default';
+
+    const storageKey = serializeJsString(options.storageKey ?? DEFAULT_PI_THEME_STORAGE_KEY);
+    const presetKey = serializeJsString(
         options.presetStorageKey ?? DEFAULT_PI_THEME_PRESET_STORAGE_KEY
     );
-    const densityKey = JSON.stringify(
+    const densityKey = serializeJsString(
         options.densityStorageKey ?? DEFAULT_PI_THEME_DENSITY_STORAGE_KEY
     );
-    const defaultMode = JSON.stringify(options.defaultMode ?? 'system');
-    const defaultPreset = JSON.stringify(options.defaultPreset ?? 'modern');
-    const defaultDensity = JSON.stringify(options.defaultDensity ?? 'default');
+    const defaultMode = serializeJsString(
+        ALLOWED_THEME_MODES.has(rawDefaultMode) ? rawDefaultMode : 'system'
+    );
+    const defaultPreset = serializeJsString(
+        ALLOWED_THEME_PRESETS.has(rawDefaultPreset) ? rawDefaultPreset : 'modern'
+    );
+    const defaultDensity = serializeJsString(
+        ALLOWED_THEME_DENSITIES.has(rawDefaultDensity) ? rawDefaultDensity : 'default'
+    );
     const nonceAttr = options.nonce ? ` nonce="${escapeAttr(options.nonce)}"` : '';
 
     const code =
@@ -57,10 +93,6 @@ export function getPiThemeInitScript(options: IPiThemeInitScriptOptions = {}): s
         `}catch(e){}})();`;
 
     return `<script${nonceAttr}>${code}</script>`;
-}
-
-function escapeAttr(value: string): string {
-    return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 }
 
 export const PI_THEME_INIT_SCRIPT: string = getPiThemeInitScript();

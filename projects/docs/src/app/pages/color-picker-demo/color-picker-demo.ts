@@ -15,11 +15,24 @@ export class ColorPickerDemoPageComponent {
     protected readonly format = signal<PI_COLOR_FORMAT>('hex');
     protected readonly accentColor = signal('rgb(16, 185, 129)');
 
-    protected readonly basicCode = `<pi-color-picker
-    [(value)]="brandColor"
-    [(format)]="format"
-    clearable
-/>`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import { PI_COLOR_FORMAT, PiColorPicker } from '@ng-pi/data-entry/color-picker';
+
+@Component({
+    selector: 'app-color-picker-basic',
+    imports: [PiColorPicker],
+    template: \`
+        <pi-color-picker
+            [(value)]="brandColor"
+            [(format)]="format"
+            clearable
+        />
+    \`,
+})
+export class ColorPickerBasicComponent {
+    readonly brandColor = signal('#6622cc');
+    readonly format = signal<PI_COLOR_FORMAT>('hex');
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'model', type: 'string', defaultValue: "'#6622cc'", description: 'Formatted color string in HEX, RGB, or HSV (FormValueControl + CVA).' },

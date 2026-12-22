@@ -24,6 +24,17 @@ const ICON_SIZES: Record<PI_AVATAR_SIZE, number> = {
     xl: 24,
 };
 
+function isSafeAvatarSrc(raw: string | undefined): boolean {
+    if (!raw) return false;
+    const cleaned = raw.replace(/[\u0000-\u001f\u007f]+/g, '').trim().toLowerCase();
+    if (!cleaned) return false;
+    return !(
+        cleaned.startsWith('javascript:') ||
+        cleaned.startsWith('vbscript:') ||
+        cleaned.startsWith('data:text/html')
+    );
+}
+
 @Component({
     selector: 'pi-avatar',
     imports: [IconComponent],
@@ -54,7 +65,9 @@ export class AvatarComponent {
         this._groupHidden() ? 'pi-avatar-host pi-avatar-host--hidden' : 'pi-avatar-host'
     );
 
-    protected readonly showImage = computed(() => Boolean(this.src()) && !this._imgFailed());
+    protected readonly showImage = computed(
+        () => isSafeAvatarSrc(this.src()) && !this._imgFailed()
+    );
 
     protected readonly initials = computed(() => {
         const raw = this.text()?.trim() ?? '';

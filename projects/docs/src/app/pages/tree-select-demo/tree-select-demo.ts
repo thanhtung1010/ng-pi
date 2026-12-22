@@ -57,14 +57,42 @@ export class TreeSelectDemoPageComponent {
         },
     ];
 
-    protected readonly basicCode = `<pi-tree-select
-    [(value)]="checkedNodes"
-    [nodes]="treeNodes"
-    checkable
-    searchable
-    defaultExpandAll
-    placeholder="Select teams..."
-/>`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import { IPiTreeSelectNode, PiTreeSelect } from '@ng-pi/data-entry/tree-select';
+
+@Component({
+    selector: 'app-tree-select-basic',
+    imports: [PiTreeSelect],
+    template: \`
+        <pi-tree-select
+            [(value)]="checkedNodes"
+            [nodes]="treeNodes"
+            checkable
+            searchable
+            defaultExpandAll
+            placeholder="Select teams..."
+        />
+    \`,
+})
+export class TreeSelectBasicComponent {
+    readonly checkedNodes = signal<string | readonly string[] | null>(['fe-angular', 'fe-css']);
+    readonly treeNodes: readonly IPiTreeSelectNode[] = [
+        {
+            key: 'eng',
+            title: 'Engineering',
+            children: [
+                {
+                    key: 'fe',
+                    title: 'Frontend',
+                    children: [
+                        { key: 'fe-angular', title: 'Angular Core' },
+                        { key: 'fe-css', title: 'Design Tokens' },
+                    ],
+                },
+            ],
+        },
+    ];
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'nodes', kind: 'input', type: 'readonly IPiTreeSelectNode[]', defaultValue: '[]', description: 'Hierarchical tree data.' },

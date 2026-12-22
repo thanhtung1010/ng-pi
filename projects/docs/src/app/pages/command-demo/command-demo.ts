@@ -72,27 +72,75 @@ export class CommandDemoPageComponent {
         this._commandService.open();
     }
 
-    protected readonly basicCode = `<button pi-button variant="primary" (click)="paletteOpen.set(true)">
-    Open Command Palette
-</button>
-<pi-command
-    [(open)]="paletteOpen"
-    [groups]="commandGroups"
-    [globalShortcut]="false"
-    (itemSelect)="onSelectCommand($event)"
-/>`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { IPiCommandGroup, IPiCommandItem, PiCommand } from '@ng-pi/navigation/command';
 
-    protected readonly serviceCode = `const commandService = inject(PiCommandService);
-const unregister = commandService.registerGroup('workspace', {
-    label: 'Workspace',
-    items: [
-        { id: 'sync', label: 'Sync Cache', action: () => syncCache() },
-    ],
-});
-commandService.open();
+@Component({
+    selector: 'app-command-basic',
+    imports: [ButtonComponent, PiCommand],
+    template: \`
+        <button pi-button variant="primary" (click)="paletteOpen.set(true)">
+            Open Command Palette
+        </button>
+        <pi-command
+            [(open)]="paletteOpen"
+            [groups]="commandGroups"
+            [globalShortcut]="false"
+            (itemSelect)="onSelectCommand($event)"
+        />
+    \`,
+})
+export class CommandBasicComponent {
+    readonly paletteOpen = signal(false);
+    readonly lastCommand = signal('—');
+    readonly commandGroups: readonly IPiCommandGroup[] = [
+        {
+            label: 'Quick Actions',
+            items: [
+                { id: 'new-file', label: 'New Component', icon: 'file-plus', shortcut: '⌘N' },
+                { id: 'run-build', label: 'Build Workspace', icon: 'hammer', shortcut: '⌘B' },
+            ],
+        },
+    ];
 
-<!-- Template -->
-<pi-command useService [globalShortcut]="false" />`;
+    onSelectCommand(item: IPiCommandItem): void {
+        this.lastCommand.set(\`\${item.label} (\${item.id})\`);
+    }
+}`;
+
+    protected readonly serviceCode = `import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { PiCommand, PiCommandService } from '@ng-pi/navigation/command';
+
+@Component({
+    selector: 'app-command-service',
+    imports: [ButtonComponent, PiCommand],
+    template: \`
+        <button pi-button (click)="commandService.open()">Open via Service</button>
+        <pi-command useService [globalShortcut]="false" />
+    \`,
+})
+export class CommandServiceComponent {
+    protected readonly commandService = inject(PiCommandService);
+    private readonly destroyRef = inject(DestroyRef);
+    readonly serviceLog = signal('—');
+
+    constructor() {
+        const unregister = this.commandService.registerGroup('workspace', {
+            label: 'Workspace',
+            items: [
+                {
+                    id: 'sync',
+                    label: 'Sync Workspace Cache',
+                    icon: 'refresh-cw',
+                    action: () => this.serviceLog.set('Sync Workspace Cache executed'),
+                },
+            ],
+        });
+        this.destroyRef.onDestroy(unregister);
+    }
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'open', kind: 'model', type: 'boolean', defaultValue: 'false', description: 'Controls command palette visibility.' },

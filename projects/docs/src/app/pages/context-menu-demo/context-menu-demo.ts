@@ -67,21 +67,68 @@ export class ContextMenuDemoPageComponent {
         });
     }
 
-    protected readonly basicCode = `<div
-    [piContextMenu]="menuItems"
-    [piContextMenuData]="{ id: 'canvas-1' }"
-    (itemSelect)="onItemSelect($event)"
->
-    Right-click anywhere here or press Shift+F10
-</div>`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import {
+    IPiContextMenuItem,
+    IPiContextMenuSelectEvent,
+    PiContextMenuDirective,
+} from '@ng-pi/navigation/context-menu';
 
-    protected readonly serviceCode = `private readonly contextMenu = inject(PiContextMenuService);
+@Component({
+    selector: 'app-context-menu-basic',
+    imports: [PiContextMenuDirective],
+    template: \`
+        <div
+            [piContextMenu]="menuItems"
+            [piContextMenuData]="{ id: 'canvas-1' }"
+            (itemSelect)="onItemSelect($event)"
+        >
+            Right-click anywhere here or press Shift+F10
+        </div>
+    \`,
+})
+export class ContextMenuBasicComponent {
+    readonly lastAction = signal('—');
+    readonly menuItems: readonly IPiContextMenuItem[] = [
+        { key: 'copy', label: 'Copy', icon: 'copy', shortcut: 'Ctrl+C' },
+        { key: 'div-1', divider: true },
+        { key: 'delete', label: 'Delete item', icon: 'trash-2', danger: true, shortcut: 'Del' },
+    ];
 
-openMenu(event: MouseEvent): void {
-    this.contextMenu.openAt(event.clientX, event.clientY, this.menuItems, {
-        data: { source: 'PiContextMenuService' },
-        onSelect: (evt) => console.log(evt.item.key, evt.data),
-    });
+    onItemSelect(event: IPiContextMenuSelectEvent): void {
+        this.lastAction.set(event.item.label ?? event.item.key);
+    }
+}`;
+
+    protected readonly serviceCode = `import { Component, inject, signal } from '@angular/core';
+import { ButtonComponent } from '@ng-pi/base/button';
+import {
+    IPiContextMenuItem,
+    PiContextMenuService,
+} from '@ng-pi/navigation/context-menu';
+
+@Component({
+    selector: 'app-context-menu-service',
+    imports: [ButtonComponent],
+    template: \`
+        <button pi-button (click)="openProgrammatic($event)">Open Context Menu</button>
+    \`,
+})
+export class ContextMenuServiceComponent {
+    private readonly contextMenu = inject(PiContextMenuService);
+    readonly lastAction = signal('—');
+    readonly menuItems: readonly IPiContextMenuItem[] = [
+        { key: 'copy', label: 'Copy', icon: 'copy' },
+        { key: 'delete', label: 'Delete', icon: 'trash-2', danger: true },
+    ];
+
+    openProgrammatic(event: MouseEvent): void {
+        const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+        this.contextMenu.openAt(rect.left, rect.bottom + 6, this.menuItems, {
+            data: { source: 'PiContextMenuService' },
+            onSelect: (evt) => this.lastAction.set(evt.item.label ?? evt.item.key),
+        });
+    }
 }`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [

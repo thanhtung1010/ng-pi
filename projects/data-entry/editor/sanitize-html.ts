@@ -55,8 +55,12 @@ export const PI_EDITOR_ALLOWED_CLASSES: ReadonlySet<string> = new Set([
 
 const VOID_TAGS: ReadonlySet<string> = new Set(['br', 'hr', 'img']);
 
+function stripControlChars(raw: string): string {
+    return raw.replace(/[\u0000-\u001f\u007f]+/g, '').trim();
+}
+
 export function isSafeEditorHref(rawHref: string): boolean {
-    const trimmed = rawHref.trim();
+    const trimmed = stripControlChars(rawHref);
     if (!trimmed) return false;
     if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
     try {
@@ -72,7 +76,7 @@ export function isSafeEditorHref(rawHref: string): boolean {
 }
 
 export function isSafeEditorImageSrc(rawSrc: string): boolean {
-    const trimmed = rawSrc.trim();
+    const trimmed = stripControlChars(rawSrc);
     if (!trimmed) return false;
     if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return true;
     if (/^data:image\/(png|jpeg|jpg|gif|webp);base64,[a-z0-9+/=]+$/i.test(trimmed)) {
@@ -185,8 +189,11 @@ export function sanitizeEditorHtml(html: string, isBrowser: boolean): string {
 
     if (!isBrowser || typeof DOMParser === 'undefined') {
         const withoutDangerousBlocks = html
-            .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
-            .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
+            .replace(
+                /<(script|style|iframe|object|embed|svg|math|form|template|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,
+                ''
+            )
+            .replace(/<(script|style|iframe|object|embed|svg|math|form|template|noscript)\b[^>]*\/?>/gi, '');
         return escapeHtmlSsr(withoutDangerousBlocks);
     }
 

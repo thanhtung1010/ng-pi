@@ -312,4 +312,22 @@ describe('PiThemeService (runtime theme, preset & density)', () => {
         expect(svc.density()).toBe('compact');
         expect(setAttrSpy).not.toHaveBeenCalled();
     });
+
+    it('should escape </script> breakouts, HTML chars in nonce, and reject invalid defaults in getPiThemeInitScript', () => {
+        const maliciousScript = getPiThemeInitScript({
+            storageKey: 'x"</script><script>alert(1)</script>',
+            nonce: 'n"><script>alert(2)</script>',
+            defaultMode: 'invalid' as never,
+            defaultPreset: 'pixel"</script>' as never,
+            defaultDensity: 'compact' as never,
+        });
+
+        // Must only contain the single closing </script> at the very end
+        expect(maliciousScript.match(/<\/script>/gi)?.length).toBe(1);
+        expect(maliciousScript).toContain('\\u003c/script\\u003e');
+        expect(maliciousScript).toContain('nonce="n&quot;&gt;&lt;script&gt;alert(2)&lt;/script&gt;"');
+        expect(maliciousScript).toContain('m="system"');
+        expect(maliciousScript).toContain('p="modern"');
+        expect(maliciousScript).toContain('s="compact"');
+    });
 });

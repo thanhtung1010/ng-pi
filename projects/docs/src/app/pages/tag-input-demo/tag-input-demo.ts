@@ -23,20 +23,50 @@ export class TagInputDemoPageComponent {
         this.lastReject.set(`"${event.value}" (${event.reason})`);
     }
 
-    protected readonly basicCode = `<pi-tag-input
-    [(value)]="skills"
-    placeholder="Type a skill and press Enter or comma..."
-    clearable
-    [maxTags]="8"
-    (tagRejected)="onRejected($event)"
-/>`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import { IPiTagRejectEvent, PiTagInput } from '@ng-pi/data-entry/tag-input';
 
-    protected readonly emailCode = `<pi-tag-input
-    [(value)]="emails"
-    placeholder="Paste or type email addresses..."
-    [validateTag]="isEmail"
-    clearable
-/>`;
+@Component({
+    selector: 'app-tag-input-basic',
+    imports: [PiTagInput],
+    template: \`
+        <pi-tag-input
+            [(value)]="skills"
+            placeholder="Type a skill and press Enter or comma..."
+            clearable
+            [maxTags]="8"
+            (tagRejected)="onRejected($event)"
+        />
+    \`,
+})
+export class TagInputBasicComponent {
+    readonly skills = signal<readonly string[]>(['Angular 21', 'Signals', 'Native CSS']);
+    readonly lastReject = signal('—');
+
+    onRejected(event: IPiTagRejectEvent): void {
+        this.lastReject.set(\`"\${event.value}" (\${event.reason})\`);
+    }
+}`;
+
+    protected readonly emailCode = `import { Component, signal } from '@angular/core';
+import { PiTagInput } from '@ng-pi/data-entry/tag-input';
+
+@Component({
+    selector: 'app-tag-input-email',
+    imports: [PiTagInput],
+    template: \`
+        <pi-tag-input
+            [(value)]="emails"
+            placeholder="Paste or type email addresses..."
+            [validateTag]="isEmail"
+            clearable
+        />
+    \`,
+})
+export class TagInputEmailComponent {
+    readonly emails = signal<readonly string[]>(['team@ng-pi.dev']);
+    readonly isEmail = (tag: string): boolean => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(tag);
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'model', type: 'readonly string[]', defaultValue: '[]', description: 'List of committed tag values (FormValueControl + CVA).' },

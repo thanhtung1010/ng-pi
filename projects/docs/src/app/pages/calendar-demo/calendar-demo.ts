@@ -38,23 +38,61 @@ export class CalendarDemoPageComponent {
     protected readonly disableWeekends = (date: Date): boolean =>
         date.getDay() === 0 || date.getDay() === 6;
 
-    protected readonly basicCode = `<pi-calendar [(value)]="selectedDate" [(mode)]="calendarMode">
-    <ng-template piCalendarDateCell let-day="day" let-isCurrentMonth="isCurrentMonth">
-        @if (isCurrentMonth && eventsByDay[day]; as events) {
-            @for (evt of events; track evt) {
-                <div class="truncate rounded bg-pi-sweet px-1.5 py-0.5 text-[11px] font-medium text-pi-on-sweet">
-                    {{ evt }}
-                </div>
-            }
-        }
-    </ng-template>
-</pi-calendar>`;
+    protected readonly basicCode = `import { Component, signal } from '@angular/core';
+import {
+    PI_CALENDAR_MODE,
+    PiCalendar,
+    PiCalendarDateCellDirective,
+} from '@ng-pi/data-display/calendar';
 
-    protected readonly compactCode = `<pi-calendar
-    [(value)]="compactDate"
-    [fullscreen]="false"
-    [disabledDate]="disableWeekends"
-/>`;
+@Component({
+    selector: 'app-calendar-basic',
+    imports: [PiCalendar, PiCalendarDateCellDirective],
+    template: \`
+        <pi-calendar [(value)]="selectedDate" [(mode)]="calendarMode">
+            <ng-template piCalendarDateCell let-day="day" let-isCurrentMonth="isCurrentMonth">
+                @if (isCurrentMonth && eventsByDay[day]; as events) {
+                    @for (evt of events; track evt) {
+                        <div class="truncate rounded bg-pi-sweet px-1.5 py-0.5 text-[11px] font-medium text-pi-on-sweet">
+                            {{ evt }}
+                        </div>
+                    }
+                }
+            </ng-template>
+        </pi-calendar>
+    \`,
+})
+export class CalendarBasicComponent {
+    readonly selectedDate = signal(new Date(2026, 11, 20));
+    readonly calendarMode = signal<PI_CALENDAR_MODE>('month');
+    readonly eventsByDay: Readonly<Record<number, readonly string[]>> = {
+        4: ['Design Sync'],
+        10: ['v1.6 Release'],
+        15: ['Sprint Review', 'QA Sign-off'],
+        20: ['Pi UI Ship'],
+        24: ['Holiday Eve'],
+    };
+}`;
+
+    protected readonly compactCode = `import { Component, signal } from '@angular/core';
+import { PiCalendar } from '@ng-pi/data-display/calendar';
+
+@Component({
+    selector: 'app-calendar-compact',
+    imports: [PiCalendar],
+    template: \`
+        <pi-calendar
+            [(value)]="compactDate"
+            [fullscreen]="false"
+            [disabledDate]="disableWeekends"
+        />
+    \`,
+})
+export class CalendarCompactComponent {
+    readonly compactDate = signal(new Date(2026, 11, 22));
+    readonly disableWeekends = (date: Date): boolean =>
+        date.getDay() === 0 || date.getDay() === 6;
+}`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'value', kind: 'model', type: 'Date', defaultValue: 'today', description: 'Selected local Date instance.' },

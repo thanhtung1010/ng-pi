@@ -59,4 +59,24 @@ describe('IconComponent', () => {
         expect(sanitized).not.toContain('<script');
         expect(sanitized).not.toContain('onload');
     });
+
+    it('should strip style, animate, foreignObject, vbscript:, and control-char obfuscated javascript: hrefs in svg', () => {
+        const sanitized = service.sanitizeSvg(
+            '<svg viewBox="0 0 24 24">' +
+                '<style>body{background:url(javascript:alert(1))}</style>' +
+                '<animate attributeName="href" values="javascript:alert(2)" />' +
+                '<foreignObject><div>evil</div></foreignObject>' +
+                '<a href="java\tscript:alert(3)"><path d="M0 0"/></a>' +
+                '<a xlink:href="vbscript:msgbox(1)"><path d="M1 1"/></a>' +
+                '<a href="data:text/html,<script>alert(4)</script>"><path d="M2 2"/></a>' +
+                '</svg>'
+        );
+
+        expect(sanitized).not.toContain('<style');
+        expect(sanitized).not.toContain('<animate');
+        expect(sanitized).not.toContain('foreignObject');
+        expect(sanitized).not.toContain('javascript:');
+        expect(sanitized).not.toContain('vbscript:');
+        expect(sanitized).not.toContain('data:text/html');
+    });
 });
