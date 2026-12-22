@@ -15,44 +15,48 @@
     </div>
 
     @if (hasCode()) {
-        <div class="flex h-11 items-center justify-between border-t border-pi-border bg-pi-bg-subtle px-4">
-            <div class="flex items-center gap-2">
-                @if (showCode()) {
-                    <span class="rounded-pi-sm border border-pi-border bg-pi-surface px-2 py-0.5 font-mono text-[11px] font-medium text-pi-text-muted">
-                        Angular · component.ts
-                    </span>
-                }
-            </div>
+        @defer (hydrate on interaction; hydrate on viewport) {
+            <div class="flex h-11 items-center justify-between border-t border-pi-border bg-pi-bg-subtle px-4">
+                <div class="flex items-center gap-2">
+                    @if (showCode()) {
+                        <span class="rounded-pi-sm border border-pi-border bg-pi-surface px-2 py-0.5 font-mono text-[11px] font-medium text-pi-text-muted">
+                            Angular · component.ts
+                        </span>
+                    }
+                </div>
 
-            <div class="flex items-center gap-1.5">
-                @if (showCode()) {
+                <div class="flex items-center gap-1.5">
+                    @if (showCode()) {
+                        <button
+                            pi-button
+                            type="button"
+                            variant="text"
+                            size="sm"
+                            class="gap-1.5"
+                            [icon]="copyIconName()"
+                            (click)="onCopyCode()"
+                        >
+                            {{ copyLabel() | translate }}
+                        </button>
+                    }
                     <button
                         pi-button
                         type="button"
                         variant="text"
                         size="sm"
-                        class="gap-1.5"
-                        [icon]="copyIconName()"
-                        (click)="onCopyCode()"
+                        icon="code"
+                        (click)="onToggleCode()"
                     >
-                        {{ copyLabel() | translate }}
+                        {{ toggleCodeLabel() | translate }}
                     </button>
-                }
-                <button
-                    pi-button
-                    type="button"
-                    variant="text"
-                    size="sm"
-                    icon="code"
-                    (click)="onToggleCode()"
-                >
-                    {{ toggleCodeLabel() | translate }}
-                </button>
+                </div>
             </div>
-        </div>
+        }
 
         @if (showCode()) {
-            <pi-docs-code-block borderless [code]="displayCode()" language="typescript" />
+            @defer (hydrate on viewport) {
+                <pi-docs-code-block borderless [code]="displayCode()" language="typescript" />
+            }
         }
     }
 </section>

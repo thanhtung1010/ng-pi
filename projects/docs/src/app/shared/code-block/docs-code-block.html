@@ -5,29 +5,31 @@
     [class.border-t]="borderless()"
 >
     @if (showToolbar()) {
-        <div class="flex h-9 items-center justify-between border-b border-pi-border bg-pi-bg-subtle px-3">
-            <div class="flex min-w-0 items-center gap-2">
-                <span class="rounded-pi-sm border border-pi-border bg-pi-surface px-1.5 py-0.5 font-mono text-[11px] font-medium text-pi-text-muted">
-                    {{ languageLabel() }}
-                </span>
-                @if (filename()) {
-                    <span class="truncate font-mono text-[11px] text-pi-text-secondary">
-                        {{ filename() }}
+        @defer (hydrate on interaction; hydrate on viewport) {
+            <div class="flex h-9 items-center justify-between border-b border-pi-border bg-pi-bg-subtle px-3">
+                <div class="flex min-w-0 items-center gap-2">
+                    <span class="rounded-pi-sm border border-pi-border bg-pi-surface px-1.5 py-0.5 font-mono text-[11px] font-medium text-pi-text-muted">
+                        {{ languageLabel() }}
                     </span>
-                }
+                    @if (filename()) {
+                        <span class="truncate font-mono text-[11px] text-pi-text-secondary">
+                            {{ filename() }}
+                        </span>
+                    }
+                </div>
+                <button
+                    pi-button
+                    type="button"
+                    variant="text"
+                    size="sm"
+                    class="gap-1.5"
+                    [icon]="copyIconName()"
+                    (click)="onCopy()"
+                >
+                    {{ copyText() }}
+                </button>
             </div>
-            <button
-                pi-button
-                type="button"
-                variant="text"
-                size="sm"
-                class="gap-1.5"
-                [icon]="copyIconName()"
-                (click)="onCopy()"
-            >
-                {{ copyText() }}
-            </button>
-        </div>
+        }
     }
 
     <pre class="docs-code-pre overflow-x-auto whitespace-pre p-4 font-mono text-xs leading-relaxed"><code class="hljs block" [innerHTML]="highlightedHtml()"></code></pre>

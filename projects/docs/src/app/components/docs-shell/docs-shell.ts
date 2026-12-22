@@ -23,9 +23,8 @@ import { filter } from 'rxjs';
 import { DOCS_NAV_CATEGORIES, IDocsNavItem, getDocsCategoryLabelKey } from '../../data/nav';
 import { LanguageService } from '../../services/language.service';
 import { ThemeService } from '../../services/theme.service';
+import { SIDEBAR_EXPANDED_STORAGE_KEY } from './docs-shell.constant';
 import pkg from '../../../../../../package.json';
-
-const SIDEBAR_EXPANDED_STORAGE_KEY = 'pi-docs-sidebar-expanded';
 
 interface IDocsNavGroupView {
     readonly name: string;
@@ -56,6 +55,8 @@ interface IDocsNavGroupView {
     host: {
         class: 'block min-h-dvh',
         '(document:keydown.escape)': 'onEscapeKey()',
+        '(document:keydown.meta.k)': 'onCommandShortcut($event)',
+        '(document:keydown.control.k)': 'onCommandShortcut($event)',
     },
 })
 export class DocsShellComponent {
@@ -238,6 +239,11 @@ export class DocsShellComponent {
 
     protected onOpenCommand(): void {
         this.commandOpen.set(true);
+    }
+
+    protected onCommandShortcut(event: Event): void {
+        event.preventDefault();
+        this.commandOpen.update((open) => !open);
     }
 
     protected onCommandSelect(item: IPiCommandItem): void {

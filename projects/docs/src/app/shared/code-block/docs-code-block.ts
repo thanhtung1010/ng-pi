@@ -4,46 +4,27 @@ import {
     Component,
     DestroyRef,
     PLATFORM_ID,
+    PendingTasks,
+    TransferState,
     booleanAttribute,
     computed,
+    effect,
     inject,
     input,
+    makeStateKey,
     signal,
 } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ButtonComponent } from '@ng-pi/base/button';
-import hljs from 'highlight.js/lib/core';
-import bash from 'highlight.js/lib/languages/bash';
-import css from 'highlight.js/lib/languages/css';
-import json from 'highlight.js/lib/languages/json';
-import typescript from 'highlight.js/lib/languages/typescript';
-import xml from 'highlight.js/lib/languages/xml';
+import { COPY_RESET_DELAY_MS, LANGUAGE_LABELS } from './docs-code-block.constant';
+import { DocsCodeLanguage } from './docs-code-block.types';
+import {
+    createCodeStateKeyName,
+    escapeHtml,
+    highlightCodeWithHljs,
+} from './docs-code-block.util';
 
-hljs.registerLanguage('typescript', typescript);
-hljs.registerLanguage('xml', xml);
-hljs.registerLanguage('html', xml);
-hljs.registerLanguage('css', css);
-hljs.registerLanguage('json', json);
-hljs.registerLanguage('bash', bash);
-
-export type DocsCodeLanguage = 'typescript' | 'html' | 'css' | 'json' | 'bash';
-
-const LANGUAGE_LABELS: Readonly<Record<DocsCodeLanguage, string>> = {
-    typescript: 'TypeScript',
-    html: 'HTML',
-    css: 'CSS',
-    json: 'JSON',
-    bash: 'Bash',
-};
-
-function escapeHtml(raw: string): string {
-    return raw
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-}
+export type { DocsCodeLanguage } from './docs-code-block.types';
 
 @Component({
     selector: 'pi-docs-code-block',
@@ -58,6 +39,9 @@ export class PiDocsCodeBlock {
     private readonly sanitizer = inject(DomSanitizer);
     private readonly platformId = inject(PLATFORM_ID);
     private readonly destroyRef = inject(DestroyRef);
+    private readonly transferState = inject(TransferState);
+    private readonly pendingTasks = inject(PendingTasks);
+    private readonly isBrowser = isPlatformBrowser(this.platformId);
 
     readonly code = input<string>('');
     readonly language = input<DocsCodeLanguage>('typescript');
@@ -66,6 +50,9 @@ export class PiDocsCodeBlock {
     readonly borderless = input(false, { transform: booleanAttribute });
 
     readonly copied = signal(false);
+    private readonly asyncHighlighted = signal<{ readonly key: string; readonly html: string } | null>(
+        null
+    );
 
     readonly languageLabel = computed(() => LANGUAGE_LABELS[this.language()] ?? 'Code');
     readonly copyIconName = computed(() => (this.copied() ? 'check' : 'copy'));
@@ -73,26 +60,65 @@ export class PiDocsCodeBlock {
 
     readonly highlightedHtml = computed<SafeHtml>(() => {
         const source = this.code().trimEnd();
-        const lang = this.language() === 'html' ? 'xml' : this.language();
-        const html = hljs.getLanguage(lang)
-            ? hljs.highlight(source, { language: lang }).value
-            : escapeHtml(source);
-        return this.sanitizer.bypassSecurityTrustHtml(html);
+        const lang = this.language();
+        const stateKeyName = createCodeStateKeyName(lang, source);
+        const stateKey = makeStateKey<string>(stateKeyName);
+
+        if (this.transferState.hasKey(stateKey)) {
+            return this.sanitizer.bypassSecurityTrustHtml(this.transferState.get(stateKey, ''));
+        }
+
+        const cached = this.asyncHighlighted();
+        if (cached && cached.key === stateKeyName) {
+            return this.sanitizer.bypassSecurityTrustHtml(cached.html);
+        }
+
+        return this.sanitizer.bypassSecurityTrustHtml(escapeHtml(source));
     });
 
     private copyResetTimer: ReturnType<typeof setTimeout> | undefined;
+    private destroyed = false;
 
     constructor() {
         this.destroyRef.onDestroy(() => {
+            this.destroyed = true;
             if (this.copyResetTimer !== undefined) {
                 clearTimeout(this.copyResetTimer);
             }
+        });
+
+        effect(() => {
+            const source = this.code().trimEnd();
+            const lang = this.language();
+            const stateKeyName = createCodeStateKeyName(lang, source);
+            const stateKey = makeStateKey<string>(stateKeyName);
+
+            if (this.transferState.hasKey(stateKey)) {
+                return;
+            }
+
+            if (!this.isBrowser) {
+                void this.pendingTasks.run(async () => {
+                    const html = await highlightCodeWithHljs(source, lang);
+                    if (!this.destroyed) {
+                        this.transferState.set(stateKey, html);
+                        this.asyncHighlighted.set({ key: stateKeyName, html });
+                    }
+                });
+                return;
+            }
+
+            void highlightCodeWithHljs(source, lang).then((html) => {
+                if (!this.destroyed) {
+                    this.asyncHighlighted.set({ key: stateKeyName, html });
+                }
+            });
         });
     }
 
     protected onCopy(): void {
         const text = this.code().trimEnd();
-        if (!text || !isPlatformBrowser(this.platformId)) return;
+        if (!text || !this.isBrowser) return;
 
         if (typeof navigator !== 'undefined' && navigator.clipboard) {
             void navigator.clipboard.writeText(text).then(() => this.markCopied());
@@ -106,6 +132,6 @@ export class PiDocsCodeBlock {
         }
         this.copyResetTimer = setTimeout(() => {
             this.copied.set(false);
-        }, 1800);
+        }, COPY_RESET_DELAY_MS);
     }
 }

@@ -22,6 +22,7 @@
 
         <div class="flex items-center gap-1.5 sm:gap-2.5">
             <button
+                #searchTrigger
                 type="button"
                 (click)="onOpenCommand()"
                 class="inline-flex h-8 cursor-pointer items-center gap-2 rounded-pi-md border border-pi-border bg-pi-bg-subtle px-2.5 text-xs text-pi-text-secondary transition-colors hover:border-pi-border-hover hover:text-pi-text"
@@ -272,10 +273,13 @@
         </main>
     </div>
 
-    <pi-command
-        [(open)]="commandOpen"
-        [groups]="commandGroups"
-        placeholder="Search components, guides, or packages..."
-        (itemSelect)="onCommandSelect($event)"
-    />
+    @defer (on interaction(searchTrigger); on idle; when commandOpen()) {
+        <pi-command
+            [(open)]="commandOpen"
+            [groups]="commandGroups"
+            [globalShortcut]="false"
+            placeholder="Search components, guides, or packages..."
+            (itemSelect)="onCommandSelect($event)"
+        />
+    }
 </div>
