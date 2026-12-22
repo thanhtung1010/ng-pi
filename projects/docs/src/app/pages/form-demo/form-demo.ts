@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, signal } from '@a
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@ng-pi/base/button';
-import { PiEditorComponent } from '@ng-pi/data-entry/editor';
+import { PiEditorComponent } from '@ng-pi/editor';
 import { PiForm, PiFormFieldComponent } from '@ng-pi/data-entry/form';
 import { InputComponent } from '@ng-pi/data-entry/input';
 import { PiInputNumber } from '@ng-pi/data-entry/input-number';
@@ -139,7 +139,7 @@ export class FormFieldStandaloneComponent {
 
     protected readonly reactiveCode = `import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { PiEditor } from '@ng-pi/data-entry/editor';
+import { PiEditor } from '@ng-pi/editor';
 import { PiFormField } from '@ng-pi/data-entry/form';
 import { PiInput } from '@ng-pi/data-entry/input';
 import { PiInputNumber } from '@ng-pi/data-entry/input-number';

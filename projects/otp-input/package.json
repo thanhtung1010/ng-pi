@@ -1,0 +1,44 @@
+{
+    "name": "@ng-pi/otp-input",
+    "version": "0.0.1",
+    "description": "One-time passcode (OTP) input component for @ng-pi.",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/thanhtung1010/ng-pi.git",
+        "directory": "projects/otp-input"
+    },
+    "homepage": "https://pi.tfe.id.vn",
+    "keywords": [
+        "angular",
+        "angular-21",
+        "ui-components",
+        "design-system",
+        "ng-pi",
+        "otp-input"
+    ],
+    "bugs": {
+        "url": "https://github.com/thanhtung1010/ng-pi/issues"
+    },
+    "sideEffects": [
+        "*.css"
+    ],
+    "peerDependencies": {
+        "@angular/common": ">=22.0.0",
+        "@angular/core": ">=22.0.0",
+        "@angular/forms": ">=22.0.0",
+        "@ng-pi/base": "^0.0.1",
+        "@ng-pi/data-entry": "^0.0.1"
+    },
+    "dependencies": {
+        "tslib": "^2.3.0"
+    },
+    "exports": {
+        "./otp-input.css": {
+            "default": "./styles/otp-input.css"
+        },
+        "./styles/otp-input.css": {
+            "default": "./styles/otp-input.css"
+        }
+    }
+}

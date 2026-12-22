@@ -5,7 +5,7 @@ import {
     IPiScheduleSlotClick,
     PI_SCHEDULE_VIEW,
     PiSchedule,
-} from '@ng-pi/data-display/schedule';
+} from '@ng-pi/schedule';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -106,7 +106,7 @@ import {
     IPiScheduleSlotClick,
     PI_SCHEDULE_VIEW,
     PiSchedule,
-} from '@ng-pi/data-display/schedule';
+} from '@ng-pi/schedule';
 
 @Component({
     selector: 'app-schedule-basic',

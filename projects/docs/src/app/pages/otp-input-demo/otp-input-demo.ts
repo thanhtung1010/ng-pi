@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { PiOtpInput } from '@ng-pi/data-entry/otp-input';
+import { PiOtpInput } from '@ng-pi/otp-input';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -21,7 +21,7 @@ export class OtpInputDemoPageComponent {
     }
 
     protected readonly basicCode = `import { Component, signal } from '@angular/core';
-import { PiOtpInput } from '@ng-pi/data-entry/otp-input';
+import { PiOtpInput } from '@ng-pi/otp-input';
 
 @Component({
     selector: 'app-otp-basic',
@@ -49,7 +49,7 @@ export class OtpBasicComponent {
 }`;
 
     protected readonly statesCode = `import { Component } from '@angular/core';
-import { PiOtpInput } from '@ng-pi/data-entry/otp-input';
+import { PiOtpInput } from '@ng-pi/otp-input';
 
 @Component({
     selector: 'app-otp-states',

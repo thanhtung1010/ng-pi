@@ -181,6 +181,325 @@
                 }
             }
         },
+        "command": {
+            "projectType": "library",
+            "root": "projects/command",
+            "sourceRoot": "projects/command",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/command/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/command/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/command/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/command/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
+        "editor": {
+            "projectType": "library",
+            "root": "projects/editor",
+            "sourceRoot": "projects/editor",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/editor/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/editor/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/editor/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/editor/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
+        "otp-input": {
+            "projectType": "library",
+            "root": "projects/otp-input",
+            "sourceRoot": "projects/otp-input",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/otp-input/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/otp-input/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/otp-input/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/otp-input/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
+        "rate": {
+            "projectType": "library",
+            "root": "projects/rate",
+            "sourceRoot": "projects/rate",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/rate/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/rate/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/rate/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/rate/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
+        "transfer": {
+            "projectType": "library",
+            "root": "projects/transfer",
+            "sourceRoot": "projects/transfer",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/transfer/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/transfer/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/transfer/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/transfer/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
+        "qr": {
+            "projectType": "library",
+            "root": "projects/qr",
+            "sourceRoot": "projects/qr",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/qr/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/qr/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/qr/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/qr/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
+        "calendar": {
+            "projectType": "library",
+            "root": "projects/calendar",
+            "sourceRoot": "projects/calendar",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/calendar/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/calendar/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/calendar/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/calendar/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
+        "schedule": {
+            "projectType": "library",
+            "root": "projects/schedule",
+            "sourceRoot": "projects/schedule",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/schedule/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/schedule/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/schedule/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/schedule/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
+        "tour": {
+            "projectType": "library",
+            "root": "projects/tour",
+            "sourceRoot": "projects/tour",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/tour/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/tour/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/tour/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/tour/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
+        "watermark": {
+            "projectType": "library",
+            "root": "projects/watermark",
+            "sourceRoot": "projects/watermark",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/watermark/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/watermark/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/watermark/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/watermark/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
+        "calculator": {
+            "projectType": "library",
+            "root": "projects/calculator",
+            "sourceRoot": "projects/calculator",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:ng-packagr",
+                    "options": {
+                        "project": "projects/calculator/ng-package.json"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/calculator/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "tsConfig": "projects/calculator/tsconfig.lib.json"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/calculator/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
         "docs": {
             "projectType": "application",
             "root": "projects/docs",

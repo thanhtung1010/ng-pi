@@ -110,6 +110,61 @@ export class GettingStartedPageComponent {
             peers: '@ng-pi/base, @ng-pi/data-entry, google-libphonenumber',
             installCmd: 'npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/geo google-libphonenumber',
         },
+        {
+            name: '@ng-pi/command',
+            peers: '@ng-pi/base',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/command',
+        },
+        {
+            name: '@ng-pi/editor',
+            peers: '@ng-pi/base, @ng-pi/data-entry, @angular/aria, @angular/forms',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/editor',
+        },
+        {
+            name: '@ng-pi/otp-input',
+            peers: '@ng-pi/base, @ng-pi/data-entry, @angular/forms',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/otp-input',
+        },
+        {
+            name: '@ng-pi/rate',
+            peers: '@ng-pi/base, @ng-pi/data-entry, @angular/forms',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/rate',
+        },
+        {
+            name: '@ng-pi/transfer',
+            peers: '@ng-pi/base, @ng-pi/data-entry, @angular/forms',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/transfer',
+        },
+        {
+            name: '@ng-pi/qr',
+            peers: '@ng-pi/base',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/qr',
+        },
+        {
+            name: '@ng-pi/calendar',
+            peers: '@ng-pi/base',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/calendar',
+        },
+        {
+            name: '@ng-pi/schedule',
+            peers: '@ng-pi/base',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/schedule',
+        },
+        {
+            name: '@ng-pi/tour',
+            peers: '@ng-pi/base',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/tour',
+        },
+        {
+            name: '@ng-pi/watermark',
+            peers: '@ng-pi/base',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/watermark',
+        },
+        {
+            name: '@ng-pi/calculator',
+            peers: '@ng-pi/base, @ng-pi/data-entry, @ng-pi/data-display, @ng-pi/feedback',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/data-display @ng-pi/feedback @ng-pi/calculator',
+        },
     ];
 
     protected readonly stylesSnippet = `/* src/styles.css */
@@ -125,7 +180,12 @@ export class GettingStartedPageComponent {
 @import "@ng-pi/data-entry/styles/data-entry.css";
 @import "@ng-pi/data-display/styles/data-display.css";
 @import "@ng-pi/feedback/styles/feedback.css";
-@import "@ng-pi/geo/styles/geo.css";`;
+@import "@ng-pi/geo/styles/geo.css";
+
+/* Standalone component packages (import only what you install) */
+@import "@ng-pi/command/command.css";
+@import "@ng-pi/editor/editor.css";
+@import "@ng-pi/qr/qr.css";`;
 
     protected readonly signalFormsSnippet = `import { Component, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';

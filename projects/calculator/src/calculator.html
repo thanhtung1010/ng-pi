@@ -1,0 +1,172 @@
+<div class="pi-calculator">
+    @if (showHeavyWarning()) {
+        <pi-alert
+            type="warning"
+            showIcon
+            title="High-precision computation (> 1,000 decimals)"
+            description="Generating more than 1,000 decimal places requires heavier BigInt computation in the background Web Worker and will stream progressively once ready."
+        />
+    }
+
+    <section aria-label="Calculator controls" class="pi-calculator-panel pi-calculator-controls">
+        <div class="pi-calculator-inputs">
+            <div class="pi-calculator-field">
+                <label for="pi-decimals-input" class="pi-calculator-label">
+                    Decimal Places (0 – 100,000)
+                </label>
+                <pi-input-number
+                    inputId="pi-decimals-input"
+                    [(value)]="decimals"
+                    [min]="minDecimals"
+                    [max]="maxDecimals"
+                    [step]="1"
+                    [precision]="0"
+                    [separator]="true"
+                    placeholder="Enter decimals (e.g. 1000)"
+                    ariaLabel="Number of Pi decimal places"
+                />
+            </div>
+
+            <div class="pi-calculator-field">
+                <label for="pi-search-input" class="pi-calculator-label">
+                    Search Digit Sequence
+                </label>
+                <pi-input
+                    inputId="pi-search-input"
+                    [(value)]="searchQuery"
+                    prefixIcon="search"
+                    allowClear
+                    placeholder="e.g. 9265 or 31415"
+                    ariaLabel="Search digit sequence in Pi decimals"
+                />
+                @if (hasSearchQuery()) {
+                    <p
+                        class="pi-calculator-search-status"
+                        [class.pi-calculator-search-status--found]="searchMatch().found"
+                        [class.pi-calculator-search-status--warn]="searchHasNonDigits()"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        {{ searchStatusText() }}
+                    </p>
+                }
+            </div>
+        </div>
+
+        <div class="pi-calculator-toolbar">
+            <div class="pi-calculator-presets" role="group" aria-label="Decimal presets">
+                <span class="pi-calculator-presets-label">Presets:</span>
+                @for (preset of presetItems(); track preset.value) {
+                    <button
+                        pi-button
+                        type="button"
+                        size="sm"
+                        [variant]="preset.active ? 'primary' : 'default'"
+                        (click)="onSelectPreset(preset.value)"
+                    >
+                        {{ preset.label }}
+                    </button>
+                }
+            </div>
+
+            <div class="pi-calculator-toggle">
+                <pi-switch
+                    inputId="pi-group-digits"
+                    [(checked)]="groupDigits"
+                    size="sm"
+                    ariaLabel="Group digits in 5-digit blocks"
+                />
+                <label for="pi-group-digits" class="pi-calculator-toggle-label">
+                    5-digit blocks
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <section aria-label="Computation statistics" class="pi-calculator-stats">
+        <div class="pi-calculator-panel pi-calculator-stat-card">
+            <pi-statistic
+                title="Generated Digits"
+                [value]="revealedDecimalCount()"
+                [suffix]="totalDecimalsSuffix()"
+                precision="0"
+            />
+        </div>
+        <div class="pi-calculator-panel pi-calculator-stat-card">
+            <pi-statistic
+                title="Compute Time (ms)"
+                [value]="durationMs()"
+                precision="2"
+                [loading]="isComputing()"
+            />
+        </div>
+    </section>
+
+    <section aria-label="Pi digits output" class="pi-calculator-output">
+        <div class="pi-calculator-output-header">
+            <div class="pi-calculator-output-status">
+                @if (isComputing()) {
+                    <pi-icon name="loader-circle" [size]="14" class="pi-calculator-icon pi-calculator-icon--spin" />
+                } @else {
+                    <pi-icon name="sparkles" [size]="14" class="pi-calculator-icon" />
+                }
+                <span>{{ outputStatusText() }}</span>
+            </div>
+
+            <div class="pi-calculator-output-actions">
+                @if (isStreaming()) {
+                    <button
+                        pi-button
+                        type="button"
+                        size="sm"
+                        variant="default"
+                        [icon]="pauseResumeIcon()"
+                        (click)="onTogglePause()"
+                    >
+                        {{ pauseResumeLabel() }}
+                    </button>
+                    <button
+                        pi-button
+                        type="button"
+                        size="sm"
+                        variant="default"
+                        icon="skip-forward"
+                        (click)="onSkipAnimation()"
+                    >
+                        Skip Animation
+                    </button>
+                }
+                <button
+                    pi-button
+                    type="button"
+                    size="sm"
+                    variant="primary"
+                    [icon]="copyIcon()"
+                    [disabled]="isComputing()"
+                    (click)="onCopy()"
+                >
+                    {{ copyLabel() }}
+                </button>
+            </div>
+        </div>
+
+        <div class="pi-calculator-output-body">
+            @if (isComputing()) {
+                <div class="pi-calculator-loading" role="status" aria-live="polite">
+                    <pi-icon name="loader-circle" [size]="22" class="pi-calculator-icon pi-calculator-icon--spin" />
+                    <span class="pi-calculator-loading-text">
+                        Running BigInt Machin worker...
+                    </span>
+                </div>
+            } @else {
+                <div
+                    #outputContainer
+                    (scroll)="onOutputScroll()"
+                    class="pi-calculator-digits"
+                    tabindex="0"
+                    aria-label="Computed digits of Pi"
+                >{{ displaySegments().before }}@if (displaySegments().match) {<mark class="pi-calculator-match">{{ displaySegments().match }}</mark>}{{ displaySegments().after }}@if (showCaret()) {<span class="pi-calc-caret" aria-hidden="true">▌</span>}</div>
+            }
+        </div>
+    </section>
+</div>

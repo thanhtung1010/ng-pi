@@ -3,7 +3,7 @@ import {
     PI_CALENDAR_MODE,
     PiCalendar,
     PiCalendarDateCellDirective,
-} from '@ng-pi/data-display/calendar';
+} from '@ng-pi/calendar';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -43,7 +43,7 @@ import {
     PI_CALENDAR_MODE,
     PiCalendar,
     PiCalendarDateCellDirective,
-} from '@ng-pi/data-display/calendar';
+} from '@ng-pi/calendar';
 
 @Component({
     selector: 'app-calendar-basic',
@@ -75,7 +75,7 @@ export class CalendarBasicComponent {
 }`;
 
     protected readonly compactCode = `import { Component, signal } from '@angular/core';
-import { PiCalendar } from '@ng-pi/data-display/calendar';
+import { PiCalendar } from '@ng-pi/calendar';
 
 @Component({
     selector: 'app-calendar-compact',

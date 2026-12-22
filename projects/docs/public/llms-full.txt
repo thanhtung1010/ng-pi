@@ -1,6 +1,6 @@
 # ng-pi — Full LLM Reference
 
-> Angular 21+ 6-package standalone UI library (`@ng-pi/*`) built on a `4px` design system with `--pi-*` CSS custom properties, signal-based APIs, and zero-Tailwind native nested CSS.
+> Angular 21+ standalone UI library (`@ng-pi/*`) split into 6 core category packages plus 11 standalone single-component packages (`command`, `editor`, `otp-input`, `rate`, `transfer`, `qr`, `calendar`, `schedule`, `tour`, `watermark`, `calculator`), built on a `4px` design system with `--pi-*` CSS custom properties, signal-based APIs, and zero-Tailwind native nested CSS.
 > Live docs: https://pi.tfe.id.vn | AI Agent Skill: https://github.com/thanhtung1010/ng-pi-skills
 
 ---
@@ -13,6 +13,8 @@ Install exact versions (`npm install -E`):
 npm install -E @ng-pi/base
 npm install -E @ng-pi/navigation @ng-pi/data-entry @ng-pi/data-display @ng-pi/feedback
 npm install -E @ng-pi/geo libphonenumber-js
+# Optional standalone packages (install only what you need):
+npm install -E @ng-pi/command @ng-pi/editor @ng-pi/otp-input @ng-pi/rate @ng-pi/transfer @ng-pi/qr @ng-pi/calendar @ng-pi/schedule @ng-pi/tour @ng-pi/watermark @ng-pi/calculator
 ```
 
 Import stylesheets in `src/styles.css` in this order:
@@ -25,6 +27,11 @@ Import stylesheets in `src/styles.css` in this order:
 @import "@ng-pi/data-display/styles/data-display.css";
 @import "@ng-pi/feedback/styles/feedback.css";
 @import "@ng-pi/geo/styles/geo.css";
+/* Standalone package CSS (import only what you install): */
+@import "@ng-pi/command/command.css";
+@import "@ng-pi/editor/editor.css";
+@import "@ng-pi/qr/qr.css";
+@import "@ng-pi/calculator/calculator.css";
 ```
 
 Configure theme & dark mode (`[data-theme="dark"]`) in `app.config.ts`:
@@ -84,7 +91,7 @@ All controls implement both `ControlValueAccessor` and Angular Signal Forms (`Fo
 - **Form (`@ng-pi/data-entry/form`)**: `PiForm` (`pi-form`: `layout`, `labelWidth`, `submitted`, `resetForm`), `PiFormFieldComponent` / `PiFormField` (`pi-form-field`: `label`, `required`, `hint`, `error`, `errorMessages`, `forId`), plus `[piLabel]`, `[piHint]`, `[piError]`, `[piFormFieldControl]`.
 - **Input (`@ng-pi/data-entry/input`)**: `InputComponent` (`pi-input`) — `value` (model), `type`, `placeholder`, `size` (`'sm' | 'md' | 'lg'`), `variant` (`'outlined' | 'filled' | 'borderless'`), `status` (`'' | 'error' | 'warning'`), `disabled`, `readonly`, `invalid`, `allowClear`, `passwordToggle`, `showCount`, `maxLength`, `prefixIcon`, `suffixIcon`, `addonBefore`, `addonAfter`; outputs: `cleared`, `touch`.
 - **Textarea (`@ng-pi/data-entry/textarea`)**: `PiTextareaComponent` (`pi-textarea`) — `value` (model), `rows`, `autoSize`, `resize`, `showCount`, `maxLength`, `status`.
-- **Editor (`@ng-pi/data-entry/editor`)**: `PiEditorComponent` (`pi-editor`) — `value` (model), `minHeight`, `maxHeight`, `status`, `sizeOptions`; exports `sanitizeEditorHtml`.
+- **Editor (`@ng-pi/editor`)**: `PiEditorComponent` (`pi-editor`) — `value` (model), `minHeight`, `maxHeight`, `status`, `sizeOptions`; exports `sanitizeEditorHtml`.
 - **Input Number (`@ng-pi/data-entry/input-number`)**: `PiInputNumber` (`pi-input-number`: `value` model, `min`, `max`, `step`, `precision`, `controlsMode`, `separator`, `decimalSeparator`), `PiNumberSeparatorDirective` (`input[piNumberSeparator]`), `PiNumberSeparatorPipe`.
 - **Checkbox (`@ng-pi/data-entry/checkbox`)**: `PiCheckbox` (`pi-checkbox`: `checked` model, `value`, `indeterminate`, `size`, `status`, `description`), `PiCheckboxGroup` (`pi-checkbox-group`: `value` model, `direction`).
 - **Radio (`@ng-pi/data-entry/radio`)**: `PiRadioGroup` (`pi-radio-group`: `value` model, `direction`, `optionType`, `buttonStyle`), `PiRadio` (`pi-radio`: `value`, `checked` model, `description`).
@@ -155,26 +162,29 @@ Configure lazy datasets with `providePiGeo(config)` (`countriesUrl`, `nationalit
 - `@ng-pi/data-entry/cascader` (`PiCascader`, route `/components/cascader`): Multi-level hierarchical option selector with lazy `loadData`, `searchable`, `expandTrigger: 'click' | 'hover'`, `[formField]` + CVA.
 - `@ng-pi/data-entry/tree-select` (`PiTreeSelect`, route `/components/tree-select`): Dropdown tree picker with single/multiple checkable selection, `checkStrictly`, `maxTagCount`, `virtualHeight`, search filtering, `openChange`/`cleared` outputs, and `PiOverlayService` positioning.
 - `@ng-pi/data-entry/date-range-picker` (`PiDateRangePicker`, route `/components/date-range-picker`): Dual-calendar range picker with hover preview range, quick presets, min/max bounds, and `[formField]` + CVA.
-- `@ng-pi/data-entry/otp-input` (`PiOtpInput`, route `/components/otp-input`): Configurable N-digit verification input (`length = input(6)`) with clipboard paste splitting, auto-advance, backspace navigation, and `[formField]` + CVA.
+- `@ng-pi/otp-input` (`PiOtpInput`, route `/components/otp-input`): Configurable N-digit verification input (`length = input(6)`) with clipboard paste splitting, auto-advance, backspace navigation, and `[formField]` + CVA.
 - `@ng-pi/data-entry/color-picker` (`PiColorPicker`, route `/components/color-picker`): Popover HSV/HEX/RGB color picker with 2D pointer-captured pad, hue slider, preset swatches, and `[formField]` + CVA.
 - `@ng-pi/data-entry/mention` (`PiMention`, `PiMentionOptionDirective`, route `/components/mention`): Textarea/input trigger (`@` / multi-prefix `['@', '#']`) with SSR-safe mirror-div caret-anchored `PiOverlayService` suggestion list, `split`, `size`, `loading`, `notFoundContent`, `ng-template[piMentionOption]`, `openChange`, keyboard selection with disabled-item skipping, and `[formField]` + CVA.
-- `@ng-pi/data-entry/rate` (`PiRate`, route `/components/rate`): Accessible star/character rating slider (`value` model, `count`, `allowHalf`, `allowClear`, `size`, `status`, `character`, `tooltips`, `showTooltipLabel`, `hoverChange`, `touch`) with `[formField]` + CVA.
-- `@ng-pi/data-entry/transfer` (`PiTransfer`, route `/components/transfer`): Dual-list shuttle (`value` model, `dataSource`, `titles`, `operations`, `showSearch`, `showSelectAll`, `oneWay`, `listHeight`, `status`, `[piTransferItem]` template, `moved`, `selectionChange`, `searchChange`) with `[formField]` + CVA.
+- `@ng-pi/rate` (`PiRate`, route `/components/rate`): Accessible star/character rating slider (`value` model, `count`, `allowHalf`, `allowClear`, `size`, `status`, `character`, `tooltips`, `showTooltipLabel`, `hoverChange`, `touch`) with `[formField]` + CVA.
+- `@ng-pi/transfer` (`PiTransfer`, route `/components/transfer`): Dual-list shuttle (`value` model, `dataSource`, `titles`, `operations`, `showSearch`, `showSelectAll`, `oneWay`, `listHeight`, `status`, `[piTransferItem]` template, `moved`, `selectionChange`, `searchChange`) with `[formField]` + CVA.
 - `@ng-pi/data-entry/tag-input` (`PiTagInput`, route `/components/tag-input`): Multi-value chip input (`value` model, `separators`, `addOnBlur`, `allowDuplicates`, `maxTags`, `maxTagLength`, `validateTag`, `clearable`, `size`, `status`, `tagAdded`, `tagRemoved`, `tagRejected`, `cleared`, `touch`) with `[formField]` + CVA.
 - `@ng-pi/data-display/tree` (`PiTree`, route `/components/tree`): Expandable, checkable, searchable hierarchical tree powered by `@ng-pi/base/virtual-scroll`.
 - `@ng-pi/data-display/image` (`PiImage`, `PiImagePreviewGroup`, `PiImageLightbox`, route `/components/image`): Lazy-loading image display with shimmer placeholder, fallback URL recovery, and a `PiOverlayService`-powered full-screen Lightbox with wheel/button zoom, drag-to-pan, rotate, flip, keyboard shortcuts, and multi-image gallery navigation.
 - `@ng-pi/data-display/carousel` (`PiCarousel`, `PiCarouselSlide`, route `/components/carousel`): Accessible carousel (`activeIndex` model, `effect: 'slide' | 'fade'`, `autoplay`, `autoplaySpeed`, `pauseOnHover`, `arrows`, `dots`, `dotPosition`, `loop`, `swipeable`, `slideChange`, `next`/`prev`/`goTo`).
-- `@ng-pi/data-display/calendar` (`PiCalendar`, `PiCalendarDateCellDirective`, `PiCalendarMonthCellDirective`, route `/components/calendar`): Fullscreen/card Month & Year calendar (`value` model, `mode` model, `fullscreen`, `firstDayOfWeek`, `showHeader`, `showTodayButton`, `disabledDate`, `dateSelect`, `panelChange`).
-- `@ng-pi/data-display/schedule` (`PiSchedule`, `PiScheduleEventTemplate`, route `/components/schedule`): Zero-dependency timetable & event scheduler (`events`, `view` model `'day' | 'week' | 'month' | 'agenda'`, `date` model, `startHour`, `endHour`, `slotDuration`, `firstDayOfWeek`, `showCurrentTime`, `height`, `eventClick`, `slotClick`, `rangeChange`).
-- `@ng-pi/navigation/command` (`PiCommand` / `PiCommandComponent`, `PiCommandService`, route `/components/command`): `Cmd+K` / `Ctrl+K` command palette modal with grouped actions, fuzzy filtering, keyboard navigation, and root `PiCommandService` imperative command registry (`open`, `close`, `toggle`, `registerGroup`, `registerItems`, `execute`).
+- `@ng-pi/calendar` (`PiCalendar`, `PiCalendarDateCellDirective`, `PiCalendarMonthCellDirective`, route `/components/calendar`): Fullscreen/card Month & Year calendar (`value` model, `mode` model, `fullscreen`, `firstDayOfWeek`, `showHeader`, `showTodayButton`, `disabledDate`, `dateSelect`, `panelChange`).
+- `@ng-pi/schedule` (`PiSchedule`, `PiScheduleEventTemplate`, route `/components/schedule`): Zero-dependency timetable & event scheduler (`events`, `view` model `'day' | 'week' | 'month' | 'agenda'`, `date` model, `startHour`, `endHour`, `slotDuration`, `firstDayOfWeek`, `showCurrentTime`, `height`, `eventClick`, `slotClick`, `rangeChange`).
+- `@ng-pi/command` (`PiCommand` / `PiCommandComponent`, `PiCommandService`, route `/components/command`): `Cmd+K` / `Ctrl+K` command palette modal with grouped actions, fuzzy filtering, keyboard navigation, and root `PiCommandService` imperative command registry (`open`, `close`, `toggle`, `registerGroup`, `registerItems`, `execute`).
 - `@ng-pi/navigation/context-menu` (`PiContextMenu`, `PiContextMenuDirective`, `PiContextMenuService`, route `/components/context-menu`): Viewport-aware right-click and `Shift+F10` / `ContextMenu` menu anchored at cursor coordinates via `PiOverlayService.computePositionAtPoint()` with nested submenus, shortcuts, dividers, danger styling, WAI-ARIA `role="menu"` keyboard navigation, and programmatic `openAt()` / `close()`.
-- `@ng-pi/feedback/tour` (`PiTour`, route `/components/tour`): Step-by-step spotlight onboarding overlay built on `PiOverlayService` with SVG target highlighting and step controls.
-- `@ng-pi/feedback/watermark` (`PiWatermark`, route `/components/watermark`): SSR-safe staggered vector/canvas watermark overlay (`content`, `image`, `width`, `height`, `rotate`, `zIndex`, `gap`, `offset`, `font`, `opacity`, `antiTamper`) with `MutationObserver` restoration and dark-mode reactivity.
+- `@ng-pi/tour` (`PiTour`, route `/components/tour`): Step-by-step spotlight onboarding overlay built on `PiOverlayService` with SVG target highlighting and step controls.
+- `@ng-pi/watermark` (`PiWatermark`, route `/components/watermark`): SSR-safe staggered vector/canvas watermark overlay (`content`, `image`, `width`, `height`, `rotate`, `zIndex`, `gap`, `offset`, `font`, `opacity`, `antiTamper`) with `MutationObserver` restoration and dark-mode reactivity.
 
 ### Angular CLI Schematics (`@ng-pi/base`)
 - `ng add @ng-pi/base`: Registers `@ng-pi/base/styles/theme.css` and `@ng-pi/base/styles/base.css` in `angular.json` and injects `providePiTheme` and `providePiIcon` into `src/app/app.config.ts`.
 - `ng g @ng-pi/base:crud-table <name>`: Scaffolds a standalone Signal-based CRUD table component wired with `PiTable`, `PiModal`, `PiForm`, `PiFormField`, `InputComponent`, and `ButtonComponent`.
 
-### Pi QR (`@ng-pi/data-display/qr`, route `/pi-qr`)
+### Pi QR (`@ng-pi/qr`, route `/pi-qr`)
 - Pure TypeScript, zero-dependency, SSR-deterministic ISO/IEC 18004 QR encoder (`encodeQrMatrix`, `buildQrSvgPath`, `selectQrMode`) supporting Versions 1–40, Numeric/Alphanumeric/Byte modes, Error Correction Levels `'L' | 'M' | 'Q' | 'H'`, Reed-Solomon `GF(256)` error correction blocks, alignment/finder/timing patterns, and penalty-scored mask selection (`0..7`).
 - `PiQrComponent` (`pi-qr`): `value` (required), `size` (default `160`), `errorLevel` (default `'M'`, auto-upgrades to `'H'` when `icon` is provided), `color` (`var(--pi-color-text)`), `bgColor` (`var(--pi-color-bg-elevated)`), `icon` (`@ng-pi/base/icon` name or image URL/`data:` URI), `iconSize` (`36`), `bordered` (`true`), `status` (`'active' | 'expired' | 'loading' | 'scanned'`), `refresh` output, and browser-guarded `download(filename?, format?)` (`'svg' | 'png'`).
+
+### Pi Calculator (`@ng-pi/calculator`, route `/pi-calculator`)
+- `PiCalculator` / `PiCalculatorComponent` (`pi-calculator`): Arbitrary-precision BigInt Pi calculator (0–100,000 decimals) using Machin's formula in an SSR-safe inline Blob Web Worker (`PiCalcWorkerClient`, `computePiSync`, `sanitizePiDecimals`, `searchPiFractionalDigits`, `buildPiDisplaySegments`) with 60fps progressive typewriter streaming, digit sequence search, 5-digit block grouping, and presets (`initialDecimals`, `presets`). Stylesheet: `@ng-pi/calculator/calculator.css`.

@@ -9,7 +9,7 @@ import {
     htmlToPiEditorJson,
     isPiEditorDocument,
     piEditorJsonToHtml,
-} from '@ng-pi/data-entry/editor';
+} from '@ng-pi/editor';
 import { PiFormFieldComponent } from '@ng-pi/data-entry/form';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
@@ -80,7 +80,7 @@ export class EditorDemoPageComponent {
     }
 
     protected readonly basicCode = `import { Component, signal } from '@angular/core';
-import { PI_EDITOR_VALUE, PiEditor } from '@ng-pi/data-entry/editor';
+import { PI_EDITOR_VALUE, PiEditor } from '@ng-pi/editor';
 
 @Component({
     selector: 'app-editor-basic',
@@ -100,7 +100,7 @@ import {
     htmlToPiEditorJson,
     isPiEditorDocument,
     piEditorJsonToHtml,
-} from '@ng-pi/data-entry/editor';
+} from '@ng-pi/editor';
 
 @Component({
     selector: 'app-editor-format',
@@ -134,7 +134,7 @@ export class EditorFormatComponent {
 
     protected readonly formFieldCode = `import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { PI_EDITOR_VALUE, PiEditor } from '@ng-pi/data-entry/editor';
+import { PI_EDITOR_VALUE, PiEditor } from '@ng-pi/editor';
 import { PiFormField } from '@ng-pi/data-entry/form';
 
 @Component({

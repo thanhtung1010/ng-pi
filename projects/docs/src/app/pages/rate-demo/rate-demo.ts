@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { PiRate } from '@ng-pi/data-entry/rate';
+import { PiRate } from '@ng-pi/rate';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -27,7 +27,7 @@ export class RateDemoPageComponent {
     ];
 
     protected readonly basicCode = `import { Component, signal } from '@angular/core';
-import { PiRate } from '@ng-pi/data-entry/rate';
+import { PiRate } from '@ng-pi/rate';
 
 @Component({
     selector: 'app-rate-basic',
@@ -54,7 +54,7 @@ export class RateBasicComponent {
 }`;
 
     protected readonly precisionCode = `import { Component, signal } from '@angular/core';
-import { PiRate } from '@ng-pi/data-entry/rate';
+import { PiRate } from '@ng-pi/rate';
 
 @Component({
     selector: 'app-rate-precision',
@@ -72,7 +72,7 @@ export class RatePrecisionComponent {
 }`;
 
     protected readonly iconsCode = `import { Component, signal } from '@angular/core';
-import { PiRate } from '@ng-pi/data-entry/rate';
+import { PiRate } from '@ng-pi/rate';
 
 @Component({
     selector: 'app-rate-icons',

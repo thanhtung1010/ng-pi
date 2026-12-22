@@ -13,7 +13,7 @@ import {
     PI_QR_STATUS,
     PiQrComponent,
     encodeQrMatrix,
-} from '@ng-pi/data-display/qr';
+} from '@ng-pi/qr';
 import { IPiSegmentedOption, PiSegmented } from '@ng-pi/data-display/segmented';
 import { PiColorPicker } from '@ng-pi/data-entry/color-picker';
 import { InputComponent } from '@ng-pi/data-entry/input';
@@ -136,7 +136,7 @@ export class PiQrPageComponent {
     }
 
     protected readonly generatorCode = `import { Component, signal, viewChild } from '@angular/core';
-import { PiQrComponent } from '@ng-pi/data-display/qr';
+import { PiQrComponent } from '@ng-pi/qr';
 
 @Component({
     imports: [PiQrComponent],
@@ -161,7 +161,7 @@ export class QrExampleComponent {
 }`;
 
     protected readonly statusCode = `import { Component, signal } from '@angular/core';
-import { PI_QR_STATUS, PiQrComponent } from '@ng-pi/data-display/qr';
+import { PI_QR_STATUS, PiQrComponent } from '@ng-pi/qr';
 
 @Component({
     selector: 'app-qr-status',

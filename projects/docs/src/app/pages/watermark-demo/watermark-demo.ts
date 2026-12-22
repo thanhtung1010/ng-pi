@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { PiWatermark } from '@ng-pi/feedback/watermark';
+import { PiWatermark } from '@ng-pi/watermark';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -15,7 +15,7 @@ export class WatermarkDemoPageComponent {
     protected readonly customRotate = signal(-18);
 
     protected readonly basicCode = `import { Component } from '@angular/core';
-import { PiWatermark } from '@ng-pi/feedback/watermark';
+import { PiWatermark } from '@ng-pi/watermark';
 
 @Component({
     selector: 'app-watermark-basic',
@@ -31,7 +31,7 @@ import { PiWatermark } from '@ng-pi/feedback/watermark';
 export class WatermarkBasicComponent {}`;
 
     protected readonly multiLineCode = `import { Component, signal } from '@angular/core';
-import { PiWatermark } from '@ng-pi/feedback/watermark';
+import { PiWatermark } from '@ng-pi/watermark';
 
 @Component({
     selector: 'app-watermark-multi-line',

@@ -1,7 +1,7 @@
 {
     "name": "@ng-pi/data-entry",
     "version": "0.0.1",
-    "description": "Data entry components (input, textarea, editor, form, input-number, checkbox, radio, switch, select, date-picker, time-picker, upload, steps) for @ng-pi.",
+    "description": "Data entry components (input, textarea, form, input-number, checkbox, radio, switch, select, date-picker, time-picker, upload, steps) for @ng-pi.",
     "license": "MIT",
     "repository": {
         "type": "git",
@@ -50,12 +50,6 @@
         },
         "./styles/components/date-picker.css": {
             "default": "./styles/components/date-picker.css"
-        },
-        "./editor.css": {
-            "default": "./styles/components/editor.css"
-        },
-        "./styles/components/editor.css": {
-            "default": "./styles/components/editor.css"
         },
         "./form.css": {
             "default": "./styles/components/form.css"
@@ -147,12 +141,6 @@
         "./styles/components/date-range-picker.css": {
             "default": "./styles/components/date-range-picker.css"
         },
-        "./otp-input.css": {
-            "default": "./styles/components/otp-input.css"
-        },
-        "./styles/components/otp-input.css": {
-            "default": "./styles/components/otp-input.css"
-        },
         "./color-picker.css": {
             "default": "./styles/components/color-picker.css"
         },
@@ -164,18 +152,6 @@
         },
         "./styles/components/mention.css": {
             "default": "./styles/components/mention.css"
-        },
-        "./rate.css": {
-            "default": "./styles/components/rate.css"
-        },
-        "./styles/components/rate.css": {
-            "default": "./styles/components/rate.css"
-        },
-        "./transfer.css": {
-            "default": "./styles/components/transfer.css"
-        },
-        "./styles/components/transfer.css": {
-            "default": "./styles/components/transfer.css"
         },
         "./tag-input.css": {
             "default": "./styles/components/tag-input.css"

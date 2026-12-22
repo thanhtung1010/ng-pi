@@ -1,0 +1,237 @@
+/* ==========================================================================
+   PI CALCULATOR (.pi-calculator)
+   ========================================================================== */
+.pi-calculator-host {
+    display: block;
+}
+
+.pi-calculator {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--pi-spacing) * 6);
+
+    .pi-calculator-panel {
+        border-radius: var(--pi-radius-lg);
+        border: 1px solid var(--pi-border);
+        background-color: var(--pi-surface);
+    }
+
+    .pi-calculator-controls {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--pi-spacing) * 5);
+        padding: calc(var(--pi-spacing) * 4);
+
+        @media (min-width: 640px) {
+            padding: calc(var(--pi-spacing) * 5);
+        }
+    }
+
+    .pi-calculator-inputs {
+        display: grid;
+        gap: calc(var(--pi-spacing) * 4);
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .pi-calculator-field {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--pi-spacing) * 1.5);
+    }
+
+    .pi-calculator-label {
+        display: block;
+        font-size: var(--pi-s3-size);
+        line-height: var(--pi-s3-lh);
+        font-weight: var(--pi-s3-weight);
+        color: var(--pi-text);
+    }
+
+    .pi-calculator-search-status {
+        margin: 0;
+        font-size: var(--pi-c1-size);
+        line-height: var(--pi-c1-lh);
+        font-weight: var(--pi-c1-weight);
+        color: var(--pi-text-muted);
+
+        &.pi-calculator-search-status--found {
+            color: var(--pi-success-text);
+        }
+
+        &.pi-calculator-search-status--warn {
+            color: var(--pi-warning-text);
+        }
+    }
+
+    .pi-calculator-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--pi-spacing) * 3);
+        border-top: 1px solid var(--pi-border-subtle);
+        padding-top: calc(var(--pi-spacing) * 4);
+    }
+
+    .pi-calculator-presets {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 1.5);
+    }
+
+    .pi-calculator-presets-label {
+        margin-inline-end: calc(var(--pi-spacing) * 1);
+        font-size: var(--pi-c1-size);
+        line-height: var(--pi-c1-lh);
+        font-weight: var(--pi-c1-weight);
+        color: var(--pi-text-muted);
+    }
+
+    .pi-calculator-toggle {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 2.5);
+    }
+
+    .pi-calculator-toggle-label {
+        cursor: pointer;
+        user-select: none;
+        font-size: var(--pi-c1-size);
+        line-height: var(--pi-c1-lh);
+        font-weight: var(--pi-c1-weight);
+        color: var(--pi-text-secondary);
+    }
+
+    .pi-calculator-stats {
+        display: grid;
+        gap: calc(var(--pi-spacing) * 4);
+
+        @media (min-width: 640px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .pi-calculator-stat-card {
+        padding: calc(var(--pi-spacing) * 4);
+    }
+
+    .pi-calculator-output {
+        overflow: hidden;
+        border-radius: var(--pi-radius-lg);
+        border: 1px solid var(--pi-border);
+        background-color: var(--pi-surface);
+    }
+
+    .pi-calculator-output-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: calc(var(--pi-spacing) * 2);
+        border-bottom: 1px solid var(--pi-border);
+        background-color: var(--pi-bg-subtle);
+        padding: calc(var(--pi-spacing) * 2.5) calc(var(--pi-spacing) * 4);
+    }
+
+    .pi-calculator-output-status {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 2);
+        font-size: var(--pi-c1-size);
+        line-height: var(--pi-c1-lh);
+        font-weight: var(--pi-c1-weight);
+        color: var(--pi-text-secondary);
+    }
+
+    .pi-calculator-output-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: calc(var(--pi-spacing) * 1.5);
+    }
+
+    .pi-calculator-icon {
+        color: var(--pi-primary);
+
+        &.pi-calculator-icon--spin {
+            animation: pi-calc-spin 1s linear infinite;
+        }
+    }
+
+    .pi-calculator-output-body {
+        position: relative;
+    }
+
+    .pi-calculator-loading {
+        display: flex;
+        min-height: calc(var(--pi-spacing) * 44);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--pi-spacing) * 2.5);
+        padding: calc(var(--pi-spacing) * 10) calc(var(--pi-spacing) * 4);
+        color: var(--pi-text-secondary);
+    }
+
+    .pi-calculator-loading-text {
+        font-family: var(--pi-font-mono);
+        font-size: var(--pi-c1-size);
+        line-height: var(--pi-c1-lh);
+    }
+
+    .pi-calculator-digits {
+        max-height: calc(var(--pi-spacing) * 104);
+        min-height: calc(var(--pi-spacing) * 44);
+        overflow-y: auto;
+        padding: calc(var(--pi-spacing) * 4);
+        font-family: var(--pi-font-mono);
+        font-size: var(--pi-b2-size);
+        line-height: 1.75rem;
+        word-break: break-all;
+        color: var(--pi-text);
+        user-select: all;
+    }
+
+    .pi-calculator-match {
+        border-radius: var(--pi-radius-sm);
+        background-color: var(--pi-primary-subtle);
+        padding-inline: 2px;
+        font-weight: var(--pi-s3-weight);
+        color: var(--pi-primary);
+    }
+}
+
+@keyframes pi-calc-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pi-calc-caret-blink {
+    0%,
+    49% {
+        opacity: 1;
+    }
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+.pi-calc-caret {
+    display: inline-block;
+    margin-inline-start: 2px;
+    color: var(--pi-primary);
+    animation: pi-calc-caret-blink 900ms steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pi-calc-caret,
+    .pi-calculator .pi-calculator-icon--spin {
+        animation: none;
+    }
+}

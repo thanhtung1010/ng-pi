@@ -27,7 +27,18 @@
             "@ng-pi/feedback": ["./dist/feedback"],
             "@ng-pi/feedback/*": ["./dist/feedback/*"],
             "@ng-pi/geo": ["./dist/geo"],
-            "@ng-pi/geo/*": ["./dist/geo/*"]
+            "@ng-pi/geo/*": ["./dist/geo/*"],
+            "@ng-pi/command": ["./dist/command"],
+            "@ng-pi/editor": ["./dist/editor"],
+            "@ng-pi/otp-input": ["./dist/otp-input"],
+            "@ng-pi/rate": ["./dist/rate"],
+            "@ng-pi/transfer": ["./dist/transfer"],
+            "@ng-pi/qr": ["./dist/qr"],
+            "@ng-pi/calendar": ["./dist/calendar"],
+            "@ng-pi/schedule": ["./dist/schedule"],
+            "@ng-pi/tour": ["./dist/tour"],
+            "@ng-pi/watermark": ["./dist/watermark"],
+            "@ng-pi/calculator": ["./dist/calculator"]
         }
     },
     "angularCompilerOptions": {
@@ -73,6 +84,72 @@
         },
         {
             "path": "./projects/geo/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/command/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/command/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/editor/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/editor/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/otp-input/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/otp-input/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/rate/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/rate/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/transfer/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/transfer/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/qr/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/qr/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/calendar/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/calendar/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/schedule/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/schedule/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/tour/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/tour/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/watermark/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/watermark/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/calculator/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/calculator/tsconfig.spec.json"
         },
         {
             "path": "./projects/docs/tsconfig.app.json"

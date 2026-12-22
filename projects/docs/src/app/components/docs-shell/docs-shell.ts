@@ -18,7 +18,7 @@ import { ButtonComponent } from '@ng-pi/base/button';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiThemeDensity, PiThemePreset } from '@ng-pi/base/theme';
 import { PiTooltipDirective } from '@ng-pi/data-display/tooltip';
-import { IPiCommandGroup, IPiCommandItem, PiCommand } from '@ng-pi/navigation/command';
+import { IPiCommandGroup, IPiCommandItem, PiCommand } from '@ng-pi/command';
 import { filter } from 'rxjs';
 import { DOCS_NAV_CATEGORIES, IDocsNavItem, getDocsCategoryLabelKey } from '../../data/nav';
 import { LanguageService } from '../../services/language.service';

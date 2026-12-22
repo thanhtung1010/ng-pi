@@ -1,0 +1,45 @@
+{
+    "name": "@ng-pi/editor",
+    "version": "0.0.1",
+    "description": "Rich text editor component (HTML/JSON output, built-in HTML sanitizer) for @ng-pi.",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/thanhtung1010/ng-pi.git",
+        "directory": "projects/editor"
+    },
+    "homepage": "https://pi.tfe.id.vn",
+    "keywords": [
+        "angular",
+        "angular-21",
+        "ui-components",
+        "design-system",
+        "ng-pi",
+        "editor"
+    ],
+    "bugs": {
+        "url": "https://github.com/thanhtung1010/ng-pi/issues"
+    },
+    "sideEffects": [
+        "*.css"
+    ],
+    "peerDependencies": {
+        "@angular/aria": ">=22.0.0",
+        "@angular/common": ">=22.0.0",
+        "@angular/core": ">=22.0.0",
+        "@angular/forms": ">=22.0.0",
+        "@ng-pi/base": "^0.0.1",
+        "@ng-pi/data-entry": "^0.0.1"
+    },
+    "dependencies": {
+        "tslib": "^2.3.0"
+    },
+    "exports": {
+        "./editor.css": {
+            "default": "./styles/editor.css"
+        },
+        "./styles/editor.css": {
+            "default": "./styles/editor.css"
+        }
+    }
+}

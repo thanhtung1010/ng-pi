@@ -6,6 +6,17 @@
 @import "../../geo/styles/geo.css";
 @import "../../data-display/styles/data-display.css";
 @import "../../feedback/styles/feedback.css";
+@import "../../command/styles/command.css";
+@import "../../editor/styles/editor.css";
+@import "../../otp-input/styles/otp-input.css";
+@import "../../rate/styles/rate.css";
+@import "../../transfer/styles/transfer.css";
+@import "../../qr/styles/qr.css";
+@import "../../calendar/styles/calendar.css";
+@import "../../schedule/styles/schedule.css";
+@import "../../tour/styles/tour.css";
+@import "../../watermark/styles/watermark.css";
+@import "../../calculator/styles/calculator.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -224,25 +235,6 @@
     ::view-transition-old(*),
     ::view-transition-new(*) {
         animation: none !important;
-    }
-}
-
-@keyframes pi-calc-caret-blink {
-    0%,
-    49% {
-        opacity: 1;
-    }
-    50%,
-    100% {
-        opacity: 0;
-    }
-}
-
-.pi-calc-caret {
-    animation: pi-calc-caret-blink 900ms steps(1, end) infinite;
-
-    @media (prefers-reduced-motion: reduce) {
-        animation: none;
     }
 }
 

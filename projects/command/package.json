@@ -1,0 +1,42 @@
+{
+    "name": "@ng-pi/command",
+    "version": "0.0.1",
+    "description": "Command palette (⌘K) component for @ng-pi.",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/thanhtung1010/ng-pi.git",
+        "directory": "projects/command"
+    },
+    "homepage": "https://pi.tfe.id.vn",
+    "keywords": [
+        "angular",
+        "angular-21",
+        "ui-components",
+        "design-system",
+        "ng-pi",
+        "command"
+    ],
+    "bugs": {
+        "url": "https://github.com/thanhtung1010/ng-pi/issues"
+    },
+    "sideEffects": [
+        "*.css"
+    ],
+    "peerDependencies": {
+        "@angular/common": ">=22.0.0",
+        "@angular/core": ">=22.0.0",
+        "@ng-pi/base": "^0.0.1"
+    },
+    "dependencies": {
+        "tslib": "^2.3.0"
+    },
+    "exports": {
+        "./command.css": {
+            "default": "./styles/command.css"
+        },
+        "./styles/command.css": {
+            "default": "./styles/command.css"
+        }
+    }
+}

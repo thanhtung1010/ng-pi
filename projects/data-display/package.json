@@ -130,12 +130,6 @@
         "./styles/components/statistic.css": {
             "default": "./styles/components/statistic.css"
         },
-        "./qr.css": {
-            "default": "./styles/components/qr.css"
-        },
-        "./styles/components/qr.css": {
-            "default": "./styles/components/qr.css"
-        },
         "./image.css": {
             "default": "./styles/components/image.css"
         },
@@ -147,18 +141,6 @@
         },
         "./styles/components/carousel.css": {
             "default": "./styles/components/carousel.css"
-        },
-        "./calendar.css": {
-            "default": "./styles/components/calendar.css"
-        },
-        "./styles/components/calendar.css": {
-            "default": "./styles/components/calendar.css"
-        },
-        "./schedule.css": {
-            "default": "./styles/components/schedule.css"
-        },
-        "./styles/components/schedule.css": {
-            "default": "./styles/components/schedule.css"
         }
     }
 }

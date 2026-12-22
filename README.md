@@ -1,6 +1,6 @@
 # ng-pi (`@ng-pi/*`)
 
-A zoneless, SSR-ready **Angular v22+** component library split into 6 focused packages, built with Signals, `OnPush` change detection, `@angular/aria` accessibility primitives, and pure CSS (`pi-*` class names + CSS custom properties) with zero Tailwind dependency inside the libraries.
+A zoneless, SSR-ready **Angular v22+** component library split into 6 core category packages plus 11 standalone single-component packages, built with Signals, `OnPush` change detection, `@angular/aria` accessibility primitives, and pure CSS (`pi-*` class names + CSS custom properties) with zero Tailwind dependency inside the libraries.
 
 - **Repository:** [https://github.com/thanhtung1010/ng-pi](https://github.com/thanhtung1010/ng-pi)
 - **Live Documentation:** [https://pi.tfe.id.vn](https://pi.tfe.id.vn)
@@ -10,11 +10,22 @@ A zoneless, SSR-ready **Angular v22+** component library split into 6 focused pa
 | Package | Peer Dependencies | Highlights |
 | --- | --- | --- |
 | `@ng-pi/base` | `@angular/core`, `@angular/common`, `rxjs` | Theme (`Modern` / `Pixel`, light / dark / system), Icon, Button, Typography (`4px` grid), Divider, Flex, Grid, Layout, Space, Splitter, Loading, Result |
-| `@ng-pi/navigation` | `@ng-pi/base` | Menu, Tabs, Dropdown, Breadcrumb, Anchor, Affix, Page Header, Back Top |
-| `@ng-pi/data-entry` | `@ng-pi/base`, `@angular/forms` | Input, Input Number, Textarea, Select, Checkbox, Radio, Switch, Slider, Rate, Date Picker, Time Picker, Color Picker, Upload, Form, Steps, Transfer, Editor |
-| `@ng-pi/data-display` | `@ng-pi/base`, `@ng-pi/data-entry`, `@angular/forms` | Table, Pagination, Tree, Tree SVG, Card, Collapse, Descriptions, Segmented, Carousel, Calendar, Timeline, Statistic, Tag, Badge, Avatar, List, Empty |
-| `@ng-pi/feedback` | `@ng-pi/base` | Alert, Dialog, Drawer, Popconfirm, Popover, Tooltip, Message, Notification |
+| `@ng-pi/navigation` | `@ng-pi/base` | Menu, Tabs, Dropdown, Breadcrumb, Anchor, Context Menu, Page Header, Float Button |
+| `@ng-pi/data-entry` | `@ng-pi/base`, `@angular/forms` | Input, Input Number, Textarea, Select, Checkbox, Radio, Switch, Slider, Autocomplete, Cascader, Tree Select, Date Picker, Date Range Picker, Time Picker, Color Picker, Mention, Tag Input, Upload, Form, Steps |
+| `@ng-pi/data-display` | `@ng-pi/base`, `@ng-pi/data-entry`, `@angular/forms` | Table, Pagination, Tree, Tree SVG, Card, Collapse, Descriptions, Segmented, Carousel, Image, Timeline, Statistic, Tag, Badge, Avatar, Popover, Tooltip |
+| `@ng-pi/feedback` | `@ng-pi/base` | Alert, Drawer, Modal, Message, Notification, Progress |
 | `@ng-pi/geo` | `@ng-pi/base`, `@ng-pi/data-entry`, `google-libphonenumber` | Country Select, Nationality Select, Phone Input, Address Input, Vietnam 3-tier → 2-tier Address Converter (`providePiGeo`) |
+| `@ng-pi/command` | `@ng-pi/base` | Command Palette (`⌘K`) |
+| `@ng-pi/editor` | `@ng-pi/base`, `@ng-pi/data-entry`, `@angular/aria`, `@angular/forms` | Rich Text Editor (HTML/JSON + built-in HTML sanitizer) |
+| `@ng-pi/otp-input` | `@ng-pi/base`, `@ng-pi/data-entry`, `@angular/forms` | One-Time Passcode (OTP) Input |
+| `@ng-pi/rate` | `@ng-pi/base`, `@ng-pi/data-entry`, `@angular/forms` | Star Rating Input |
+| `@ng-pi/transfer` | `@ng-pi/base`, `@ng-pi/data-entry`, `@angular/forms` | Dual-List Transfer Selector |
+| `@ng-pi/qr` | `@ng-pi/base` | Zero-dependency ISO/IEC 18004 QR Code (SVG/PNG) |
+| `@ng-pi/calendar` | `@ng-pi/base` | Full-Size Month/Year Calendar |
+| `@ng-pi/schedule` | `@ng-pi/base` | Day/Week/Month Event Schedule Timeline |
+| `@ng-pi/tour` | `@ng-pi/base` | Guided Step-by-Step Product Tour |
+| `@ng-pi/watermark` | `@ng-pi/base` | Tiled Watermark Overlay |
+| `@ng-pi/calculator` | `@ng-pi/base`, `@ng-pi/data-entry`, `@ng-pi/data-display`, `@ng-pi/feedback` | Arbitrary-Precision BigInt Pi Calculator (Machin Web Worker) |
 
 ## Styling & Design System
 
@@ -74,7 +85,7 @@ cd ng-pi
 # Start local docs dev server (http://localhost:8080)
 npm start
 
-# Build all 6 @ng-pi/* libraries (dist/{base,navigation,data-entry,data-display,feedback,geo})
+# Build all 17 @ng-pi/* libraries (core + standalone packages)
 npm run build:libs
 
 # Generate sitemap and static-prerender the docs app (dist/docs/browser)
@@ -93,5 +104,5 @@ Pushes to `master` (excluding `[skip ci]` commits) trigger `.github/workflows/de
    - `feat:` or `[minor]` → `minor`
    - Default → `patch`
 2. **Build** — runs `npm run build:libs && npm run build:docs`.
-3. **Sync & Publish** — writes the bumped version (and internal `@ng-pi/*` peer/dependency ranges) into all 6 `dist/*` packages and publishes via `npm publish --access public` when `NPM_TOKEN` is configured.
+3. **Sync & Publish** — writes the bumped version (and internal `@ng-pi/*` peer/dependency ranges) into all 17 `dist/*` packages and publishes via `npm publish --access public` when `NPM_TOKEN` is configured.
 4. **Deploy** — commits the version bump (`[skip ci]`) and deploys `dist/docs/browser` to Cloudflare Workers Static Assets (`wrangler.jsonc`).

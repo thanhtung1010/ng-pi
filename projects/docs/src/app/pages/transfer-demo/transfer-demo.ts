@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { IPiTransferItem, IPiTransferMoveEvent, PiTransfer } from '@ng-pi/data-entry/transfer';
+import { IPiTransferItem, IPiTransferMoveEvent, PiTransfer } from '@ng-pi/transfer';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -30,7 +30,7 @@ export class TransferDemoPageComponent {
     }
 
     protected readonly basicCode = `import { Component, signal } from '@angular/core';
-import { IPiTransferItem, IPiTransferMoveEvent, PiTransfer } from '@ng-pi/data-entry/transfer';
+import { IPiTransferItem, IPiTransferMoveEvent, PiTransfer } from '@ng-pi/transfer';
 
 @Component({
     selector: 'app-transfer-basic',
@@ -60,7 +60,7 @@ export class TransferBasicComponent {
 }`;
 
     protected readonly oneWayCode = `import { Component, signal } from '@angular/core';
-import { IPiTransferItem, PiTransfer } from '@ng-pi/data-entry/transfer';
+import { IPiTransferItem, PiTransfer } from '@ng-pi/transfer';
 
 @Component({
     selector: 'app-transfer-one-way',

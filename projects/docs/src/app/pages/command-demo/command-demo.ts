@@ -5,7 +5,7 @@ import {
     IPiCommandItem,
     PiCommand,
     PiCommandService,
-} from '@ng-pi/navigation/command';
+} from '@ng-pi/command';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -74,7 +74,7 @@ export class CommandDemoPageComponent {
 
     protected readonly basicCode = `import { Component, signal } from '@angular/core';
 import { ButtonComponent } from '@ng-pi/base/button';
-import { IPiCommandGroup, IPiCommandItem, PiCommand } from '@ng-pi/navigation/command';
+import { IPiCommandGroup, IPiCommandItem, PiCommand } from '@ng-pi/command';
 
 @Component({
     selector: 'app-command-basic',
@@ -111,7 +111,7 @@ export class CommandBasicComponent {
 
     protected readonly serviceCode = `import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { ButtonComponent } from '@ng-pi/base/button';
-import { PiCommand, PiCommandService } from '@ng-pi/navigation/command';
+import { PiCommand, PiCommandService } from '@ng-pi/command';
 
 @Component({
     selector: 'app-command-service',

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { ButtonComponent } from '@ng-pi/base/button';
-import { IPiTourStep, PiTour } from '@ng-pi/feedback/tour';
+import { IPiTourStep, PiTour } from '@ng-pi/tour';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
@@ -52,7 +52,7 @@ export class TourDemoPageComponent {
 
     protected readonly basicCode = `import { Component, signal } from '@angular/core';
 import { ButtonComponent } from '@ng-pi/base/button';
-import { IPiTourStep, PiTour } from '@ng-pi/feedback/tour';
+import { IPiTourStep, PiTour } from '@ng-pi/tour';
 
 @Component({
     selector: 'app-tour-basic',
