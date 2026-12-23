@@ -32,5 +32,7 @@
         }
     }
 
-    <pre class="docs-code-pre overflow-x-auto whitespace-pre p-4 font-mono text-xs leading-relaxed"><code class="hljs block" [innerHTML]="highlightedHtml()"></code></pre>
+    @defer (hydrate never) {
+        <pre class="docs-code-pre overflow-x-auto whitespace-pre p-4 font-mono text-xs leading-relaxed"><code class="hljs block" [innerHTML]="highlightedHtml()"></code></pre>
+    }
 </div>

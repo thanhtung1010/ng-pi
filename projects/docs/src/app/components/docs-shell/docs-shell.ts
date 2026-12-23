@@ -74,28 +74,33 @@ export class DocsShellComponent {
     protected readonly commandOpen = signal(false);
     protected readonly sidebarRef = viewChild<ElementRef<HTMLElement>>('sidebarRef');
 
-    protected readonly commandGroups: readonly IPiCommandGroup[] = [
-        {
-            label: 'Guides',
-            items: [
-                { id: '/', label: 'Overview', description: 'Architecture & quick start', icon: 'home' },
-                { id: '/getting-started', label: 'Getting Started', description: 'Install & setup guide', icon: 'rocket' },
-                { id: '/guides/theme', label: 'Theme, Density & Schematics', description: 'Runtime providePiTheme & ng add', icon: 'palette', keywords: ['density', 'preset', 'schematics', 'color'] },
-            ],
-        },
-        ...DOCS_NAV_CATEGORIES.map((category) => ({
-            label: category.name,
-            items: category.items
-                .filter((item): item is IDocsNavItem & { route: string } => Boolean(item.route && item.status === 'ready'))
-                .map((item) => ({
-                    id: item.route,
-                    label: item.title,
-                    description: item.entryPoint ?? item.subtitle,
-                    icon: item.icon ?? 'box',
-                    keywords: [category.name, item.entryPoint ?? ''],
-                })),
-        })),
-    ];
+    protected readonly commandGroups = computed<readonly IPiCommandGroup[]>(() => {
+        if (!this.commandLoaded()) {
+            return [];
+        }
+        return [
+            {
+                label: 'Guides',
+                items: [
+                    { id: '/', label: 'Overview', description: 'Architecture & quick start', icon: 'home' },
+                    { id: '/getting-started', label: 'Getting Started', description: 'Install & setup guide', icon: 'rocket' },
+                    { id: '/guides/theme', label: 'Theme, Density & Schematics', description: 'Runtime providePiTheme & ng add', icon: 'palette', keywords: ['density', 'preset', 'schematics', 'color'] },
+                ],
+            },
+            ...DOCS_NAV_CATEGORIES.map((category) => ({
+                label: category.name,
+                items: category.items
+                    .filter((item): item is IDocsNavItem & { route: string } => Boolean(item.route && item.status === 'ready'))
+                    .map((item) => ({
+                        id: item.route,
+                        label: item.title,
+                        description: item.entryPoint ?? item.subtitle,
+                        icon: item.icon ?? 'box',
+                        keywords: [category.name, item.entryPoint ?? ''],
+                    })),
+            })),
+        ];
+    });
 
     private readonly _collapsibleCategoryNames: ReadonlyArray<string> = DOCS_NAV_CATEGORIES.filter(
         (category) => category.items.length > 1
@@ -109,6 +114,8 @@ export class DocsShellComponent {
 
     private _initialScrollDone = false;
     private _scrollTimer: ReturnType<typeof setTimeout> | null = null;
+    private _idleHandle: number | null = null;
+    private _idleFallbackTimer: ReturnType<typeof setTimeout> | null = null;
 
     constructor() {
         this._destroyRef.onDestroy(() => {
@@ -116,19 +123,37 @@ export class DocsShellComponent {
                 clearTimeout(this._scrollTimer);
                 this._scrollTimer = null;
             }
+            if (this._idleHandle !== null && typeof cancelIdleCallback === 'function') {
+                cancelIdleCallback(this._idleHandle);
+                this._idleHandle = null;
+            }
+            if (this._idleFallbackTimer !== null) {
+                clearTimeout(this._idleFallbackTimer);
+                this._idleFallbackTimer = null;
+            }
         });
 
         afterNextRender(() => {
-            this._initialScrollDone = true;
-            const restored = this._restoreExpandedCategories();
-            const autoExpanded = this._expandCategoryForUrl(this._router.url);
-            if (restored || autoExpanded) {
-                requestAnimationFrame(() => {
-                    this._scrollActiveIntoView('instant', false);
-                });
-                return;
+            const runRestore = () => {
+                this._idleHandle = null;
+                this._idleFallbackTimer = null;
+                this._initialScrollDone = true;
+                const restored = this._restoreExpandedCategories();
+                const autoExpanded = this._expandCategoryForUrl(this._router.url);
+                if (restored || autoExpanded) {
+                    requestAnimationFrame(() => {
+                        this._scrollActiveIntoView('instant', false);
+                    });
+                    return;
+                }
+                this._scrollActiveIntoView('instant', false);
+            };
+
+            if (typeof requestIdleCallback === 'function') {
+                this._idleHandle = requestIdleCallback(runRestore, { timeout: 2000 });
+            } else {
+                this._idleFallbackTimer = setTimeout(runRestore, 150);
             }
-            this._scrollActiveIntoView('instant', false);
         });
 
         this._router.events

@@ -87,7 +87,7 @@ export class PiDocsCodeBlock {
             }
         });
 
-        effect((onCleanup) => {
+        effect(() => {
             const source = this.code().trimEnd();
             const lang = this.language();
             const stateKeyName = createCodeStateKeyName(lang, source);
@@ -108,19 +108,10 @@ export class PiDocsCodeBlock {
                 return;
             }
 
-            let cancelled = false;
-            const timer = setTimeout(() => {
-                if (cancelled || this.destroyed) return;
-                void highlightCodeWithHljs(source, lang).then((html) => {
-                    if (!cancelled && !this.destroyed) {
-                        this.asyncHighlighted.set({ key: stateKeyName, html });
-                    }
-                });
-            }, 0);
-
-            onCleanup(() => {
-                cancelled = true;
-                clearTimeout(timer);
+            void highlightCodeWithHljs(source, lang).then((html) => {
+                if (!this.destroyed) {
+                    this.asyncHighlighted.set({ key: stateKeyName, html });
+                }
             });
         });
     }

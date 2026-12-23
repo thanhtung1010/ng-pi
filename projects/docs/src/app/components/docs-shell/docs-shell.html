@@ -34,69 +34,71 @@
                 <kbd class="rounded border border-pi-border-strong bg-pi-surface px-1 py-0.5 font-mono text-[10px] font-semibold text-pi-text-muted">⌘K</kbd>
             </button>
 
-            <div
-                role="group"
-                [attr.aria-label]="'SHELL.DENSITY_GROUP' | translate"
-                class="hidden items-center gap-0.5 rounded-pi-md border border-pi-border bg-pi-bg-subtle p-0.5 xl:inline-flex"
-            >
-                @for (item of themeService.densities; track item.value) {
-                    <button
-                        type="button"
-                        (click)="onSelectDensity(item.value)"
-                        class="cursor-pointer rounded-pi-sm px-2 py-1 text-xs font-medium transition-colors"
-                        [class.bg-pi-surface]="themeService.density() === item.value"
-                        [class.text-pi-primary]="themeService.density() === item.value"
-                        [class.font-semibold]="themeService.density() === item.value"
-                        [class.shadow-pi-sm]="themeService.density() === item.value"
-                        [class.text-pi-text-secondary]="themeService.density() !== item.value"
-                    >
-                        {{ item.labelKey | translate }}
-                    </button>
-                }
-            </div>
+            @defer (hydrate on interaction) {
+                <div
+                    role="group"
+                    [attr.aria-label]="'SHELL.DENSITY_GROUP' | translate"
+                    class="hidden items-center gap-0.5 rounded-pi-md border border-pi-border bg-pi-bg-subtle p-0.5 xl:inline-flex"
+                >
+                    @for (item of themeService.densities; track item.value) {
+                        <button
+                            type="button"
+                            (click)="onSelectDensity(item.value)"
+                            class="cursor-pointer rounded-pi-sm px-2 py-1 text-xs font-medium transition-colors"
+                            [class.bg-pi-surface]="themeService.density() === item.value"
+                            [class.text-pi-primary]="themeService.density() === item.value"
+                            [class.font-semibold]="themeService.density() === item.value"
+                            [class.shadow-pi-sm]="themeService.density() === item.value"
+                            [class.text-pi-text-secondary]="themeService.density() !== item.value"
+                        >
+                            {{ item.labelKey | translate }}
+                        </button>
+                    }
+                </div>
 
-            <div
-                role="group"
-                [attr.aria-label]="'SHELL.PRESET_GROUP' | translate"
-                class="hidden items-center gap-0.5 rounded-pi-md border border-pi-border bg-pi-bg-subtle p-0.5 sm:inline-flex"
-            >
-                @for (item of themeService.presets; track item.value) {
-                    <button
-                        type="button"
-                        (click)="onSelectPreset(item.value)"
-                        class="cursor-pointer rounded-pi-sm px-2.5 py-1 text-xs font-medium transition-colors"
-                        [class.bg-pi-surface]="themeService.preset() === item.value"
-                        [class.text-pi-primary]="themeService.preset() === item.value"
-                        [class.font-semibold]="themeService.preset() === item.value"
-                        [class.shadow-pi-sm]="themeService.preset() === item.value"
-                        [class.text-pi-text-secondary]="themeService.preset() !== item.value"
-                    >
-                        {{ item.labelKey | translate }}
-                    </button>
-                }
-            </div>
+                <div
+                    role="group"
+                    [attr.aria-label]="'SHELL.PRESET_GROUP' | translate"
+                    class="hidden items-center gap-0.5 rounded-pi-md border border-pi-border bg-pi-bg-subtle p-0.5 sm:inline-flex"
+                >
+                    @for (item of themeService.presets; track item.value) {
+                        <button
+                            type="button"
+                            (click)="onSelectPreset(item.value)"
+                            class="cursor-pointer rounded-pi-sm px-2.5 py-1 text-xs font-medium transition-colors"
+                            [class.bg-pi-surface]="themeService.preset() === item.value"
+                            [class.text-pi-primary]="themeService.preset() === item.value"
+                            [class.font-semibold]="themeService.preset() === item.value"
+                            [class.shadow-pi-sm]="themeService.preset() === item.value"
+                            [class.text-pi-text-secondary]="themeService.preset() !== item.value"
+                        >
+                            {{ item.labelKey | translate }}
+                        </button>
+                    }
+                </div>
 
-            <button
-                pi-button
-                type="button"
-                variant="default"
-                size="sm"
-                [attr.aria-label]="'SHELL.SWITCH_LANGUAGE' | translate"
-                (click)="onToggleLanguage()"
-            >
-                <span class="font-mono text-xs font-semibold">{{ languageService.activeLangLabel() }}</span>
-            </button>
-            <button
-                pi-button
-                type="button"
-                variant="default"
-                shape="circle"
-                size="sm"
-                [attr.aria-label]="themeService.themeLabel()"
-                (click)="onToggleTheme()"
-            >
-                <pi-icon [name]="themeService.themeIcon()" [size]="14" />
-            </button>
+                <button
+                    pi-button
+                    type="button"
+                    variant="default"
+                    size="sm"
+                    [attr.aria-label]="'SHELL.SWITCH_LANGUAGE' | translate"
+                    (click)="onToggleLanguage()"
+                >
+                    <span class="font-mono text-xs font-semibold">{{ languageService.activeLangLabel() }}</span>
+                </button>
+                <button
+                    pi-button
+                    type="button"
+                    variant="default"
+                    shape="circle"
+                    size="sm"
+                    [attr.aria-label]="themeService.themeLabel()"
+                    (click)="onToggleTheme()"
+                >
+                    <pi-icon [name]="themeService.themeIcon()" [size]="14" />
+                </button>
+            }
         </div>
     </header>
 
@@ -277,7 +279,7 @@
     @defer (on interaction(searchTrigger); when commandLoaded() || commandOpen()) {
         <pi-command
             [(open)]="commandOpen"
-            [groups]="commandGroups"
+            [groups]="commandGroups()"
             [globalShortcut]="false"
             placeholder="Search components, guides, or packages..."
             (itemSelect)="onCommandSelect($event)"

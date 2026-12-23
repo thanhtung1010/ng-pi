@@ -54,7 +54,7 @@
         }
 
         @if (showCode()) {
-            @defer (hydrate on viewport) {
+            @defer (hydrate on interaction) {
                 <pi-docs-code-block borderless [code]="displayCode()" language="typescript" />
             }
         }
