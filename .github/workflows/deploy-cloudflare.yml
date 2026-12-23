@@ -203,6 +203,7 @@ jobs:
         with:
           name: ng-pi-docs
           retention-days: 1
+          include-hidden-files: true
           path: |
             dist/docs/browser
             wrangler.jsonc
