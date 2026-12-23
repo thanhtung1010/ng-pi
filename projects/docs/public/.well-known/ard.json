@@ -2,28 +2,39 @@
   "specVersion": "1.0",
   "entries": [
     {
-      "id": "ng-pi-llms-txt",
-      "name": "@ng-pi Documentation Index (llms.txt)",
-      "type": "llms-txt",
+      "identifier": "urn:air:pi.tfe.id.vn:content:llms",
+      "displayName": "@ng-pi Documentation Index (llms.txt)",
+      "type": "text/plain",
       "url": "https://pi.tfe.id.vn/llms.txt",
-      "mediaType": "text/plain",
-      "description": "Concise AI-readable overview and package map for the 18 @ng-pi Angular 22+ UI component and signal packages."
+      "description": "Concise AI-readable overview and package map for all 18 @ng-pi Angular 22+ UI component and signal packages.",
+      "representativeQueries": [
+        "What packages are included in the @ng-pi Angular UI library?",
+        "How do I install and configure @ng-pi in an Angular 22+ project?",
+        "Overview of @ng-pi design tokens, themes, and architecture"
+      ]
     },
     {
-      "id": "ng-pi-llms-full-txt",
-      "name": "@ng-pi Full API & Component Reference (llms-full.txt)",
-      "type": "llms-full-txt",
+      "identifier": "urn:air:pi.tfe.id.vn:content:llms-full",
+      "displayName": "@ng-pi Full API & Component Reference (llms-full.txt)",
+      "type": "text/plain",
       "url": "https://pi.tfe.id.vn/llms-full.txt",
-      "mediaType": "text/plain",
-      "description": "Complete machine-readable documentation, inputs, outputs, CSS tokens, and usage examples for @ng-pi."
+      "description": "Complete machine-readable reference covering inputs, outputs, CSS tokens, and usage examples for every @ng-pi component and signal utility.",
+      "representativeQueries": [
+        "Show API inputs, outputs, and CSS custom properties for @ng-pi components",
+        "How to use @ng-pi/signal array and object reactive utilities",
+        "Full code examples for @ng-pi data-entry, navigation, and feedback components"
+      ]
     },
     {
-      "id": "ng-pi-sitemap",
-      "name": "@ng-pi Sitemap",
-      "type": "sitemap",
+      "identifier": "urn:air:pi.tfe.id.vn:content:sitemap",
+      "displayName": "@ng-pi Documentation Sitemap",
+      "type": "application/xml",
       "url": "https://pi.tfe.id.vn/sitemap.xml",
-      "mediaType": "application/xml",
-      "description": "XML sitemap listing all prerendered documentation routes on https://pi.tfe.id.vn."
+      "description": "XML sitemap listing all prerendered documentation routes on https://pi.tfe.id.vn.",
+      "representativeQueries": [
+        "List all documentation pages and component routes on pi.tfe.id.vn",
+        "Find URLs for @ng-pi component guides and API pages"
+      ]
     }
   ]
 }
