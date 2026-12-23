@@ -206,6 +206,8 @@ jobs:
           path: |
             dist/docs/browser
             wrangler.jsonc
+            projects/docs/worker.ts
+            projects/docs/public/.well-known
 
   publish-npm:
     name: Publish @ng-pi/* to npmjs
