@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
+import { DestroyRef, Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import {
     IPiMessageArgs,
     IPiMessageItem,
@@ -16,11 +16,16 @@ interface IPendingToastEntry {
 @Injectable({ providedIn: 'root' })
 export class PiMessageService {
     private readonly _platformId = inject(PLATFORM_ID);
+    private readonly _destroyRef = inject(DestroyRef);
     private _nextId = 1;
     private readonly _items = signal<readonly IPiMessageItem[]>([]);
     private readonly _pending = new Map<number, IPendingToastEntry>();
 
     readonly messages = this._items.asReadonly();
+
+    constructor() {
+        this._destroyRef.onDestroy(() => this.clear());
+    }
 
     info(content: string, argsOrDuration?: number | IPiMessageArgs): Promise<PiToastCloseReason> {
         return this.open('info', content, argsOrDuration, 3000);

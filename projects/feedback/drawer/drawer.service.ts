@@ -1,6 +1,8 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
     ApplicationRef,
+    ComponentRef,
+    DestroyRef,
     EnvironmentInjector,
     Injectable,
     Injector,
@@ -18,7 +20,24 @@ export class PiDrawerService {
     private readonly _appRef = inject(ApplicationRef);
     private readonly _envInjector = inject(EnvironmentInjector);
     private readonly _document = inject(DOCUMENT);
+    private readonly _destroyRef = inject(DestroyRef);
     private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+    private readonly _activeHosts = new Set<ComponentRef<PiDrawerHostComponent>>();
+    private readonly _closeTimers = new Set<ReturnType<typeof setTimeout>>();
+
+    constructor() {
+        this._destroyRef.onDestroy(() => {
+            for (const timer of this._closeTimers) {
+                clearTimeout(timer);
+            }
+            this._closeTimers.clear();
+            for (const hostRef of this._activeHosts) {
+                this._appRef.detachView(hostRef.hostView);
+                hostRef.destroy();
+            }
+            this._activeHosts.clear();
+        });
+    }
 
     open<T = unknown, D = unknown, R = unknown>(
         componentOrTemplate: Type<T> | TemplateRef<unknown>,
@@ -57,6 +76,7 @@ export class PiDrawerService {
             contentInjector
         );
 
+        this._activeHosts.add(hostRef);
         this._appRef.attachView(hostRef.hostView);
         this._document.body.appendChild(hostRef.location.nativeElement);
         hostRef.changeDetectorRef.detectChanges();
@@ -64,10 +84,14 @@ export class PiDrawerService {
         cleanup = () => {
             hostRef.instance.open.set(false);
             hostRef.changeDetectorRef.detectChanges();
-            setTimeout(() => {
-                this._appRef.detachView(hostRef.hostView);
-                hostRef.destroy();
+            const timer = setTimeout(() => {
+                this._closeTimers.delete(timer);
+                if (this._activeHosts.delete(hostRef)) {
+                    this._appRef.detachView(hostRef.hostView);
+                    hostRef.destroy();
+                }
             }, 260);
+            this._closeTimers.add(timer);
         };
 
         return drawerRef;

@@ -1,6 +1,11 @@
 import { Signal, computed, signal } from '@angular/core';
 import { ObjectSignal } from './object.types';
-import { cloneObject, omitObjectKeys } from './object.util';
+import {
+    cloneObject,
+    isUnsafeObjectKey,
+    omitObjectKeys,
+    sanitizeObjectPatch,
+} from './object.util';
 
 /**
  * Creates a reactive object signal with derived key/value/entry signals and immutable updates.
@@ -25,7 +30,15 @@ export function objectSignal<T extends object>(initialValue: T): ObjectSignal<T>
         size,
 
         select<K extends keyof T>(key: K): Signal<T[K]> {
-            return computed(() => s()[key]);
+            if (isUnsafeObjectKey(key)) {
+                return computed(() => undefined as T[K]);
+            }
+            return computed(() => {
+                const current = s();
+                return Object.prototype.hasOwnProperty.call(current, key)
+                    ? current[key]
+                    : (undefined as T[K]);
+            });
         },
 
         compute<U>(selector: (val: T) => U): Signal<U> {
@@ -37,15 +50,23 @@ export function objectSignal<T extends object>(initialValue: T): ObjectSignal<T>
         },
 
         patch(partial: Partial<T>): void {
-            s.update((prev) => ({ ...prev, ...partial }));
+            const safePatch = sanitizeObjectPatch(partial);
+            s.update((prev) => ({ ...prev, ...safePatch }));
         },
 
         setKey<K extends keyof T>(key: K, val: T[K]): void {
+            if (isUnsafeObjectKey(key)) return;
             s.update((prev) => ({ ...prev, [key]: val }));
         },
 
         updateKey<K extends keyof T>(key: K, updater: (prev: T[K]) => T[K]): void {
-            s.update((prev) => ({ ...prev, [key]: updater(prev[key]) }));
+            if (isUnsafeObjectKey(key)) return;
+            s.update((prev) => {
+                const prevVal = Object.prototype.hasOwnProperty.call(prev, key)
+                    ? prev[key]
+                    : (undefined as T[K]);
+                return { ...prev, [key]: updater(prevVal) };
+            });
         },
 
         omit<K extends keyof T>(...omittedKeys: K[]): void {

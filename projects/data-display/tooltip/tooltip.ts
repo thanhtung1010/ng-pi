@@ -2,6 +2,7 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     ElementRef,
     PLATFORM_ID,
     computed,
@@ -56,6 +57,7 @@ let nextCompTooltipId = 0;
 export class PiTooltip {
     private readonly _overlay = inject(PiOverlayService);
     private readonly _document = inject(DOCUMENT);
+    private readonly _destroyRef = inject(DestroyRef);
     private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
     readonly text = input<string>('');
@@ -92,6 +94,13 @@ export class PiTooltip {
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
 
     constructor() {
+        this._destroyRef.onDestroy(() => {
+            if (this._hideTimer !== null) {
+                clearTimeout(this._hideTimer);
+                this._hideTimer = null;
+            }
+        });
+
         effect((onCleanup) => {
             if (!this.visible()) return;
             const trigger = this.triggerRef()?.nativeElement;

@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
+import { DestroyRef, Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import {
     IPiNotificationArgs,
     IPiNotificationItem,
@@ -16,11 +16,16 @@ interface IPendingNotificationEntry {
 @Injectable({ providedIn: 'root' })
 export class PiNotificationService {
     private readonly _platformId = inject(PLATFORM_ID);
+    private readonly _destroyRef = inject(DestroyRef);
     private _nextId = 1;
     private readonly _items = signal<readonly IPiNotificationItem[]>([]);
     private readonly _pending = new Map<number, IPendingNotificationEntry>();
 
     readonly notifications = this._items.asReadonly();
+
+    constructor() {
+        this._destroyRef.onDestroy(() => this.clear());
+    }
 
     info(
         title: string,

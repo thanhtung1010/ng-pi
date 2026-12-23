@@ -2,6 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     ElementRef,
     PLATFORM_ID,
     booleanAttribute,
@@ -37,7 +38,20 @@ import { transformCopyable, transformEllipsis } from './typography.util';
 })
 export class TypographyComponent {
     private readonly _platformId = inject(PLATFORM_ID);
+    private readonly _destroyRef = inject(DestroyRef);
     private readonly _elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+    private _copyTimer: ReturnType<typeof setTimeout> | null = null;
+    private _destroyed = false;
+
+    constructor() {
+        this._destroyRef.onDestroy(() => {
+            this._destroyed = true;
+            if (this._copyTimer !== null) {
+                clearTimeout(this._copyTimer);
+                this._copyTimer = null;
+            }
+        });
+    }
     private readonly _isCustomTag =
         this._elementRef.nativeElement.tagName.toLowerCase() === 'pi-typography';
     private readonly _projectedContent =
@@ -137,12 +151,20 @@ export class TypographyComponent {
         if (!textToCopy) return;
 
         try {
-            if (navigator.clipboard) {
-                await navigator.clipboard.writeText(textToCopy);
+            if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+                return;
             }
+            await navigator.clipboard.writeText(textToCopy);
+            if (this._destroyed) return;
             this._justCopied.set(true);
             this.copied.emit(textToCopy);
-            setTimeout(() => this._justCopied.set(false), 1600);
+            if (this._copyTimer !== null) {
+                clearTimeout(this._copyTimer);
+            }
+            this._copyTimer = setTimeout(() => {
+                this._copyTimer = null;
+                this._justCopied.set(false);
+            }, 1600);
         } catch {
             // Clipboard access denied; ignore gracefully.
         }

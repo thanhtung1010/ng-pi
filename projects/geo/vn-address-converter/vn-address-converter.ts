@@ -2,6 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     PLATFORM_ID,
     afterNextRender,
     booleanAttribute,
@@ -33,7 +34,10 @@ import {
 })
 export class PiVnAddressConverter {
     private readonly _platformId = inject(PLATFORM_ID);
+    private readonly _destroyRef = inject(DestroyRef);
     private readonly _geoData = inject(PiGeoDataService);
+    private _copyTimer: ReturnType<typeof setTimeout> | null = null;
+    private _destroyed = false;
 
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly showStreet = input(true, { transform: booleanAttribute });
@@ -78,6 +82,14 @@ export class PiVnAddressConverter {
     );
 
     constructor() {
+        this._destroyRef.onDestroy(() => {
+            this._destroyed = true;
+            if (this._copyTimer !== null) {
+                clearTimeout(this._copyTimer);
+                this._copyTimer = null;
+            }
+        });
+
         afterNextRender(() => {
             void this._loadOldProvinces();
         });
@@ -169,9 +181,19 @@ export class PiVnAddressConverter {
         if (!text || !isPlatformBrowser(this._platformId)) return;
 
         try {
-            await navigator.clipboard?.writeText(text);
+            if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+                return;
+            }
+            await navigator.clipboard.writeText(text);
+            if (this._destroyed) return;
             this.copied.set(true);
-            setTimeout(() => this.copied.set(false), 1800);
+            if (this._copyTimer !== null) {
+                clearTimeout(this._copyTimer);
+            }
+            this._copyTimer = setTimeout(() => {
+                this._copyTimer = null;
+                this.copied.set(false);
+            }, 1800);
         } catch {
             // Clipboard API may be unavailable in restricted contexts
         }

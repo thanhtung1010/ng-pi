@@ -93,6 +93,7 @@ export class PiCalculator {
     private _charsPerMs = 0;
     private _autoScroll = true;
     private _copyTimer: ReturnType<typeof setTimeout> | null = null;
+    private _destroyed = false;
 
     protected readonly sanitizedDecimals = computed(() => sanitizePiDecimals(this.decimals()));
 
@@ -188,6 +189,7 @@ export class PiCalculator {
 
     constructor() {
         this._destroyRef.onDestroy(() => {
+            this._destroyed = true;
             this._cancelRaf();
             this._workerClient.dispose();
             if (this._copyTimer !== null) {
@@ -268,10 +270,21 @@ export class PiCalculator {
             return;
         }
         const value = this.fullValue();
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            void navigator.clipboard.writeText(value).then(() => {
-                this._markCopied();
-            });
+        try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                void navigator.clipboard
+                    .writeText(value)
+                    .then(() => {
+                        if (!this._destroyed) {
+                            this._markCopied();
+                        }
+                    })
+                    .catch(() => {
+                        // Clipboard access denied or unavailable in restricted contexts.
+                    });
+            }
+        } catch {
+            // Clipboard API unavailable in restricted contexts.
         }
     }
 
