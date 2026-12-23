@@ -31,6 +31,7 @@ const CATEGORY_I18N_PREFIX: Record<string, string> = {
     'Data Display': 'DATA_DISPLAY',
     Feedback: 'FEEDBACK',
     Geo: 'GEO',
+    Signal: 'SIGNAL',
 };
 
 const ROUTE_I18N_KEY_OVERRIDES: Record<string, string> = {
@@ -49,6 +50,8 @@ const ROUTE_I18N_KEY_OVERRIDES: Record<string, string> = {
     '/components/tour': 'FEEDBACK.TOUR',
     '/components/watermark': 'FEEDBACK.WATERMARK',
     '/geo/vn-address-converter': 'GEO.VN_CONVERTER',
+    '/signal/array': 'SIGNAL.ARRAY',
+    '/signal/object': 'SIGNAL.OBJECT',
 };
 
 function normalizeOrigin(url: string): string {

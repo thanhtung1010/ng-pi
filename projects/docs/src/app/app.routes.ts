@@ -567,6 +567,22 @@ export const routes: Routes = [
             ),
     },
     {
+        path: 'signal/array',
+        title: 'Array Signal — Pi UI',
+        loadComponent: () =>
+            import('./pages/signal-array-demo/signal-array-demo').then(
+                (m) => m.SignalArrayDemoPageComponent
+            ),
+    },
+    {
+        path: 'signal/object',
+        title: 'Object Signal — Pi UI',
+        loadComponent: () =>
+            import('./pages/signal-object-demo/signal-object-demo').then(
+                (m) => m.SignalObjectDemoPageComponent
+            ),
+    },
+    {
         path: '**',
         redirectTo: '',
     },

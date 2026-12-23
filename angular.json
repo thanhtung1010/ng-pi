@@ -641,6 +641,36 @@
                 }
             }
         },
+        "signal": {
+            "projectType": "library",
+            "root": "projects/signal",
+            "sourceRoot": "projects/signal",
+            "prefix": "pi",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:library",
+                    "options": {
+                        "tsConfig": "projects/signal/tsconfig.lib.json",
+                        "outputPath": "dist/signal"
+                    },
+                    "configurations": {
+                        "production": {
+                            "tsConfig": "projects/signal/tsconfig.lib.prod.json"
+                        },
+                        "development": {
+                            "compilationMode": "full"
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "projects/signal/tsconfig.spec.json"
+                    }
+                }
+            }
+        },
         "docs": {
             "projectType": "application",
             "root": "projects/docs",

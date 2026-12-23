@@ -1,0 +1,77 @@
+<div class="space-y-6">
+    <header class="space-y-1.5">
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/signal/object</div>
+        <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">Object Signal</h1>
+        <p class="text-[14.5px] text-pi-text-secondary">
+            Reactive object state wrapper (<code class="font-mono">objectSignal</code>) with derived
+            <code class="font-mono">keys</code>, <code class="font-mono">values</code>,
+            <code class="font-mono">entries</code>, <code class="font-mono">select()</code>, and
+            <code class="font-mono">compute()</code> selectors plus immutable mutations.
+        </p>
+    </header>
+
+    <docs-demo-card
+        title="Interactive Object State"
+        description="Update keys, patch fields, omit optional properties, or reset back to the cloned initial snapshot."
+        [code]="basicCode"
+        defaultExpanded
+    >
+        <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="min-w-52 flex-1">
+                    <pi-input
+                        [ngModel]="nameInput()"
+                        (ngModelChange)="nameInput.set($event)"
+                        placeholder="Update name..."
+                        (keyup.enter)="onApplyName()"
+                    />
+                </div>
+                <button pi-button type="button" variant="primary" (click)="onApplyName()">
+                    Set Name
+                </button>
+                <button pi-button type="button" variant="default" (click)="onIncrementScore()">
+                    +5 Score
+                </button>
+                <button pi-button type="button" variant="default" (click)="onPromoteRole()">
+                    Patch Role
+                </button>
+                <button pi-button type="button" variant="dashed" (click)="onOmitNote()">
+                    Omit Note
+                </button>
+                <button pi-button type="button" variant="text" (click)="onReset()">
+                    Reset
+                </button>
+            </div>
+
+            <div class="grid gap-3 sm:grid-cols-2">
+                <pi-card title="Derived Selectors">
+                    <div class="space-y-1.5 text-xs text-pi-text-secondary">
+                        <div>select('name'): <strong class="text-pi-text">{{ profileName() }}</strong></div>
+                        <div>select('score'): <strong class="text-pi-text">{{ profileScore() }}</strong></div>
+                        <div>compute(): <strong class="text-pi-text">{{ summary() }}</strong></div>
+                        <div>keys(): <code class="font-mono">{{ profile.keys().join(', ') }}</code></div>
+                    </div>
+                </pi-card>
+
+                <pi-card title="Current Value">
+                    <pre class="overflow-x-auto font-mono text-xs text-pi-text-secondary">{{ profile.value() | json }}</pre>
+                </pi-card>
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
+        title="Immutable Mutations & Reset"
+        description="Every mutation creates a new object reference while keeping the initial snapshot intact for reset()."
+        [code]="mutationsCode"
+    >
+        <p class="text-xs text-pi-text-secondary">
+            Entries count: <code class="font-mono">{{ profile.entries().length }}</code>
+        </p>
+    </docs-demo-card>
+
+    <section class="space-y-3">
+        <h2 class="text-lg font-semibold text-pi-text">API Reference</h2>
+        <docs-api-table [rows]="apiRows" />
+    </section>
+</div>

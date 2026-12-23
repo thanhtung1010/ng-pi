@@ -114,3 +114,8 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the packag
 ## Standalone Packages
 
 - [Pi Calculator](https://pi.tfe.id.vn/pi-calculator): Arbitrary-precision BigInt Pi calculator (`pi-calculator`) powered by Machin's formula in a Web Worker with 60fps progressive typewriter streaming (`@ng-pi/calculator`).
+
+## Signal
+
+- [Array](https://pi.tfe.id.vn/signal/array): Reactive array signal wrapper (`arraySignal`, `ArraySignal`) with immutable mutations (`push`, `unshift`, `pop`, `shift`, `remove`, `updateAt`, `sort`, `clear`, `clone`) and computed queries (`filter`, `find`, `some`, `map`, `slice`) (`@ng-pi/signal/array`).
+- [Object](https://pi.tfe.id.vn/signal/object): Reactive object signal wrapper (`objectSignal`, `ObjectSignal`) with derived `keys`, `values`, `entries`, `select()`, and `compute()` selectors plus immutable mutations (`set`, `patch`, `setKey`, `updateKey`, `omit`, `reset`, `clone`) (`@ng-pi/signal/object`).

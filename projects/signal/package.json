@@ -1,0 +1,30 @@
+{
+    "name": "@ng-pi/signal",
+    "version": "0.0.1",
+    "description": "Signal-first reactive array and object state utilities for Angular 21+ (@ng-pi).",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/thanhtung1010/ng-pi.git",
+        "directory": "projects/signal"
+    },
+    "homepage": "https://pi.tfe.id.vn",
+    "keywords": [
+        "angular",
+        "angular-21",
+        "signals",
+        "state",
+        "ng-pi"
+    ],
+    "bugs": {
+        "url": "https://github.com/thanhtung1010/ng-pi/issues"
+    },
+    "peerDependencies": {
+        "@angular/core": ">=22.0.0"
+    },
+    "exports": {
+        ".": "./src/index.ts",
+        "./array": "./array/index.ts",
+        "./object": "./object/index.ts"
+    }
+}

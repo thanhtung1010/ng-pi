@@ -33,6 +33,7 @@ export const DOCS_CATEGORY_I18N_KEY = {
     'Pi Editor': 'NAV.CATEGORIES.PI_EDITOR',
     'Pi Calculator': 'NAV.CATEGORIES.PI_CALCULATOR',
     'Pi QR': 'NAV.CATEGORIES.PI_QR',
+    Signal: 'NAV.CATEGORIES.SIGNAL',
 } as const;
 
 export function getDocsCategoryLabelKey(categoryName: string): string {
@@ -621,6 +622,25 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 status: 'ready',
                 entryPoint: '@ng-pi/qr',
                 icon: 'qr-code',
+            },
+        ],
+    },
+    {
+        name: 'Signal',
+        items: [
+            {
+                title: 'Array',
+                subtitle: 'arraySignal',
+                route: '/signal/array',
+                status: 'ready',
+                entryPoint: '@ng-pi/signal/array',
+            },
+            {
+                title: 'Object',
+                subtitle: 'objectSignal',
+                route: '/signal/object',
+                status: 'ready',
+                entryPoint: '@ng-pi/signal/object',
             },
         ],
     },

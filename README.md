@@ -26,6 +26,7 @@ A zoneless, SSR-ready **Angular v22+** component library split into 6 core categ
 | `@ng-pi/tour` | `@ng-pi/base` | Guided Step-by-Step Product Tour |
 | `@ng-pi/watermark` | `@ng-pi/base` | Tiled Watermark Overlay |
 | `@ng-pi/calculator` | `@ng-pi/base`, `@ng-pi/data-entry`, `@ng-pi/data-display`, `@ng-pi/feedback` | Arbitrary-Precision BigInt Pi Calculator (Machin Web Worker) |
+| `@ng-pi/signal` | `@angular/core` | Signal-first reactive `arraySignal` (`@ng-pi/signal/array`) & `objectSignal` (`@ng-pi/signal/object`) state utilities |
 
 ## Styling & Design System
 

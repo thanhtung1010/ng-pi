@@ -188,3 +188,7 @@ Configure lazy datasets with `providePiGeo(config)` (`countriesUrl`, `nationalit
 
 ### Pi Calculator (`@ng-pi/calculator`, route `/pi-calculator`)
 - `PiCalculator` / `PiCalculatorComponent` (`pi-calculator`): Arbitrary-precision BigInt Pi calculator (0–100,000 decimals) using Machin's formula in an SSR-safe inline Blob Web Worker (`PiCalcWorkerClient`, `computePiSync`, `sanitizePiDecimals`, `searchPiFractionalDigits`, `buildPiDisplaySegments`) with 60fps progressive typewriter streaming, digit sequence search, 5-digit block grouping, and presets (`initialDecimals`, `presets`). Stylesheet: `@ng-pi/calculator/calculator.css`.
+
+### Signal (`@ng-pi/signal`)
+- `@ng-pi/signal/array` (`arraySignal`, `ArraySignal`, route `/signal/array`): Signal-backed array state with reactive `items`, `length`, `isEmpty`, immutable mutations (`set`, `push`, `unshift`, `pop`, `shift`, `remove`, `updateAt`, `sort`, `clear`, `clone`), and computed query helpers (`filter`, `find`, `some`, `map`, `slice`).
+- `@ng-pi/signal/object` (`objectSignal`, `ObjectSignal`, route `/signal/object`): Signal-backed object state with reactive `value`, `keys`, `values`, `entries`, `select(key)`, `compute(selector)`, and immutable mutations (`set`, `patch`, `setKey`, `updateKey`, `omit`, `reset`, `clone`).

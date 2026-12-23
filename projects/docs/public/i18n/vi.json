@@ -36,7 +36,8 @@
             "PI_WATERMARK": "Pi Watermark",
             "PI_EDITOR": "Pi Editor",
             "PI_CALCULATOR": "Pi Calculator",
-            "PI_QR": "Pi QR"
+            "PI_QR": "Pi QR",
+            "SIGNAL": "Signal"
         }
     },
     "STATUS": {

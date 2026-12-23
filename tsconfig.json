@@ -38,7 +38,9 @@
             "@ng-pi/schedule": ["./dist/schedule"],
             "@ng-pi/tour": ["./dist/tour"],
             "@ng-pi/watermark": ["./dist/watermark"],
-            "@ng-pi/calculator": ["./dist/calculator"]
+            "@ng-pi/calculator": ["./dist/calculator"],
+            "@ng-pi/signal": ["./dist/signal"],
+            "@ng-pi/signal/*": ["./dist/signal/*"]
         }
     },
     "angularCompilerOptions": {
@@ -150,6 +152,12 @@
         },
         {
             "path": "./projects/calculator/tsconfig.spec.json"
+        },
+        {
+            "path": "./projects/signal/tsconfig.lib.json"
+        },
+        {
+            "path": "./projects/signal/tsconfig.spec.json"
         },
         {
             "path": "./projects/docs/tsconfig.app.json"
