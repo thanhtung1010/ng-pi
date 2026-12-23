@@ -687,6 +687,11 @@
                             {
                                 "glob": "**/*",
                                 "input": "projects/docs/public"
+                            },
+                            {
+                                "glob": "**/*",
+                                "input": "projects/docs/public/.well-known",
+                                "output": "/.well-known"
                             }
                         ],
                         "styles": ["projects/docs/src/styles.css"],

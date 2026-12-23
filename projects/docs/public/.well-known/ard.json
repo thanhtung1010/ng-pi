@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "name": "@ng-pi UI Component Library",
+  "description": "Modular, signal-first Angular 21+ UI component library (@ng-pi/*) consisting of 18 packages on a strict 4px design system with pure native CSS tokens (--pi-*).",
+  "url": "https://pi.tfe.id.vn",
+  "documentation": {
+    "llms_txt": "https://pi.tfe.id.vn/llms.txt",
+    "llms_full_txt": "https://pi.tfe.id.vn/llms-full.txt",
+    "sitemap": "https://pi.tfe.id.vn/sitemap.xml"
+  },
+  "resources": [
+    {
+      "type": "llms-txt",
+      "url": "https://pi.tfe.id.vn/llms.txt",
+      "media_type": "text/plain"
+    },
+    {
+      "type": "llms-full-txt",
+      "url": "https://pi.tfe.id.vn/llms-full.txt",
+      "media_type": "text/plain"
+    },
+    {
+      "type": "sitemap",
+      "url": "https://pi.tfe.id.vn/sitemap.xml",
+      "media_type": "application/xml"
+    }
+  ]
+}
