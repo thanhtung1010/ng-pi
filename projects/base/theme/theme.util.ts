@@ -1,10 +1,5 @@
+import { IRgb, THEME_RGB_BLACK, THEME_RGB_WHITE } from './theme.constant';
 import { PI_RESOLVED_THEME, PiResolvedTheme } from './theme.types';
-
-interface IRgb {
-    readonly r: number;
-    readonly g: number;
-    readonly b: number;
-}
 
 function clampByte(n: number): number {
     return Math.max(0, Math.min(255, Math.round(n)));
@@ -43,9 +38,6 @@ function mixRgb(a: IRgb, b: IRgb, weight: number): IRgb {
     };
 }
 
-const WHITE: IRgb = { r: 255, g: 255, b: 255 };
-const BLACK: IRgb = { r: 15, g: 15, b: 20 };
-
 function parseColorInput(input: string): IRgb | null {
     const hex = parseHexColor(input);
     if (hex) return hex;
@@ -70,15 +62,15 @@ export function computePrimaryPaletteTokens(
     if (!base) return null;
 
     if (resolvedTheme === PI_RESOLVED_THEME.DARK) {
-        const primary = toHex(mixRgb(base, WHITE, 0.14));
-        const hover = toHex(mixRgb(base, WHITE, 0.26));
-        const active = toHex(mixRgb(base, BLACK, 0.1));
-        const sweet = toHex(mixRgb(base, BLACK, 0.78));
-        const sweetHover = toHex(mixRgb(base, BLACK, 0.7));
-        const sweetPressed = toHex(mixRgb(base, BLACK, 0.6));
-        const sweetBorder = toHex(mixRgb(base, BLACK, 0.52));
-        const highlight = toHex(mixRgb(base, WHITE, 0.42));
-        const onSweet = toHex(mixRgb(base, WHITE, 0.65));
+        const primary = toHex(mixRgb(base, THEME_RGB_WHITE, 0.14));
+        const hover = toHex(mixRgb(base, THEME_RGB_WHITE, 0.26));
+        const active = toHex(mixRgb(base, THEME_RGB_BLACK, 0.1));
+        const sweet = toHex(mixRgb(base, THEME_RGB_BLACK, 0.78));
+        const sweetHover = toHex(mixRgb(base, THEME_RGB_BLACK, 0.7));
+        const sweetPressed = toHex(mixRgb(base, THEME_RGB_BLACK, 0.6));
+        const sweetBorder = toHex(mixRgb(base, THEME_RGB_BLACK, 0.52));
+        const highlight = toHex(mixRgb(base, THEME_RGB_WHITE, 0.42));
+        const onSweet = toHex(mixRgb(base, THEME_RGB_WHITE, 0.65));
 
         return {
             '--pi-primary': primary,
@@ -98,12 +90,12 @@ export function computePrimaryPaletteTokens(
     }
 
     const primary = toHex(base);
-    const hover = toHex(mixRgb(base, BLACK, 0.14));
-    const active = toHex(mixRgb(base, BLACK, 0.26));
-    const sweet = toHex(mixRgb(base, WHITE, 0.9));
-    const sweetHover = toHex(mixRgb(base, WHITE, 0.8));
-    const sweetPressed = toHex(mixRgb(base, WHITE, 0.68));
-    const borderHover = toHex(mixRgb(base, WHITE, 0.22));
+    const hover = toHex(mixRgb(base, THEME_RGB_BLACK, 0.14));
+    const active = toHex(mixRgb(base, THEME_RGB_BLACK, 0.26));
+    const sweet = toHex(mixRgb(base, THEME_RGB_WHITE, 0.9));
+    const sweetHover = toHex(mixRgb(base, THEME_RGB_WHITE, 0.8));
+    const sweetPressed = toHex(mixRgb(base, THEME_RGB_WHITE, 0.68));
+    const borderHover = toHex(mixRgb(base, THEME_RGB_WHITE, 0.22));
 
     return {
         '--pi-primary': primary,
@@ -121,34 +113,3 @@ export function computePrimaryPaletteTokens(
         '--pi-border-hover': borderHover,
     };
 }
-
-export const PI_PRIMARY_OVERRIDE_KEYS: readonly string[] = [
-    '--pi-primary',
-    '--pi-primary-hover',
-    '--pi-primary-active',
-    '--pi-primary-subtle',
-    '--pi-sweet',
-    '--pi-sweet-hover',
-    '--pi-sweet-pressed',
-    '--pi-sweet-border',
-    '--pi-bg-selected',
-    '--pi-bg-pressed',
-    '--pi-on-sweet',
-    '--pi-highlight',
-    '--pi-border-hover',
-];
-
-export const PI_RADIUS_OVERRIDE_KEYS: readonly string[] = [
-    '--pi-radius-sm',
-    '--pi-radius-md',
-    '--pi-radius-lg',
-    '--pi-radius-xl',
-];
-
-export const PI_DENSITY_OVERRIDE_KEYS: readonly string[] = [
-    '--pi-spacing',
-    '--pi-control-sm',
-    '--pi-control-md',
-    '--pi-control-lg',
-    '--pi-input-height',
-];

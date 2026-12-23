@@ -120,8 +120,21 @@ export class PiDocsCodeBlock {
         const text = this.code().trimEnd();
         if (!text || !this.isBrowser) return;
 
-        if (typeof navigator !== 'undefined' && navigator.clipboard) {
-            void navigator.clipboard.writeText(text).then(() => this.markCopied());
+        try {
+            if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+                void navigator.clipboard
+                    .writeText(text)
+                    .then(() => {
+                        if (!this.destroyed) {
+                            this.markCopied();
+                        }
+                    })
+                    .catch(() => {
+                        // Clipboard permission declined; ignore silently.
+                    });
+            }
+        } catch {
+            // Clipboard API unavailable in restricted contexts.
         }
     }
 

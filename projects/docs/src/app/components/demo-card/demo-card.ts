@@ -2,6 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     PLATFORM_ID,
     booleanAttribute,
     computed,
@@ -25,6 +26,9 @@ import { PiDocsCodeBlock } from '../../shared/code-block/docs-code-block';
 })
 export class DemoCardComponent {
     private readonly _platformId = inject(PLATFORM_ID);
+    private readonly _destroyRef = inject(DestroyRef);
+    private _copyTimer: ReturnType<typeof setTimeout> | null = null;
+    private _destroyed = false;
 
     readonly title = input.required<string>();
     readonly description = input<string>('');
@@ -35,6 +39,14 @@ export class DemoCardComponent {
     protected readonly copied = signal(false);
 
     constructor() {
+        this._destroyRef.onDestroy(() => {
+            this._destroyed = true;
+            if (this._copyTimer !== null) {
+                clearTimeout(this._copyTimer);
+                this._copyTimer = null;
+            }
+        });
+
         effect(() => {
             if (this.defaultExpanded()) {
                 this.showCode.set(true);
@@ -66,8 +78,15 @@ export class DemoCardComponent {
 
         try {
             await navigator.clipboard.writeText(text);
+            if (this._destroyed) return;
             this.copied.set(true);
-            setTimeout(() => this.copied.set(false), 1800);
+            if (this._copyTimer !== null) {
+                clearTimeout(this._copyTimer);
+            }
+            this._copyTimer = setTimeout(() => {
+                this._copyTimer = null;
+                this.copied.set(false);
+            }, 1800);
         } catch {
             // Clipboard permission declined; ignore silently.
         }

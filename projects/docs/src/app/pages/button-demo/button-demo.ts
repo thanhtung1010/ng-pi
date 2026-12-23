@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@ng-pi/base/button';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
@@ -11,7 +11,19 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonDemoPageComponent {
+    private readonly _destroyRef = inject(DestroyRef);
+    private _loadingTimer: ReturnType<typeof setTimeout> | null = null;
+
     protected readonly loading = signal(false);
+
+    constructor() {
+        this._destroyRef.onDestroy(() => {
+            if (this._loadingTimer !== null) {
+                clearTimeout(this._loadingTimer);
+                this._loadingTimer = null;
+            }
+        });
+    }
     protected readonly loadingLabel = computed(() =>
         this.loading() ? 'Saving...' : 'Click to Load'
     );
@@ -172,6 +184,12 @@ export class ButtonBlockComponent {}`;
     protected onToggleLoading(): void {
         if (this.loading()) return;
         this.loading.set(true);
-        setTimeout(() => this.loading.set(false), 1500);
+        if (this._loadingTimer !== null) {
+            clearTimeout(this._loadingTimer);
+        }
+        this._loadingTimer = setTimeout(() => {
+            this._loadingTimer = null;
+            this.loading.set(false);
+        }, 1500);
     }
 }

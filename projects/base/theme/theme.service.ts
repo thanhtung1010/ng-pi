@@ -10,7 +10,12 @@ import {
     provideAppInitializer,
     signal,
 } from '@angular/core';
-import { PI_THEME_CONFIG } from './theme.constant';
+import {
+    PI_DENSITY_OVERRIDE_KEYS,
+    PI_PRIMARY_OVERRIDE_KEYS,
+    PI_RADIUS_OVERRIDE_KEYS,
+    PI_THEME_CONFIG,
+} from './theme.constant';
 import {
     IPiThemeConfig,
     IPiThemeUpdate,
@@ -32,12 +37,7 @@ import {
     DEFAULT_PI_THEME_PRESET_STORAGE_KEY,
     DEFAULT_PI_THEME_STORAGE_KEY,
 } from './theme-init';
-import {
-    PI_DENSITY_OVERRIDE_KEYS,
-    PI_PRIMARY_OVERRIDE_KEYS,
-    PI_RADIUS_OVERRIDE_KEYS,
-    computePrimaryPaletteTokens,
-} from './theme.util';
+import { computePrimaryPaletteTokens } from './theme.util';
 
 @Injectable({
     providedIn: 'root',

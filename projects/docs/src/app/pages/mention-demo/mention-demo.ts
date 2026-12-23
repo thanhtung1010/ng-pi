@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import {
     IPiMentionOption,
     IPiMentionSelectEvent,
@@ -16,7 +16,19 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
     host: { class: 'block' },
 })
 export class MentionDemoPageComponent {
+    private readonly _destroyRef = inject(DestroyRef);
+    private _searchTimer: ReturnType<typeof setTimeout> | null = null;
+
     protected readonly comment = signal('Reviewing v1.5.0 with @alice ');
+
+    constructor() {
+        this._destroyRef.onDestroy(() => {
+            if (this._searchTimer !== null) {
+                clearTimeout(this._searchTimer);
+                this._searchTimer = null;
+            }
+        });
+    }
     protected readonly singleLine = signal('');
     protected readonly loadingDemo = signal('');
     protected readonly lastMention = signal<string>('—');
@@ -35,7 +47,13 @@ export class MentionDemoPageComponent {
 
     protected onAsyncSearch(): void {
         this.isLoading.set(true);
-        setTimeout(() => this.isLoading.set(false), 350);
+        if (this._searchTimer !== null) {
+            clearTimeout(this._searchTimer);
+        }
+        this._searchTimer = setTimeout(() => {
+            this._searchTimer = null;
+            this.isLoading.set(false);
+        }, 350);
     }
 
     protected readonly basicCode = `import { Component, signal } from '@angular/core';

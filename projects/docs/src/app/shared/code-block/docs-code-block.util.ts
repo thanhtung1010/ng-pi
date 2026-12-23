@@ -1,16 +1,9 @@
-import type { HLJSApi, LanguageFn } from 'highlight.js';
+import type { HLJSApi } from 'highlight.js';
+import { LANGUAGE_LOADERS } from './docs-code-block.constant';
 import { DocsCodeLanguage } from './docs-code-block.types';
 
 let hljsPromise: Promise<HLJSApi> | null = null;
 const loadedLanguages = new Map<string, Promise<void>>();
-
-const LANGUAGE_LOADERS: Readonly<Record<string, () => Promise<{ default: LanguageFn }>>> = {
-    typescript: () => import('highlight.js/lib/languages/typescript'),
-    xml: () => import('highlight.js/lib/languages/xml'),
-    css: () => import('highlight.js/lib/languages/css'),
-    json: () => import('highlight.js/lib/languages/json'),
-    bash: () => import('highlight.js/lib/languages/bash'),
-};
 
 export function escapeHtml(raw: string): string {
     return raw

@@ -2,6 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     PLATFORM_ID,
     computed,
     inject,
@@ -186,7 +187,20 @@ const CATEGORY_KEYWORDS: Record<Exclude<ICON_CATEGORY, 'All'>, readonly string[]
 })
 export class IconDemoPageComponent {
     private readonly _platformId = inject(PLATFORM_ID);
+    private readonly _destroyRef = inject(DestroyRef);
     private readonly _iconService = inject(IconService);
+    private _copyTimer: ReturnType<typeof setTimeout> | null = null;
+    private _destroyed = false;
+
+    constructor() {
+        this._destroyRef.onDestroy(() => {
+            this._destroyed = true;
+            if (this._copyTimer !== null) {
+                clearTimeout(this._copyTimer);
+                this._copyTimer = null;
+            }
+        });
+    }
 
     protected readonly rotation = signal(45);
     protected readonly searchQuery = signal('');
@@ -378,7 +392,12 @@ export class IconExampleComponent {
             }
         }
 
-        setTimeout(() => {
+        if (this._destroyed) return;
+        if (this._copyTimer !== null) {
+            clearTimeout(this._copyTimer);
+        }
+        this._copyTimer = setTimeout(() => {
+            this._copyTimer = null;
             if (this.recentlyCopied() === iconName) {
                 this.recentlyCopied.set(null);
             }

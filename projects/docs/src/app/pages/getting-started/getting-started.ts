@@ -1,5 +1,13 @@
 import { isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    DestroyRef,
+    PLATFORM_ID,
+    computed,
+    inject,
+    signal,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@ng-pi/base/button';
 import { IconComponent } from '@ng-pi/base/icon';
@@ -39,6 +47,19 @@ interface IAccentPreset {
 })
 export class GettingStartedPageComponent {
     private readonly _platformId = inject(PLATFORM_ID);
+    private readonly _destroyRef = inject(DestroyRef);
+    private _copyTimer: ReturnType<typeof setTimeout> | null = null;
+    private _destroyed = false;
+
+    constructor() {
+        this._destroyRef.onDestroy(() => {
+            this._destroyed = true;
+            if (this._copyTimer !== null) {
+                clearTimeout(this._copyTimer);
+                this._copyTimer = null;
+            }
+        });
+    }
 
     protected readonly copiedId = signal<string | null>(null);
     protected readonly accentId = signal<'purple' | 'blue' | 'emerald'>('purple');
@@ -276,9 +297,17 @@ providePiGeo({
     protected async copyCode(id: string, code: string): Promise<void> {
         if (!isPlatformBrowser(this._platformId)) return;
         try {
-            await navigator.clipboard?.writeText(code);
+            if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+                return;
+            }
+            await navigator.clipboard.writeText(code);
+            if (this._destroyed) return;
             this.copiedId.set(id);
-            setTimeout(() => {
+            if (this._copyTimer !== null) {
+                clearTimeout(this._copyTimer);
+            }
+            this._copyTimer = setTimeout(() => {
+                this._copyTimer = null;
                 if (this.copiedId() === id) {
                     this.copiedId.set(null);
                 }
