@@ -1,28 +1,29 @@
 {
-  "schema_version": "1.0",
-  "name": "@ng-pi UI Component Library",
-  "description": "Modular, signal-first Angular 21+ UI component library (@ng-pi/*) consisting of 18 packages on a strict 4px design system with pure native CSS tokens (--pi-*).",
-  "url": "https://pi.tfe.id.vn",
-  "documentation": {
-    "llms_txt": "https://pi.tfe.id.vn/llms.txt",
-    "llms_full_txt": "https://pi.tfe.id.vn/llms-full.txt",
-    "sitemap": "https://pi.tfe.id.vn/sitemap.xml"
-  },
-  "resources": [
+  "specVersion": "1.0",
+  "entries": [
     {
+      "id": "ng-pi-llms-txt",
+      "name": "@ng-pi Documentation Index (llms.txt)",
       "type": "llms-txt",
       "url": "https://pi.tfe.id.vn/llms.txt",
-      "media_type": "text/plain"
+      "mediaType": "text/plain",
+      "description": "Concise AI-readable overview and package map for the 18 @ng-pi Angular 22+ UI component and signal packages."
     },
     {
+      "id": "ng-pi-llms-full-txt",
+      "name": "@ng-pi Full API & Component Reference (llms-full.txt)",
       "type": "llms-full-txt",
       "url": "https://pi.tfe.id.vn/llms-full.txt",
-      "media_type": "text/plain"
+      "mediaType": "text/plain",
+      "description": "Complete machine-readable documentation, inputs, outputs, CSS tokens, and usage examples for @ng-pi."
     },
     {
+      "id": "ng-pi-sitemap",
+      "name": "@ng-pi Sitemap",
       "type": "sitemap",
       "url": "https://pi.tfe.id.vn/sitemap.xml",
-      "media_type": "application/xml"
+      "mediaType": "application/xml",
+      "description": "XML sitemap listing all prerendered documentation routes on https://pi.tfe.id.vn."
     }
   ]
 }
