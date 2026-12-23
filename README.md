@@ -1,6 +1,6 @@
 # ng-pi (`@ng-pi/*`)
 
-A zoneless, SSR-ready **Angular v22+** component library split into 6 core category packages plus 11 standalone single-component packages, built with Signals, `OnPush` change detection, `@angular/aria` accessibility primitives, and pure CSS (`pi-*` class names + CSS custom properties) with zero Tailwind dependency inside the libraries.
+A zoneless, SSR-ready **Angular v22+** component library consisting of 18 `@ng-pi/*` packages — 6 core category packages, 11 standalone single-component packages, and `@ng-pi/signal` — built with Signals, `OnPush` change detection, `@angular/aria` accessibility primitives, and pure CSS (`pi-*` class names + CSS custom properties) with zero Tailwind dependency inside the libraries.
 
 - **Repository:** [https://github.com/thanhtung1010/ng-pi](https://github.com/thanhtung1010/ng-pi)
 - **Live Documentation:** [https://pi.tfe.id.vn](https://pi.tfe.id.vn)
@@ -43,6 +43,19 @@ Each library package ships pure nested CSS built on semantic tokens defined in `
 @import '@ng-pi/data-display/styles/data-display.css';
 @import '@ng-pi/feedback/styles/feedback.css';
 @import '@ng-pi/geo/styles/geo.css';
+
+/* Standalone package stylesheets (import only what you install; @ng-pi/signal has no CSS) */
+@import '@ng-pi/command/command.css';
+@import '@ng-pi/editor/editor.css';
+@import '@ng-pi/otp-input/otp-input.css';
+@import '@ng-pi/rate/rate.css';
+@import '@ng-pi/transfer/transfer.css';
+@import '@ng-pi/qr/qr.css';
+@import '@ng-pi/calendar/calendar.css';
+@import '@ng-pi/schedule/schedule.css';
+@import '@ng-pi/tour/tour.css';
+@import '@ng-pi/watermark/watermark.css';
+@import '@ng-pi/calculator/calculator.css';
 ```
 
 ### Typography Scale (`4px` Grid)
@@ -86,7 +99,7 @@ cd ng-pi
 # Start local docs dev server (http://localhost:8080)
 npm start
 
-# Build all 17 @ng-pi/* libraries (core + standalone packages)
+# Build all 18 @ng-pi/* libraries (core, standalone, and signal packages)
 npm run build:libs
 
 # Generate sitemap and static-prerender the docs app (dist/docs/browser)
@@ -105,5 +118,5 @@ Pushes to `master` (excluding `[skip ci]` commits) trigger `.github/workflows/de
    - `feat:` or `[minor]` → `minor`
    - Default → `patch`
 2. **Build** — runs `npm run build:libs && npm run build:docs`.
-3. **Sync & Publish** — writes the bumped version (and internal `@ng-pi/*` peer/dependency ranges) into all 17 `dist/*` packages and publishes via `npm publish --access public` when `NPM_TOKEN` is configured.
+3. **Sync & Publish** — writes the bumped version (and internal `@ng-pi/*` peer/dependency ranges) into all 18 `dist/*` packages and publishes via `npm publish --access public` when `NPM_TOKEN` is configured.
 4. **Deploy** — commits the version bump (`[skip ci]`) and deploys `dist/docs/browser` to Cloudflare Workers Static Assets (`wrangler.jsonc`).

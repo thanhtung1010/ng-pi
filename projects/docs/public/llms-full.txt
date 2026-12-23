@@ -1,6 +1,6 @@
 # ng-pi — Full LLM Reference
 
-> Angular 21+ standalone UI library (`@ng-pi/*`) split into 6 core category packages plus 11 standalone single-component packages (`command`, `editor`, `otp-input`, `rate`, `transfer`, `qr`, `calendar`, `schedule`, `tour`, `watermark`, `calculator`), built on a `4px` design system with `--pi-*` CSS custom properties, signal-based APIs, and zero-Tailwind native nested CSS.
+> Angular 21+ standalone UI library (`@ng-pi/*`) consisting of 18 packages: 6 core category packages (`base`, `navigation`, `data-entry`, `data-display`, `feedback`, `geo`), 11 standalone single-component packages (`command`, `editor`, `otp-input`, `rate`, `transfer`, `qr`, `calendar`, `schedule`, `tour`, `watermark`, `calculator`), and `@ng-pi/signal` (`arraySignal`, `objectSignal`), built on a `4px` design system with `--pi-*` CSS custom properties, signal-based APIs, and zero-Tailwind native nested CSS.
 > Live docs: https://pi.tfe.id.vn | AI Agent Skill: https://github.com/thanhtung1010/ng-pi-skills
 
 ---
@@ -13,11 +13,12 @@ Install exact versions (`npm install -E`):
 npm install -E @ng-pi/base
 npm install -E @ng-pi/navigation @ng-pi/data-entry @ng-pi/data-display @ng-pi/feedback
 npm install -E @ng-pi/geo libphonenumber-js
-# Optional standalone packages (install only what you need):
+# Optional signal utilities & standalone packages (install only what you need):
+npm install -E @ng-pi/signal
 npm install -E @ng-pi/command @ng-pi/editor @ng-pi/otp-input @ng-pi/rate @ng-pi/transfer @ng-pi/qr @ng-pi/calendar @ng-pi/schedule @ng-pi/tour @ng-pi/watermark @ng-pi/calculator
 ```
 
-Import stylesheets in `src/styles.css` in this order:
+Import stylesheets in `src/styles.css` in this order (`@ng-pi/signal` has no CSS):
 
 ```css
 @import "@ng-pi/base/styles/theme.css";
@@ -30,7 +31,14 @@ Import stylesheets in `src/styles.css` in this order:
 /* Standalone package CSS (import only what you install): */
 @import "@ng-pi/command/command.css";
 @import "@ng-pi/editor/editor.css";
+@import "@ng-pi/otp-input/otp-input.css";
+@import "@ng-pi/rate/rate.css";
+@import "@ng-pi/transfer/transfer.css";
 @import "@ng-pi/qr/qr.css";
+@import "@ng-pi/calendar/calendar.css";
+@import "@ng-pi/schedule/schedule.css";
+@import "@ng-pi/tour/tour.css";
+@import "@ng-pi/watermark/watermark.css";
 @import "@ng-pi/calculator/calculator.css";
 ```
 
@@ -58,29 +66,29 @@ export const appConfig = {
 ## 2. `@ng-pi/base`
 
 - **Root (`@ng-pi/base`)**: `PI_VERSION`, `PI_THEME_CONFIG`, `PiThemeService`, `providePiTheme`
-- **Button (`@ng-pi/base/button`)**: `ButtonComponent` (`button[pi-button], a[pi-button]`) — inputs: `variant` (`'primary' | 'default' | 'dashed' | 'text' | 'link'`), `size` (`'sm' | 'md' | 'lg'`), `shape` (`'default' | 'circle' | 'round'`), `danger`, `ghost`, `block`, `loading`, `disabled`, `icon`, `iconPosition` (`'start' | 'end'`).
-- **Icon (`@ng-pi/base/icon`)**: `providePiIcon(config?)`, `IconService`, `IconComponent` (`pi-icon`) — inputs: `name`, `src`, `size`, `width`, `height`, `color`, `viewBox`, `rotate`, `label`.
-- **Typography (`@ng-pi/base/typography`)**: `TypographyComponent` (`pi-typography, [pi-typography], [pi-text]`) — inputs: `variant`, `color`, `weight`, `underline`, `delete`, `code`, `ellipsis`, `copyable`, `copyLabel`, `copiedLabel`; output: `copied`.
-- **Divider (`@ng-pi/base/divider`)**: `DividerComponent` (`pi-divider`) — inputs: `type` (`'horizontal' | 'vertical'`), `variant` (`'solid' | 'dashed' | 'dotted'`), `orientation` (`'left' | 'center' | 'right'`), `text`, `plain`, `dashed`.
-- **Flex (`@ng-pi/base/flex`)**: `FlexComponent` (`pi-flex`) — inputs: `vertical`, `reverse`, `justify`, `align`, `gap` (`'sm' | 'md' | 'lg' | number`), `wrap`.
-- **Grid (`@ng-pi/base/grid`)**: `RowComponent` (`pi-row`: `gutter`, `align`, `justify`), `ColComponent` (`pi-col`: `span`, `offset`, `xs`, `sm`, `md`, `lg`, `xl`).
-- **Layout (`@ng-pi/base/layout`)**: `LayoutComponent` (`pi-layout`: `hasSider`), `HeaderComponent` (`pi-header`: `height`), `SiderComponent` (`pi-sider`: `width`, `collapsedWidth`, `collapsed` model, `collapsible`, `reverseArrow`, `breakpoint`, `breakpointChange` output), `ContentComponent` (`pi-content`), `FooterComponent` (`pi-footer`).
-- **Space (`@ng-pi/base/space`)**: `SpaceComponent` (`pi-space`: `direction`, `size`, `align`, `wrap`, `split`), `SpaceItemDirective` (`ng-template[piSpaceItem]`), `SpaceCompactComponent` (`pi-space-compact`: `block`).
-- **Splitter (`@ng-pi/base/splitter`)**: `SplitterComponent` (`pi-splitter`: `layout`, `resizeStart`, `resize`, `resizeEnd`), `SplitterPanelComponent` (`pi-splitter-panel`: `size` model, `min`, `max`, `collapsible`, `resizable`).
-- **Loading (`@ng-pi/base/loading`)**: `PiSpinComponent` (`pi-spin`), `PiSkeletonComponent` (`pi-skeleton`), `PiSkeletonAvatar` (`pi-skeleton-avatar`), `PiSkeletonButton` (`pi-skeleton-button`), `PiSkeletonInput` (`pi-skeleton-input`), `PiLoadingBarComponent` (`pi-loading-bar`).
-- **Result (`@ng-pi/base/result`)**: `ResultComponent` / `PiResult` (`pi-result`) — inputs: `status` (`'info' | 'success' | 'warning' | 'error' | '403' | '404' | '500'`), `size` (`'sm' | 'md'`), `title`, `subTitle`, `icon`.
+- **Button (`@ng-pi/base/button`, route `/components/button`)**: `ButtonComponent` (`button[pi-button], a[pi-button]`) — inputs: `variant` (`'primary' | 'default' | 'dashed' | 'text' | 'link'`), `size` (`'sm' | 'md' | 'lg'`), `shape` (`'default' | 'circle' | 'round'`), `danger`, `ghost`, `block`, `loading`, `disabled`, `icon`, `iconPosition` (`'start' | 'end'`).
+- **Icon (`@ng-pi/base/icon`, route `/components/icon`)**: `providePiIcon(config?)`, `IconService`, `IconComponent` (`pi-icon`) — inputs: `name`, `src`, `size`, `width`, `height`, `color`, `viewBox`, `rotate`, `label`.
+- **Typography (`@ng-pi/base/typography`, route `/components/typography`)**: `TypographyComponent` (`pi-typography, [pi-typography], [pi-text]`) — inputs: `variant`, `color`, `weight`, `underline`, `delete`, `code`, `ellipsis`, `copyable`, `copyLabel`, `copiedLabel`; output: `copied`.
+- **Divider (`@ng-pi/base/divider`, route `/components/divider`)**: `DividerComponent` (`pi-divider`) — inputs: `type` (`'horizontal' | 'vertical'`), `variant` (`'solid' | 'dashed' | 'dotted'`), `orientation` (`'left' | 'center' | 'right'`), `text`, `plain`, `dashed`.
+- **Flex (`@ng-pi/base/flex`, route `/components/flex`)**: `FlexComponent` (`pi-flex`) — inputs: `vertical`, `reverse`, `justify`, `align`, `gap` (`'sm' | 'md' | 'lg' | number`), `wrap`.
+- **Grid (`@ng-pi/base/grid`, route `/components/grid`)**: `RowComponent` (`pi-row`: `gutter`, `align`, `justify`), `ColComponent` (`pi-col`: `span`, `offset`, `xs`, `sm`, `md`, `lg`, `xl`).
+- **Layout (`@ng-pi/base/layout`, route `/components/layout`)**: `LayoutComponent` (`pi-layout`: `hasSider`), `HeaderComponent` (`pi-header`: `height`), `SiderComponent` (`pi-sider`: `width`, `collapsedWidth`, `collapsed` model, `collapsible`, `reverseArrow`, `breakpoint`, `breakpointChange` output), `ContentComponent` (`pi-content`), `FooterComponent` (`pi-footer`).
+- **Space (`@ng-pi/base/space`, route `/components/space`)**: `SpaceComponent` (`pi-space`: `direction`, `size`, `align`, `wrap`, `split`), `SpaceItemDirective` (`ng-template[piSpaceItem]`), `SpaceCompactComponent` (`pi-space-compact`: `block`).
+- **Splitter (`@ng-pi/base/splitter`, route `/components/splitter`)**: `SplitterComponent` (`pi-splitter`: `layout`, `resizeStart`, `resize`, `resizeEnd`), `SplitterPanelComponent` (`pi-splitter-panel`: `size` model, `min`, `max`, `collapsible`, `resizable`).
+- **Loading (`@ng-pi/base/loading`, route `/components/loading`)**: `PiSpinComponent` (`pi-spin`), `PiSkeletonComponent` (`pi-skeleton`), `PiSkeletonAvatar` (`pi-skeleton-avatar`), `PiSkeletonButton` (`pi-skeleton-button`), `PiSkeletonInput` (`pi-skeleton-input`), `PiLoadingBarComponent` (`pi-loading-bar`).
+- **Result (`@ng-pi/base/result`, route `/components/result`)**: `ResultComponent` / `PiResult` (`pi-result`) — inputs: `status` (`'info' | 'success' | 'warning' | 'error' | '403' | '404' | '500'`), `size` (`'sm' | 'md'`), `title`, `subTitle`, `icon`.
 
 ---
 
 ## 3. `@ng-pi/navigation`
 
-- **Anchor (`@ng-pi/navigation/anchor`)**: `PiAnchor` (`pi-anchor`) — inputs: `items`, `activeKey` (model), `offsetTop`, `direction` (`'vertical' | 'horizontal'`), `variant` (`'line' | 'pill' | 'dot'`), `animated`; output: `itemClick`.
-- **Breadcrumb (`@ng-pi/navigation/breadcrumb`)**: `BreadcrumbComponent` (`pi-breadcrumb`: `items`, `separator`, `maxItems`, `itemClick`), `BreadcrumbItemComponent` (`pi-breadcrumb-item`: `label`, `href`, `routerLink`, `icon`, `active`, `disabled`, `itemClick`).
-- **Dropdown (`@ng-pi/navigation/dropdown`)**: `PiDropdown` (`pi-dropdown`) — inputs: `items`, `placement`, `open` (model); output: `itemSelect`.
-- **Float Button (`@ng-pi/navigation/float-button`)**: `FloatButtonComponent` (`pi-float-button`), `FloatButtonGroupComponent` (`pi-float-button-group`).
-- **Menu (`@ng-pi/navigation/menu`)**: `PiMenu` (`pi-menu`) — inputs: `items`, `mode` (`'vertical' | 'horizontal'`), `collapsed`, `selectedKey` (model); output: `itemSelect`.
-- **Page Header (`@ng-pi/navigation/page-header`)**: `PageHeaderComponent` (`pi-page-header`) — inputs: `title`, `subTitle`, `showBack`, `bordered`; output: `backClick`.
-- **Tabs (`@ng-pi/navigation/tabs`)**: `PiTabs` (`pi-tabs`: `activeKey` model, `type` `'line' | 'card'`, `orientation`, `size`, `animated`), `PiTabPane` (`pi-tab-pane`: `key`, `label`, `icon`, `badge`, `disabled`).
+- **Anchor (`@ng-pi/navigation/anchor`, route `/components/anchor`)**: `PiAnchor` (`pi-anchor`) — inputs: `items`, `activeKey` (model), `offsetTop`, `direction` (`'vertical' | 'horizontal'`), `variant` (`'line' | 'pill' | 'dot'`), `animated`; output: `itemClick`.
+- **Breadcrumb (`@ng-pi/navigation/breadcrumb`, route `/components/breadcrumb`)**: `BreadcrumbComponent` (`pi-breadcrumb`: `items`, `separator`, `maxItems`, `itemClick`), `BreadcrumbItemComponent` (`pi-breadcrumb-item`: `label`, `href`, `routerLink`, `icon`, `active`, `disabled`, `itemClick`).
+- **Dropdown (`@ng-pi/navigation/dropdown`, route `/components/dropdown`)**: `PiDropdown` (`pi-dropdown`) — inputs: `items`, `placement`, `open` (model); output: `itemSelect`.
+- **Float Button (`@ng-pi/navigation/float-button`, route `/components/float-button`)**: `FloatButtonComponent` (`pi-float-button`), `FloatButtonGroupComponent` (`pi-float-button-group`).
+- **Menu (`@ng-pi/navigation/menu`, route `/components/menu`)**: `PiMenu` (`pi-menu`) — inputs: `items`, `mode` (`'vertical' | 'horizontal'`), `collapsed`, `selectedKey` (model); output: `itemSelect`.
+- **Page Header (`@ng-pi/navigation/page-header`, route `/components/page-header`)**: `PageHeaderComponent` (`pi-page-header`) — inputs: `title`, `subTitle`, `showBack`, `bordered`; output: `backClick`.
+- **Tabs (`@ng-pi/navigation/tabs`, route `/components/tabs`)**: `PiTabs` (`pi-tabs`: `activeKey` model, `type` `'line' | 'card'`, `orientation`, `size`, `animated`), `PiTabPane` (`pi-tab-pane`: `key`, `label`, `icon`, `badge`, `disabled`).
 
 ---
 
@@ -88,52 +96,52 @@ export const appConfig = {
 
 All controls implement both `ControlValueAccessor` and Angular Signal Forms (`FormValueControl` / `FormCheckboxControl`), and share unified `sm` (`32px`), `md` (`36px`), `lg` (`40px`) heights and `status`/`invalid` contracts. Per-component CSS files are also exported (e.g. `@ng-pi/data-entry/input.css`).
 
-- **Form (`@ng-pi/data-entry/form`)**: `PiForm` (`pi-form`: `layout`, `labelWidth`, `submitted`, `resetForm`), `PiFormFieldComponent` / `PiFormField` (`pi-form-field`: `label`, `required`, `hint`, `error`, `errorMessages`, `forId`), plus `[piLabel]`, `[piHint]`, `[piError]`, `[piFormFieldControl]`.
-- **Input (`@ng-pi/data-entry/input`)**: `InputComponent` (`pi-input`) — `value` (model), `type`, `placeholder`, `size` (`'sm' | 'md' | 'lg'`), `variant` (`'outlined' | 'filled' | 'borderless'`), `status` (`'' | 'error' | 'warning'`), `disabled`, `readonly`, `invalid`, `allowClear`, `passwordToggle`, `showCount`, `maxLength`, `prefixIcon`, `suffixIcon`, `addonBefore`, `addonAfter`; outputs: `cleared`, `touch`.
-- **Textarea (`@ng-pi/data-entry/textarea`)**: `PiTextareaComponent` (`pi-textarea`) — `value` (model), `rows`, `autoSize`, `resize`, `showCount`, `maxLength`, `status`.
-- **Editor (`@ng-pi/editor`)**: `PiEditorComponent` (`pi-editor`) — `value` (model), `minHeight`, `maxHeight`, `status`, `sizeOptions`; exports `sanitizeEditorHtml`.
-- **Input Number (`@ng-pi/data-entry/input-number`)**: `PiInputNumber` (`pi-input-number`: `value` model, `min`, `max`, `step`, `precision`, `controlsMode`, `separator`, `decimalSeparator`), `PiNumberSeparatorDirective` (`input[piNumberSeparator]`), `PiNumberSeparatorPipe`.
-- **Checkbox (`@ng-pi/data-entry/checkbox`)**: `PiCheckbox` (`pi-checkbox`: `checked` model, `value`, `indeterminate`, `size`, `status`, `description`), `PiCheckboxGroup` (`pi-checkbox-group`: `value` model, `direction`).
-- **Radio (`@ng-pi/data-entry/radio`)**: `PiRadioGroup` (`pi-radio-group`: `value` model, `direction`, `optionType`, `buttonStyle`), `PiRadio` (`pi-radio`: `value`, `checked` model, `description`).
-- **Switch (`@ng-pi/data-entry/switch`)**: `PiSwitch` (`pi-switch`: `checked` model, `size`, `loading`, `checkedLabel`, `uncheckedLabel`, `icon`, `activeIcon`, `inactiveIcon`).
-- **Select (`@ng-pi/data-entry/select`)**: `PiSelect` (`pi-select`: `options` with optional `group`, `value` model, `multiple`, `searchable`, `clearable`, `loading`, `optionTemplate`, `tagTemplate`, `size`, `status`, `disabled`, `invalid`, `searchChange`).
-- **Date Picker (`@ng-pi/data-entry/date-picker`)**: `PiDatePicker` (`pi-date-picker`: `mode` `'single' | 'range'`, `value` model, `format`, `allowInput`, `minDate`, `maxDate`, `disabledDate`, `presets`, `size`, `status`, `invalid`).
-- **Time Picker (`@ng-pi/data-entry/time-picker`)**: `PiTimePicker` (`pi-time-picker`: `value` model, `use12Hours`, `allowInput`, `size`, `status`, `invalid`).
-- **Upload (`@ng-pi/data-entry/upload`)**: `PiUpload` (`upload, pi-upload`: `files` model, `value` model, `mode` `'button' | 'dropzone'`, `listType`, `accept`, `multiple`, `maxSize`, `maxCount`, `status`, `invalid`, `beforeUpload`, `customRequest`; outputs: `preview`, `remove`, `fileRemove`).
-- **Slider (`@ng-pi/data-entry/slider`)**: `PiSlider` (`pi-slider`: `value` model `number | [number, number]`, `min`, `max`, `step`, `range`, `marks`, `showTooltip`, `status`, `invalid`).
-- **Autocomplete (`@ng-pi/data-entry/autocomplete`)**: `PiAutocomplete` (`pi-autocomplete`: `value` model, `options`, `filterOptions`, `loading`, `clearable`, `size`, `status`, `invalid`, `optionTemplate`, `searchChange`, `optionSelected`).
-- **Steps (`@ng-pi/data-entry/steps`)**: `StepsComponent` (`pi-steps`: `current` model, `direction`, `size`, `status`, `clickable`, `steps`), `StepComponent` (`pi-step`: `title`, `description`, `icon`, `status`, `form`).
+- **Form (`@ng-pi/data-entry/form`, route `/components/form`)**: `PiForm` (`pi-form`: `layout`, `labelWidth`, `submitted`, `resetForm`), `PiFormFieldComponent` / `PiFormField` (`pi-form-field`: `label`, `required`, `hint`, `error`, `errorMessages`, `forId`), plus `[piLabel]`, `[piHint]`, `[piError]`, `[piFormFieldControl]`.
+- **Input (`@ng-pi/data-entry/input`, route `/components/input`)**: `InputComponent` (`pi-input`) — `value` (model), `type`, `placeholder`, `size` (`'sm' | 'md' | 'lg'`), `variant` (`'outlined' | 'filled' | 'borderless'`), `status` (`'' | 'error' | 'warning'`), `disabled`, `readonly`, `invalid`, `allowClear`, `passwordToggle`, `showCount`, `maxLength`, `prefixIcon`, `suffixIcon`, `addonBefore`, `addonAfter`; outputs: `cleared`, `touch`.
+- **Textarea (`@ng-pi/data-entry/textarea`, route `/components/textarea`)**: `PiTextareaComponent` (`pi-textarea`) — `value` (model), `rows`, `autoSize`, `resize`, `showCount`, `maxLength`, `status`.
+- **Editor (`@ng-pi/editor`, route `/pi-editor`)**: `PiEditorComponent` (`pi-editor`) — `value` (model), `minHeight`, `maxHeight`, `status`, `sizeOptions`; exports `sanitizeEditorHtml`.
+- **Input Number (`@ng-pi/data-entry/input-number`, route `/components/input-number`)**: `PiInputNumber` (`pi-input-number`: `value` model, `min`, `max`, `step`, `precision`, `controlsMode`, `separator`, `decimalSeparator`), `PiNumberSeparatorDirective` (`input[piNumberSeparator]`), `PiNumberSeparatorPipe`.
+- **Checkbox (`@ng-pi/data-entry/checkbox`, route `/components/checkbox`)**: `PiCheckbox` (`pi-checkbox`: `checked` model, `value`, `indeterminate`, `size`, `status`, `description`), `PiCheckboxGroup` (`pi-checkbox-group`: `value` model, `direction`).
+- **Radio (`@ng-pi/data-entry/radio`, route `/components/radio`)**: `PiRadioGroup` (`pi-radio-group`: `value` model, `direction`, `optionType`, `buttonStyle`), `PiRadio` (`pi-radio`: `value`, `checked` model, `description`).
+- **Switch (`@ng-pi/data-entry/switch`, route `/components/switch`)**: `PiSwitch` (`pi-switch`: `checked` model, `size`, `loading`, `checkedLabel`, `uncheckedLabel`, `icon`, `activeIcon`, `inactiveIcon`).
+- **Select (`@ng-pi/data-entry/select`, route `/components/select`)**: `PiSelect` (`pi-select`: `options` with optional `group`, `value` model, `multiple`, `searchable`, `clearable`, `loading`, `optionTemplate`, `tagTemplate`, `size`, `status`, `disabled`, `invalid`, `searchChange`).
+- **Date Picker (`@ng-pi/data-entry/date-picker`, route `/components/date-picker`)**: `PiDatePicker` (`pi-date-picker`: `mode` `'single' | 'range'`, `value` model, `format`, `allowInput`, `minDate`, `maxDate`, `disabledDate`, `presets`, `size`, `status`, `invalid`).
+- **Time Picker (`@ng-pi/data-entry/time-picker`, route `/components/time-picker`)**: `PiTimePicker` (`pi-time-picker`: `value` model, `use12Hours`, `allowInput`, `size`, `status`, `invalid`).
+- **Upload (`@ng-pi/data-entry/upload`, route `/components/upload`)**: `PiUpload` (`upload, pi-upload`: `files` model, `value` model, `mode` `'button' | 'dropzone'`, `listType`, `accept`, `multiple`, `maxSize`, `maxCount`, `status`, `invalid`, `beforeUpload`, `customRequest`; outputs: `preview`, `remove`, `fileRemove`).
+- **Slider (`@ng-pi/data-entry/slider`, route `/components/slider`)**: `PiSlider` (`pi-slider`: `value` model `number | [number, number]`, `min`, `max`, `step`, `range`, `marks`, `showTooltip`, `status`, `invalid`).
+- **Autocomplete (`@ng-pi/data-entry/autocomplete`, route `/components/autocomplete`)**: `PiAutocomplete` (`pi-autocomplete`: `value` model, `options`, `filterOptions`, `loading`, `clearable`, `size`, `status`, `invalid`, `optionTemplate`, `searchChange`, `optionSelected`).
+- **Steps (`@ng-pi/data-entry/steps`, route `/components/steps`)**: `StepsComponent` (`pi-steps`: `current` model, `direction`, `size`, `status`, `clickable`, `steps`), `StepComponent` (`pi-step`: `title`, `description`, `icon`, `status`, `form`).
 
 ---
 
 ## 5. `@ng-pi/data-display`
 
-- **Avatar (`@ng-pi/data-display/avatar`)**: `AvatarComponent` (`pi-avatar`), `AvatarGroupComponent` (`pi-avatar-group`).
-- **Badge (`@ng-pi/data-display/badge`)**: `BadgeComponent` (`pi-badge`).
-- **Card (`@ng-pi/data-display/card`)**: `PiCard` (`pi-card`) + `[piCardExtra]`, `[piCardCover]`, `[piCardFooter]`.
-- **Collapse (`@ng-pi/data-display/collapse`)**: `PiCollapse` (`pi-collapse`: `activeKeys` model, `accordion`, `ghost`), `PiCollapsePanel` (`pi-collapse-panel`: `key`, `header`, `extra`, `icon`, `disabled`).
-- **Descriptions (`@ng-pi/data-display/descriptions`)**: `PiDescriptions` (`pi-descriptions`: `title`, `items`, `bordered`, `column`, `layout`).
-- **Pagination (`@ng-pi/data-display/pagination`)**: `PaginationComponent` (`pi-pagination`: `page` model, `pageSize` model, `total`, `size`, `simple`, `showTotal`, `showSizeChanger`).
-- **Popover (`@ng-pi/data-display/popover`)**: `PiPopover` (`pi-popover`: `title`, `content`, `placement`, `confirm`, `danger`, `open` model, `confirmed`, `cancelled`).
-- **Segmented (`@ng-pi/data-display/segmented`)**: `PiSegmented` (`pi-segmented`: `options`, `value` model, `size`, `block`).
-- **Statistic (`@ng-pi/data-display/statistic`)**: `PiStatistic` (`pi-statistic`: `title`, `value`, `prefix`, `suffix`, `precision`, `groupSeparator`, `loading`).
-- **Table (`@ng-pi/data-display/table`)**: `PiTable` (`pi-table`: `columns`, `data`, `rowKey`, `selectable`, `selectedKeys` model, `loading`, `serverSide`, `total`, `virtualScroll`, `rowHeight`, `scrollHeight`, `virtualItemSize`, `virtualHeight`, `virtualOverscan`, `expandable`, `expandedKeys` model, `expandedRowKeys` model, `expandRowByClick`, `stickyHeader`, `resizableColumns`, `filters` model, `page` model, `pageSize` model, `showPagination`, `sort`, `multiSort`, `sortState` model, `sortChange`, `paginationChange`, `filterChange`, `rowClick`, `expandChange`, `columnResize`, `exportCsv(options?)`) + `PiTableCellDirective` (`ng-template[piTableCell]`), `PiTableHeaderDirective` (`ng-template[piTableHeader]`), `PiTableExpandDirective` (`ng-template[piTableExpand]`). Column config (`IPiTableColumn`): `fixed?: 'left' | 'right'`, `resizable?: boolean`, `minWidth?: number`, `maxWidth?: number`.
-- **Tag (`@ng-pi/data-display/tag`)**: `TagComponent` (`pi-tag`: `variant`, `appearance`, `size`, `closable`, `checkable`, `checked` model, `closed`).
-- **Timeline (`@ng-pi/data-display/timeline`)**: `PiTimeline` (`pi-timeline`: `items`, `animated`).
-- **Tooltip (`@ng-pi/data-display/tooltip`)**: `PiTooltip` (`pi-tooltip`: `text`, `placement`) and `PiTooltipDirective` (`[piTooltip]`, `[piTooltipPlacement]`).
-- **Tree (`@ng-pi/data-display/tree`)**: `PiTree` (`pi-tree`: `nodes`, `checkable`, `checkStrictly`, `selectable`, `multiple`, `searchValue`, `showLine`, `showIcon`, `virtualHeight`, `loadData`, `ng-template[piTreeNode]`, `expandedKeys` model, `checkedKeys` model, `selectedKeys` model, `nodeClick`, `expandChange`, `checkChange`, `selectChange`).
-- **Tree SVG (`@ng-pi/data-display/tree-svg`)**: `PiTreeSvgComponent` (`pi-tree-svg`: `nodes`, `orientation`, `zoomable`, `pannable`, `nodeTemplate`, `selectedId` model, `nodeClick`, `nodeHover`).
+- **Avatar (`@ng-pi/data-display/avatar`, route `/components/avatar`)**: `AvatarComponent` (`pi-avatar`), `AvatarGroupComponent` (`pi-avatar-group`).
+- **Badge (`@ng-pi/data-display/badge`, route `/components/badge`)**: `BadgeComponent` (`pi-badge`).
+- **Card (`@ng-pi/data-display/card`, route `/components/card`)**: `PiCard` (`pi-card`) + `[piCardExtra]`, `[piCardCover]`, `[piCardFooter]`.
+- **Collapse (`@ng-pi/data-display/collapse`, route `/components/collapse`)**: `PiCollapse` (`pi-collapse`: `activeKeys` model, `accordion`, `ghost`), `PiCollapsePanel` (`pi-collapse-panel`: `key`, `header`, `extra`, `icon`, `disabled`).
+- **Descriptions (`@ng-pi/data-display/descriptions`, route `/components/descriptions`)**: `PiDescriptions` (`pi-descriptions`: `title`, `items`, `bordered`, `column`, `layout`).
+- **Pagination (`@ng-pi/data-display/pagination`, route `/components/pagination`)**: `PaginationComponent` (`pi-pagination`: `page` model, `pageSize` model, `total`, `size`, `simple`, `showTotal`, `showSizeChanger`).
+- **Popover (`@ng-pi/data-display/popover`, route `/components/popover`)**: `PiPopover` (`pi-popover`: `title`, `content`, `placement`, `confirm`, `danger`, `open` model, `confirmed`, `cancelled`).
+- **Segmented (`@ng-pi/data-display/segmented`, route `/components/segmented`)**: `PiSegmented` (`pi-segmented`: `options`, `value` model, `size`, `block`).
+- **Statistic (`@ng-pi/data-display/statistic`, route `/components/statistic`)**: `PiStatistic` (`pi-statistic`: `title`, `value`, `prefix`, `suffix`, `precision`, `groupSeparator`, `loading`).
+- **Table (`@ng-pi/data-display/table`, route `/components/table`)**: `PiTable` (`pi-table`: `columns`, `data`, `rowKey`, `selectable`, `selectedKeys` model, `loading`, `serverSide`, `total`, `virtualScroll`, `rowHeight`, `scrollHeight`, `virtualItemSize`, `virtualHeight`, `virtualOverscan`, `expandable`, `expandedKeys` model, `expandedRowKeys` model, `expandRowByClick`, `stickyHeader`, `resizableColumns`, `filters` model, `page` model, `pageSize` model, `showPagination`, `sort`, `multiSort`, `sortState` model, `sortChange`, `paginationChange`, `filterChange`, `rowClick`, `expandChange`, `columnResize`, `exportCsv(options?)`) + `PiTableCellDirective` (`ng-template[piTableCell]`), `PiTableHeaderDirective` (`ng-template[piTableHeader]`), `PiTableExpandDirective` (`ng-template[piTableExpand]`). Column config (`IPiTableColumn`): `fixed?: 'left' | 'right'`, `resizable?: boolean`, `minWidth?: number`, `maxWidth?: number`.
+- **Tag (`@ng-pi/data-display/tag`, route `/components/tag`)**: `TagComponent` (`pi-tag`: `variant`, `appearance`, `size`, `closable`, `checkable`, `checked` model, `closed`).
+- **Timeline (`@ng-pi/data-display/timeline`, route `/components/timeline`)**: `PiTimeline` (`pi-timeline`: `items`, `animated`).
+- **Tooltip (`@ng-pi/data-display/tooltip`, route `/components/tooltip`)**: `PiTooltip` (`pi-tooltip`: `text`, `placement`) and `PiTooltipDirective` (`[piTooltip]`, `[piTooltipPlacement]`).
+- **Tree (`@ng-pi/data-display/tree`, route `/components/tree`)**: `PiTree` (`pi-tree`: `nodes`, `checkable`, `checkStrictly`, `selectable`, `multiple`, `searchValue`, `showLine`, `showIcon`, `virtualHeight`, `loadData`, `ng-template[piTreeNode]`, `expandedKeys` model, `checkedKeys` model, `selectedKeys` model, `nodeClick`, `expandChange`, `checkChange`, `selectChange`).
+- **Tree SVG (`@ng-pi/data-display/tree-svg`, route `/components/tree-svg`)**: `PiTreeSvgComponent` (`pi-tree-svg`: `nodes`, `orientation`, `zoomable`, `pannable`, `nodeTemplate`, `selectedId` model, `nodeClick`, `nodeHover`).
 
 ---
 
 ## 6. `@ng-pi/feedback`
 
-- **Alert (`@ng-pi/feedback/alert`)**: `AlertComponent` (`pi-alert`: `type`, `title`, `description`, `showIcon`, `closable`, `banner`, `closed`).
-- **Drawer (`@ng-pi/feedback/drawer`)**: `PiDrawer` (`pi-drawer`: `open` model, `title`, `placement` `'left' | 'right'`, `width`, `closable`, `maskClosable`, `closed`) + `[piDrawerHeader]`, `[piDrawerFooter]`, plus imperative `PiDrawerService` (`open()`), `PiDrawerRef`, and `PI_DRAWER_DATA`.
-- **Modal (`@ng-pi/feedback/modal`)**: `PiModal` (`pi-modal`: `open` model, `title`, `width`, `centered`, `danger`, `showFooter`, `confirmText`, `cancelText`, `confirmed`, `cancelled`) + `[piModalHeader]`, `[piModalFooter]`, plus imperative `PiModalService` (`open()`, `confirm()`), `PiModalRef`, and `PI_MODAL_DATA`.
-- **Message (`@ng-pi/feedback/message`)**: `PiMessageService` (`info`, `success`, `warning`, `error`, `loading`, `open`, `remove`, `clear`) + `PiMessageContainer` (`pi-message-container`).
-- **Notification (`@ng-pi/feedback/notification`)**: `PiNotificationService` (`info`, `success`, `warning`, `error`, `open`, `remove`, `clear`) + `PiNotificationContainer` (`pi-notification-container`).
-- **Progress (`@ng-pi/feedback/progress`)**: `ProgressComponent` / `PiProgress` (`pi-progress`: `type` `'line' | 'circle'`, `percent`, `status`, `size`, `showInfo`, `labelPosition`).
+- **Alert (`@ng-pi/feedback/alert`, route `/components/alert`)**: `AlertComponent` (`pi-alert`: `type`, `title`, `description`, `showIcon`, `closable`, `banner`, `closed`).
+- **Drawer (`@ng-pi/feedback/drawer`, route `/components/drawer`)**: `PiDrawer` (`pi-drawer`: `open` model, `title`, `placement` `'left' | 'right'`, `width`, `closable`, `maskClosable`, `closed`) + `[piDrawerHeader]`, `[piDrawerFooter]`, plus imperative `PiDrawerService` (`open()`), `PiDrawerRef`, and `PI_DRAWER_DATA`.
+- **Modal (`@ng-pi/feedback/modal`, route `/components/modal`)**: `PiModal` (`pi-modal`: `open` model, `title`, `width`, `centered`, `danger`, `showFooter`, `confirmText`, `cancelText`, `confirmed`, `cancelled`) + `[piModalHeader]`, `[piModalFooter]`, plus imperative `PiModalService` (`open()`, `confirm()`), `PiModalRef`, and `PI_MODAL_DATA`.
+- **Message (`@ng-pi/feedback/message`, route `/components/message`)**: `PiMessageService` (`info`, `success`, `warning`, `error`, `loading`, `open`, `remove`, `clear`) + `PiMessageContainer` (`pi-message-container`).
+- **Notification (`@ng-pi/feedback/notification`, route `/components/notification`)**: `PiNotificationService` (`info`, `success`, `warning`, `error`, `open`, `remove`, `clear`) + `PiNotificationContainer` (`pi-notification-container`).
+- **Progress (`@ng-pi/feedback/progress`, route `/components/progress`)**: `ProgressComponent` / `PiProgress` (`pi-progress`: `type` `'line' | 'circle'`, `percent`, `status`, `size`, `showInfo`, `labelPosition`).
 
 ---
 

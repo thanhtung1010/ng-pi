@@ -14,9 +14,12 @@ const siteUrl = rawSiteUrl.replace(/\/+$/, '');
 const lastmod = new Date().toISOString().slice(0, 10);
 
 const routesContent = fs.readFileSync(routesFile, 'utf8');
+const redirectPaths = new Set(
+    [...routesContent.matchAll(/path:\s*'([^']*)'\s*,\s*redirectTo:/g)].map((m) => m[1])
+);
 const pathMatches = [...routesContent.matchAll(/path:\s*'([^']*)'/g)]
     .map((m) => m[1])
-    .filter((routePath) => routePath !== '**');
+    .filter((routePath) => routePath !== '**' && !redirectPaths.has(routePath));
 
 const uniqueRoutes = [...new Set(pathMatches)];
 

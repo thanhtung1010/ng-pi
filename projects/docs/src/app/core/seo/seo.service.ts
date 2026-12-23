@@ -341,9 +341,10 @@ export class SeoService {
                           programmingLanguage: 'TypeScript',
                           runtimePlatform: 'Angular 21+',
                           url: rootUrl,
-                          codeRepository: 'https://github.com/thanhtung1010/ng-pi-skills',
+                          codeRepository: 'https://github.com/thanhtung1010/ng-pi',
                           sameAs: [
                               'https://www.npmjs.com/org/ng-pi',
+                              'https://github.com/thanhtung1010/ng-pi',
                               'https://github.com/thanhtung1010/ng-pi-skills',
                           ],
                       },
