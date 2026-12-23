@@ -15,12 +15,14 @@ export function objectSignal<T extends object>(initialValue: T): ObjectSignal<T>
     const entries: Signal<[keyof T, T[keyof T]][]> = computed(
         () => Object.entries(s()) as [keyof T, T[keyof T]][]
     );
+    const size: Signal<number> = computed(() => Object.keys(s()).length);
 
     return {
         value,
         keys,
         values,
         entries,
+        size,
 
         select<K extends keyof T>(key: K): Signal<T[K]> {
             return computed(() => s()[key]);

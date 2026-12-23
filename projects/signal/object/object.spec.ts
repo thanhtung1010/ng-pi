@@ -69,4 +69,24 @@ describe('objectSignal', () => {
             nickname: 'A',
         });
     });
+
+    it('updates size reactively across set, patch, setKey, omit, and reset', () => {
+        const user = objectSignal<UserState>({ name: 'Ada', role: 'Admin', count: 1 });
+        expect(user.size()).toBe(3);
+
+        user.setKey('nickname', 'A');
+        expect(user.size()).toBe(4);
+
+        user.patch({ role: 'Owner' });
+        expect(user.size()).toBe(4);
+
+        user.omit('nickname', 'role');
+        expect(user.size()).toBe(2);
+
+        user.set({ name: 'Linus', role: 'Maintainer', count: 10, nickname: 'L' });
+        expect(user.size()).toBe(4);
+
+        user.reset();
+        expect(user.size()).toBe(3);
+    });
 });

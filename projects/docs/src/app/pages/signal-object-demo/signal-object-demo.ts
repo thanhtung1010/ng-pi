@@ -93,6 +93,7 @@ settings.reset();`;
         { name: 'keys', kind: 'token', type: 'Signal<(keyof T)[]>', defaultValue: '—', description: 'Computed signal of Object.keys(value()).' },
         { name: 'values', kind: 'token', type: 'Signal<T[keyof T][]>', defaultValue: '—', description: 'Computed signal of Object.values(value()).' },
         { name: 'entries', kind: 'token', type: 'Signal<[keyof T, T[keyof T]][]>', defaultValue: '—', description: 'Computed signal of Object.entries(value()).' },
+        { name: 'size', kind: 'token', type: 'Signal<number>', defaultValue: '—', description: 'Computed signal tracking Object.keys(value()).length.' },
         { name: 'select(key)', kind: 'method', type: '<K extends keyof T>(key: K) => Signal<T[K]>', defaultValue: '—', description: 'Returns a computed signal for a single property.' },
         { name: 'compute(selector)', kind: 'method', type: '<U>(selector: (value: T) => U) => Signal<U>', defaultValue: '—', description: 'Returns a computed signal derived from the object.' },
         { name: 'set(next)', kind: 'method', type: '(next: T) => void', defaultValue: '—', description: 'Replaces the object with a cloned copy of next.' },
