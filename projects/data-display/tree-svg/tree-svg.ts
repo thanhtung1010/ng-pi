@@ -3,6 +3,7 @@ import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     ElementRef,
     PLATFORM_ID,
     TemplateRef,
@@ -97,6 +98,8 @@ export class PiTreeSvgComponent {
 
     private _hasInteracted = false;
     private _dragMoved = false;
+    private _dragRafId: number | null = null;
+    private readonly _destroyRef = inject(DestroyRef);
     private _dragState: {
         pointerId: number;
         startX: number;
@@ -281,11 +284,19 @@ export class PiTreeSvgComponent {
             this.fitToView();
         });
 
-        effect(() => {
+        this._destroyRef.onDestroy(() => {
+            if (this._dragRafId !== null && this._isBrowser) {
+                cancelAnimationFrame(this._dragRafId);
+                this._dragRafId = null;
+            }
+        });
+
+        effect((onCleanup) => {
             this.orientation();
             this.nodes();
             if (this._isBrowser && !this._hasInteracted) {
-                requestAnimationFrame(() => this.fitToView());
+                const rafId = requestAnimationFrame(() => this.fitToView());
+                onCleanup(() => cancelAnimationFrame(rafId));
             }
         });
     }
@@ -368,7 +379,11 @@ export class PiTreeSvgComponent {
         this._dragState = null;
         this.isPanning.set(false);
         if (this._dragMoved && this._isBrowser) {
-            requestAnimationFrame(() => {
+            if (this._dragRafId !== null) {
+                cancelAnimationFrame(this._dragRafId);
+            }
+            this._dragRafId = requestAnimationFrame(() => {
+                this._dragRafId = null;
                 this._dragMoved = false;
             });
         }

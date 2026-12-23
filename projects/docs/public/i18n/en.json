@@ -59,12 +59,12 @@
         "COPIED": "Copied"
     },
     "OVERVIEW": {
-        "BADGE": "Angular 22 · Signals · 6 Modular Packages · SSR Ready",
+        "BADGE": "Angular 22 · Signals · 18 Modular Packages · SSR Ready",
         "TITLE": "Pi UI Component Library",
-        "SUBTITLE": "A lightweight, tree-shakable, zoneless-compatible Angular 22 UI library split into 6 category packages (@ng-pi/base, @ng-pi/navigation, @ng-pi/data-entry, @ng-pi/data-display, @ng-pi/feedback, @ng-pi/geo) with pure native CSS tokens.",
+        "SUBTITLE": "A lightweight, tree-shakable, zoneless-compatible Angular 22 UI library with 18 modular packages: 6 core category packages, 11 standalone component packages, and @ng-pi/signal with pure native CSS tokens.",
         "EXPLORE_BTN": "Explore Components",
         "ICONS_BTN": "Configure SVG Icons",
-        "ALERT_TITLE": "All 6 @ng-pi/* Category Packages Ready",
+        "ALERT_TITLE": "All 18 @ng-pi/* Packages Ready",
         "ALERT_DESC": "Entry points across @ng-pi/base, @ng-pi/navigation, @ng-pi/data-entry, @ng-pi/data-display, @ng-pi/feedback, and @ng-pi/geo are live with SSR hydration, dark mode, and pure native CSS.",
         "STEP1_TITLE": "1. Install Category Packages",
         "STEP1_DESC": "Install only the @ng-pi/* packages and secondary entry points you use.",
@@ -164,7 +164,7 @@
         }
     },
     "GETTING_STARTED": {
-        "BADGE": "Guide · 6 Modular Packages · Pure Native CSS",
+        "BADGE": "Guide · 18 Modular Packages · Pure Native CSS",
         "TITLE": "Getting Started",
         "SUBTITLE": "Install only the category packages you need, load pure native stylesheets in dependency order, and customize theme tokens or translations with zero lock-in.",
         "PACKAGES": {

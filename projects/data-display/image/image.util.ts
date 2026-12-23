@@ -1,4 +1,4 @@
-const SAFE_DATA_IMAGE_PATTERN = /^data:image\/(png|jpeg|jpg|gif|webp|avif);base64,[a-z0-9+/=]+$/i;
+import { SAFE_DATA_IMAGE_PATTERN } from './image.constant';
 
 export function formatDimension(value: string | number | null): string | null {
     if (value === null || value === '') return null;

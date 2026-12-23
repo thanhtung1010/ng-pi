@@ -47,10 +47,12 @@ conventions:
   file_separation_constants_and_utilities:
     clean_implementation_files: Component, directive, service, and factory `.ts` files must contain only their primary exported class/factory and Angular metadata—never inline top-level helper functions or constant declarations.
     co_located_constant_and_util:
-      - Extract module-level constants (`UPPER_SNAKE_CASE` defaults, limits, regexes, `as const` option maps, allowlist `Set`s, `InjectionToken`s) into `<feature>.constant.ts` (and keep types/interfaces in `<feature>.types.ts` or `<feature>.model.ts`).
+      - Extract module-level constants (`UPPER_SNAKE_CASE` defaults, limits, regexes, `as const` option maps, allowlist `Set`s, `InjectionToken`s) into `<feature>.constant.ts` (and keep types/interfaces in `<feature>.types.ts` or `<feature>.model.ts`). Never define static constants, regex patterns, or lookup maps inside `*.util.ts` / `*.utils.ts`.
       - Extract pure standalone helper functions into `<feature>.util.ts`.
       - Only create `.constant.ts` or `.util.ts` when an entry point actually has items to extract (never create empty files).
       - Re-export any public constants/helpers from the entry point's `public-api.ts` so public APIs remain 100% backward compatible.
+  destroy_cleanup:
+    - Always initialize `Subject`/`Observable`/signals as fields and register cleanup in `constructor()` via `DestroyRef.onDestroy` / `takeUntilDestroyed` / `effect((onCleanup) => ...)` so every `setTimeout`, `setInterval`, `requestAnimationFrame`, listener, subscription, and `Subject` is cleaned up on destroy.
 
 execution_guardrails:
   forbid: NEVER run ng serve, npm start, background dev servers, browser checks, or build/test commands unless explicitly requested in the current prompt.
