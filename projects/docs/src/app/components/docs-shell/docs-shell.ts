@@ -12,20 +12,28 @@ import {
     viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ButtonComponent } from '@ng-pi/base/button';
-import { IconComponent } from '@ng-pi/base/icon';
-import { PiThemeDensity, PiThemePreset } from '@ng-pi/base/theme';
+import { DividerComponent } from '@ng-pi/base/divider';
+import {
+    isPiThemeDensity,
+    isPiThemeMode,
+    isPiThemePreset,
+} from '@ng-pi/base/theme';
+import { PiPopover } from '@ng-pi/data-display/popover';
+import { IPiSegmentedOption, PiSegmented } from '@ng-pi/data-display/segmented';
+import { TagComponent } from '@ng-pi/data-display/tag';
 import { PiTooltipDirective } from '@ng-pi/data-display/tooltip';
+import { IPiMenuItem, PI_MENU_ITEM_TYPES, PiMenu } from '@ng-pi/navigation/menu';
+import { PiTabPane, PiTabs } from '@ng-pi/navigation/tabs';
 import { IPiCommandGroup, IPiCommandItem, PiCommand } from '@ng-pi/command';
-import { filter } from 'rxjs';
+import { filter, merge } from 'rxjs';
 import {
     DOCS_GUIDE_GROUPS,
     DOCS_NAV_CATEGORIES,
     DOCS_SECTION,
     DocsSection,
-    IDocsGuideNavItem,
     IDocsNavItem,
     getDocsCategoryLabelKey,
 } from '../../data/nav';
@@ -34,43 +42,29 @@ import { ThemeService } from '../../services/theme.service';
 import {
     DEFAULT_COMPONENTS_ROUTE,
     DEFAULT_DOCS_ROUTE,
+    DOCS_CATEGORY_ICONS,
+    DOCS_LANGUAGE_OPTIONS,
+    DOCS_SHELL_FALLBACK_LABELS,
     SIDEBAR_EXPANDED_STORAGE_KEY,
 } from './docs-shell.constant';
 import pkg from '../../../../../../package.json';
-
-interface IDocsNavGroupView {
-    readonly name: string;
-    readonly labelKey: string;
-    readonly panelId: string;
-    readonly isCollapsible: boolean;
-    readonly itemCount: number;
-    readonly expanded: boolean;
-    readonly inert: '' | null;
-    readonly singleItem: IDocsNavItem | null;
-    readonly items: ReadonlyArray<IDocsNavItem>;
-}
-
-interface IDocsGuideNavItemView extends IDocsGuideNavItem {
-    readonly isActive: boolean;
-}
-
-interface IDocsGuideNavGroupView {
-    readonly id: string;
-    readonly labelKey: string;
-    readonly items: ReadonlyArray<IDocsGuideNavItemView>;
-}
 
 @Component({
     selector: 'docs-shell',
     imports: [
         RouterOutlet,
         RouterLink,
-        RouterLinkActive,
         TranslatePipe,
         ButtonComponent,
-        IconComponent,
+        DividerComponent,
         PiCommand,
+        PiMenu,
+        PiPopover,
+        PiSegmented,
+        PiTabPane,
+        PiTabs,
         PiTooltipDirective,
+        TagComponent,
     ],
     templateUrl: './docs-shell.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -83,9 +77,14 @@ interface IDocsGuideNavGroupView {
 })
 export class DocsShellComponent {
     private readonly _platformId = inject(PLATFORM_ID);
-    protected readonly appVersion = `v${pkg.version}`;
     private readonly _router = inject(Router);
     private readonly _destroyRef = inject(DestroyRef);
+    private readonly _translate = inject(TranslateService);
+
+    protected readonly appVersion = `v${pkg.version}`;
+    protected readonly docsSectionKey = DOCS_SECTION.DOCS;
+    protected readonly componentsSectionKey = DOCS_SECTION.COMPONENTS;
+    protected readonly languageOptions = DOCS_LANGUAGE_OPTIONS;
 
     protected readonly themeService = inject(ThemeService);
     protected readonly languageService = inject(LanguageService);
@@ -93,12 +92,18 @@ export class DocsShellComponent {
     protected readonly mobileMenuOpen = signal(false);
     protected readonly desktopSidebarCollapsed = signal(false);
     protected readonly isDesktopViewport = signal(true);
+    protected readonly settingsOpen = signal(false);
+    protected readonly isDesktopCollapsed = computed(
+        () => this.isDesktopViewport() && this.desktopSidebarCollapsed()
+    );
     protected readonly isNavExpanded = computed(() =>
         this.isDesktopViewport() ? !this.desktopSidebarCollapsed() : this.mobileMenuOpen()
     );
     protected readonly commandLoaded = signal(false);
     protected readonly commandOpen = signal(false);
     protected readonly sidebarRef = viewChild<ElementRef<HTMLElement>>('sidebarRef');
+
+    private readonly _translationTick = signal(0);
 
     protected readonly currentPath = signal<string>(this._normalizePath(this._router.url));
     protected readonly docsTabRoute = signal<string>(DEFAULT_DOCS_ROUTE);
@@ -116,23 +121,127 @@ export class DocsShellComponent {
         () => this.activeSection() === DOCS_SECTION.DOCS
     );
 
-    protected readonly isComponentsSection = computed(
-        () => this.activeSection() === DOCS_SECTION.COMPONENTS
-    );
+    protected readonly sectionTabOptions = computed<readonly IPiSegmentedOption[]>(() => {
+        this._translationTick();
+        return [
+            {
+                value: DOCS_SECTION.DOCS,
+                label: this._t('SHELL.TAB_DOCS'),
+                icon: 'book-open',
+            },
+            {
+                value: DOCS_SECTION.COMPONENTS,
+                label: this._t('SHELL.TAB_COMPONENTS'),
+                icon: 'blocks',
+            },
+        ];
+    });
 
-    protected readonly docsNavGroups = computed<ReadonlyArray<IDocsGuideNavGroupView>>(() => {
+    protected readonly themeOptions = computed<readonly IPiSegmentedOption[]>(() => {
+        this._translationTick();
+        return [
+            { value: 'light', label: this._t('SHELL.THEME_LIGHT'), icon: 'sun' },
+            { value: 'dark', label: this._t('SHELL.THEME_DARK'), icon: 'moon' },
+        ];
+    });
+
+    protected readonly densityOptions = computed<readonly IPiSegmentedOption[]>(() => {
+        this._translationTick();
+        return this.themeService.densities.map((item) => ({
+            value: item.value,
+            label: this._t(item.labelKey),
+        }));
+    });
+
+    protected readonly presetOptions = computed<readonly IPiSegmentedOption[]>(() => {
+        this._translationTick();
+        return this.themeService.presets.map((item) => ({
+            value: item.value,
+            label: this._t(item.labelKey),
+        }));
+    });
+
+    protected readonly activeDocsItemKey = computed(() => {
         const path = this.currentPath();
-        return DOCS_GUIDE_GROUPS.map((group) => ({
-            id: group.id,
-            labelKey: group.labelKey,
-            items: group.items.map((item) => ({
-                ...item,
-                isActive:
+        for (const group of DOCS_GUIDE_GROUPS) {
+            for (const item of group.items) {
+                if (
                     path === item.route ||
                     path.startsWith(`${item.route}/`) ||
-                    (Boolean(item.matchRoot) && path === '/'),
+                    (Boolean(item.matchRoot) && path === '/')
+                ) {
+                    return item.route;
+                }
+            }
+        }
+        return DEFAULT_DOCS_ROUTE;
+    });
+
+    protected readonly docsMenuItems = computed<readonly IPiMenuItem[]>(() => {
+        this._translationTick();
+        return DOCS_GUIDE_GROUPS.map((group) => ({
+            key: `docs-group-${group.id}`,
+            label: this._t(group.labelKey),
+            type: PI_MENU_ITEM_TYPES.GROUP,
+            children: group.items.map((item) => ({
+                key: item.route,
+                label: this._t(item.titleKey),
+                icon: item.icon,
+                badge: item.badge,
+                routerLink: item.route,
             })),
         }));
+    });
+
+    protected readonly activeComponentRoute = computed(() => this.currentPath());
+
+    protected readonly componentsMenuItems = computed<readonly IPiMenuItem[]>(() => {
+        this._translationTick();
+        const categoryItems: IPiMenuItem[] = [];
+        const standaloneItems: IPiMenuItem[] = [];
+
+        for (const category of this.categories) {
+            if (category.items.length > 1) {
+                categoryItems.push({
+                    key: category.name,
+                    label: this._t(getDocsCategoryLabelKey(category.name), category.name),
+                    icon: DOCS_CATEGORY_ICONS[category.name] ?? 'folder',
+                    badge: String(category.items.length),
+                    children: category.items.map((item) => ({
+                        key: item.route ?? item.title,
+                        label: item.title,
+                        badge: item.subtitle,
+                        routerLink: item.status === 'ready' ? item.route : undefined,
+                        disabled: item.status !== 'ready',
+                    })),
+                });
+                continue;
+            }
+            const item = category.items[0];
+            if (!item) continue;
+            standaloneItems.push({
+                key: item.route ?? item.title,
+                label: item.title,
+                icon: item.icon,
+                badge: item.subtitle,
+                routerLink: item.status === 'ready' ? item.route : undefined,
+                disabled: item.status !== 'ready',
+            });
+        }
+
+        if (standaloneItems.length === 0) {
+            return categoryItems;
+        }
+
+        return [
+            ...categoryItems,
+            {
+                key: 'packages-divider',
+                label: '',
+                type: PI_MENU_ITEM_TYPES.DIVIDER,
+            },
+            ...standaloneItems,
+        ];
     });
 
     protected readonly commandGroups = computed<readonly IPiCommandGroup[]>(() => {
@@ -215,6 +324,10 @@ export class DocsShellComponent {
         new Set(this._collapsibleCategoryNames)
     );
 
+    protected readonly expandedCategoryList = computed<readonly string[]>(() =>
+        Array.from(this._expandedCategories())
+    );
+
     private _initialScrollDone = false;
     private _scrollTimer: ReturnType<typeof setTimeout> | null = null;
     private _rafHandle: number | null = null;
@@ -225,6 +338,12 @@ export class DocsShellComponent {
 
     constructor() {
         this._rememberRouteForSection(this.currentPath());
+
+        merge(this._translate.onLangChange, this._translate.onTranslationChange)
+            .pipe(takeUntilDestroyed(this._destroyRef))
+            .subscribe(() => {
+                this._translationTick.update((tick) => tick + 1);
+            });
 
         this._destroyRef.onDestroy(() => {
             if (this._desktopMediaQuery && this._desktopMediaListener) {
@@ -311,48 +430,15 @@ export class DocsShellComponent {
             });
     }
 
-    protected readonly allCategoriesExpanded = computed(
-        () =>
-            this._collapsibleCategoryNames.length > 0 &&
-            this._expandedCategories().size >= this._collapsibleCategoryNames.length
-    );
-
-    protected readonly toggleAllIcon = computed(() =>
-        this.allCategoriesExpanded() ? 'chevrons-down-up' : 'chevrons-up-down'
-    );
-
-    protected readonly toggleAllLabelKey = computed(() =>
-        this.allCategoriesExpanded() ? 'NAV.COLLAPSE_ALL' : 'NAV.EXPAND_ALL'
-    );
-
-    protected readonly navGroups = computed<ReadonlyArray<IDocsNavGroupView>>(() => {
-        const expandedSet = this._expandedCategories();
-        return this.categories.map((category) => {
-            const isCollapsible = category.items.length > 1;
-            const expanded = isCollapsible ? expandedSet.has(category.name) : true;
-            return {
-                name: category.name,
-                labelKey: getDocsCategoryLabelKey(category.name),
-                panelId: `docs-nav-panel-${category.name.toLowerCase().replace(/\s+/g, '-')}`,
-                isCollapsible,
-                itemCount: category.items.length,
-                expanded,
-                inert: expanded ? null : '',
-                singleItem: isCollapsible ? null : (category.items[0] ?? null),
-                items: category.items,
-            };
-        });
-    });
-
     protected readonly sidebarClasses = computed(() => {
         const base =
             'docs-sidebar shrink-0 border-pi-border bg-pi-surface overflow-y-auto overscroll-contain';
         const mobile = this.mobileMenuOpen()
-            ? 'fixed top-14 bottom-0 start-0 z-40 h-[calc(100dvh-3.5rem)] w-64 border-e px-3 py-4.5 translate-x-0 opacity-100 visible pointer-events-auto shadow-lg'
-            : 'fixed top-14 bottom-0 start-0 z-40 h-[calc(100dvh-3.5rem)] w-64 border-e px-3 py-4.5 -translate-x-full opacity-0 invisible pointer-events-none';
+            ? 'fixed top-14 bottom-0 start-0 z-40 h-[calc(100dvh-3.5rem)] w-64 border-e px-3 py-4 translate-x-0 opacity-100 visible pointer-events-auto shadow-lg'
+            : 'fixed top-14 bottom-0 start-0 z-40 h-[calc(100dvh-3.5rem)] w-64 border-e px-3 py-4 -translate-x-full opacity-0 invisible pointer-events-none';
         const desktop = this.desktopSidebarCollapsed()
-            ? 'lg:sticky lg:top-14 lg:bottom-auto lg:z-auto lg:h-[calc(100dvh-3.5rem)] lg:w-0 lg:px-0 lg:py-4.5 lg:border-e-0 lg:overflow-hidden lg:translate-x-0 lg:opacity-0 lg:invisible lg:pointer-events-none lg:shadow-none'
-            : 'lg:sticky lg:top-14 lg:bottom-auto lg:z-auto lg:h-[calc(100dvh-3.5rem)] lg:w-64 lg:px-3 lg:py-4.5 lg:border-e lg:translate-x-0 lg:opacity-100 lg:visible lg:pointer-events-auto lg:shadow-none';
+            ? 'lg:sticky lg:top-14 lg:bottom-auto lg:z-auto lg:h-[calc(100dvh-3.5rem)] lg:w-[4.5rem] lg:px-2 lg:py-4 lg:border-e lg:translate-x-0 lg:opacity-100 lg:visible lg:pointer-events-auto lg:shadow-none'
+            : 'lg:sticky lg:top-14 lg:bottom-auto lg:z-auto lg:h-[calc(100dvh-3.5rem)] lg:w-64 lg:px-3 lg:py-4 lg:border-e lg:translate-x-0 lg:opacity-100 lg:visible lg:pointer-events-auto lg:shadow-none';
         return `${base} ${mobile} ${desktop}`;
     });
 
@@ -378,22 +464,71 @@ export class DocsShellComponent {
         this.mobileMenuOpen.set(false);
     }
 
+    protected onSidebarItemSelect(item: IPiMenuItem): void {
+        if (this.isDesktopCollapsed() && item.children?.length) {
+            this.desktopSidebarCollapsed.set(false);
+            if (
+                this._collapsibleCategorySet.has(item.key) &&
+                !this._expandedCategories().has(item.key)
+            ) {
+                const next = new Set(this._expandedCategories());
+                next.add(item.key);
+                this._expandedCategories.set(next);
+                this._persistExpandedCategories(next);
+            }
+            return;
+        }
+        this.onCloseMobileMenu();
+    }
+
     protected onEscapeKey(): void {
         if (this.mobileMenuOpen()) {
             this.mobileMenuOpen.set(false);
         }
     }
 
-    protected onToggleTheme(): void {
-        this.themeService.toggle();
+    protected onSectionChange(section: string): void {
+        if (section === this.activeSection()) {
+            return;
+        }
+        if (section === DOCS_SECTION.DOCS) {
+            void this._router.navigateByUrl(this.docsTabRoute());
+            return;
+        }
+        if (section === DOCS_SECTION.COMPONENTS) {
+            void this._router.navigateByUrl(this.componentsTabRoute());
+        }
     }
 
-    protected onSelectPreset(preset: PiThemePreset): void {
-        this.themeService.setPreset(preset);
+    protected onSelectThemeMode(value: string): void {
+        if (isPiThemeMode(value)) {
+            this.themeService.setTheme(value);
+        }
     }
 
-    protected onSelectDensity(density: PiThemeDensity): void {
-        this.themeService.setDensity(density);
+    protected onSelectPreset(value: string): void {
+        if (isPiThemePreset(value)) {
+            this.themeService.setPreset(value);
+        }
+    }
+
+    protected onSelectDensity(value: string): void {
+        if (isPiThemeDensity(value)) {
+            this.themeService.setDensity(value);
+        }
+    }
+
+    protected onSelectLanguage(value: string): void {
+        if (value === 'en' || value === 'vi') {
+            this.languageService.setLanguage(value);
+        }
+    }
+
+    protected onExpandedCategoriesChange(keys: readonly string[]): void {
+        const valid = keys.filter((key) => this._collapsibleCategorySet.has(key));
+        const next = new Set(valid);
+        this._expandedCategories.set(next);
+        this._persistExpandedCategories(next);
     }
 
     protected onPreloadCommand(): void {
@@ -416,28 +551,12 @@ export class DocsShellComponent {
         void this._router.navigateByUrl(item.id);
     }
 
-    protected onToggleLanguage(): void {
-        this.languageService.toggle();
-    }
-
-    protected onToggleCategory(categoryName: string): void {
-        if (!this._collapsibleCategorySet.has(categoryName)) return;
-        const next = new Set(this._expandedCategories());
-        if (next.has(categoryName)) {
-            next.delete(categoryName);
-        } else {
-            next.add(categoryName);
+    private _t(key: string, fallback?: string): string {
+        const translated = this._translate.instant(key);
+        if (typeof translated === 'string' && translated !== key) {
+            return translated;
         }
-        this._expandedCategories.set(next);
-        this._persistExpandedCategories(next);
-    }
-
-    protected onToggleAllCategories(): void {
-        const next = this.allCategoriesExpanded()
-            ? new Set<string>()
-            : new Set<string>(this._collapsibleCategoryNames);
-        this._expandedCategories.set(next);
-        this._persistExpandedCategories(next);
+        return fallback ?? DOCS_SHELL_FALLBACK_LABELS[key] ?? key;
     }
 
     private _rememberRouteForSection(path: string): void {

@@ -1,6 +1,11 @@
 {
     "SHELL": {
         "TOGGLE_NAV": "Toggle navigation",
+        "SETTINGS": "Settings",
+        "THEME_GROUP": "Theme",
+        "THEME_LIGHT": "Light",
+        "THEME_DARK": "Dark",
+        "LANGUAGE_GROUP": "Language",
         "SWITCH_LANGUAGE": "Switch language",
         "SWITCH_TO_LIGHT": "Switch to light mode",
         "SWITCH_TO_DARK": "Switch to dark mode",

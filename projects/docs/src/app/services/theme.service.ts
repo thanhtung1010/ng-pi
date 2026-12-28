@@ -1,5 +1,5 @@
 import { Injectable, computed, inject } from '@angular/core';
-import { PiThemeDensity, PiThemePreset, PiThemeService } from '@ng-pi/base/theme';
+import { PiThemeDensity, PiThemeMode, PiThemePreset, PiThemeService } from '@ng-pi/base/theme';
 
 export interface IDocsThemePresetOption {
     readonly value: PiThemePreset;
@@ -18,6 +18,7 @@ export class ThemeService {
     private readonly _piTheme = inject(PiThemeService);
 
     readonly isDark = this._piTheme.isDark;
+    readonly resolvedTheme = this._piTheme.resolvedTheme;
     readonly preset = this._piTheme.preset;
     readonly density = this._piTheme.density;
     readonly presets: readonly IDocsThemePresetOption[] = [
@@ -39,6 +40,10 @@ export class ThemeService {
 
     toggle(): void {
         this._piTheme.toggle();
+    }
+
+    setTheme(mode: PiThemeMode): void {
+        this._piTheme.setTheme(mode);
     }
 
     setPreset(preset: PiThemePreset): void {

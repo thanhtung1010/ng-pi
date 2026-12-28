@@ -7,203 +7,334 @@
         (itemSelected)="onAriaMenuBarSelect($event)"
     >
         @for (item of renderedItems(); track item.key) {
-            @if (item.routerLink) {
-                <a
-                    #menuItemEl
-                    ngMenuItem
-                    [value]="item.key"
-                    [disabled]="item.disabled ?? false"
-                    [routerLink]="item.routerLink"
-                    [attr.aria-current]="item.isActive ? 'page' : null"
-                    [class]="item.btnClasses"
-                >
-                    <span [class]="itemInnerClasses()">
-                        @if (item.icon) {
-                            <pi-icon [name]="item.icon" [size]="16" class="pi-menu-icon-inline" />
-                        }
-                        <span [class]="labelClasses()">{{ item.label }}</span>
-                    </span>
-                </a>
-            } @else if (item.href) {
-                <a
-                    #menuItemEl
-                    ngMenuItem
-                    [value]="item.key"
-                    [disabled]="item.disabled ?? false"
-                    [href]="item.href"
-                    [attr.aria-current]="item.isActive ? 'page' : null"
-                    [class]="item.btnClasses"
-                >
-                    <span [class]="itemInnerClasses()">
-                        @if (item.icon) {
-                            <pi-icon [name]="item.icon" [size]="16" class="pi-menu-icon-inline" />
-                        }
-                        <span [class]="labelClasses()">{{ item.label }}</span>
-                    </span>
-                </a>
-            } @else {
-                <button
-                    #menuItemEl
-                    type="button"
-                    ngMenuItem
-                    [value]="item.key"
-                    [disabled]="item.disabled ?? false"
-                    [class]="item.btnClasses"
-                >
-                    <span [class]="itemInnerClasses()">
-                        @if (item.icon) {
-                            <pi-icon [name]="item.icon" [size]="16" class="pi-menu-icon-inline" />
-                        }
-                        <span [class]="labelClasses()">{{ item.label }}</span>
-                    </span>
-                </button>
+            @if (!item.isDivider && !item.isGroup) {
+                @if (item.routerLink) {
+                    <a
+                        #menuItemEl
+                        ngMenuItem
+                        [value]="item.key"
+                        [disabled]="item.disabled ?? false"
+                        [routerLink]="item.routerLink"
+                        [attr.aria-current]="item.isActive ? 'page' : null"
+                        [class]="item.btnClasses"
+                    >
+                        <span [class]="itemInnerClasses()">
+                            @if (item.icon) {
+                                <pi-icon [name]="item.icon" [size]="16" class="pi-menu-icon-inline" />
+                            }
+                            <span [class]="labelClasses()">{{ item.label }}</span>
+                        </span>
+                    </a>
+                } @else if (item.href) {
+                    <a
+                        #menuItemEl
+                        ngMenuItem
+                        [value]="item.key"
+                        [disabled]="item.disabled ?? false"
+                        [href]="item.href"
+                        [attr.aria-current]="item.isActive ? 'page' : null"
+                        [class]="item.btnClasses"
+                    >
+                        <span [class]="itemInnerClasses()">
+                            @if (item.icon) {
+                                <pi-icon [name]="item.icon" [size]="16" class="pi-menu-icon-inline" />
+                            }
+                            <span [class]="labelClasses()">{{ item.label }}</span>
+                        </span>
+                    </a>
+                } @else {
+                    <button
+                        #menuItemEl
+                        type="button"
+                        ngMenuItem
+                        [value]="item.key"
+                        [disabled]="item.disabled ?? false"
+                        [class]="item.btnClasses"
+                    >
+                        <span [class]="itemInnerClasses()">
+                            @if (item.icon) {
+                                <pi-icon [name]="item.icon" [size]="16" class="pi-menu-icon-inline" />
+                            }
+                            <span [class]="labelClasses()">{{ item.label }}</span>
+                        </span>
+                    </button>
+                }
             }
         }
     </nav>
 } @else {
     <nav [attr.aria-label]="ariaLabel()" [class]="navClasses()" (keydown)="onMenuKeyDown($event)">
         @for (item of renderedItems(); track item.key) {
-            @if (item.routerLink && !item.hasChildren) {
-                <a
-                    #menuItemEl
-                    [routerLink]="item.routerLink"
-                    [title]="collapsed() ? item.label : ''"
-                    [attr.aria-current]="item.isActive ? 'page' : null"
-                    [attr.aria-disabled]="item.disabled ? 'true' : null"
-                    [class]="item.btnClasses"
-                    (click)="onItemClick(item)"
-                >
-                    <span [class]="itemInnerClasses()">
-                        @if (item.icon) {
-                            <span class="pi-menu-icon-wrap">
-                                <pi-icon [name]="item.icon" [size]="16" />
-                            </span>
-                        }
-                        <span [class]="labelClasses()" [attr.aria-hidden]="collapsed() ? true : null">{{ item.label }}</span>
-                    </span>
-                    <span
-                        class="pi-menu-item-meta"
-                        [class.pi-menu-item-meta--collapsed]="collapsed()"
+            @if (item.isDivider) {
+                <div class="pi-menu-divider" role="separator"></div>
+            } @else if (item.isGroup) {
+                <div class="pi-menu-group" role="group" [attr.aria-label]="item.label">
+                    <div
+                        class="pi-menu-group-header"
+                        [class.pi-menu-group-header--collapsed]="collapsed()"
                         [attr.aria-hidden]="collapsed() ? true : null"
                     >
+                        <span class="pi-menu-group-title">{{ item.label }}</span>
                         @if (item.badge) {
                             <span class="pi-menu-badge">{{ item.badge }}</span>
                         }
-                    </span>
-                </a>
-            } @else if (item.href && !item.hasChildren) {
-                <a
-                    #menuItemEl
-                    [href]="item.href"
-                    [title]="collapsed() ? item.label : ''"
-                    [attr.aria-current]="item.isActive ? 'page' : null"
-                    [attr.aria-disabled]="item.disabled ? 'true' : null"
-                    [class]="item.btnClasses"
-                    (click)="onItemClick(item)"
-                >
-                    <span [class]="itemInnerClasses()">
-                        @if (item.icon) {
-                            <span class="pi-menu-icon-wrap">
-                                <pi-icon [name]="item.icon" [size]="16" />
-                            </span>
-                        }
-                        <span [class]="labelClasses()" [attr.aria-hidden]="collapsed() ? true : null">{{ item.label }}</span>
-                    </span>
-                    <span
-                        class="pi-menu-item-meta"
-                        [class.pi-menu-item-meta--collapsed]="collapsed()"
-                        [attr.aria-hidden]="collapsed() ? true : null"
-                    >
-                        @if (item.badge) {
-                            <span class="pi-menu-badge">{{ item.badge }}</span>
-                        }
-                    </span>
-                </a>
-            } @else {
-                <button
-                    #menuItemEl
-                    type="button"
-                    [disabled]="item.disabled"
-                    [attr.aria-expanded]="item.hasChildren ? item.isExpanded : null"
-                    [title]="collapsed() ? item.label : ''"
-                    [class]="item.btnClasses"
-                    (click)="onItemClick(item)"
-                >
-                    <span [class]="itemInnerClasses()">
-                        @if (item.icon) {
-                            <span class="pi-menu-icon-wrap">
-                                <pi-icon [name]="item.icon" [size]="16" />
-                            </span>
-                        }
-                        <span [class]="labelClasses()" [attr.aria-hidden]="collapsed() ? true : null">{{ item.label }}</span>
-                    </span>
-
-                    <span
-                        class="pi-menu-item-meta"
-                        [class.pi-menu-item-meta--collapsed]="collapsed()"
-                        [attr.aria-hidden]="collapsed() ? true : null"
-                    >
-                        @if (item.badge) {
-                            <span class="pi-menu-badge">
-                                {{ item.badge }}
-                            </span>
-                        }
-                        @if (item.hasChildren) {
-                            <pi-icon
-                                [name]="item.chevron"
-                                [size]="14"
-                                class="pi-menu-chevron"
-                                [class.pi-menu-chevron--open]="item.isExpanded"
-                            />
-                        }
-                    </span>
-                </button>
-            }
-
-            @if (item.hasChildren) {
-                <div
-                    class="pi-menu-submenu-wrap"
-                    [class.pi-menu-submenu-wrap--open]="item.isExpanded && !collapsed()"
-                    [attr.aria-hidden]="!item.isExpanded || collapsed() ? true : null"
-                    [attr.inert]="!item.isExpanded || collapsed() ? '' : null"
-                >
-                    <div class="pi-menu-submenu-inner">
-                        <div class="pi-menu-submenu">
-                            @for (child of item.children; track child.key) {
-                                @if (child.routerLink) {
-                                    <a
-                                        [routerLink]="child.routerLink"
-                                        [attr.aria-current]="child.key === selectedKey() ? 'page' : null"
-                                        [attr.aria-disabled]="child.disabled ? 'true' : null"
-                                        [class]="child.classes"
-                                        (click)="onChildClick(child)"
+                    </div>
+                    <div class="pi-menu-group-items">
+                        @for (child of item.children; track child.key) {
+                            @if (child.routerLink) {
+                                <a
+                                    #menuItemEl
+                                    [routerLink]="child.routerLink"
+                                    [attr.title]="child.titleAttr"
+                                    [attr.aria-label]="collapsed() ? child.label : null"
+                                    [attr.aria-current]="child.isActive ? 'page' : null"
+                                    [attr.aria-disabled]="child.disabled ? 'true' : null"
+                                    [class]="child.classes"
+                                    (click)="onChildClick(child)"
+                                >
+                                    <span [class]="itemInnerClasses()">
+                                        @if (child.icon) {
+                                            <span class="pi-menu-icon-wrap">
+                                                <pi-icon [name]="child.icon" [size]="16" />
+                                            </span>
+                                        }
+                                        <span [class]="labelClasses()" [attr.aria-hidden]="collapsed() ? true : null">{{ child.label }}</span>
+                                    </span>
+                                    <span
+                                        class="pi-menu-item-meta"
+                                        [class.pi-menu-item-meta--collapsed]="collapsed()"
+                                        [attr.aria-hidden]="collapsed() ? true : null"
                                     >
-                                        <span class="pi-menu-subitem-label">{{ child.label }}</span>
-                                    </a>
-                                } @else if (child.href) {
-                                    <a
-                                        [href]="child.href"
-                                        [attr.aria-current]="child.key === selectedKey() ? 'page' : null"
-                                        [attr.aria-disabled]="child.disabled ? 'true' : null"
-                                        [class]="child.classes"
-                                        (click)="onChildClick(child)"
+                                        @if (child.badge) {
+                                            <span class="pi-menu-badge">{{ child.badge }}</span>
+                                        }
+                                    </span>
+                                </a>
+                            } @else if (child.href) {
+                                <a
+                                    #menuItemEl
+                                    [href]="child.href"
+                                    [attr.title]="child.titleAttr"
+                                    [attr.aria-label]="collapsed() ? child.label : null"
+                                    [attr.aria-current]="child.isActive ? 'page' : null"
+                                    [attr.aria-disabled]="child.disabled ? 'true' : null"
+                                    [class]="child.classes"
+                                    (click)="onChildClick(child)"
+                                >
+                                    <span [class]="itemInnerClasses()">
+                                        @if (child.icon) {
+                                            <span class="pi-menu-icon-wrap">
+                                                <pi-icon [name]="child.icon" [size]="16" />
+                                            </span>
+                                        }
+                                        <span [class]="labelClasses()" [attr.aria-hidden]="collapsed() ? true : null">{{ child.label }}</span>
+                                    </span>
+                                    <span
+                                        class="pi-menu-item-meta"
+                                        [class.pi-menu-item-meta--collapsed]="collapsed()"
+                                        [attr.aria-hidden]="collapsed() ? true : null"
                                     >
-                                        <span class="pi-menu-subitem-label">{{ child.label }}</span>
-                                    </a>
-                                } @else {
-                                    <button
-                                        type="button"
-                                        [disabled]="child.disabled"
-                                        [class]="child.classes"
-                                        (click)="onChildClick(child)"
+                                        @if (child.badge) {
+                                            <span class="pi-menu-badge">{{ child.badge }}</span>
+                                        }
+                                    </span>
+                                </a>
+                            } @else {
+                                <button
+                                    #menuItemEl
+                                    type="button"
+                                    [disabled]="child.disabled"
+                                    [attr.title]="child.titleAttr"
+                                    [attr.aria-label]="collapsed() ? child.label : null"
+                                    [class]="child.classes"
+                                    (click)="onChildClick(child)"
+                                >
+                                    <span [class]="itemInnerClasses()">
+                                        @if (child.icon) {
+                                            <span class="pi-menu-icon-wrap">
+                                                <pi-icon [name]="child.icon" [size]="16" />
+                                            </span>
+                                        }
+                                        <span [class]="labelClasses()" [attr.aria-hidden]="collapsed() ? true : null">{{ child.label }}</span>
+                                    </span>
+                                    <span
+                                        class="pi-menu-item-meta"
+                                        [class.pi-menu-item-meta--collapsed]="collapsed()"
+                                        [attr.aria-hidden]="collapsed() ? true : null"
                                     >
-                                        <span class="pi-menu-subitem-label">{{ child.label }}</span>
-                                    </button>
-                                }
+                                        @if (child.badge) {
+                                            <span class="pi-menu-badge">{{ child.badge }}</span>
+                                        }
+                                    </span>
+                                </button>
                             }
-                        </div>
+                        }
                     </div>
                 </div>
+            } @else {
+                @if (item.routerLink && !item.hasChildren) {
+                    <a
+                        #menuItemEl
+                        [routerLink]="item.routerLink"
+                        [attr.title]="item.titleAttr"
+                        [attr.aria-label]="collapsed() ? item.label : null"
+                        [attr.aria-current]="item.isActive ? 'page' : null"
+                        [attr.aria-disabled]="item.disabled ? 'true' : null"
+                        [class]="item.btnClasses"
+                        (click)="onItemClick(item)"
+                    >
+                        <span [class]="itemInnerClasses()">
+                            @if (item.icon) {
+                                <span class="pi-menu-icon-wrap">
+                                    <pi-icon [name]="item.icon" [size]="16" />
+                                </span>
+                            }
+                            <span [class]="labelClasses()" [attr.aria-hidden]="collapsed() ? true : null">{{ item.label }}</span>
+                        </span>
+                        <span
+                            class="pi-menu-item-meta"
+                            [class.pi-menu-item-meta--collapsed]="collapsed()"
+                            [attr.aria-hidden]="collapsed() ? true : null"
+                        >
+                            @if (item.badge) {
+                                <span class="pi-menu-badge">{{ item.badge }}</span>
+                            }
+                        </span>
+                    </a>
+                } @else if (item.href && !item.hasChildren) {
+                    <a
+                        #menuItemEl
+                        [href]="item.href"
+                        [attr.title]="item.titleAttr"
+                        [attr.aria-label]="collapsed() ? item.label : null"
+                        [attr.aria-current]="item.isActive ? 'page' : null"
+                        [attr.aria-disabled]="item.disabled ? 'true' : null"
+                        [class]="item.btnClasses"
+                        (click)="onItemClick(item)"
+                    >
+                        <span [class]="itemInnerClasses()">
+                            @if (item.icon) {
+                                <span class="pi-menu-icon-wrap">
+                                    <pi-icon [name]="item.icon" [size]="16" />
+                                </span>
+                            }
+                            <span [class]="labelClasses()" [attr.aria-hidden]="collapsed() ? true : null">{{ item.label }}</span>
+                        </span>
+                        <span
+                            class="pi-menu-item-meta"
+                            [class.pi-menu-item-meta--collapsed]="collapsed()"
+                            [attr.aria-hidden]="collapsed() ? true : null"
+                        >
+                            @if (item.badge) {
+                                <span class="pi-menu-badge">{{ item.badge }}</span>
+                            }
+                        </span>
+                    </a>
+                } @else {
+                    <button
+                        #menuItemEl
+                        type="button"
+                        [disabled]="item.disabled"
+                        [attr.aria-expanded]="item.hasChildren ? item.submenuOpen : null"
+                        [attr.title]="item.titleAttr"
+                        [attr.aria-label]="collapsed() ? item.label : null"
+                        [class]="item.btnClasses"
+                        (click)="onItemClick(item)"
+                    >
+                        <span [class]="itemInnerClasses()">
+                            @if (item.icon) {
+                                <span class="pi-menu-icon-wrap">
+                                    <pi-icon [name]="item.icon" [size]="16" />
+                                </span>
+                            }
+                            <span [class]="labelClasses()" [attr.aria-hidden]="collapsed() ? true : null">{{ item.label }}</span>
+                        </span>
+
+                        <span
+                            class="pi-menu-item-meta"
+                            [class.pi-menu-item-meta--collapsed]="collapsed()"
+                            [attr.aria-hidden]="collapsed() ? true : null"
+                        >
+                            @if (item.badge) {
+                                <span class="pi-menu-badge">
+                                    {{ item.badge }}
+                                </span>
+                            }
+                            @if (item.hasChildren) {
+                                <pi-icon
+                                    [name]="item.chevron"
+                                    [size]="14"
+                                    class="pi-menu-chevron"
+                                    [class.pi-menu-chevron--open]="item.isExpanded"
+                                />
+                            }
+                        </span>
+                    </button>
+                }
+
+                @if (item.hasChildren) {
+                    <div
+                        class="pi-menu-submenu-wrap"
+                        [class.pi-menu-submenu-wrap--open]="item.submenuOpen"
+                        [attr.aria-hidden]="item.submenuHidden ? true : null"
+                        [attr.inert]="item.submenuHidden ? '' : null"
+                    >
+                        <div class="pi-menu-submenu-inner">
+                            <div class="pi-menu-submenu">
+                                @for (child of item.children; track child.key) {
+                                    @if (child.routerLink) {
+                                        <a
+                                            [routerLink]="child.routerLink"
+                                            [attr.aria-current]="child.isActive ? 'page' : null"
+                                            [attr.aria-disabled]="child.disabled ? 'true' : null"
+                                            [class]="child.classes"
+                                            (click)="onChildClick(child)"
+                                        >
+                                            @if (child.icon) {
+                                                <pi-icon [name]="child.icon" [size]="14" class="pi-menu-subitem-icon" />
+                                            }
+                                            <span class="pi-menu-subitem-label">{{ child.label }}</span>
+                                            @if (child.badge) {
+                                                <span class="pi-menu-subitem-badge">{{ child.badge }}</span>
+                                            }
+                                        </a>
+                                    } @else if (child.href) {
+                                        <a
+                                            [href]="child.href"
+                                            [attr.aria-current]="child.isActive ? 'page' : null"
+                                            [attr.aria-disabled]="child.disabled ? 'true' : null"
+                                            [class]="child.classes"
+                                            (click)="onChildClick(child)"
+                                        >
+                                            @if (child.icon) {
+                                                <pi-icon [name]="child.icon" [size]="14" class="pi-menu-subitem-icon" />
+                                            }
+                                            <span class="pi-menu-subitem-label">{{ child.label }}</span>
+                                            @if (child.badge) {
+                                                <span class="pi-menu-subitem-badge">{{ child.badge }}</span>
+                                            }
+                                        </a>
+                                    } @else {
+                                        <button
+                                            type="button"
+                                            [disabled]="child.disabled"
+                                            [class]="child.classes"
+                                            (click)="onChildClick(child)"
+                                        >
+                                            @if (child.icon) {
+                                                <pi-icon [name]="child.icon" [size]="14" class="pi-menu-subitem-icon" />
+                                            }
+                                            <span class="pi-menu-subitem-label">{{ child.label }}</span>
+                                            @if (child.badge) {
+                                                <span class="pi-menu-subitem-badge">{{ child.badge }}</span>
+                                            }
+                                        </button>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
             }
         }
     </nav>

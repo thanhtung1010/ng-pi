@@ -1,9 +1,8 @@
 <div class="space-y-7">
     <section class="space-y-3">
-        <div class="inline-flex items-center gap-2 rounded-full border border-pi-sweet-border bg-pi-sweet px-3 py-1 text-xs font-medium text-pi-on-sweet">
-            <pi-icon name="sparkles" [size]="14" />
-            <span>{{ 'OVERVIEW.BADGE' | translate }}</span>
-        </div>
+        <pi-tag variant="primary" bordered icon="sparkles">
+            {{ 'OVERVIEW.BADGE' | translate }}
+        </pi-tag>
         <h1 class="text-[32px] leading-10 font-bold tracking-[-0.015em] text-pi-text">
             {{ 'OVERVIEW.TITLE' | translate }}
         </h1>
@@ -26,15 +25,17 @@
 
     <section class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         @for (item of highlights; track item.titleKey) {
-            <div class="space-y-1.5 rounded-pi-xl border border-pi-border bg-pi-surface p-4">
-                <div class="inline-flex size-8 items-center justify-center rounded-pi-md border border-pi-sweet-border bg-pi-sweet text-pi-on-sweet">
-                    <pi-icon [name]="item.icon" [size]="16" />
+            <pi-card size="sm">
+                <div class="space-y-1.5">
+                    <div class="inline-flex size-8 items-center justify-center rounded-pi-md border border-pi-sweet-border bg-pi-sweet text-pi-on-sweet">
+                        <pi-icon [name]="item.icon" [size]="16" />
+                    </div>
+                    <h2 class="text-sm font-semibold text-pi-text">{{ item.titleKey | translate }}</h2>
+                    <p class="text-xs leading-relaxed text-pi-text-secondary">
+                        {{ item.descKey | translate }}
+                    </p>
                 </div>
-                <h2 class="text-sm font-semibold text-pi-text">{{ item.titleKey | translate }}</h2>
-                <p class="text-xs leading-relaxed text-pi-text-secondary">
-                    {{ item.descKey | translate }}
-                </p>
-            </div>
+            </pi-card>
         }
     </section>
 
@@ -47,7 +48,7 @@
 
     @defer (hydrate on interaction) {
         <section class="grid gap-4 md:grid-cols-2">
-            <div class="min-w-0 rounded-pi-xl border border-pi-border bg-pi-surface p-5">
+            <pi-card class="min-w-0">
                 <h2 class="text-sm font-semibold text-pi-text">{{ 'OVERVIEW.STEP1_TITLE' | translate }}</h2>
                 <p class="mt-1 text-xs text-pi-text-secondary">
                     {{ 'OVERVIEW.STEP1_DESC' | translate }}
@@ -55,9 +56,9 @@
                 <div class="mt-3">
                     <pi-docs-code-block [code]="installSnippet" language="bash" showToolbar />
                 </div>
-            </div>
+            </pi-card>
 
-            <div class="min-w-0 rounded-pi-xl border border-pi-border bg-pi-surface p-5">
+            <pi-card class="min-w-0">
                 <h2 class="text-sm font-semibold text-pi-text">{{ 'OVERVIEW.STEP2_TITLE' | translate }}</h2>
                 <p class="mt-1 text-xs text-pi-text-secondary">
                     {{ 'OVERVIEW.STEP2_DESC' | translate }}
@@ -65,12 +66,12 @@
                 <div class="mt-3">
                     <pi-docs-code-block [code]="stylesSnippet" language="css" filename="src/styles.css" showToolbar />
                 </div>
-            </div>
+            </pi-card>
         </section>
     }
 
     @defer (hydrate on interaction) {
-        <section class="min-w-0 rounded-pi-xl border border-pi-border bg-pi-surface p-5">
+        <pi-card class="min-w-0">
             <h2 class="text-sm font-semibold text-pi-text">{{ 'OVERVIEW.STEP3_TITLE' | translate }}</h2>
             <p class="mt-1 text-xs text-pi-text-secondary">
                 {{ 'OVERVIEW.STEP3_DESC' | translate }}
@@ -78,7 +79,7 @@
             <div class="mt-3">
                 <pi-docs-code-block [code]="providerSnippet" language="typescript" filename="app.config.ts" showToolbar />
             </div>
-        </section>
+        </pi-card>
     }
 
     @defer (hydrate never) {
@@ -86,7 +87,7 @@
             <h2 class="text-lg font-semibold text-pi-text">{{ 'OVERVIEW.ROADMAP_TITLE' | translate }}</h2>
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @for (category of categories; track category.name) {
-                    <div class="rounded-pi-xl border border-pi-border bg-pi-surface p-4">
+                    <pi-card size="sm">
                         <h3 class="text-[11px] font-bold uppercase tracking-wider text-pi-text-muted">
                             {{ category.labelKey | translate }}
                         </h3>
@@ -100,17 +101,19 @@
                                         >
                                             {{ item.title }}
                                         </a>
-                                        <span class="rounded-sm border border-pi-success-border bg-pi-success-bg px-1.5 py-0.5 text-[10px] font-semibold text-pi-success-text">
+                                        <pi-tag variant="success" size="sm" bordered>
                                             {{ 'STATUS.READY' | translate }}
-                                        </span>
+                                        </pi-tag>
                                     } @else {
                                         <span class="text-pi-text-muted">{{ item.title }}</span>
-                                        <span class="text-[10.5px] text-pi-text-disabled">{{ 'STATUS.PLANNED' | translate }}</span>
+                                        <pi-tag variant="default" size="sm" bordered>
+                                            {{ 'STATUS.PLANNED' | translate }}
+                                        </pi-tag>
                                     }
                                 </li>
                             }
                         </ul>
-                    </div>
+                    </pi-card>
                 }
             </div>
         </section>
