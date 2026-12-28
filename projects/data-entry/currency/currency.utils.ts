@@ -7,13 +7,14 @@ import {
     PI_CURRENCY_DEFAULT_SEPARATORS,
     PI_CURRENCY_DISPLAY,
     PI_CURRENCY_FALLBACK_PRECISION,
+    PI_CURRENCY_FORMATTER_CACHE_LIMIT,
     PI_CURRENCY_FORMAT_ON_MODES,
     PI_CURRENCY_LOCALE_SEPARATORS,
+    PI_CURRENCY_MAX_INPUT_LENGTH,
+    PI_CURRENCY_MAX_INTEGER_DIGITS,
     PI_CURRENCY_NON_NUMERIC_REGEX,
     PI_CURRENCY_NOTATION,
     PI_CURRENCY_PRESETS,
-    PI_CURRENCY_REGEX_ESCAPE,
-    PI_CURRENCY_THOUSAND_GROUP_REGEX,
     PI_CURRENCY_UNICODE_MINUS_REGEX,
     PI_CURRENCY_WHITESPACE_REGEX,
 } from './currency.constants';
@@ -26,6 +27,44 @@ import type {
     PiCurrencyPresetCode,
 } from './currency.types';
 
+const numberFormatCache = new Map<string, Intl.NumberFormat>();
+const localeSeparatorsCache = new Map<string, IPiLocaleSeparators>();
+const currencyAffixesCache = new Map<string, IPiCurrencyAffixes>();
+
+function setBoundedCache<V>(cache: Map<string, V>, key: string, value: V): void {
+    if (cache.size >= PI_CURRENCY_FORMATTER_CACHE_LIMIT) {
+        const oldestKey = cache.keys().next().value;
+        if (oldestKey !== undefined) {
+            cache.delete(oldestKey);
+        }
+    }
+    cache.set(key, value);
+}
+
+function getCachedNumberFormat(
+    locale: string,
+    options: Intl.NumberFormatOptions
+): Intl.NumberFormat {
+    const cacheKey = [
+        locale,
+        options.style ?? '',
+        options.currency ?? '',
+        options.currencyDisplay ?? '',
+        options.notation ?? '',
+        options.minimumFractionDigits ?? '',
+        options.maximumFractionDigits ?? '',
+    ].join('|');
+
+    const cached = numberFormatCache.get(cacheKey);
+    if (cached) {
+        return cached;
+    }
+
+    const formatter = new Intl.NumberFormat(locale, options);
+    setBoundedCache(numberFormatCache, cacheKey, formatter);
+    return formatter;
+}
+
 export function isPiCurrencyPreset(value: unknown): value is PiCurrencyPresetCode {
     return typeof value === 'string' && PI_CURRENCY_CODES.has(value as PiCurrencyPresetCode);
 }
@@ -34,13 +73,11 @@ export function isPiCurrencyFormatOn(value: unknown): value is PiCurrencyFormatO
     return typeof value === 'string' && PI_CURRENCY_FORMAT_ON_MODES.has(value as PiCurrencyFormatOn);
 }
 
-export function escapeCurrencyRegExp(text: string): string {
-    return text.replace(PI_CURRENCY_REGEX_ESCAPE, '\\$&');
-}
-
 export function getDefaultCurrencyPrecision(currency: string): number {
     const normalized = currency.toUpperCase();
-    return PI_CURRENCY_DEFAULT_PRECISION[normalized] ?? PI_CURRENCY_FALLBACK_PRECISION;
+    return Object.hasOwn(PI_CURRENCY_DEFAULT_PRECISION, normalized)
+        ? PI_CURRENCY_DEFAULT_PRECISION[normalized]
+        : PI_CURRENCY_FALLBACK_PRECISION;
 }
 
 export function resolveCurrencyConfig(
@@ -68,7 +105,7 @@ export function resolveCurrencyConfig(
         config?.precision ??
         (currencyChanged ? undefined : defaults?.precision) ??
         getDefaultCurrencyPrecision(currency);
-    const precision = Math.max(0, Math.trunc(rawPrecision));
+    const precision = Number.isFinite(rawPrecision) ? Math.max(0, Math.min(20, Math.trunc(rawPrecision))) : PI_CURRENCY_FALLBACK_PRECISION;
 
     const showSymbol =
         config?.showSymbol ?? defaults?.showSymbol ?? PI_CURRENCY_DEFAULT_CONFIG.showSymbol;
@@ -116,18 +153,24 @@ export function resolveCurrencyConfig(
 }
 
 export function getLocaleSeparators(locale: string): IPiLocaleSeparators {
-    const known = PI_CURRENCY_LOCALE_SEPARATORS[locale];
-    if (known) {
-        return known;
+    if (Object.hasOwn(PI_CURRENCY_LOCALE_SEPARATORS, locale)) {
+        return PI_CURRENCY_LOCALE_SEPARATORS[locale];
+    }
+
+    const cached = localeSeparatorsCache.get(locale);
+    if (cached) {
+        return cached;
     }
 
     try {
-        const parts = new Intl.NumberFormat(locale).formatToParts(12345.6);
+        const parts = getCachedNumberFormat(locale, { style: 'decimal' }).formatToParts(12345.6);
         const group = parts.find((part) => part.type === 'group')?.value ?? '';
         const decimal =
             parts.find((part) => part.type === 'decimal')?.value ??
             PI_CURRENCY_DEFAULT_SEPARATORS.decimal;
-        return { group, decimal };
+        const resolved: IPiLocaleSeparators = { group, decimal };
+        setBoundedCache(localeSeparatorsCache, locale, resolved);
+        return resolved;
     } catch {
         return PI_CURRENCY_DEFAULT_SEPARATORS;
     }
@@ -138,8 +181,14 @@ export function getCurrencyAffixes(config: IPiResolvedCurrencyConfig): IPiCurren
         return { prefix: '', suffix: '' };
     }
 
+    const cacheKey = `${config.locale}|${config.currency}|${config.currencyDisplay}`;
+    const cached = currencyAffixesCache.get(cacheKey);
+    if (cached) {
+        return cached;
+    }
+
     try {
-        const parts = new Intl.NumberFormat(config.locale, {
+        const parts = getCachedNumberFormat(config.locale, {
             style: 'currency',
             currency: config.currency,
             currencyDisplay: config.currencyDisplay,
@@ -163,7 +212,9 @@ export function getCurrencyAffixes(config: IPiResolvedCurrencyConfig): IPiCurren
             .map((part) => part.value)
             .join('');
 
-        return { prefix, suffix };
+        const resolved: IPiCurrencyAffixes = { prefix, suffix };
+        setBoundedCache(currencyAffixesCache, cacheKey, resolved);
+        return resolved;
     } catch {
         return { prefix: '', suffix: '' };
     }
@@ -171,11 +222,35 @@ export function getCurrencyAffixes(config: IPiResolvedCurrencyConfig): IPiCurren
 
 export function clampCurrencyValue(value: number, min?: number, max?: number): number {
     let result = value;
+    if (result > Number.MAX_SAFE_INTEGER) {
+        result = Number.MAX_SAFE_INTEGER;
+    } else if (result < -Number.MAX_SAFE_INTEGER) {
+        result = -Number.MAX_SAFE_INTEGER;
+    }
     if (min !== undefined && Number.isFinite(min) && result < min) {
         result = min;
     }
     if (max !== undefined && Number.isFinite(max) && result > max) {
         result = max;
+    }
+    return result;
+}
+
+export function insertGroupSeparators(intPart: string, groupSeparator: string): string {
+    if (!groupSeparator || intPart.length <= 3) {
+        return intPart;
+    }
+
+    let result = '';
+    const remainder = intPart.length % 3;
+    if (remainder > 0) {
+        result = intPart.slice(0, remainder);
+    }
+    for (let i = remainder; i < intPart.length; i += 3) {
+        if (result.length > 0) {
+            result += groupSeparator;
+        }
+        result += intPart.slice(i, i + 3);
     }
     return result;
 }
@@ -216,14 +291,14 @@ export function formatCurrencyValue(
     }
 
     try {
-        return new Intl.NumberFormat(resolved.locale, options).format(normalizedValue);
+        return getCachedNumberFormat(resolved.locale, options).format(normalizedValue);
     } catch {
         const fallbackOptions: Intl.NumberFormatOptions = {
             style: 'decimal',
             minimumFractionDigits: isCompact ? 0 : resolved.precision,
             maximumFractionDigits: resolved.precision,
         };
-        return new Intl.NumberFormat(PI_CURRENCY_DEFAULT_LOCALE, fallbackOptions).format(
+        return getCachedNumberFormat(PI_CURRENCY_DEFAULT_LOCALE, fallbackOptions).format(
             normalizedValue
         );
     }
@@ -234,10 +309,15 @@ export function parseCurrencyValue(raw: string, config?: PiCurrencyConfig): numb
         return null;
     }
 
+    const boundedRaw =
+        raw.length > PI_CURRENCY_MAX_INPUT_LENGTH
+            ? raw.slice(0, PI_CURRENCY_MAX_INPUT_LENGTH)
+            : raw;
+
     const resolved = resolveCurrencyConfig(config);
     const separators = getLocaleSeparators(resolved.locale);
 
-    let normalized = raw
+    let normalized = boundedRaw
         .trim()
         .replace(PI_CURRENCY_UNICODE_MINUS_REGEX, '-')
         .replace(PI_CURRENCY_WHITESPACE_REGEX, '');
@@ -250,17 +330,11 @@ export function parseCurrencyValue(raw: string, config?: PiCurrencyConfig): numb
     normalized = normalized.replaceAll('-', '');
 
     if (separators.group && separators.group !== separators.decimal) {
-        normalized = normalized.replace(
-            new RegExp(escapeCurrencyRegExp(separators.group), 'g'),
-            ''
-        );
+        normalized = normalized.replaceAll(separators.group, '');
     }
 
     if (separators.decimal && separators.decimal !== '.') {
-        normalized = normalized.replace(
-            new RegExp(escapeCurrencyRegExp(separators.decimal), 'g'),
-            '.'
-        );
+        normalized = normalized.replaceAll(separators.decimal, '.');
     }
 
     normalized = normalized.replace(PI_CURRENCY_NON_NUMERIC_REGEX, '');
@@ -287,7 +361,14 @@ export function parseCurrencyValue(raw: string, config?: PiCurrencyConfig): numb
         return null;
     }
 
-    const rounded = Number(parsed.toFixed(resolved.precision));
+    const safeBounded =
+        parsed > Number.MAX_SAFE_INTEGER
+            ? Number.MAX_SAFE_INTEGER
+            : parsed < -Number.MAX_SAFE_INTEGER
+              ? -Number.MAX_SAFE_INTEGER
+              : parsed;
+
+    const rounded = Number(safeBounded.toFixed(resolved.precision));
     const clamped = clampCurrencyValue(rounded, resolved.min, resolved.max);
     const nonNegativeClamped = !resolved.allowNegative && clamped < 0 ? 0 : clamped;
     return Object.is(nonNegativeClamped, -0) ? 0 : nonNegativeClamped;
@@ -299,9 +380,14 @@ export function sanitizeCurrencyInput(
     precision: number,
     allowNegative: boolean
 ): string {
-    const normalized = raw.replace(PI_CURRENCY_UNICODE_MINUS_REGEX, '-');
+    const boundedRaw =
+        raw.length > PI_CURRENCY_MAX_INPUT_LENGTH
+            ? raw.slice(0, PI_CURRENCY_MAX_INPUT_LENGTH)
+            : raw;
+    const normalized = boundedRaw.replace(PI_CURRENCY_UNICODE_MINUS_REGEX, '-');
     let out = '';
     let hasDecimal = false;
+    let intDigits = 0;
     let decDigits = 0;
 
     for (let i = 0; i < normalized.length; i++) {
@@ -314,8 +400,9 @@ export function sanitizeCurrencyInput(
                     out += ch;
                     decDigits++;
                 }
-            } else {
+            } else if (intDigits < PI_CURRENCY_MAX_INTEGER_DIGITS) {
                 out += ch;
+                intDigits++;
             }
         } else if (ch === separators.decimal && precision > 0 && !hasDecimal) {
             hasDecimal = true;
@@ -345,7 +432,7 @@ export function formatCurrencyInputMask(
     const intPart = dotIndex === -1 ? unsigned : unsigned.slice(0, dotIndex);
     const decPart = dotIndex === -1 ? '' : unsigned.slice(dotIndex + 1);
 
-    const formattedInt = intPart.replace(PI_CURRENCY_THOUSAND_GROUP_REGEX, separators.group);
+    const formattedInt = insertGroupSeparators(intPart, separators.group);
     const sign = isNegative ? '-' : '';
     const numberText =
         dotIndex !== -1
@@ -368,7 +455,7 @@ export function countNumericCharsBeforeCaret(
     precision: number,
     allowNegative: boolean
 ): number {
-    const slice = raw.slice(0, Math.max(0, caret));
+    const slice = raw.slice(0, Math.max(0, Math.min(caret, PI_CURRENCY_MAX_INPUT_LENGTH)));
     return sanitizeCurrencyInput(slice, separators, precision, allowNegative).length;
 }
 
@@ -430,6 +517,7 @@ export function formatEditableCurrencyNumber(
     separators: IPiLocaleSeparators,
     precision: number
 ): string {
-    const fixed = precision > 0 ? String(Number(value.toFixed(precision))) : String(Math.round(value));
+    const fixed =
+        precision > 0 ? String(Number(value.toFixed(precision))) : String(Math.round(value));
     return separators.decimal === '.' ? fixed : fixed.replace('.', separators.decimal);
 }

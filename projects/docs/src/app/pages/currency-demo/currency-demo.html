@@ -119,6 +119,44 @@
     </docs-demo-card>
 
     <docs-demo-card
+        title="DATA_ENTRY.CURRENCY.STATES_TITLE"
+        description="DATA_ENTRY.CURRENCY.STATES_DESC"
+        [code]="statesCode"
+    >
+        <div class="grid max-w-3xl gap-6 sm:grid-cols-3">
+            <div class="space-y-2">
+                <label class="block truncate text-xs font-medium text-pi-text-muted">Negative (USD)</label>
+                <pi-input
+                    piCurrency
+                    currency="USD"
+                    [allowNegative]="true"
+                    [formControl]="negativeControl"
+                />
+                <p class="text-xs text-pi-text-muted">
+                    Value: <span class="font-mono text-pi-text">{{ negativeValue() }}</span>
+                </p>
+            </div>
+            <div class="space-y-2">
+                <label class="block text-xs font-medium text-pi-text-muted">Disabled (VND)</label>
+                <pi-input
+                    piCurrency
+                    currency="VND"
+                    [formControl]="disabledControl"
+                />
+            </div>
+            <div class="space-y-2">
+                <label class="block text-xs font-medium text-pi-text-muted">Readonly (USD)</label>
+                <pi-input
+                    piCurrency
+                    currency="USD"
+                    [readonly]="true"
+                    [formControl]="readonlyControl"
+                />
+            </div>
+        </div>
+    </docs-demo-card>
+
+    <docs-demo-card
         title="DATA_ENTRY.CURRENCY.PIPE_TITLE"
         description="DATA_ENTRY.CURRENCY.PIPE_DESC"
         [code]="pipeCode"

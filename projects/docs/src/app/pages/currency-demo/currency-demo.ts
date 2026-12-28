@@ -47,6 +47,18 @@ export class CurrencyDemoPageComponent {
         initialValue: this.formatOnBlurControl.value,
     });
 
+    protected readonly negativeControl = new FormControl<number | null>(-1250.5);
+    protected readonly negativeValue = toSignal(this.negativeControl.valueChanges, {
+        initialValue: this.negativeControl.value,
+    });
+
+    protected readonly disabledControl = new FormControl<number | null>({
+        value: 3200000,
+        disabled: true,
+    });
+
+    protected readonly readonlyControl = new FormControl<number | null>(890.25);
+
     protected readonly pipeSampleAmount = signal<number>(12500000);
     protected readonly pipeUsdAmount = signal<number>(18450.75);
 
@@ -106,6 +118,26 @@ import { PiCurrencyDirective } from '@ng-pi/data-entry/currency';
 export class CurrencyFormatOnComponent {
     readonly onInputCtrl = new FormControl<number | null>(485000);
     readonly onBlurCtrl = new FormControl<number | null>(485000);
+}`;
+
+    protected readonly statesCode = `import { Component } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { PiCurrencyDirective } from '@ng-pi/data-entry/currency';
+import { InputComponent } from '@ng-pi/data-entry/input';
+
+@Component({
+    selector: 'app-currency-states',
+    imports: [ReactiveFormsModule, InputComponent, PiCurrencyDirective],
+    template: \`
+        <pi-input piCurrency currency="USD" [allowNegative]="true" [formControl]="negativeCtrl" />
+        <pi-input piCurrency currency="VND" [formControl]="disabledCtrl" />
+        <pi-input piCurrency currency="USD" [readonly]="true" [formControl]="readonlyCtrl" />
+    \`,
+})
+export class CurrencyStatesComponent {
+    readonly negativeCtrl = new FormControl<number | null>(-1250.5);
+    readonly disabledCtrl = new FormControl<number | null>({ value: 3200000, disabled: true });
+    readonly readonlyCtrl = new FormControl<number | null>(890.25);
 }`;
 
     protected readonly pipeCode = `import { Component, signal } from '@angular/core';

@@ -107,6 +107,9 @@ export const PI_CURRENCY_DEFAULT_LOCALE = 'vi-VN';
 export const PI_CURRENCY_DEFAULT_CODE: PiCurrencyPresetCode = PI_CURRENCY_CODE.VND;
 export const PI_CURRENCY_FALLBACK_PRECISION = 2;
 export const PI_CURRENCY_COMPACT_MAX_FRACTION_DIGITS = 1;
+export const PI_CURRENCY_MAX_INPUT_LENGTH = 64;
+export const PI_CURRENCY_MAX_INTEGER_DIGITS = 15;
+export const PI_CURRENCY_FORMATTER_CACHE_LIMIT = 64;
 
 export const PI_CURRENCY_DEFAULT_SEPARATORS: IPiLocaleSeparators = {
     group: ',',
@@ -124,9 +127,7 @@ export const PI_CURRENCY_DEFAULT_CONFIG: IPiResolvedCurrencyConfig = {
     emptyFallback: '',
 };
 
-export const PI_CURRENCY_REGEX_ESCAPE = /[.*+?^${}()|[\]\\]/g;
 export const PI_CURRENCY_WHITESPACE_REGEX = /[\s\u00a0\u202f]+/g;
-export const PI_CURRENCY_THOUSAND_GROUP_REGEX = /\B(?=(\d{3})+(?!\d))/g;
 export const PI_CURRENCY_UNICODE_MINUS_REGEX = /[\u2212\u2013\u2014]/g;
 export const PI_CURRENCY_NON_NUMERIC_REGEX = /[^0-9.-]/g;
 

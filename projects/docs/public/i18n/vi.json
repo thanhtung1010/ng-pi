@@ -660,6 +660,8 @@
             "CLAMPING_DESC": "Giá trị ngoài khoảng [10.000, 5.000.000] được tự động ép biên khi blur và chặn dấu trừ.",
             "FORMAT_ON_TITLE": "So sánh formatOn=\"input\" và formatOn=\"blur\"",
             "FORMAT_ON_DESC": "So sánh định dạng trực tiếp giữ vị trí con trỏ khi gõ với định dạng khi rời khỏi ô nhập.",
+            "STATES_TITLE": "Trạng thái Số âm, Vô hiệu hóa & Chỉ đọc",
+            "STATES_DESC": "Hỗ trợ nhập số dư âm cùng các trạng thái disabled và readonly tiêu chuẩn của form.",
             "PIPE_TITLE": "Pipe piCurrency & Định dạng rút gọn (Compact)",
             "PIPE_DESC": "Hiển thị số tiền theo các preset tiền tệ (VND, USD, EUR, JPY, KRW) và chế độ rút gọn.",
             "API": {

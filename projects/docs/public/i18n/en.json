@@ -660,6 +660,8 @@
             "CLAMPING_DESC": "Values outside [10,000, 5,000,000] are clamped automatically on blur and negative signs are blocked.",
             "FORMAT_ON_TITLE": "formatOn=\"input\" vs formatOn=\"blur\"",
             "FORMAT_ON_DESC": "Compare live cursor-preserving masking on every keystroke against deferred formatting on blur.",
+            "STATES_TITLE": "Negative, Disabled & Readonly States",
+            "STATES_DESC": "Supports signed negative currency balances alongside standard disabled and readonly form states.",
             "PIPE_TITLE": "piCurrency Pipe & Compact Notation",
             "PIPE_DESC": "Format display amounts with preset locales (VND, USD, EUR, JPY, KRW) and optional compact notation.",
             "API": {

@@ -6,7 +6,7 @@ import { PiCurrencyDirective } from './currency.directive';
 import { PiCurrencyPipe } from './currency.pipe';
 import { providePiCurrency } from './currency.provider';
 import { PiCurrencyService } from './currency.service';
-import { formatCurrencyValue, parseCurrencyValue } from './currency.utils';
+import { formatCurrencyValue, getLocaleSeparators, parseCurrencyValue } from './currency.utils';
 
 @Component({
     imports: [ReactiveFormsModule, PiCurrencyDirective],
@@ -108,6 +108,29 @@ describe('currency utilities', () => {
 
         expect(parseCurrencyValue('abc VND', { currency: 'VND' })).toBeNull();
         expect(parseCurrencyValue('   ', { currency: 'USD' })).toBeNull();
+    });
+
+    it('should guard against prototype pollution, ReDoS payloads, repeated separators, -0, Infinity, and MAX_SAFE_INTEGER', () => {
+        // Prototype keys must never return Object.prototype properties
+        expect(getLocaleSeparators('__proto__')).toEqual({ group: ',', decimal: '.' });
+        expect(getLocaleSeparators('constructor')).toEqual({ group: ',', decimal: '.' });
+        expect(formatCurrencyValue(100, { currency: 'toString', locale: 'prototype' })).toContain('100');
+
+        // Special numbers: -0, Infinity, -Infinity
+        expect(formatCurrencyValue(-0, { currency: 'USD' })).toBe('$0.00');
+        expect(formatCurrencyValue(Number.POSITIVE_INFINITY, { currency: 'USD' })).toBe('');
+        expect(formatCurrencyValue(Number.NEGATIVE_INFINITY, { currency: 'USD' })).toBe('');
+        expect(Object.is(parseCurrencyValue('-0', { currency: 'USD' }), 0)).toBe(true);
+
+        // Adversarial long strings, multiple minus signs, repeated separators
+        const longAdversarial = `${'9'.repeat(50000)}...,,,---`;
+        const parsedLong = parseCurrencyValue(longAdversarial, { currency: 'USD' });
+        expect(parsedLong).toBe(Number.MAX_SAFE_INTEGER);
+
+        expect(parseCurrencyValue('---12..34..56', { currency: 'USD' })).toBe(-12.35);
+        expect(parseCurrencyValue('99999999999999999999', { currency: 'VND' })).toBe(
+            Number.MAX_SAFE_INTEGER
+        );
     });
 });
 
@@ -221,5 +244,58 @@ describe('PiCurrencyDirective', () => {
 
         expect(fixture.componentInstance.amountControl.value).toBeNull();
         expect(nativeInput.value).toBe('');
+    });
+
+    it('should defer formatting during IME composition and format cleanly on compositionend', async () => {
+        await TestBed.configureTestingModule({
+            imports: [NativeCurrencyHostComponent],
+        }).compileComponents();
+
+        const fixture = TestBed.createComponent(NativeCurrencyHostComponent);
+        fixture.detectChanges();
+
+        const vndInput = fixture.nativeElement.querySelector(
+            '[data-testid="native-vnd"]'
+        ) as HTMLInputElement;
+
+        vndInput.dispatchEvent(new Event('compositionstart'));
+        vndInput.value = '123456';
+        vndInput.dispatchEvent(new Event('input'));
+        fixture.detectChanges();
+
+        // While composing, DOM value is untouched and model does not prematurely rewrite
+        expect(vndInput.value).toBe('123456');
+
+        vndInput.dispatchEvent(new Event('compositionend'));
+        fixture.detectChanges();
+
+        expect(fixture.componentInstance.vndControl.value).toBe(123456);
+        expect(vndInput.value).toContain('123.456');
+    });
+
+    it('should skip over thousand separators when pressing Backspace or Delete adjacent to them', async () => {
+        await TestBed.configureTestingModule({
+            imports: [NativeCurrencyHostComponent],
+        }).compileComponents();
+
+        const fixture = TestBed.createComponent(NativeCurrencyHostComponent);
+        fixture.detectChanges();
+
+        const vndInput = fixture.nativeElement.querySelector(
+            '[data-testid="native-vnd"]'
+        ) as HTMLInputElement;
+        // Initial value is "150.000 ₫", dot is at index 3
+        const dotIdx = vndInput.value.indexOf('.');
+        expect(dotIdx).toBeGreaterThan(0);
+
+        // Caret right after dot -> Backspace moves caret before dot so preceding digit is deleted
+        vndInput.setSelectionRange(dotIdx + 1, dotIdx + 1);
+        vndInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'Backspace' }));
+        expect(vndInput.selectionStart).toBe(dotIdx);
+
+        // Caret right before dot -> Delete moves caret after dot so following digit is deleted
+        vndInput.setSelectionRange(dotIdx, dotIdx);
+        vndInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete' }));
+        expect(vndInput.selectionStart).toBe(dotIdx + 1);
     });
 });

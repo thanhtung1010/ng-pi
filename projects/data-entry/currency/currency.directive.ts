@@ -31,9 +31,12 @@ import {
 @Directive({
     selector: 'input[piCurrency], pi-input[piCurrency]',
     host: {
+        '(keydown)': 'onKeyDown($event)',
         '(input)': 'onInput($event)',
         '(focusin)': 'onFocusIn()',
         '(focusout)': 'onFocusOut($event)',
+        '(compositionstart)': 'onCompositionStart()',
+        '(compositionend)': 'onCompositionEnd($event)',
     },
 })
 export class PiCurrencyDirective implements ControlValueAccessor {
@@ -70,6 +73,7 @@ export class PiCurrencyDirective implements ControlValueAccessor {
     private _modelValue: number | null = null;
     private _focused = false;
     private _initialized = false;
+    private _isComposing = false;
 
     private readonly _resolvedConfig = computed(() => {
         const inlineCurrency = this.piCurrency();
@@ -117,6 +121,7 @@ export class PiCurrencyDirective implements ControlValueAccessor {
         });
 
         this._destroyRef.onDestroy(() => {
+            this._isComposing = false;
             this._onChange = () => undefined;
             this._onTouched = () => undefined;
         });
@@ -149,10 +154,61 @@ export class PiCurrencyDirective implements ControlValueAccessor {
         }
     }
 
-    protected onInput(event: Event): void {
+    protected onKeyDown(event: KeyboardEvent): void {
+        if (
+            !this._isBrowser ||
+            this._isComposing ||
+            this.formatOn() !== PI_CURRENCY_FORMAT_ON.INPUT ||
+            (event.key !== 'Backspace' && event.key !== 'Delete')
+        ) {
+            return;
+        }
+
         const inputEl =
             event.target instanceof HTMLInputElement ? event.target : this._resolveNativeInput();
-        if (!inputEl) {
+        if (!inputEl || inputEl.readOnly || inputEl.disabled) {
+            return;
+        }
+
+        const start = inputEl.selectionStart;
+        const end = inputEl.selectionEnd;
+        if (start === null || end === null || start !== end) {
+            return;
+        }
+
+        const separators = getLocaleSeparators(this._resolvedConfig().locale);
+        if (!separators.group) {
+            return;
+        }
+
+        if (event.key === 'Backspace' && start > 1 && inputEl.value[start - 1] === separators.group) {
+            inputEl.setSelectionRange(start - 1, start - 1);
+        } else if (
+            event.key === 'Delete' &&
+            start < inputEl.value.length - 1 &&
+            inputEl.value[start] === separators.group
+        ) {
+            inputEl.setSelectionRange(start + 1, start + 1);
+        }
+    }
+
+    protected onCompositionStart(): void {
+        this._isComposing = true;
+    }
+
+    protected onCompositionEnd(event: Event): void {
+        this._isComposing = false;
+        this.onInput(event);
+    }
+
+    protected onInput(event: Event): void {
+        if (this._isComposing) {
+            return;
+        }
+
+        const inputEl =
+            event.target instanceof HTMLInputElement ? event.target : this._resolveNativeInput();
+        if (!inputEl || inputEl.readOnly || inputEl.disabled) {
             return;
         }
 
@@ -217,6 +273,10 @@ export class PiCurrencyDirective implements ControlValueAccessor {
     }
 
     protected onFocusIn(): void {
+        const inputEl = this._resolveNativeInput();
+        if (inputEl?.readOnly || inputEl?.disabled) {
+            return;
+        }
         this._focused = true;
         if (this.formatOn() !== PI_CURRENCY_FORMAT_ON.BLUR || this._modelValue === null) {
             return;
@@ -243,6 +303,10 @@ export class PiCurrencyDirective implements ControlValueAccessor {
 
         this._focused = false;
         const inputEl = this._resolveNativeInput();
+        if (inputEl?.readOnly || inputEl?.disabled) {
+            this._onTouched();
+            return;
+        }
         const config = this._resolvedConfig();
         const raw = inputEl ? inputEl.value : '';
         const clamped = parseCurrencyValue(raw, config);
