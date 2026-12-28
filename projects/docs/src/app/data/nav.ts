@@ -1,4 +1,85 @@
+export const DOCS_SECTION = {
+    DOCS: 'docs',
+    COMPONENTS: 'components',
+} as const;
+
+export type DocsSection = (typeof DOCS_SECTION)[keyof typeof DOCS_SECTION];
+
 export type DOCS_ITEM_STATUS = 'ready' | 'planned';
+
+export interface IDocsGuideNavItem {
+    readonly id: string;
+    readonly titleKey: string;
+    readonly route: string;
+    readonly icon: string;
+    readonly badge?: string;
+    readonly matchRoot?: boolean;
+}
+
+export interface IDocsGuideNavGroup {
+    readonly id: string;
+    readonly labelKey: string;
+    readonly items: readonly IDocsGuideNavItem[];
+}
+
+export const DOCS_GUIDE_GROUPS: readonly IDocsGuideNavGroup[] = [
+    {
+        id: 'fundamentals',
+        labelKey: 'NAV.DOCS_GROUPS.FUNDAMENTALS',
+        items: [
+            {
+                id: 'overview',
+                titleKey: 'NAV.OVERVIEW',
+                route: '/docs/overview',
+                icon: 'book-open',
+                matchRoot: true,
+            },
+            {
+                id: 'getting-started',
+                titleKey: 'NAV.GETTING_STARTED',
+                route: '/docs/getting-started',
+                icon: 'rocket',
+            },
+        ],
+    },
+    {
+        id: 'customization',
+        labelKey: 'NAV.DOCS_GROUPS.CUSTOMIZATION',
+        items: [
+            {
+                id: 'theme',
+                titleKey: 'NAV.THEME_GUIDE',
+                route: '/docs/theme',
+                icon: 'palette',
+            },
+            {
+                id: 'schematics',
+                titleKey: 'NAV.SCHEMATICS_GUIDE',
+                route: '/docs/schematics',
+                icon: 'terminal',
+            },
+            {
+                id: 'i18n',
+                titleKey: 'NAV.I18N_GUIDE',
+                route: '/docs/i18n',
+                icon: 'languages',
+            },
+        ],
+    },
+    {
+        id: 'releases',
+        labelKey: 'NAV.DOCS_GROUPS.RELEASES',
+        items: [
+            {
+                id: 'changelog',
+                titleKey: 'NAV.CHANGELOG',
+                route: '/docs/changelog',
+                icon: 'history',
+                badge: 'v1.8.0',
+            },
+        ],
+    },
+];
 
 export interface IDocsNavItem {
     readonly title: string;
@@ -37,10 +118,10 @@ export const DOCS_CATEGORY_I18N_KEY = {
 } as const;
 
 export function getDocsCategoryLabelKey(categoryName: string): string {
-    return (
-        (DOCS_CATEGORY_I18N_KEY as Readonly<Record<string, string>>)[categoryName] ??
-        `NAV.CATEGORIES.${categoryName.trim().toUpperCase().replace(/\s+/g, '_')}`
-    );
+    if (Object.hasOwn(DOCS_CATEGORY_I18N_KEY, categoryName)) {
+        return DOCS_CATEGORY_I18N_KEY[categoryName as keyof typeof DOCS_CATEGORY_I18N_KEY];
+    }
+    return `NAV.CATEGORIES.${categoryName.trim().toUpperCase().replace(/\s+/g, '_')}`;
 }
 
 export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [

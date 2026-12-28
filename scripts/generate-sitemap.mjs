@@ -25,12 +25,12 @@ const uniqueRoutes = [...new Set(pathMatches)];
 
 function getPriority(routePath) {
     if (routePath === '') return '1.0';
-    if (routePath === 'getting-started') return '0.9';
+    if (routePath === 'docs/overview' || routePath === 'docs/getting-started') return '0.9';
     return '0.8';
 }
 
 function getChangeFreq(routePath) {
-    if (routePath === '' || routePath === 'getting-started') return 'weekly';
+    if (routePath === '' || routePath.startsWith('docs/')) return 'weekly';
     return 'monthly';
 }
 

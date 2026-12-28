@@ -7,6 +7,12 @@ import { IconComponent } from '@ng-pi/base/icon';
 import { DOCS_NAV_CATEGORIES, getDocsCategoryLabelKey } from '../../data/nav';
 import { PiDocsCodeBlock } from '../../shared/code-block/docs-code-block';
 
+interface IOverviewHighlight {
+    readonly icon: string;
+    readonly titleKey: string;
+    readonly descKey: string;
+}
+
 @Component({
     selector: 'docs-overview-page',
     imports: [RouterLink, TranslatePipe, AlertComponent, ButtonComponent, IconComponent, PiDocsCodeBlock],
@@ -14,6 +20,29 @@ import { PiDocsCodeBlock } from '../../shared/code-block/docs-code-block';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OverviewPageComponent {
+    protected readonly highlights: readonly IOverviewHighlight[] = [
+        {
+            icon: 'package',
+            titleKey: 'OVERVIEW.HIGHLIGHTS.PACKAGES_TITLE',
+            descKey: 'OVERVIEW.HIGHLIGHTS.PACKAGES_DESC',
+        },
+        {
+            icon: 'zap',
+            titleKey: 'OVERVIEW.HIGHLIGHTS.SIGNALS_TITLE',
+            descKey: 'OVERVIEW.HIGHLIGHTS.SIGNALS_DESC',
+        },
+        {
+            icon: 'palette',
+            titleKey: 'OVERVIEW.HIGHLIGHTS.TOKENS_TITLE',
+            descKey: 'OVERVIEW.HIGHLIGHTS.TOKENS_DESC',
+        },
+        {
+            icon: 'globe',
+            titleKey: 'OVERVIEW.HIGHLIGHTS.SSR_TITLE',
+            descKey: 'OVERVIEW.HIGHLIGHTS.SSR_DESC',
+        },
+    ];
+
     protected readonly categories = DOCS_NAV_CATEGORIES.map((category) => ({
         ...category,
         labelKey: getDocsCategoryLabelKey(category.name),

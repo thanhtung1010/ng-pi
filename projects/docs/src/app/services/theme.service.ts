@@ -30,6 +30,9 @@ export class ThemeService {
         { value: 'comfortable', labelKey: 'SHELL.DENSITY_COMFORTABLE' },
     ];
     readonly themeIcon = computed(() => (this.isDark() ? 'sun' : 'moon'));
+    readonly themeLabelKey = computed(() =>
+        this.isDark() ? 'SHELL.SWITCH_TO_LIGHT' : 'SHELL.SWITCH_TO_DARK'
+    );
     readonly themeLabel = computed(() =>
         this.isDark() ? 'Switch to light mode' : 'Switch to dark mode'
     );

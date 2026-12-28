@@ -33,7 +33,7 @@ async function getHljs(): Promise<HLJSApi> {
 
 async function ensureLanguage(hljs: HLJSApi, lang: string): Promise<boolean> {
     if (hljs.getLanguage(lang)) return true;
-    const loader = LANGUAGE_LOADERS[lang];
+    const loader = Object.hasOwn(LANGUAGE_LOADERS, lang) ? LANGUAGE_LOADERS[lang] : undefined;
     if (!loader) return false;
 
     let pending = loadedLanguages.get(lang);

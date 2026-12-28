@@ -54,7 +54,10 @@ export class PiDocsCodeBlock {
         null
     );
 
-    readonly languageLabel = computed(() => LANGUAGE_LABELS[this.language()] ?? 'Code');
+    readonly languageLabel = computed(() => {
+        const lang = this.language();
+        return Object.hasOwn(LANGUAGE_LABELS, lang) ? LANGUAGE_LABELS[lang] : 'Code';
+    });
     readonly copyIconName = computed(() => (this.copied() ? 'check' : 'copy'));
     readonly copyText = computed(() => (this.copied() ? 'Copied!' : 'Copy'));
 

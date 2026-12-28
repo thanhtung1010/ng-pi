@@ -1,6 +1,6 @@
 # ng-pi
 
-> Angular 21+ standalone UI component library (`@ng-pi/*`) consisting of 18 packages: 6 core category packages (`base`, `navigation`, `data-entry`, `data-display`, `feedback`, `geo`), 11 standalone single-component packages (`command`, `editor`, `otp-input`, `rate`, `transfer`, `qr`, `calendar`, `schedule`, `tour`, `watermark`, `calculator`), and `@ng-pi/signal` (`arraySignal`, `objectSignal`), built on a strict `4px` design system with `--pi-*` CSS custom properties, signal-based `input()`/`output()`/`model()` APIs, `ControlValueAccessor` form controls, and zero-Tailwind native nested CSS.
+> Angular 22+ standalone UI component library (`@ng-pi/*`) consisting of 18 packages: 6 core category packages (`base`, `navigation`, `data-entry`, `data-display`, `feedback`, `geo`), 11 standalone single-component packages (`command`, `editor`, `otp-input`, `rate`, `transfer`, `qr`, `calendar`, `schedule`, `tour`, `watermark`, `calculator`), and `@ng-pi/signal` (`arraySignal`, `objectSignal`), built on a strict `4px` design system with `--pi-*` CSS custom properties, signal-based `input()`/`output()`/`model()` APIs, `ControlValueAccessor` form controls, and zero-Tailwind native nested CSS.
 
 Install exact versions with `npm install -E @ng-pi/base` and add only the packages you need (`@ng-pi/navigation`, `@ng-pi/data-entry`, `@ng-pi/data-display`, `@ng-pi/feedback`, `@ng-pi/geo`, `@ng-pi/signal`, or standalone packages like `@ng-pi/command`, `@ng-pi/editor`, `@ng-pi/qr`, `@ng-pi/calculator`). Import `@ng-pi/base/styles/theme.css`, `@ng-pi/base/styles/base.css`, and the corresponding package stylesheets in `src/styles.css` (`@ng-pi/signal` has no CSS).
 
@@ -9,9 +9,12 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the packag
 
 ## Docs
 
-- [Overview](https://pi.tfe.id.vn/): Architecture overview, quick setup snippets, and component readiness matrix.
-- [Getting Started](https://pi.tfe.id.vn/getting-started): Package matrix, stylesheet import order, Tailwind v4 bridge, theme tokens, i18n, `@ng-pi/geo` setup, and AI Agent Skill installation.
-- [Theme, Density & Schematics](https://pi.tfe.id.vn/guides/theme): Runtime `providePiTheme()` & `PiThemeService` (presets, density scales, dynamic primary palette, radius) plus `ng add @ng-pi/base` and `ng g @ng-pi/base:crud-table` schematics (`@ng-pi/base/theme`).
+- [Overview](https://pi.tfe.id.vn/docs/overview): Architecture overview, 18 modular packages, zoneless Signals, pure native CSS tokens, and SSR readiness.
+- [Getting Started](https://pi.tfe.id.vn/docs/getting-started): Package matrix, `ng add @ng-pi/base`, stylesheet import order, Tailwind v4 bridge, theme tokens, i18n, and first component usage.
+- [Theme & Density](https://pi.tfe.id.vn/docs/theme): Runtime `providePiTheme()` & `PiThemeService` (presets, density scales, dynamic primary palette, radius) (`@ng-pi/base/theme`).
+- [CLI Schematics & AI Skills](https://pi.tfe.id.vn/docs/schematics): `ng add @ng-pi/base`, `ng g @ng-pi/base:crud-table`, `ng-pi-skills`, and ARD/LLM discovery endpoints.
+- [Internationalization (i18n)](https://pi.tfe.id.vn/docs/i18n): EN/VI language switching, `providePiCurrency()` locale configuration, and `@ng-pi/geo` `[locale]` binding.
+- [Changelog](https://pi.tfe.id.vn/docs/changelog): Release highlights across `@ng-pi/*` up to `v1.8.0`.
 
 ## General
 
@@ -118,5 +121,5 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the packag
 
 ## Signal
 
-- [Array](https://pi.tfe.id.vn/signal/array): Reactive array signal wrapper (`arraySignal`, `ArraySignal`) with immutable mutations (`push`, `unshift`, `pop`, `shift`, `remove`, `updateAt`, `sort`, `clear`, `clone`) and computed queries (`filter`, `find`, `some`, `map`, `slice`) (`@ng-pi/signal/array`).
+- [Array](https://pi.tfe.id.vn/signal/array): Reactive array signal wrapper (`arraySignal`, `ArraySignal`, `PiArrayAtOptions`) with immutable mutations (`push`, `unshift`, `pop`, `shift`, `remove`, `updateAt`, `sort`, `clear`, `clone`), reactive selector (`at(index, { clone? })`), and computed queries (`filter`, `find`, `some`, `map`, `slice`) (`@ng-pi/signal/array`).
 - [Object](https://pi.tfe.id.vn/signal/object): Reactive object signal wrapper (`objectSignal`, `ObjectSignal`) with derived `keys`, `values`, `entries`, `select()`, and `compute()` selectors plus immutable mutations (`set`, `patch`, `setKey`, `updateKey`, `omit`, `reset`, `clone`) (`@ng-pi/signal/object`).

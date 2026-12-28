@@ -3,12 +3,23 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
     {
         path: '',
-        title: '@ng-pi – Signal-First Angular 21+ UI Component Library',
+        title: '@ng-pi – Signal-First Angular 22+ UI Component Library',
         loadComponent: () =>
             import('./pages/overview/overview').then((m) => m.OverviewPageComponent),
     },
     {
-        path: 'getting-started',
+        path: 'docs',
+        redirectTo: 'docs/overview',
+        pathMatch: 'full',
+    },
+    {
+        path: 'docs/overview',
+        title: 'Overview — Pi UI',
+        loadComponent: () =>
+            import('./pages/overview/overview').then((m) => m.OverviewPageComponent),
+    },
+    {
+        path: 'docs/getting-started',
         title: 'Getting Started — Pi UI',
         loadComponent: () =>
             import('./pages/getting-started/getting-started').then(
@@ -16,10 +27,42 @@ export const routes: Routes = [
             ),
     },
     {
-        path: 'guides/theme',
-        title: 'Theme, Density & Schematics — Pi UI',
+        path: 'docs/theme',
+        title: 'Theme & Density — Pi UI',
         loadComponent: () =>
             import('./pages/theme-demo/theme-demo').then((m) => m.ThemeDemoPageComponent),
+    },
+    {
+        path: 'docs/schematics',
+        title: 'CLI Schematics & AI Skills — Pi UI',
+        loadComponent: () =>
+            import('./pages/docs-schematics/docs-schematics').then(
+                (m) => m.DocsSchematicsPageComponent
+            ),
+    },
+    {
+        path: 'docs/i18n',
+        title: 'Internationalization (i18n) — Pi UI',
+        loadComponent: () =>
+            import('./pages/docs-i18n/docs-i18n').then((m) => m.DocsI18nPageComponent),
+    },
+    {
+        path: 'docs/changelog',
+        title: 'Changelog — Pi UI',
+        loadComponent: () =>
+            import('./pages/docs-changelog/docs-changelog').then(
+                (m) => m.DocsChangelogPageComponent
+            ),
+    },
+    {
+        path: 'getting-started',
+        redirectTo: 'docs/getting-started',
+        pathMatch: 'full',
+    },
+    {
+        path: 'guides/theme',
+        redirectTo: 'docs/theme',
+        pathMatch: 'full',
     },
     {
         path: 'components/cascader',

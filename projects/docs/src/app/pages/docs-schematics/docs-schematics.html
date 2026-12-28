@@ -1,0 +1,100 @@
+<div class="space-y-8">
+    <header class="space-y-2">
+        <div class="inline-flex items-center gap-2 rounded-full border border-pi-sweet-border bg-pi-sweet px-3 py-1 text-xs font-medium text-pi-on-sweet">
+            <pi-icon name="terminal" [size]="14" />
+            <span>{{ 'SCHEMATICS_GUIDE.BADGE' | translate }}</span>
+        </div>
+        <h1 class="text-3xl leading-9.5 font-bold tracking-[-0.015em] text-pi-text">
+            {{ 'SCHEMATICS_GUIDE.TITLE' | translate }}
+        </h1>
+        <p class="max-w-3xl text-[15px] leading-5.5 text-pi-text-secondary">
+            {{ 'SCHEMATICS_GUIDE.SUBTITLE' | translate }}
+        </p>
+    </header>
+
+    <section class="space-y-3 rounded-pi-xl border border-pi-border bg-pi-surface p-5">
+        <div class="space-y-1">
+            <h2 class="text-base font-semibold text-pi-text">
+                {{ 'SCHEMATICS_GUIDE.NG_ADD.TITLE' | translate }}
+            </h2>
+            <p class="text-xs leading-relaxed text-pi-text-secondary">
+                {{ 'SCHEMATICS_GUIDE.NG_ADD.DESC' | translate }}
+            </p>
+        </div>
+
+        <pi-docs-code-block [code]="ngAddSnippet" language="bash" showToolbar />
+
+        <ul class="list-disc space-y-1.5 ps-5 text-xs leading-relaxed text-pi-text-secondary">
+            <li>{{ 'SCHEMATICS_GUIDE.NG_ADD.BULLET_1' | translate }}</li>
+            <li>{{ 'SCHEMATICS_GUIDE.NG_ADD.BULLET_2' | translate }}</li>
+            <li>{{ 'SCHEMATICS_GUIDE.NG_ADD.BULLET_3' | translate }}</li>
+        </ul>
+    </section>
+
+    <section class="space-y-3 rounded-pi-xl border border-pi-border bg-pi-surface p-5">
+        <div class="space-y-1">
+            <h2 class="text-base font-semibold text-pi-text">
+                {{ 'SCHEMATICS_GUIDE.CRUD.TITLE' | translate }}
+            </h2>
+            <p class="text-xs leading-relaxed text-pi-text-secondary">
+                {{ 'SCHEMATICS_GUIDE.CRUD.DESC' | translate }}
+            </p>
+        </div>
+
+        <pi-docs-code-block [code]="crudTableSnippet" language="bash" showToolbar />
+    </section>
+
+    <section class="space-y-3">
+        <docs-api-table [title]="'SCHEMATICS_GUIDE.TABLE.TITLE'" [rows]="schematicsRows" />
+    </section>
+
+    <section class="space-y-4 rounded-pi-xl border border-pi-border bg-pi-surface p-5">
+        <div class="space-y-1">
+            <h2 class="text-base font-semibold text-pi-text">
+                {{ 'SCHEMATICS_GUIDE.AI_SKILLS.TITLE' | translate }}
+            </h2>
+            <p class="text-xs leading-relaxed text-pi-text-secondary">
+                {{ 'SCHEMATICS_GUIDE.AI_SKILLS.DESC' | translate }}
+            </p>
+        </div>
+
+        <pi-docs-code-block [code]="skillsInstallSnippet" language="bash" showToolbar />
+
+        <pi-alert
+            type="info"
+            showIcon
+            [title]="'SCHEMATICS_GUIDE.AI_SKILLS.ARD_TITLE' | translate"
+            [description]="'SCHEMATICS_GUIDE.AI_SKILLS.ARD_DESC' | translate"
+        />
+
+        <div class="space-y-1.5">
+            <h3 class="text-sm font-semibold text-pi-text">
+                {{ 'SCHEMATICS_GUIDE.AI_SKILLS.MANUAL_TITLE' | translate }}
+            </h3>
+            <pi-docs-code-block [code]="manualSkillPathsSnippet" language="bash" showToolbar />
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+            <a
+                pi-button
+                variant="primary"
+                size="sm"
+                icon="sparkles"
+                href="https://github.com/thanhtung1010/ng-pi-skills"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                {{ 'GETTING_STARTED.AI_SKILL.LINK_SKILL_REPO' | translate }}
+            </a>
+            <a pi-button variant="default" size="sm" icon="file-text" href="/llms.txt" target="_blank">
+                {{ 'GETTING_STARTED.AI_SKILL.LINK_LLMS' | translate }}
+            </a>
+            <a pi-button variant="default" size="sm" icon="book-open" href="/llms-full.txt" target="_blank">
+                {{ 'GETTING_STARTED.AI_SKILL.LINK_LLMS_FULL' | translate }}
+            </a>
+            <a pi-button variant="default" size="sm" icon="globe" href="/.well-known/ard.json" target="_blank">
+                ard.json
+            </a>
+        </div>
+    </section>
+</div>

@@ -12,13 +12,30 @@
         </p>
 
         <div class="flex flex-wrap gap-3 pt-1.5">
-            <a pi-button variant="primary" size="lg" routerLink="/components/button" icon="rocket">
+            <a pi-button variant="primary" size="lg" routerLink="/docs/getting-started" icon="rocket">
+                {{ 'NAV.GETTING_STARTED' | translate }}
+            </a>
+            <a pi-button variant="default" size="lg" routerLink="/components/button" icon="blocks">
                 {{ 'OVERVIEW.EXPLORE_BTN' | translate }}
             </a>
-            <a pi-button variant="default" size="lg" routerLink="/components/icon" icon="layers">
-                {{ 'OVERVIEW.ICONS_BTN' | translate }}
+            <a pi-button variant="default" size="lg" routerLink="/docs/theme" icon="palette">
+                {{ 'NAV.THEME_GUIDE' | translate }}
             </a>
         </div>
+    </section>
+
+    <section class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        @for (item of highlights; track item.titleKey) {
+            <div class="space-y-1.5 rounded-pi-xl border border-pi-border bg-pi-surface p-4">
+                <div class="inline-flex size-8 items-center justify-center rounded-pi-md border border-pi-sweet-border bg-pi-sweet text-pi-on-sweet">
+                    <pi-icon [name]="item.icon" [size]="16" />
+                </div>
+                <h2 class="text-sm font-semibold text-pi-text">{{ item.titleKey | translate }}</h2>
+                <p class="text-xs leading-relaxed text-pi-text-secondary">
+                    {{ item.descKey | translate }}
+                </p>
+            </div>
+        }
     </section>
 
     <pi-alert

@@ -19,53 +19,15 @@ import {
     getDocsCategoryLabelKey,
 } from '../../data/nav';
 import { LanguageService } from '../../services/language.service';
+import {
+    CATEGORY_I18N_PREFIX,
+    LIBRARY_VERSION,
+    ROUTE_I18N_KEY_OVERRIDES,
+    SITE_URL,
+} from './seo.constant';
+import { normalizeOrigin, normalizePath } from './seo.util';
 
-export const SITE_URL = 'https://pi.tfe.id.vn';
-const LIBRARY_VERSION = '1.5.0';
-
-const CATEGORY_I18N_PREFIX: Record<string, string> = {
-    General: 'BASE',
-    Layout: 'BASE',
-    Navigation: 'NAV_DEMO',
-    'Data Entry': 'DATA_ENTRY',
-    'Data Display': 'DATA_DISPLAY',
-    Feedback: 'FEEDBACK',
-    Geo: 'GEO',
-    Signal: 'SIGNAL',
-};
-
-const ROUTE_I18N_KEY_OVERRIDES: Record<string, string> = {
-    '/components/float-button': 'NAV_DEMO.FLOAT_BUTTON',
-    '/components/pagination': 'DATA_DISPLAY.PAGINATION',
-    '/components/steps': 'DATA_ENTRY.STEPS',
-    '/components/loading': 'BASE.LOADING',
-    '/components/result': 'BASE.RESULT',
-    '/pi-editor': 'DATA_ENTRY.EDITOR',
-    '/components/command': 'NAV_DEMO.COMMAND',
-    '/components/otp-input': 'DATA_ENTRY.OTP_INPUT',
-    '/components/rate': 'DATA_ENTRY.RATE',
-    '/components/transfer': 'DATA_ENTRY.TRANSFER',
-    '/components/calendar': 'DATA_DISPLAY.CALENDAR',
-    '/components/schedule': 'DATA_DISPLAY.SCHEDULE',
-    '/components/tour': 'FEEDBACK.TOUR',
-    '/components/watermark': 'FEEDBACK.WATERMARK',
-    '/geo/vn-address-converter': 'GEO.VN_CONVERTER',
-    '/signal/array': 'SIGNAL.ARRAY',
-    '/signal/object': 'SIGNAL.OBJECT',
-};
-
-function normalizeOrigin(url: string): string {
-    return url.replace(/\/+$/, '');
-}
-
-function normalizePath(url: string): string {
-    const withoutQuery = url.split('?')[0]?.split('#')[0] ?? '/';
-    const stripped = withoutQuery.replace(/\/+$/, '');
-    if (!stripped) {
-        return '/';
-    }
-    return stripped.startsWith('/') ? stripped : `/${stripped}`;
-}
+export { SITE_URL } from './seo.constant';
 
 @Injectable({
     providedIn: 'root',
@@ -166,17 +128,19 @@ export class SeoService {
         categoryName?: string;
         itemTitle?: string;
     } {
-        if (path === '/') {
+        if (path === '/' || path === '/docs/overview') {
             return {
-                pageTitle: '@ng-pi – Signal-First Angular 21+ UI Component Library',
+                pageTitle: '@ng-pi – Signal-First Angular 22+ UI Component Library',
                 description:
-                    'Modular, signal-first Angular 21+ UI library on a 4px grid with pure CSS tokens (--pi-*) and localized geo inputs for countries, phones, and addresses.',
-                isRootPage: true,
+                    'Modular, signal-first Angular 22+ UI library on a 4px grid with pure CSS tokens (--pi-*) and localized geo inputs for countries, phones, and addresses.',
+                isRootPage: path === '/',
                 isComponentPage: false,
+                categoryName: 'Docs',
+                itemTitle: this.translateOrFallback('NAV.OVERVIEW', 'Overview'),
             };
         }
 
-        if (path === '/getting-started') {
+        if (path === '/docs/getting-started' || path === '/getting-started') {
             const title = this.translateOrFallback('GETTING_STARTED.TITLE', 'Getting Started');
             return {
                 pageTitle: title,
@@ -186,20 +150,68 @@ export class SeoService {
                 ),
                 isRootPage: false,
                 isComponentPage: false,
-                categoryName: 'Guide',
+                categoryName: 'Docs',
                 itemTitle: title,
             };
         }
 
-        if (path === '/guides/theme') {
+        if (path === '/docs/theme' || path === '/guides/theme') {
+            const title = this.translateOrFallback('THEME_GUIDE.TITLE', 'Theme & Density');
             return {
-                pageTitle: 'Theme, Density & Schematics',
-                description:
-                    'Configure runtime presets (Modern/Pixel), density scales (Compact/Default/Comfortable), dynamic primary color palettes, and Angular CLI schematics (ng add @ng-pi/base, crud-table).',
+                pageTitle: title,
+                description: this.translateOrFallback(
+                    'THEME_GUIDE.SUBTITLE',
+                    'Configure runtime presets (Modern/Pixel), density scales (Compact/Default/Comfortable), dynamic primary color palettes, and custom border radii via providePiTheme().'
+                ),
                 isRootPage: false,
                 isComponentPage: false,
-                categoryName: 'Guide',
-                itemTitle: 'Theme, Density & Schematics',
+                categoryName: 'Docs',
+                itemTitle: title,
+            };
+        }
+
+        if (path === '/docs/schematics') {
+            const title = this.translateOrFallback('SCHEMATICS_GUIDE.TITLE', 'CLI Schematics & AI Skills');
+            return {
+                pageTitle: title,
+                description: this.translateOrFallback(
+                    'SCHEMATICS_GUIDE.SUBTITLE',
+                    'Automate Angular setup with ng add @ng-pi/base, scaffold Signal CRUD tables with ng generate, and equip AI coding agents with ng-pi-skills.'
+                ),
+                isRootPage: false,
+                isComponentPage: false,
+                categoryName: 'Docs',
+                itemTitle: title,
+            };
+        }
+
+        if (path === '/docs/i18n') {
+            const title = this.translateOrFallback('I18N_GUIDE.TITLE', 'Internationalization (i18n)');
+            return {
+                pageTitle: title,
+                description: this.translateOrFallback(
+                    'I18N_GUIDE.SUBTITLE',
+                    'Switch between English and Vietnamese seamlessly, configure providePiCurrency() locales, and bind localized labels across @ng-pi components with zero lock-in.'
+                ),
+                isRootPage: false,
+                isComponentPage: false,
+                categoryName: 'Docs',
+                itemTitle: title,
+            };
+        }
+
+        if (path === '/docs/changelog') {
+            const title = this.translateOrFallback('CHANGELOG_GUIDE.TITLE', 'Changelog');
+            return {
+                pageTitle: title,
+                description: this.translateOrFallback(
+                    'CHANGELOG_GUIDE.SUBTITLE',
+                    'Release highlights, new packages, and improvements across @ng-pi/* up to v1.8.0.'
+                ),
+                isRootPage: false,
+                isComponentPage: false,
+                categoryName: 'Docs',
+                itemTitle: title,
             };
         }
 
@@ -230,18 +242,18 @@ export class SeoService {
         const matched = this.findNavItem(path);
         if (matched) {
             const { category, item } = matched;
-            const prefix = CATEGORY_I18N_PREFIX[category.name];
+            const prefix = CATEGORY_I18N_PREFIX.get(category.name);
             const slug = path.split('/').pop() ?? '';
             const keySlug = slug.replace(/-/g, '_').toUpperCase();
             const baseKey =
-                ROUTE_I18N_KEY_OVERRIDES[path] ?? (prefix ? `${prefix}.${keySlug}` : '');
+                ROUTE_I18N_KEY_OVERRIDES.get(path) ?? (prefix ? `${prefix}.${keySlug}` : '');
 
             const translatedTitle = baseKey
                 ? this.translateOrFallback(`${baseKey}.TITLE`, item.title)
                 : item.title;
             const fallbackDesc = item.subtitle
-                ? `${item.title} — ${item.subtitle}. Angular 21+ standalone component in ${item.entryPoint ?? '@ng-pi/base'}.`
-                : `${item.title} Angular 21+ standalone component in ${item.entryPoint ?? '@ng-pi/base'}.`;
+                ? `${item.title} — ${item.subtitle}. Angular 22+ standalone component in ${item.entryPoint ?? '@ng-pi/base'}.`
+                : `${item.title} Angular 22+ standalone component in ${item.entryPoint ?? '@ng-pi/base'}.`;
 
             let translatedDesc = fallbackDesc;
             if (baseKey) {
@@ -263,7 +275,7 @@ export class SeoService {
         return {
             pageTitle: 'Pi UI Component Library',
             description:
-                'Modular Angular 21+ UI component library with Signals, SSR prerendering, and pure native CSS tokens.',
+                'Modular Angular 22+ UI component library with Signals, SSR prerendering, and pure native CSS tokens.',
             isRootPage: false,
             isComponentPage: false,
             categoryName: 'Documentation',
@@ -339,7 +351,7 @@ export class SeoService {
                           version: LIBRARY_VERSION,
                           description: meta.description,
                           programmingLanguage: 'TypeScript',
-                          runtimePlatform: 'Angular 21+',
+                          runtimePlatform: 'Angular 22+',
                           url: rootUrl,
                           codeRepository: 'https://github.com/thanhtung1010/ng-pi',
                           sameAs: [

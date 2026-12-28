@@ -1,6 +1,18 @@
 import { Signal } from '@angular/core';
 
 /**
+ * Options for `ArraySignal.at()`.
+ */
+export interface PiArrayAtOptions {
+    /**
+     * When `true`, returns a deep/structured clone of the selected item so local edits
+     * never mutate the underlying `arraySignal` state. Defaults to `false` (returns exact reference
+     * to preserve Angular `Object.is` memoization).
+     */
+    readonly clone?: boolean;
+}
+
+/**
  * Reactive signal-backed array wrapper with immutable mutations and derived queries.
  */
 export interface ArraySignal<T> {
@@ -42,4 +54,11 @@ export interface ArraySignal<T> {
     map<U>(mapper: (item: T, index: number) => U): Signal<U[]>;
     /** Returns a computed signal containing a slice of the array from `start` to `end`. */
     slice(start?: number, end?: number): Signal<T[]>;
+    /**
+     * Returns a computed signal for the item at `index` (supporting negative indices and
+     * reactive `Signal<number>` inputs), or `undefined` if out of bounds.
+     * By default (`clone: false`), returns the exact item reference to preserve `Object.is`
+     * memoization; pass `{ clone: true }` for a deep/structured clone safe for local mutations.
+     */
+    at(index: number | Signal<number>, options?: PiArrayAtOptions): Signal<T | undefined>;
 }

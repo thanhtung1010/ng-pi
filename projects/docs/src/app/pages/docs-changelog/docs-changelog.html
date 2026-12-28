@@ -1,0 +1,68 @@
+<div class="space-y-8">
+    <header class="space-y-2">
+        <div class="inline-flex items-center gap-2 rounded-full border border-pi-sweet-border bg-pi-sweet px-3 py-1 text-xs font-medium text-pi-on-sweet">
+            <pi-icon name="history" [size]="14" />
+            <span>{{ 'CHANGELOG_GUIDE.BADGE' | translate }}</span>
+        </div>
+        <h1 class="text-3xl leading-9.5 font-bold tracking-[-0.015em] text-pi-text">
+            {{ 'CHANGELOG_GUIDE.TITLE' | translate }}
+        </h1>
+        <p class="max-w-3xl text-[15px] leading-5.5 text-pi-text-secondary">
+            {{ 'CHANGELOG_GUIDE.SUBTITLE' | translate }}
+        </p>
+    </header>
+
+    <div class="space-y-5">
+        @for (release of releases; track release.version) {
+            <article class="space-y-3 rounded-pi-xl border border-pi-border bg-pi-surface p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-pi-border pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <h2 class="font-mono text-lg font-bold text-pi-text">
+                            {{ release.version }}
+                        </h2>
+                        @if (release.latest) {
+                            <span class="rounded-full border border-pi-sweet-border bg-pi-sweet px-2.5 py-0.5 text-[11px] font-semibold text-pi-on-sweet">
+                                {{ 'CHANGELOG_GUIDE.LATEST' | translate }}
+                            </span>
+                        }
+                    </div>
+                    <time class="font-mono text-xs text-pi-text-muted">{{ release.date }}</time>
+                </div>
+
+                <p class="text-xs leading-relaxed text-pi-text-secondary">
+                    {{ release.summaryKey | translate }}
+                </p>
+
+                <ul class="space-y-2 pt-1">
+                    @for (entry of release.entries; track entry.textKey) {
+                        <li class="flex items-start gap-2.5 text-[13.5px] leading-5 text-pi-text">
+                            @switch (entry.type) {
+                                @case ('feat') {
+                                    <span class="mt-0.5 shrink-0 rounded-pi-sm border border-pi-success-border bg-pi-success-bg px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-pi-success-text">
+                                        feat
+                                    </span>
+                                }
+                                @case ('fix') {
+                                    <span class="mt-0.5 shrink-0 rounded-pi-sm border border-pi-warning-border bg-pi-warning-bg px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-pi-warning-text">
+                                        fix
+                                    </span>
+                                }
+                                @case ('docs') {
+                                    <span class="mt-0.5 shrink-0 rounded-pi-sm border border-pi-info-border bg-pi-info-bg px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-pi-info-text">
+                                        docs
+                                    </span>
+                                }
+                                @default {
+                                    <span class="mt-0.5 shrink-0 rounded-pi-sm border border-pi-sweet-border bg-pi-sweet px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-pi-on-sweet">
+                                        perf
+                                    </span>
+                                }
+                            }
+                            <span>{{ entry.textKey | translate }}</span>
+                        </li>
+                    }
+                </ul>
+            </article>
+        }
+    </div>
+</div>

@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@ng-pi/base/button';
+import { IconComponent } from '@ng-pi/base/icon';
 import {
     PI_THEME_DENSITY,
     PI_THEME_MODE,
@@ -17,25 +19,27 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 
 interface IThemeModeOption {
     readonly value: PiThemeMode;
-    readonly label: string;
+    readonly labelKey: string;
 }
 
 interface IThemePresetOption {
     readonly value: PiThemePreset;
-    readonly label: string;
+    readonly labelKey: string;
 }
 
 interface IThemeDensityOption {
     readonly value: PiThemeDensity;
-    readonly label: string;
+    readonly labelKey: string;
 }
 
 @Component({
     selector: 'docs-theme-demo-page',
     imports: [
+        TranslatePipe,
         DemoCardComponent,
         ApiTableComponent,
         ButtonComponent,
+        IconComponent,
         PiColorPicker,
         PiSlider,
         InputComponent,
@@ -48,28 +52,26 @@ export class ThemeDemoPageComponent {
     protected readonly theme = inject(PiThemeService);
 
     protected readonly modeOptions: readonly IThemeModeOption[] = [
-        { value: PI_THEME_MODE.LIGHT, label: 'Light' },
-        { value: PI_THEME_MODE.DARK, label: 'Dark' },
-        { value: PI_THEME_MODE.SYSTEM, label: 'System' },
+        { value: PI_THEME_MODE.LIGHT, labelKey: 'THEME_GUIDE.MODES.LIGHT' },
+        { value: PI_THEME_MODE.DARK, labelKey: 'THEME_GUIDE.MODES.DARK' },
+        { value: PI_THEME_MODE.SYSTEM, labelKey: 'THEME_GUIDE.MODES.SYSTEM' },
     ];
 
     protected readonly densityOptions: readonly IThemeDensityOption[] = [
-        { value: PI_THEME_DENSITY.COMPACT, label: 'Compact' },
-        { value: PI_THEME_DENSITY.DEFAULT, label: 'Default' },
-        { value: PI_THEME_DENSITY.COMFORTABLE, label: 'Comfortable' },
+        { value: PI_THEME_DENSITY.COMPACT, labelKey: 'SHELL.DENSITY_COMPACT' },
+        { value: PI_THEME_DENSITY.DEFAULT, labelKey: 'SHELL.DENSITY_DEFAULT' },
+        { value: PI_THEME_DENSITY.COMFORTABLE, labelKey: 'SHELL.DENSITY_COMFORTABLE' },
     ];
 
     protected readonly presetOptions: readonly IThemePresetOption[] = [
-        { value: PI_THEME_PRESET.MODERN, label: 'Modern' },
-        { value: PI_THEME_PRESET.PIXEL, label: 'Pixel' },
+        { value: PI_THEME_PRESET.MODERN, labelKey: 'SHELL.PRESET_MODERN' },
+        { value: PI_THEME_PRESET.PIXEL, labelKey: 'SHELL.PRESET_PIXEL' },
     ];
 
     protected readonly isPixelPreset = computed(() => this.theme.preset() === PI_THEME_PRESET.PIXEL);
     protected readonly activeColor = computed(() => this.theme.primaryColor() ?? '#6622cc');
     protected readonly activeRadius = computed(() => this.theme.radius() ?? 8);
-    protected readonly radiusLabel = computed(() =>
-        this.isPixelPreset() ? '0px (locked by Pixel preset)' : `${this.activeRadius()}px`
-    );
+    protected readonly radiusValueText = computed(() => `${this.activeRadius()}px`);
 
     protected onPrimaryColorChange(hex: string): void {
         this.theme.setPrimaryColor(hex || null);
@@ -101,12 +103,6 @@ export const appConfig: ApplicationConfig = {
     ],
 };`;
 
-    protected readonly schematicsCode = `# Install and wire theme/base styles + app.config.ts providers automatically
-ng add @ng-pi/base
-
-# Scaffold a Signal-based CRUD table using PiTable, PiModal & PiForm
-ng g @ng-pi/base:crud-table users`;
-
     protected readonly ssrInitCode = `import { PI_THEME_INIT_SCRIPT, getPiThemeInitScript } from '@ng-pi/base/theme';
 
 // Default storage keys ('pi-theme', 'pi-theme-preset', 'pi-theme-density')
@@ -132,49 +128,49 @@ const scriptTag = getPiThemeInitScript({
             kind: 'input',
             type: "'modern' | 'pixel'",
             defaultValue: "'modern'",
-            description: 'Visual token preset applied via data-theme-preset.',
+            description: 'THEME_GUIDE.API.PRESET',
         },
         {
             name: 'density',
             kind: 'input',
             type: "'compact' | 'default' | 'comfortable'",
             defaultValue: "'default'",
-            description: 'Injects --pi-spacing and --pi-control-* heights via data-density.',
+            description: 'THEME_GUIDE.API.DENSITY',
         },
         {
             name: 'primaryColor',
             kind: 'input',
             type: 'string | undefined',
             defaultValue: 'undefined',
-            description: 'Dynamically computes light/dark primary & sweet shades on DOCUMENT.',
+            description: 'THEME_GUIDE.API.PRIMARY_COLOR',
         },
         {
             name: 'radius',
             kind: 'input',
             type: 'number | undefined',
             defaultValue: 'undefined',
-            description: 'Overrides --pi-radius-sm/md/lg/xl dynamically in pixels (modern preset).',
+            description: 'THEME_GUIDE.API.RADIUS',
         },
         {
             name: 'defaultMode',
             kind: 'input',
             type: "'light' | 'dark' | 'system'",
             defaultValue: "'system'",
-            description: 'Initial color mode when no persisted preference exists in localStorage.',
+            description: 'THEME_GUIDE.API.DEFAULT_MODE',
         },
         {
             name: 'updateTheme(update)',
             kind: 'method',
             type: '(update: IPiThemeUpdate) => void',
             defaultValue: '—',
-            description: 'Updates mode, preset, density, primaryColor, and radius in one call.',
+            description: 'THEME_GUIDE.API.UPDATE_THEME',
         },
         {
             name: 'resetCustomTokens()',
             kind: 'method',
             type: '() => void',
             defaultValue: '—',
-            description: 'Clears runtime primaryColor/radius overrides and resets density to default.',
+            description: 'THEME_GUIDE.API.RESET_CUSTOM_TOKENS',
         },
     ];
 }

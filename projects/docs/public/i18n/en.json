@@ -2,6 +2,8 @@
     "SHELL": {
         "TOGGLE_NAV": "Toggle navigation",
         "SWITCH_LANGUAGE": "Switch language",
+        "SWITCH_TO_LIGHT": "Switch to light mode",
+        "SWITCH_TO_DARK": "Switch to dark mode",
         "PRESET_GROUP": "Theme preset",
         "PRESET_MODERN": "Modern",
         "PRESET_PIXEL": "Pixel",
@@ -9,13 +11,26 @@
         "DENSITY_COMPACT": "Compact",
         "DENSITY_DEFAULT": "Default",
         "DENSITY_COMFORTABLE": "Comfortable",
-        "SEARCH_COMPONENTS": "Search components..."
+        "SEARCH_COMPONENTS": "Search docs & components...",
+        "PRIMARY_NAV": "Primary navigation",
+        "TAB_DOCS": "Docs",
+        "TAB_COMPONENTS": "Components"
     },
     "NAV": {
         "TITLE": "Navigation",
+        "DOCS_NAV_LABEL": "Documentation navigation",
+        "COMPONENTS_NAV_LABEL": "Component navigation",
         "OVERVIEW": "Overview",
         "GETTING_STARTED": "Getting Started",
         "THEME_GUIDE": "Theme & Density",
+        "SCHEMATICS_GUIDE": "CLI Schematics & AI Skills",
+        "I18N_GUIDE": "Internationalization (i18n)",
+        "CHANGELOG": "Changelog",
+        "DOCS_GROUPS": {
+            "FUNDAMENTALS": "Introduction",
+            "CUSTOMIZATION": "Customization & Tooling",
+            "RELEASES": "Releases"
+        },
         "EXPAND_ALL": "Expand all categories",
         "COLLAPSE_ALL": "Collapse all categories",
         "CATEGORIES": {
@@ -72,7 +87,17 @@
         "STEP2_DESC": "Import @ng-pi/base/styles/theme.css and base.css, followed by each category stylesheet.",
         "STEP3_TITLE": "3. Configure Sprite Sheets (Optional)",
         "STEP3_DESC": "Register one or more SVG sprite URLs globally using providePiIcon(...).",
-        "ROADMAP_TITLE": "Component Roadmap"
+        "ROADMAP_TITLE": "Component Roadmap",
+        "HIGHLIGHTS": {
+            "PACKAGES_TITLE": "18 Modular Packages",
+            "PACKAGES_DESC": "6 core category packages, 11 standalone widget packages, and @ng-pi/signal with strict one-way dependencies.",
+            "SIGNALS_TITLE": "Zoneless Signals",
+            "SIGNALS_DESC": "Built from the ground up with Angular 22+ Signals, OnPush change detection, and Signal Forms parity.",
+            "TOKENS_TITLE": "Pure Native CSS Tokens",
+            "TOKENS_DESC": "Zero Tailwind runtime dependency inside packages. Customize everything via semantic --pi-* variables.",
+            "SSR_TITLE": "SSR & Hydration Ready",
+            "SSR_DESC": "Full static prerendering support, browser-guarded DOM APIs, and zero-flash theme initialization."
+        }
     },
     "GEO": {
         "COMMON": {
@@ -100,7 +125,7 @@
         },
         "PHONE_INPUT": {
             "TITLE": "Phone Input",
-            "DESC": "International phone number input powered by google-libphonenumber with live AsYouType formatting and E.164 validation metadata.",
+            "DESC": "International phone number input powered by libphonenumber-js with live AsYouType formatting and E.164 validation metadata.",
             "DEMO_TITLE": "Live Formatting & Metadata",
             "DEMO_DESC": "Switch dial-code country and type a phone number to inspect parsed E.164, national, and validity metadata.",
             "STATES_TITLE": "Validation & Disabled States",
@@ -167,6 +192,14 @@
         "BADGE": "Guide · 18 Modular Packages · Pure Native CSS",
         "TITLE": "Getting Started",
         "SUBTITLE": "Install only the category packages you need, load pure native stylesheets in dependency order, and customize theme tokens or translations with zero lock-in.",
+        "QUICK_ADD": {
+            "TITLE": "Quick Start with ng add",
+            "DESC": "Use the official Angular CLI schematic to register base stylesheets in angular.json and wire providePiTheme() + providePiIcon() automatically."
+        },
+        "FIRST_COMPONENT": {
+            "TITLE": "First Component Usage",
+            "DESC": "Import standalone @ng-pi components directly into your component's imports array with zero NgModule boilerplate."
+        },
         "PACKAGES": {
             "TITLE": "1. Architecture & Package Matrix",
             "DESC": "Strict one-way dependency graph: @ng-pi/data-display and @ng-pi/geo depend on @ng-pi/data-entry and @ng-pi/base; @ng-pi/navigation and @ng-pi/feedback depend only on @ng-pi/base.",
@@ -1207,6 +1240,210 @@
             "API_SIZE": "Track height (4px/8px for line) or ring diameter (64px/96px for circle).",
             "API_SHOW_INFO": "Displays percentage readout or status icon.",
             "API_LABEL_POSITION": "Percentage label placement for linear progress bars."
+        }
+    },
+    "THEME_GUIDE": {
+        "BADGE": "@ng-pi/base/theme · Runtime Tokens & Density",
+        "TITLE": "Theme & Density",
+        "SUBTITLE": "Configure visual presets (Modern & Pixel), UI density scales, dynamic primary color palettes, and border radii at runtime via providePiTheme() and PiThemeService.",
+        "MODES": {
+            "LIGHT": "Light",
+            "DARK": "Dark",
+            "SYSTEM": "System"
+        },
+        "PLAYGROUND": {
+            "TITLE": "Live Runtime Theme & Density Playground",
+            "DESC": "Every control below updates CSS custom properties directly on DOCUMENT with full SSR safety.",
+            "COLOR_MODE": "Color Mode",
+            "PRESET": "Preset",
+            "DENSITY": "Density Scale",
+            "PRIMARY_COLOR": "Primary Brand Color",
+            "RADIUS": "Border Radius",
+            "RADIUS_LOCKED": "0px (locked by Pixel preset)",
+            "RESET": "Reset to Defaults",
+            "PREVIEW_TITLE": "Live Token Preview",
+            "PREVIEW_INPUT": "Input scales with active density & radius...",
+            "PREVIEW_PRIMARY": "Primary Action",
+            "PREVIEW_SECONDARY": "Secondary",
+            "PREVIEW_DASHED": "Dashed"
+        },
+        "SSR": {
+            "TITLE": "Zero-Flash SSR Setup",
+            "DESC": "Apply persisted mode, preset, and density before First Paint to eliminate theme FOUC on cold reloads.",
+            "BODY": "Paste the synchronous PI_THEME_INIT_SCRIPT (or customized getPiThemeInitScript()) in <head> before your stylesheets. It sets data-theme, data-theme-preset, data-density, and colorScheme at 0ms while temporarily setting data-pi-no-transition until the next animation frame."
+        },
+        "API": {
+            "PRESET": "Visual token preset applied via data-theme-preset.",
+            "DENSITY": "Injects --pi-spacing and --pi-control-* heights via data-density.",
+            "PRIMARY_COLOR": "Dynamically computes light/dark primary & sweet shades on DOCUMENT.",
+            "RADIUS": "Overrides --pi-radius-sm/md/lg/xl dynamically in pixels (modern preset).",
+            "DEFAULT_MODE": "Initial color mode when no persisted preference exists in localStorage.",
+            "UPDATE_THEME": "Updates mode, preset, density, primaryColor, and radius in one call.",
+            "RESET_CUSTOM_TOKENS": "Clears runtime primaryColor/radius overrides and resets density to default."
+        }
+    },
+    "SCHEMATICS_GUIDE": {
+        "BADGE": "Angular CLI Schematics · AI Agent Skills",
+        "TITLE": "CLI Schematics & AI Skills",
+        "SUBTITLE": "Automate workspace configuration with ng add @ng-pi/base, generate Signal-first CRUD views with ng generate, and equip AI coding assistants with ng-pi-skills.",
+        "NG_ADD": {
+            "TITLE": "1. Automated Setup (ng add @ng-pi/base)",
+            "DESC": "Install @ng-pi/base and wire required global tokens and providers in a single CLI command.",
+            "BULLET_1": "Registers @ng-pi/base/styles/theme.css and base.css in angular.json.",
+            "BULLET_2": "Injects providePiTheme() and providePiIcon() into app.config.ts.",
+            "BULLET_3": "Preserves existing styles and providers cleanly without destructive overwrites."
+        },
+        "CRUD": {
+            "TITLE": "2. Signal CRUD Table Generator (ng generate)",
+            "DESC": "Scaffold a complete standalone feature component using PiTable, PiModal, and PiForm wired to Angular Signals."
+        },
+        "TABLE": {
+            "TITLE": "Schematics & Options",
+            "NG_ADD": "Installs @ng-pi/base, registers theme/base stylesheets, and adds theme/icon providers.",
+            "CRUD_TABLE": "Generates a standalone Signal-based CRUD table component with modal form.",
+            "PRESET": "Default theme preset written into providePiTheme().",
+            "DENSITY": "Default UI density scale written into providePiTheme().",
+            "SPRITE_URL": "Default SVG sprite URL configured for providePiIcon()."
+        },
+        "AI_SKILLS": {
+            "TITLE": "3. ng-pi-skills AI Agent Integration",
+            "DESC": "Give Antigravity, Gemini CLI, Claude Code, and Cursor complete knowledge of all 18 @ng-pi packages, selectors, inputs, outputs, and --pi-* tokens.",
+            "ARD_TITLE": "Machine-Readable Agentic Discovery",
+            "ARD_DESC": "This docs site publishes /llms.txt, /llms-full.txt, and /.well-known/ard.json so AI tools can index up-to-date component APIs automatically.",
+            "MANUAL_TITLE": "Manual Skill Directories"
+        }
+    },
+    "I18N_GUIDE": {
+        "BADGE": "EN / VI Localization · providePiCurrency()",
+        "TITLE": "Internationalization (i18n)",
+        "SUBTITLE": "Build multilingual Angular apps with zero i18n lock-in: combine @ngx-translate/core language switching, providePiCurrency() locale formatting, and @ng-pi/geo [locale] support.",
+        "ZERO_LOCKIN_TITLE": "Zero i18n Framework Lock-in",
+        "ZERO_LOCKIN_DESC": "Every @ng-pi/* component exposes labels, placeholders, and empty states as standard Angular input() signals so they work seamlessly with @ngx-translate/core, @angular/localize, or Transloco.",
+        "LIVE": {
+            "TITLE": "Live EN / VI & Currency Preview",
+            "DESC": "Toggle the docs language below to see active locale metadata and piCurrency pipe formatting update live.",
+            "ACTIVE_LOCALE": "Active Docs Locale",
+            "VND_FORMAT": "VND Formatting",
+            "USD_FORMAT": "USD & Active Locale"
+        },
+        "SWITCHING": {
+            "TITLE": "1. EN / VI Language Switching",
+            "DESC": "Configure @ngx-translate/core with fetch-based HttpClient and manage language persistence SSR-safely with a Signal-backed service."
+        },
+        "CURRENCY": {
+            "TITLE": "2. providePiCurrency() & Locale Configuration",
+            "DESC": "Set application-wide currency defaults (VND, USD, EUR, JPY, KRW) via providePiCurrency() for PiCurrencyDirective and PiCurrencyPipe."
+        },
+        "GEO_LOCALE": {
+            "TITLE": "3. Component & @ng-pi/geo Locale Binding",
+            "DESC": "Pass your active language signal to [locale] on @ng-pi/geo controls (Country Select, Nationality Select, Phone Input, Address) alongside translated UI copy."
+        }
+    },
+    "CHANGELOG_GUIDE": {
+        "BADGE": "Releases · Up to v1.8.0",
+        "TITLE": "Changelog",
+        "SUBTITLE": "Release history and feature highlights across all 18 @ng-pi/* packages and documentation.",
+        "LATEST": "Latest",
+        "RELEASES": {
+            "V180": {
+                "SUMMARY": "NG-ZORRO-style Docs/Components top navigation, arraySignal.at() selector with opt-in cloning, and full currency formatting suite.",
+                "ITEM_1": "Restructured docs with top-level Docs & Components header tabs, mobile drawer switcher, and dedicated EN/VI guides (Overview, Getting Started, Theme & Density, CLI Schematics & AI Skills, i18n, Changelog).",
+                "ITEM_2": "Added arraySignal.at(index, { clone?: boolean }) to @ng-pi/signal/array supporting static & reactive Signal<number> indices, negative indices, default Object.is reference memoization, and opt-in deep cloning via structuredClone + safe recursive fallback.",
+                "ITEM_3": "Added @ng-pi/data-entry/currency with PiCurrencyService, providePiCurrency(), PiCurrencyDirective, and PiCurrencyPipe (VND, USD, EUR, JPY, KRW).",
+                "ITEM_4": "Hardened currency parsing, caching, and cursor UX alongside full SSR/hydration verification."
+            },
+            "V170": {
+                "SUMMARY": "Security, performance, and UI/UX audit hardening across all 18 packages plus agentic discovery manifests.",
+                "ITEM_1": "Completed repository-wide audit enforcing strict constants/utils file separation and DestroyRef cleanup across all packages.",
+                "ITEM_2": "Published /.well-known/ard.json and /.well-known/ai-catalog.json manifests conforming to ARD v1.0 schema.",
+                "ITEM_3": "Resolved security, performance, and demo UX findings across docs and component packages."
+            },
+            "V160": {
+                "SUMMARY": "Introduced @ng-pi/signal as the 18th modular package for reactive array and object state.",
+                "ITEM_1": "Launched @ng-pi/signal with @ng-pi/signal/array (arraySignal) and @ng-pi/signal/object (objectSignal).",
+                "ITEM_2": "Added size signal, JSDoc documentation, and prototype-safe object mutations (patch, setKey, updateKey, omit, reset, clone)."
+            },
+            "V150": {
+                "SUMMARY": "Expanded standalone packages and refined rich text, overlay, and picker interactions.",
+                "ITEM_1": "Added @ng-pi/schedule timeline component and PiRate custom icons/precision support.",
+                "ITEM_2": "Added HTML & JSON output modes to @ng-pi/editor and UX options for PiSelect.",
+                "ITEM_3": "Fixed PiCommand overlay positioning, date-picker hit areas, and sidebar navigation polish."
+            },
+            "V140": {
+                "SUMMARY": "Enterprise data display upgrades and rich navigation/entry widgets.",
+                "ITEM_1": "Upgraded PiTable with virtual scrolling, expandable rows, pinned/resizable columns, and CSV export.",
+                "ITEM_2": "Added PiTree and PiTreeSelect with virtual scroll and Signal Forms parity.",
+                "ITEM_3": "Added PiContextMenu and PiMention components."
+            },
+            "V130": {
+                "SUMMARY": "Modular standalone packages ecosystem and rich media/input components.",
+                "ITEM_1": "Released standalone packages: @ng-pi/command, @ng-pi/rate, @ng-pi/transfer, @ng-pi/calendar, @ng-pi/watermark, @ng-pi/qr, @ng-pi/tour, @ng-pi/otp-input, and @ng-pi/calculator.",
+                "ITEM_2": "Added PiCarousel, PiImage lightbox preview group, and PiTagInput chip input."
+            },
+            "V120": {
+                "SUMMARY": "Angular Signal Forms parity, imperative overlay services, and runtime theme engine.",
+                "ITEM_1": "Added Signal Forms ([formField]) parity across all form controls alongside ControlValueAccessor.",
+                "ITEM_2": "Added PiSlider, PiAutocomplete, PiStatistic, imperative PiModalService / PiDrawerService, and providePiTheme() density & presets."
+            }
+        }
+    },
+    "SIGNAL": {
+        "ARRAY": {
+            "TITLE": "Array Signal",
+            "DESC": "Reactive array state wrapper (arraySignal) with immutable mutations, reactive at(index, { clone? }) selector, computed length & isEmpty signals, and derived filter / find / some / map / slice queries.",
+            "AT_DEMO": {
+                "TITLE": "at(index, { clone? }) — Reference & Opt-In Draft Cloning",
+                "DESC": "Select an item by positive, negative, or reactive Signal<number> index. Defaults to exact reference identity (preserving Angular computed Object.is memoization); pass { clone: true } for an isolated deep copy safe to mutate in forms or modals.",
+                "INDEX_LABEL": "Reactive index Signal",
+                "MUTATE_BTN": "Mutate Cloned Draft",
+                "REF_CARD": "Default Reference · at(index)",
+                "CLONED_CARD": "Opt-In Clone · at(index, { clone: true })",
+                "MUTATED_NOTICE": "Mutated cloned draft (title, done & tags modified):",
+                "SOURCE_UNTOUCHED": "Source item & default reference remain untouched.",
+                "OUT_OF_BOUNDS": "out of bounds",
+                "LAST_ITEM_LABEL": "Static negative index shortcut"
+            },
+            "BASIC_DEMO": {
+                "TITLE": "Interactive Task List",
+                "DESC": "Push, toggle, sort, pop, remove, and clear items while observing reactive length, isEmpty, and filtered computed signals.",
+                "PLACEHOLDER": "Add a new task...",
+                "PUSH": "Push",
+                "SORT": "Sort A–Z",
+                "CLEAR": "Clear",
+                "RESET": "Reset",
+                "TOTAL": "Total",
+                "COMPLETED": "Completed",
+                "PENDING": "Pending",
+                "EMPTY": "No tasks yet. Add one above or click Reset.",
+                "REMOVE": "Remove"
+            },
+            "QUERY_DEMO": {
+                "TITLE": "Reactive Queries (map & slice)",
+                "DESC": "Derived signals update automatically when the underlying array changes.",
+                "MAPPED_TITLES": "Mapped Titles",
+                "TOP_TWO": "Top 2 Slice"
+            },
+            "API": {
+                "ITEMS": "Readonly signal of the current array items.",
+                "LENGTH": "Computed signal tracking items().length.",
+                "IS_EMPTY": "Computed signal tracking items().length === 0.",
+                "SET": "Replaces the array with a shallow copy of items.",
+                "PUSH": "Appends one or more items immutably.",
+                "UNSHIFT": "Prepends one or more items immutably.",
+                "POP": "Removes and returns the last item, or undefined if empty.",
+                "SHIFT": "Removes and returns the first item, or undefined if empty.",
+                "REMOVE": "Removes all items matching predicate(item, index).",
+                "UPDATE_AT": "Replaces the item at index if within bounds.",
+                "SORT": "Sorts a copy of the array using compareFn.",
+                "CLEAR": "Resets the array to [].",
+                "CLONE": "Returns a shallow copy of the current array.",
+                "AT": "Returns a computed signal for the item at index (supports negative indices & Signal<number>), or undefined if out of bounds. Defaults to exact reference (clone: false) for Object.is memoization; pass { clone: true } for a deep clone.",
+                "FILTER": "Returns a computed signal of matching items.",
+                "FIND": "Returns a computed signal of the first matching item.",
+                "SOME": "Returns a computed signal indicating whether any item matches.",
+                "MAP": "Returns a computed signal of mapped items.",
+                "SLICE": "Returns a computed signal of a sliced subarray."
+            }
         }
     }
 }

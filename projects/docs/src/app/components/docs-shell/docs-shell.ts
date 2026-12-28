@@ -20,10 +20,22 @@ import { PiThemeDensity, PiThemePreset } from '@ng-pi/base/theme';
 import { PiTooltipDirective } from '@ng-pi/data-display/tooltip';
 import { IPiCommandGroup, IPiCommandItem, PiCommand } from '@ng-pi/command';
 import { filter } from 'rxjs';
-import { DOCS_NAV_CATEGORIES, IDocsNavItem, getDocsCategoryLabelKey } from '../../data/nav';
+import {
+    DOCS_GUIDE_GROUPS,
+    DOCS_NAV_CATEGORIES,
+    DOCS_SECTION,
+    DocsSection,
+    IDocsGuideNavItem,
+    IDocsNavItem,
+    getDocsCategoryLabelKey,
+} from '../../data/nav';
 import { LanguageService } from '../../services/language.service';
 import { ThemeService } from '../../services/theme.service';
-import { SIDEBAR_EXPANDED_STORAGE_KEY } from './docs-shell.constant';
+import {
+    DEFAULT_COMPONENTS_ROUTE,
+    DEFAULT_DOCS_ROUTE,
+    SIDEBAR_EXPANDED_STORAGE_KEY,
+} from './docs-shell.constant';
 import pkg from '../../../../../../package.json';
 
 interface IDocsNavGroupView {
@@ -36,6 +48,16 @@ interface IDocsNavGroupView {
     readonly inert: '' | null;
     readonly singleItem: IDocsNavItem | null;
     readonly items: ReadonlyArray<IDocsNavItem>;
+}
+
+interface IDocsGuideNavItemView extends IDocsGuideNavItem {
+    readonly isActive: boolean;
+}
+
+interface IDocsGuideNavGroupView {
+    readonly id: string;
+    readonly labelKey: string;
+    readonly items: ReadonlyArray<IDocsGuideNavItemView>;
 }
 
 @Component({
@@ -70,9 +92,48 @@ export class DocsShellComponent {
     protected readonly categories = DOCS_NAV_CATEGORIES;
     protected readonly mobileMenuOpen = signal(false);
     protected readonly desktopSidebarCollapsed = signal(false);
+    protected readonly isDesktopViewport = signal(true);
+    protected readonly isNavExpanded = computed(() =>
+        this.isDesktopViewport() ? !this.desktopSidebarCollapsed() : this.mobileMenuOpen()
+    );
     protected readonly commandLoaded = signal(false);
     protected readonly commandOpen = signal(false);
     protected readonly sidebarRef = viewChild<ElementRef<HTMLElement>>('sidebarRef');
+
+    protected readonly currentPath = signal<string>(this._normalizePath(this._router.url));
+    protected readonly docsTabRoute = signal<string>(DEFAULT_DOCS_ROUTE);
+    protected readonly componentsTabRoute = signal<string>(DEFAULT_COMPONENTS_ROUTE);
+
+    protected readonly activeSection = computed<DocsSection>(() => {
+        const path = this.currentPath();
+        if (path === '/' || path === '/docs' || path.startsWith('/docs/')) {
+            return DOCS_SECTION.DOCS;
+        }
+        return DOCS_SECTION.COMPONENTS;
+    });
+
+    protected readonly isDocsSection = computed(
+        () => this.activeSection() === DOCS_SECTION.DOCS
+    );
+
+    protected readonly isComponentsSection = computed(
+        () => this.activeSection() === DOCS_SECTION.COMPONENTS
+    );
+
+    protected readonly docsNavGroups = computed<ReadonlyArray<IDocsGuideNavGroupView>>(() => {
+        const path = this.currentPath();
+        return DOCS_GUIDE_GROUPS.map((group) => ({
+            id: group.id,
+            labelKey: group.labelKey,
+            items: group.items.map((item) => ({
+                ...item,
+                isActive:
+                    path === item.route ||
+                    path.startsWith(`${item.route}/`) ||
+                    (Boolean(item.matchRoot) && path === '/'),
+            })),
+        }));
+    });
 
     protected readonly commandGroups = computed<readonly IPiCommandGroup[]>(() => {
         if (!this.commandLoaded()) {
@@ -80,17 +141,59 @@ export class DocsShellComponent {
         }
         return [
             {
-                label: 'Guides',
+                label: 'Docs',
                 items: [
-                    { id: '/', label: 'Overview', description: 'Architecture & quick start', icon: 'home' },
-                    { id: '/getting-started', label: 'Getting Started', description: 'Install & setup guide', icon: 'rocket' },
-                    { id: '/guides/theme', label: 'Theme, Density & Schematics', description: 'Runtime providePiTheme & ng add', icon: 'palette', keywords: ['density', 'preset', 'schematics', 'color'] },
+                    {
+                        id: '/docs/overview',
+                        label: 'Overview / Introduction',
+                        description: 'Architecture, 18 packages & Signals',
+                        icon: 'book-open',
+                        keywords: ['overview', 'introduction', 'architecture', 'home'],
+                    },
+                    {
+                        id: '/docs/getting-started',
+                        label: 'Getting Started',
+                        description: 'Install, ng add & first component',
+                        icon: 'rocket',
+                        keywords: ['install', 'setup', 'ng add', 'css'],
+                    },
+                    {
+                        id: '/docs/theme',
+                        label: 'Theme & Density',
+                        description: 'Runtime providePiTheme, presets & tokens',
+                        icon: 'palette',
+                        keywords: ['density', 'preset', 'color', 'dark', 'radius'],
+                    },
+                    {
+                        id: '/docs/schematics',
+                        label: 'CLI Schematics & AI Skills',
+                        description: 'ng add, crud-table & ng-pi-skills',
+                        icon: 'terminal',
+                        keywords: ['schematics', 'cli', 'skills', 'ai', 'llms'],
+                    },
+                    {
+                        id: '/docs/i18n',
+                        label: 'Internationalization (i18n)',
+                        description: 'EN/VI switching, providePiCurrency & geo locale',
+                        icon: 'languages',
+                        keywords: ['i18n', 'translate', 'locale', 'currency', 'vietnamese'],
+                    },
+                    {
+                        id: '/docs/changelog',
+                        label: 'Changelog',
+                        description: 'Release highlights up to v1.8.0',
+                        icon: 'history',
+                        keywords: ['releases', 'version', 'v1.8.0', 'updates'],
+                    },
                 ],
             },
             ...DOCS_NAV_CATEGORIES.map((category) => ({
                 label: category.name,
                 items: category.items
-                    .filter((item): item is IDocsNavItem & { route: string } => Boolean(item.route && item.status === 'ready'))
+                    .filter(
+                        (item): item is IDocsNavItem & { route: string } =>
+                            Boolean(item.route && item.status === 'ready')
+                    )
                     .map((item) => ({
                         id: item.route,
                         label: item.title,
@@ -114,14 +217,28 @@ export class DocsShellComponent {
 
     private _initialScrollDone = false;
     private _scrollTimer: ReturnType<typeof setTimeout> | null = null;
+    private _rafHandle: number | null = null;
     private _idleHandle: number | null = null;
     private _idleFallbackTimer: ReturnType<typeof setTimeout> | null = null;
+    private _desktopMediaQuery: MediaQueryList | null = null;
+    private _desktopMediaListener: ((event: MediaQueryListEvent) => void) | null = null;
 
     constructor() {
+        this._rememberRouteForSection(this.currentPath());
+
         this._destroyRef.onDestroy(() => {
+            if (this._desktopMediaQuery && this._desktopMediaListener) {
+                this._desktopMediaQuery.removeEventListener('change', this._desktopMediaListener);
+                this._desktopMediaQuery = null;
+                this._desktopMediaListener = null;
+            }
             if (this._scrollTimer !== null) {
                 clearTimeout(this._scrollTimer);
                 this._scrollTimer = null;
+            }
+            if (this._rafHandle !== null && typeof cancelAnimationFrame === 'function') {
+                cancelAnimationFrame(this._rafHandle);
+                this._rafHandle = null;
             }
             if (this._idleHandle !== null && typeof cancelIdleCallback === 'function') {
                 cancelIdleCallback(this._idleHandle);
@@ -134,6 +251,20 @@ export class DocsShellComponent {
         });
 
         afterNextRender(() => {
+            if (typeof window.matchMedia === 'function') {
+                const mq = window.matchMedia('(min-width: 1024px)');
+                this.isDesktopViewport.set(mq.matches);
+                const listener = (event: MediaQueryListEvent) => {
+                    this.isDesktopViewport.set(event.matches);
+                    if (event.matches && this.mobileMenuOpen()) {
+                        this.mobileMenuOpen.set(false);
+                    }
+                };
+                mq.addEventListener('change', listener);
+                this._desktopMediaQuery = mq;
+                this._desktopMediaListener = listener;
+            }
+
             const runRestore = () => {
                 this._idleHandle = null;
                 this._idleFallbackTimer = null;
@@ -141,9 +272,7 @@ export class DocsShellComponent {
                 const restored = this._restoreExpandedCategories();
                 const autoExpanded = this._expandCategoryForUrl(this._router.url);
                 if (restored || autoExpanded) {
-                    requestAnimationFrame(() => {
-                        this._scrollActiveIntoView('instant', false);
-                    });
+                    this._scheduleScrollIntoView('instant', false);
                     return;
                 }
                 this._scrollActiveIntoView('instant', false);
@@ -162,6 +291,9 @@ export class DocsShellComponent {
                 takeUntilDestroyed(this._destroyRef)
             )
             .subscribe((event) => {
+                const normalized = this._normalizePath(event.urlAfterRedirects);
+                this.currentPath.set(normalized);
+                this._rememberRouteForSection(normalized);
                 this.mobileMenuOpen.set(false);
                 const expanded = this._expandCategoryForUrl(event.urlAfterRedirects);
                 if (!this._initialScrollDone || !isPlatformBrowser(this._platformId)) return;
@@ -175,9 +307,7 @@ export class DocsShellComponent {
                     }, 200);
                     return;
                 }
-                requestAnimationFrame(() => {
-                    this._scrollActiveIntoView('smooth', true);
-                });
+                this._scheduleScrollIntoView('smooth', true);
             });
     }
 
@@ -218,11 +348,11 @@ export class DocsShellComponent {
         const base =
             'docs-sidebar shrink-0 border-pi-border bg-pi-surface overflow-y-auto overscroll-contain';
         const mobile = this.mobileMenuOpen()
-            ? 'fixed top-14 bottom-0 start-0 z-40 h-[calc(100dvh-3.5rem)] w-60 border-e px-3 py-4.5 translate-x-0 opacity-100 visible pointer-events-auto shadow-lg'
-            : 'fixed top-14 bottom-0 start-0 z-40 h-[calc(100dvh-3.5rem)] w-60 border-e px-3 py-4.5 -translate-x-full opacity-0 invisible pointer-events-none';
+            ? 'fixed top-14 bottom-0 start-0 z-40 h-[calc(100dvh-3.5rem)] w-64 border-e px-3 py-4.5 translate-x-0 opacity-100 visible pointer-events-auto shadow-lg'
+            : 'fixed top-14 bottom-0 start-0 z-40 h-[calc(100dvh-3.5rem)] w-64 border-e px-3 py-4.5 -translate-x-full opacity-0 invisible pointer-events-none';
         const desktop = this.desktopSidebarCollapsed()
             ? 'lg:sticky lg:top-14 lg:bottom-auto lg:z-auto lg:h-[calc(100dvh-3.5rem)] lg:w-0 lg:px-0 lg:py-4.5 lg:border-e-0 lg:overflow-hidden lg:translate-x-0 lg:opacity-0 lg:invisible lg:pointer-events-none lg:shadow-none'
-            : 'lg:sticky lg:top-14 lg:bottom-auto lg:z-auto lg:h-[calc(100dvh-3.5rem)] lg:w-60 lg:px-3 lg:py-4.5 lg:border-e lg:translate-x-0 lg:opacity-100 lg:visible lg:pointer-events-auto lg:shadow-none';
+            : 'lg:sticky lg:top-14 lg:bottom-auto lg:z-auto lg:h-[calc(100dvh-3.5rem)] lg:w-64 lg:px-3 lg:py-4.5 lg:border-e lg:translate-x-0 lg:opacity-100 lg:visible lg:pointer-events-auto lg:shadow-none';
         return `${base} ${mobile} ${desktop}`;
     });
 
@@ -234,7 +364,10 @@ export class DocsShellComponent {
     });
 
     protected onToggleMenu(): void {
-        if (isPlatformBrowser(this._platformId) && window.matchMedia('(min-width: 1024px)').matches) {
+        if (
+            isPlatformBrowser(this._platformId) &&
+            window.matchMedia('(min-width: 1024px)').matches
+        ) {
             this.desktopSidebarCollapsed.update((collapsed) => !collapsed);
             return;
         }
@@ -307,6 +440,18 @@ export class DocsShellComponent {
         this._persistExpandedCategories(next);
     }
 
+    private _rememberRouteForSection(path: string): void {
+        if (path === '/' || path === '/docs') {
+            this.docsTabRoute.set(DEFAULT_DOCS_ROUTE);
+            return;
+        }
+        if (path.startsWith('/docs/')) {
+            this.docsTabRoute.set(path);
+            return;
+        }
+        this.componentsTabRoute.set(path);
+    }
+
     private _restoreExpandedCategories(): boolean {
         if (!isPlatformBrowser(this._platformId)) return false;
         try {
@@ -328,7 +473,10 @@ export class DocsShellComponent {
     private _persistExpandedCategories(expanded: ReadonlySet<string>): void {
         if (!isPlatformBrowser(this._platformId)) return;
         try {
-            localStorage.setItem(SIDEBAR_EXPANDED_STORAGE_KEY, JSON.stringify(Array.from(expanded)));
+            localStorage.setItem(
+                SIDEBAR_EXPANDED_STORAGE_KEY,
+                JSON.stringify(Array.from(expanded))
+            );
         } catch {
             // Storage unavailable; keep expanded state in memory.
         }
@@ -368,6 +516,19 @@ export class DocsShellComponent {
             return withoutQuery.slice(0, -1);
         }
         return withoutQuery || '/';
+    }
+
+    private _scheduleScrollIntoView(behavior: ScrollBehavior, onlyIfOutOfView: boolean): void {
+        if (!isPlatformBrowser(this._platformId) || typeof requestAnimationFrame !== 'function') {
+            return;
+        }
+        if (this._rafHandle !== null && typeof cancelAnimationFrame === 'function') {
+            cancelAnimationFrame(this._rafHandle);
+        }
+        this._rafHandle = requestAnimationFrame(() => {
+            this._rafHandle = null;
+            this._scrollActiveIntoView(behavior, onlyIfOutOfView);
+        });
     }
 
     private _scrollActiveIntoView(behavior: ScrollBehavior, onlyIfOutOfView: boolean): void {

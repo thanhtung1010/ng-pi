@@ -2,6 +2,8 @@
     "SHELL": {
         "TOGGLE_NAV": "Bật/tắt thanh điều hướng",
         "SWITCH_LANGUAGE": "Đổi ngôn ngữ",
+        "SWITCH_TO_LIGHT": "Chuyển sang chế độ sáng",
+        "SWITCH_TO_DARK": "Chuyển sang chế độ tối",
         "PRESET_GROUP": "Bộ chủ đề",
         "PRESET_MODERN": "Hiện đại",
         "PRESET_PIXEL": "Pixel",
@@ -9,13 +11,26 @@
         "DENSITY_COMPACT": "Gọn",
         "DENSITY_DEFAULT": "Mặc định",
         "DENSITY_COMFORTABLE": "Thoáng",
-        "SEARCH_COMPONENTS": "Tìm thành phần..."
+        "SEARCH_COMPONENTS": "Tìm tài liệu & thành phần...",
+        "PRIMARY_NAV": "Điều hướng chính",
+        "TAB_DOCS": "Tài liệu",
+        "TAB_COMPONENTS": "Thành phần"
     },
     "NAV": {
         "TITLE": "Điều hướng",
+        "DOCS_NAV_LABEL": "Điều hướng tài liệu",
+        "COMPONENTS_NAV_LABEL": "Điều hướng thành phần",
         "OVERVIEW": "Tổng quan",
         "GETTING_STARTED": "Bắt đầu",
         "THEME_GUIDE": "Chủ đề & Mật độ",
+        "SCHEMATICS_GUIDE": "CLI Schematics & AI Skills",
+        "I18N_GUIDE": "Đa ngôn ngữ (i18n)",
+        "CHANGELOG": "Nhật ký thay đổi",
+        "DOCS_GROUPS": {
+            "FUNDAMENTALS": "Giới thiệu",
+            "CUSTOMIZATION": "Tùy biến & Công cụ",
+            "RELEASES": "Phát hành"
+        },
         "EXPAND_ALL": "Mở rộng tất cả danh mục",
         "COLLAPSE_ALL": "Thu gọn tất cả danh mục",
         "CATEGORIES": {
@@ -72,7 +87,17 @@
         "STEP2_DESC": "Import @ng-pi/base/styles/theme.css và base.css trước, sau đó import stylesheet của từng danh mục.",
         "STEP3_TITLE": "3. Cấu hình Sprite Sheets (Tuỳ chọn)",
         "STEP3_DESC": "Đăng ký toàn cục một hoặc nhiều URL SVG sprite bằng providePiIcon(...).",
-        "ROADMAP_TITLE": "Lộ trình thành phần"
+        "ROADMAP_TITLE": "Lộ trình thành phần",
+        "HIGHLIGHTS": {
+            "PACKAGES_TITLE": "18 Gói Mô-đun",
+            "PACKAGES_DESC": "6 gói danh mục cốt lõi, 11 gói widget độc lập và @ng-pi/signal với đồ thị phụ thuộc một chiều.",
+            "SIGNALS_TITLE": "Zoneless Signals",
+            "SIGNALS_DESC": "Xây dựng hoàn toàn với Angular 22+ Signals, OnPush và tương thích đầy đủ Angular Signal Forms.",
+            "TOKENS_TITLE": "CSS Thuần & Token",
+            "TOKENS_DESC": "Không phụ thuộc Tailwind bên trong thư viện. Tùy biến toàn bộ qua các biến ngữ nghĩa --pi-*.",
+            "SSR_TITLE": "Sẵn sàng SSR & Hydration",
+            "SSR_DESC": "Hỗ trợ prerender tĩnh, bảo vệ API DOM an toàn SSR và khởi tạo chủ đề không nhấp nháy."
+        }
     },
     "GEO": {
         "COMMON": {
@@ -100,7 +125,7 @@
         },
         "PHONE_INPUT": {
             "TITLE": "Nhập Số điện thoại",
-            "DESC": "Trường nhập số điện thoại quốc tế dùng google-libphonenumber với định dạng trực tiếp và metadata chuẩn E.164.",
+            "DESC": "Trường nhập số điện thoại quốc tế dùng libphonenumber-js với định dạng trực tiếp và metadata chuẩn E.164.",
             "DEMO_TITLE": "Định dạng Trực tiếp & Metadata",
             "DEMO_DESC": "Đổi mã quốc gia và nhập số điện thoại để xem kết quả phân tích E.164 và trạng thái hợp lệ.",
             "STATES_TITLE": "Trạng thái Lỗi & Vô hiệu hoá",
@@ -167,6 +192,14 @@
         "BADGE": "Hướng dẫn · 18 Gói Mô-đun · Pure Native CSS",
         "TITLE": "Bắt đầu sử dụng",
         "SUBTITLE": "Chỉ cài đặt những gói bạn cần, import CSS thuần theo đúng thứ tự phụ thuộc và tùy biến design token hoặc đa ngôn ngữ linh hoạt.",
+        "QUICK_ADD": {
+            "TITLE": "Cài đặt nhanh bằng ng add",
+            "DESC": "Sử dụng Angular CLI schematic chính thức để tự động đăng ký stylesheet trong angular.json và thêm providePiTheme() + providePiIcon()."
+        },
+        "FIRST_COMPONENT": {
+            "TITLE": "Sử dụng Component đầu tiên",
+            "DESC": "Import trực tiếp các standalone component của @ng-pi vào mảng imports mà không cần NgModule."
+        },
         "PACKAGES": {
             "TITLE": "1. Kiến trúc & Danh sách Gói",
             "DESC": "Đồ thị phụ thuộc một chiều chặt chẽ: @ng-pi/data-display và @ng-pi/geo phụ thuộc vào @ng-pi/data-entry và @ng-pi/base; @ng-pi/navigation và @ng-pi/feedback chỉ phụ thuộc vào @ng-pi/base.",
@@ -1207,6 +1240,210 @@
             "API_SIZE": "Độ dày rãnh (4px/8px cho dạng thanh) hoặc đường kính vòng (64px/96px cho dạng tròn).",
             "API_SHOW_INFO": "Hiển thị số phần trăm hoặc biểu tượng trạng thái.",
             "API_LABEL_POSITION": "Vị trí nhãn phần trăm cho thanh tiến trình tuyến tính."
+        }
+    },
+    "THEME_GUIDE": {
+        "BADGE": "@ng-pi/base/theme · Token & Mật độ lúc chạy",
+        "TITLE": "Chủ đề & Mật độ",
+        "SUBTITLE": "Cấu hình bộ giao diện (Hiện đại & Pixel), thang mật độ UI, bảng màu chính động và bo góc lúc chạy thông qua providePiTheme() và PiThemeService.",
+        "MODES": {
+            "LIGHT": "Sáng",
+            "DARK": "Tối",
+            "SYSTEM": "Hệ thống"
+        },
+        "PLAYGROUND": {
+            "TITLE": "Trình thử nghiệm Chủ đề & Mật độ Trực tiếp",
+            "DESC": "Mọi điều khiển bên dưới cập nhật trực tiếp biến CSS trên DOCUMENT an toàn với SSR.",
+            "COLOR_MODE": "Chế độ màu",
+            "PRESET": "Bộ chủ đề",
+            "DENSITY": "Thang mật độ",
+            "PRIMARY_COLOR": "Màu thương hiệu chính",
+            "RADIUS": "Độ bo góc",
+            "RADIUS_LOCKED": "0px (cố định bởi bộ Pixel)",
+            "RESET": "Khôi phục mặc định",
+            "PREVIEW_TITLE": "Xem trước Token trực tiếp",
+            "PREVIEW_INPUT": "Ô nhập tự co giãn theo mật độ & bo góc...",
+            "PREVIEW_PRIMARY": "Hành động chính",
+            "PREVIEW_SECONDARY": "Phụ",
+            "PREVIEW_DASHED": "Nét đứt"
+        },
+        "SSR": {
+            "TITLE": "Thiết lập SSR không nhấp nháy (Zero-Flash)",
+            "DESC": "Áp dụng chế độ màu, bộ chủ đề và mật độ đã lưu trước lần vẽ đầu tiên để loại bỏ FOUC khi tải lại trang.",
+            "BODY": "Đặt đoạn script đồng bộ PI_THEME_INIT_SCRIPT (hoặc getPiThemeInitScript() tuỳ biến) vào thẻ <head> trước các stylesheet. Script thiết lập data-theme, data-theme-preset, data-density và colorScheme ngay ở 0ms đồng thời gắn tạm data-pi-no-transition cho đến khung hình tiếp theo."
+        },
+        "API": {
+            "PRESET": "Bộ token giao diện áp dụng qua thuộc tính data-theme-preset.",
+            "DENSITY": "Áp dụng --pi-spacing và chiều cao --pi-control-* qua thuộc tính data-density.",
+            "PRIMARY_COLOR": "Tự động tính các sắc độ màu chính & sweet cho sáng/tối trên DOCUMENT.",
+            "RADIUS": "Ghi đè động --pi-radius-sm/md/lg/xl theo pixel (bộ Hiện đại).",
+            "DEFAULT_MODE": "Chế độ màu ban đầu khi chưa có tuỳ chọn lưu trong localStorage.",
+            "UPDATE_THEME": "Cập nhật đồng thời mode, preset, density, primaryColor và radius trong một lần gọi.",
+            "RESET_CUSTOM_TOKENS": "Xoá ghi đè primaryColor/radius lúc chạy và đặt lại mật độ về mặc định."
+        }
+    },
+    "SCHEMATICS_GUIDE": {
+        "BADGE": "Angular CLI Schematics · Kỹ năng AI Agent",
+        "TITLE": "CLI Schematics & AI Skills",
+        "SUBTITLE": "Tự động hoá cấu hình dự án với ng add @ng-pi/base, sinh nhanh bảng CRUD theo Signals với ng generate và trang bị ng-pi-skills cho các trợ lý AI.",
+        "NG_ADD": {
+            "TITLE": "1. Cài đặt tự động (ng add @ng-pi/base)",
+            "DESC": "Cài đặt @ng-pi/base và tự động khai báo token CSS cùng các provider cần thiết chỉ bằng một lệnh CLI.",
+            "BULLET_1": "Tự động đăng ký @ng-pi/base/styles/theme.css và base.css vào angular.json.",
+            "BULLET_2": "Tự động thêm providePiTheme() và providePiIcon() vào app.config.ts.",
+            "BULLET_3": "Giữ nguyên các stylesheet và provider hiện có mà không ghi đè phá vỡ cấu hình."
+        },
+        "CRUD": {
+            "TITLE": "2. Trình tạo bảng CRUD Signal (ng generate)",
+            "DESC": "Tạo nhanh component CRUD độc lập kết hợp PiTable, PiModal và PiForm sử dụng Angular Signals."
+        },
+        "TABLE": {
+            "TITLE": "Danh sách Schematic & Tùy chọn",
+            "NG_ADD": "Cài đặt @ng-pi/base, đăng ký stylesheet theme/base và thêm provider chủ đề/icon.",
+            "CRUD_TABLE": "Tạo standalone component bảng CRUD dùng Signals kèm modal nhập liệu.",
+            "PRESET": "Bộ chủ đề mặc định được ghi vào providePiTheme().",
+            "DENSITY": "Thang mật độ UI mặc định được ghi vào providePiTheme().",
+            "SPRITE_URL": "Đường dẫn SVG sprite mặc định cấu hình cho providePiIcon()."
+        },
+        "AI_SKILLS": {
+            "TITLE": "3. Tích hợp AI Agent ng-pi-skills",
+            "DESC": "Cung cấp cho Antigravity, Gemini CLI, Claude Code và Cursor đầy đủ thông tin về 18 gói @ng-pi, selector, input, output và token --pi-*.",
+            "ARD_TITLE": "Khám phá tài liệu tự động cho Agent (ARD)",
+            "ARD_DESC": "Trang tài liệu cung cấp /llms.txt, /llms-full.txt và /.well-known/ard.json giúp công cụ AI luôn đọc được API thành phần mới nhất.",
+            "MANUAL_TITLE": "Thư mục cài đặt thủ công"
+        }
+    },
+    "I18N_GUIDE": {
+        "BADGE": "Đa ngôn ngữ EN / VI · providePiCurrency()",
+        "TITLE": "Đa ngôn ngữ (i18n)",
+        "SUBTITLE": "Xây dựng ứng dụng Angular đa ngôn ngữ không ràng buộc thư viện: kết hợp chuyển đổi EN/VI với @ngx-translate/core, cấu hình tiền tệ providePiCurrency() và [locale] của @ng-pi/geo.",
+        "ZERO_LOCKIN_TITLE": "Không phụ thuộc cố định vào thư viện i18n",
+        "ZERO_LOCKIN_DESC": "Mọi thành phần @ng-pi/* đều phơi bày nhãn, placeholder và trạng thái rỗng dưới dạng input() chuẩn của Angular nên tương thích tốt với @ngx-translate/core, @angular/localize hoặc Transloco.",
+        "LIVE": {
+            "TITLE": "Xem trước trực tiếp EN / VI & Tiền tệ",
+            "DESC": "Chuyển đổi ngôn ngữ trang tài liệu bên dưới để xem locale hiện tại và định dạng piCurrency cập nhật trực tiếp.",
+            "ACTIVE_LOCALE": "Ngôn ngữ đang hoạt động",
+            "VND_FORMAT": "Định dạng VND",
+            "USD_FORMAT": "USD & Theo ngôn ngữ"
+        },
+        "SWITCHING": {
+            "TITLE": "1. Chuyển đổi ngôn ngữ EN / VI",
+            "DESC": "Cấu hình @ngx-translate/core với HttpClient fetch và lưu trạng thái ngôn ngữ an toàn SSR bằng service sử dụng Signal."
+        },
+        "CURRENCY": {
+            "TITLE": "2. providePiCurrency() & Cấu hình Locale",
+            "DESC": "Thiết lập tiền tệ mặc định toàn ứng dụng (VND, USD, EUR, JPY, KRW) qua providePiCurrency() cho PiCurrencyDirective và PiCurrencyPipe."
+        },
+        "GEO_LOCALE": {
+            "TITLE": "3. Đồng bộ Locale cho Thành phần & @ng-pi/geo",
+            "DESC": "Truyền signal ngôn ngữ hiện tại vào [locale] của các control @ng-pi/geo (Chọn Quốc gia, Quốc tịch, Số điện thoại, Địa chỉ) kết hợp bản dịch giao diện."
+        }
+    },
+    "CHANGELOG_GUIDE": {
+        "BADGE": "Phiên bản · Đến v1.8.0",
+        "TITLE": "Nhật ký thay đổi",
+        "SUBTITLE": "Lịch sử phát hành và các điểm nhấn tính năng mới trên toàn bộ 18 gói @ng-pi/* và hệ thống tài liệu.",
+        "LATEST": "Mới nhất",
+        "RELEASES": {
+            "V180": {
+                "SUMMARY": "Thanh tab Tài liệu / Thành phần phong cách NG-ZORRO, bộ chọn arraySignal.at() hỗ trợ nhân bản tuỳ chọn và bộ công cụ tiền tệ hoàn chỉnh.",
+                "ITEM_1": "Tái cấu trúc tài liệu với tab Tài liệu & Thành phần trên thanh header, bộ chuyển đổi trong drawer di động và 6 trang hướng dẫn song ngữ EN/VI (Tổng quan, Bắt đầu, Chủ đề & Mật độ, CLI Schematics & AI Skills, Đa ngôn ngữ, Nhật ký thay đổi).",
+                "ITEM_2": "Thêm arraySignal.at(index, { clone?: boolean }) vào @ng-pi/signal/array hỗ trợ chỉ số tĩnh và Signal<number> phản ứng, chỉ số âm, giữ nguyên tham chiếu Object.is mặc định và tuỳ chọn nhân bản sâu bằng structuredClone kèm cơ chế đệ quy an toàn.",
+                "ITEM_3": "Thêm @ng-pi/data-entry/currency gồm PiCurrencyService, providePiCurrency(), PiCurrencyDirective và PiCurrencyPipe (VND, USD, EUR, JPY, KRW).",
+                "ITEM_4": "Tăng cường bảo mật phân tích chuỗi tiền tệ, tối ưu cache và trải nghiệm con trỏ nhập liệu cùng kiểm chứng SSR/hydration đầy đủ."
+            },
+            "V170": {
+                "SUMMARY": "Kiểm toán bảo mật, hiệu năng và trải nghiệm UI/UX trên cả 18 gói cùng manifest khám phá cho AI Agent.",
+                "ITEM_1": "Hoàn tất rà soát toàn kho mã nguồn, tách bạch hằng số/tiện ích và đảm bảo dọn dẹp DestroyRef ở mọi gói.",
+                "ITEM_2": "Phát hành /.well-known/ard.json và /.well-known/ai-catalog.json chuẩn ARD v1.0.",
+                "ITEM_3": "Khắc phục các vấn đề về bảo mật, hiệu năng và UX trên trang demo và các gói thành phần."
+            },
+            "V160": {
+                "SUMMARY": "Ra mắt @ng-pi/signal — gói mô-đun thứ 18 cho quản lý trạng thái mảng và đối tượng theo Signals.",
+                "ITEM_1": "Phát hành @ng-pi/signal với @ng-pi/signal/array (arraySignal) và @ng-pi/signal/object (objectSignal).",
+                "ITEM_2": "Bổ sung signal size, tài liệu JSDoc và các thao tác đối tượng chống prototype pollution (patch, setKey, updateKey, omit, reset, clone)."
+            },
+            "V150": {
+                "SUMMARY": "Mở rộng các gói độc lập và tinh chỉnh trình soạn thảo, overlay cùng bộ chọn ngày.",
+                "ITEM_1": "Thêm gói @ng-pi/schedule dạng dòng thời gian và hỗ trợ biểu tượng/độ chính xác tùy biến cho PiRate.",
+                "ITEM_2": "Thêm chế độ xuất HTML & JSON cho @ng-pi/editor và các tùy chọn UX mới cho PiSelect.",
+                "ITEM_3": "Sửa vị trí overlay PiCommand, vùng bấm bộ chọn ngày và hoàn thiện thanh điều hướng."
+            },
+            "V140": {
+                "SUMMARY": "Nâng cấp hiển thị dữ liệu doanh nghiệp cùng các widget điều hướng và nhập liệu nâng cao.",
+                "ITEM_1": "Nâng cấp PiTable với cuộn ảo, hàng mở rộng, cột ghim/thay đổi kích thước và xuất CSV.",
+                "ITEM_2": "Thêm PiTree và PiTreeSelect hỗ trợ cuộn ảo và tương thích Signal Forms.",
+                "ITEM_3": "Thêm thành phần PiContextMenu và PiMention."
+            },
+            "V130": {
+                "SUMMARY": "Hệ sinh thái các gói thành phần độc lập và widget đa phương tiện / nhập liệu.",
+                "ITEM_1": "Phát hành các gói độc lập: @ng-pi/command, @ng-pi/rate, @ng-pi/transfer, @ng-pi/calendar, @ng-pi/watermark, @ng-pi/qr, @ng-pi/tour, @ng-pi/otp-input và @ng-pi/calculator.",
+                "ITEM_2": "Thêm PiCarousel, thư viện xem ảnh PiImage lightbox và PiTagInput."
+            },
+            "V120": {
+                "SUMMARY": "Tương thích Angular Signal Forms, dịch vụ overlay chủ động và hệ thống chủ đề lúc chạy.",
+                "ITEM_1": "Hỗ trợ đồng thời Signal Forms ([formField]) và ControlValueAccessor trên toàn bộ control nhập liệu.",
+                "ITEM_2": "Thêm PiSlider, PiAutocomplete, PiStatistic, PiModalService / PiDrawerService chủ động và providePiTheme() với mật độ & bộ chủ đề."
+            }
+        }
+    },
+    "SIGNAL": {
+        "ARRAY": {
+            "TITLE": "Array Signal",
+            "DESC": "Trình bao trạng thái mảng phản ứng (arraySignal) hỗ trợ cập nhật bất biến, bộ chọn phản ứng at(index, { clone? }), các signal tính toán length & isEmpty cùng truy vấn filter / find / some / map / slice.",
+            "AT_DEMO": {
+                "TITLE": "at(index, { clone? }) — Tham chiếu mặc định & Nhân bản nháp tuỳ chọn",
+                "DESC": "Chọn phần tử theo chỉ số dương, âm hoặc Signal<number> phản ứng. Mặc định trả về đúng tham chiếu gốc (bảo toàn memoization Object.is của computed); truyền { clone: true } khi cần bản sao sâu tách biệt để chỉnh sửa trên form hoặc modal.",
+                "INDEX_LABEL": "Signal chỉ số phản ứng",
+                "MUTATE_BTN": "Thử sửa bản nháp nhân bản",
+                "REF_CARD": "Tham chiếu · at(index)",
+                "CLONED_CARD": "Nhân bản · at(index, { clone: true })",
+                "MUTATED_NOTICE": "Bản nháp nhân bản đã bị chỉnh sửa (title, done & tags):",
+                "SOURCE_UNTOUCHED": "Phần tử gốc & tham chiếu mặc định vẫn hoàn toàn nguyên vẹn.",
+                "OUT_OF_BOUNDS": "ngoài phạm vi",
+                "LAST_ITEM_LABEL": "Chỉ số âm tĩnh lấy phần tử cuối"
+            },
+            "BASIC_DEMO": {
+                "TITLE": "Danh sách công việc tương tác",
+                "DESC": "Thêm, đổi trạng thái, sắp xếp, pop, xóa và làm trống danh sách trong khi theo dõi các computed signal length, isEmpty và filter.",
+                "PLACEHOLDER": "Thêm công việc mới...",
+                "PUSH": "Thêm (Push)",
+                "SORT": "Sắp xếp A–Z",
+                "CLEAR": "Xóa hết",
+                "RESET": "Khôi phục",
+                "TOTAL": "Tổng",
+                "COMPLETED": "Hoàn thành",
+                "PENDING": "Đang chờ",
+                "EMPTY": "Chưa có công việc nào. Hãy thêm mới hoặc bấm Khôi phục.",
+                "REMOVE": "Xóa"
+            },
+            "QUERY_DEMO": {
+                "TITLE": "Truy vấn phản ứng (map & slice)",
+                "DESC": "Các signal dẫn xuất tự động cập nhật mỗi khi mảng gốc thay đổi.",
+                "MAPPED_TITLES": "Danh sách tiêu đề (map)",
+                "TOP_TWO": "2 phần tử đầu (slice)"
+            },
+            "API": {
+                "ITEMS": "Signal chỉ đọc chứa mảng phần tử hiện tại.",
+                "LENGTH": "Computed signal theo dõi items().length.",
+                "IS_EMPTY": "Computed signal theo dõi items().length === 0.",
+                "SET": "Thay thế toàn bộ mảng bằng một bản sao nông của items.",
+                "PUSH": "Thêm một hoặc nhiều phần tử vào cuối mảng bất biến.",
+                "UNSHIFT": "Thêm một hoặc nhiều phần tử vào đầu mảng bất biến.",
+                "POP": "Xóa và trả về phần tử cuối cùng, hoặc undefined nếu mảng rỗng.",
+                "SHIFT": "Xóa và trả về phần tử đầu tiên, hoặc undefined nếu mảng rỗng.",
+                "REMOVE": "Xóa tất cả phần tử thỏa điều kiện predicate(item, index).",
+                "UPDATE_AT": "Thay thế phần tử tại vị trí index nếu nằm trong phạm vi.",
+                "SORT": "Sắp xếp một bản sao của mảng bằng hàm compareFn.",
+                "CLEAR": "Đặt lại mảng thành [].",
+                "CLONE": "Trả về một bản sao nông của mảng hiện tại.",
+                "AT": "Trả về computed signal cho phần tử tại index (hỗ trợ chỉ số âm & Signal<number>), hoặc undefined nếu vượt biên. Mặc định trả về tham chiếu gốc (clone: false) để bảo toàn Object.is; truyền { clone: true } để nhận bản sao sâu.",
+                "FILTER": "Trả về computed signal gồm các phần tử thỏa predicate.",
+                "FIND": "Trả về computed signal chứa phần tử đầu tiên thỏa predicate.",
+                "SOME": "Trả về computed signal cho biết có phần tử nào thỏa predicate hay không.",
+                "MAP": "Trả về computed signal gồm các phần tử đã biến đổi qua mapper.",
+                "SLICE": "Trả về computed signal chứa mảng con cắt từ start đến end."
+            }
         }
     }
 }

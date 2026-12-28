@@ -1,0 +1,122 @@
+<div class="space-y-8">
+    <header class="space-y-2">
+        <div class="inline-flex items-center gap-2 rounded-full border border-pi-sweet-border bg-pi-sweet px-3 py-1 text-xs font-medium text-pi-on-sweet">
+            <pi-icon name="languages" [size]="14" />
+            <span>{{ 'I18N_GUIDE.BADGE' | translate }}</span>
+        </div>
+        <h1 class="text-3xl leading-9.5 font-bold tracking-[-0.015em] text-pi-text">
+            {{ 'I18N_GUIDE.TITLE' | translate }}
+        </h1>
+        <p class="max-w-3xl text-[15px] leading-5.5 text-pi-text-secondary">
+            {{ 'I18N_GUIDE.SUBTITLE' | translate }}
+        </p>
+    </header>
+
+    <pi-alert
+        type="info"
+        showIcon
+        [title]="'I18N_GUIDE.ZERO_LOCKIN_TITLE' | translate"
+        [description]="'I18N_GUIDE.ZERO_LOCKIN_DESC' | translate"
+    />
+
+    <!-- Live Language & Currency Locale Preview -->
+    <section class="space-y-4 rounded-pi-xl border border-pi-border bg-pi-surface p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5">
+                <h2 class="text-base font-semibold text-pi-text">
+                    {{ 'I18N_GUIDE.LIVE.TITLE' | translate }}
+                </h2>
+                <p class="text-xs text-pi-text-secondary">
+                    {{ 'I18N_GUIDE.LIVE.DESC' | translate }}
+                </p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button
+                    pi-button
+                    type="button"
+                    size="sm"
+                    [variant]="languageService.isEnglish() ? 'primary' : 'default'"
+                    (click)="onSelectLang('en')"
+                >
+                    English (EN)
+                </button>
+                <button
+                    pi-button
+                    type="button"
+                    size="sm"
+                    [variant]="languageService.isVietnamese() ? 'primary' : 'default'"
+                    (click)="onSelectLang('vi')"
+                >
+                    Tiếng Việt (VI)
+                </button>
+            </div>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-3">
+            <pi-card class="block min-w-0" [title]="'I18N_GUIDE.LIVE.ACTIVE_LOCALE' | translate">
+                <div class="font-mono text-sm font-semibold text-pi-highlight">
+                    {{ activeLocaleLabel() }}
+                </div>
+            </pi-card>
+            <pi-card class="block min-w-0" [title]="'I18N_GUIDE.LIVE.VND_FORMAT' | translate">
+                <div class="font-mono text-sm font-semibold text-pi-text">
+                    {{ sampleAmount() | piCurrency: 'VND' }}
+                </div>
+                <div class="mt-1 font-mono text-xs text-pi-text-muted">
+                    Compact: {{ sampleAmount() | piCurrency: 'VND': true }}
+                </div>
+            </pi-card>
+            <pi-card class="block min-w-0" [title]="'I18N_GUIDE.LIVE.USD_FORMAT' | translate">
+                <div class="font-mono text-sm font-semibold text-pi-text">
+                    {{ usdAmount() | piCurrency: 'USD' }}
+                </div>
+                <div class="mt-1 font-mono text-xs text-pi-text-muted">
+                    Default ({{ activeCurrencyCode() }}): {{ sampleAmount() | piCurrency: activeCurrencyCode() }}
+                </div>
+            </pi-card>
+        </div>
+    </section>
+
+    <!-- 1. @ngx-translate/core Setup -->
+    <section class="space-y-3 rounded-pi-xl border border-pi-border bg-pi-surface p-5">
+        <div class="space-y-1">
+            <h2 class="text-base font-semibold text-pi-text">
+                {{ 'I18N_GUIDE.SWITCHING.TITLE' | translate }}
+            </h2>
+            <p class="text-xs leading-relaxed text-pi-text-secondary">
+                {{ 'I18N_GUIDE.SWITCHING.DESC' | translate }}
+            </p>
+        </div>
+
+        <pi-docs-code-block [code]="translateSetupCode" language="typescript" filename="app.config.ts" showToolbar />
+        <pi-docs-code-block [code]="languageServiceCode" language="typescript" filename="language.service.ts" showToolbar />
+    </section>
+
+    <!-- 2. providePiCurrency() & Locale Configuration -->
+    <section class="space-y-3 rounded-pi-xl border border-pi-border bg-pi-surface p-5">
+        <div class="space-y-1">
+            <h2 class="text-base font-semibold text-pi-text">
+                {{ 'I18N_GUIDE.CURRENCY.TITLE' | translate }}
+            </h2>
+            <p class="text-xs leading-relaxed text-pi-text-secondary">
+                {{ 'I18N_GUIDE.CURRENCY.DESC' | translate }}
+            </p>
+        </div>
+
+        <pi-docs-code-block [code]="currencyProviderCode" language="typescript" filename="app.config.ts" showToolbar />
+    </section>
+
+    <!-- 3. Component & @ng-pi/geo Locale Binding -->
+    <section class="space-y-3 rounded-pi-xl border border-pi-border bg-pi-surface p-5">
+        <div class="space-y-1">
+            <h2 class="text-base font-semibold text-pi-text">
+                {{ 'I18N_GUIDE.GEO_LOCALE.TITLE' | translate }}
+            </h2>
+            <p class="text-xs leading-relaxed text-pi-text-secondary">
+                {{ 'I18N_GUIDE.GEO_LOCALE.DESC' | translate }}
+            </p>
+        </div>
+
+        <pi-docs-code-block [code]="geoLocaleCode" language="html" filename="country-field.html" showToolbar />
+    </section>
+</div>

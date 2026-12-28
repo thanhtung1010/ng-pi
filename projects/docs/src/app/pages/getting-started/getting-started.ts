@@ -128,8 +128,8 @@ export class GettingStartedPageComponent {
         },
         {
             name: '@ng-pi/geo',
-            peers: '@ng-pi/base, @ng-pi/data-entry, google-libphonenumber',
-            installCmd: 'npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/geo google-libphonenumber',
+            peers: '@ng-pi/base, @ng-pi/data-entry, libphonenumber-js',
+            installCmd: 'npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/geo libphonenumber-js',
         },
         {
             name: '@ng-pi/command',
@@ -186,7 +186,40 @@ export class GettingStartedPageComponent {
             peers: '@ng-pi/base, @ng-pi/data-entry, @ng-pi/data-display, @ng-pi/feedback',
             installCmd: 'npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/data-display @ng-pi/feedback @ng-pi/calculator',
         },
+        {
+            name: '@ng-pi/signal',
+            peers: '@angular/core',
+            installCmd: 'npm install -E @ng-pi/signal',
+        },
     ];
+
+    protected readonly ngAddSnippet = `# Recommended: automatically configure styles and providers
+ng add @ng-pi/base
+
+# Or install core packages manually
+npm install -E @ng-pi/base @ng-pi/data-entry`;
+
+    protected readonly firstComponentSnippet = `import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ButtonComponent } from '@ng-pi/base/button';
+import { InputComponent } from '@ng-pi/data-entry/input';
+
+@Component({
+    selector: 'app-welcome',
+    imports: [ButtonComponent, InputComponent],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: \`
+        <pi-input [(value)]="name" placeholder="Enter your name" />
+        <button pi-button variant="primary" (click)="greet()">
+            Hello {{ name() }}
+        </button>
+    \`,
+})
+export class WelcomeComponent {
+    readonly name = signal('Angular');
+    greet(): void {
+        console.log('Welcome,', this.name());
+    }
+}`;
 
     protected readonly stylesSnippet = `/* src/styles.css */
 @import "@ng-pi/base/styles/theme.css";
@@ -241,10 +274,10 @@ export class SignalFormComponent {
 }`;
 
     protected readonly themeSnippet = `// app.config.ts
-import { providePiTheme } from '@ng-pi/base';
+import { providePiTheme } from '@ng-pi/base/theme';
 
 export const appConfig = {
-    providers: [providePiTheme({ defaultTheme: 'system', defaultPreset: 'modern' })],
+    providers: [providePiTheme({ defaultMode: 'system', preset: 'modern', density: 'default' })],
 };
 
 // In any component:

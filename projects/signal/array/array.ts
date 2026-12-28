@@ -1,5 +1,6 @@
-import { Signal, computed, signal } from '@angular/core';
-import { ArraySignal } from './array.types';
+import { Signal, computed, isSignal, signal } from '@angular/core';
+import { ArraySignal, PiArrayAtOptions } from './array.types';
+import { cloneArrayItem, resolveArrayIndex } from './array.util';
 
 /**
  * Creates a reactive array signal with immutable mutations and computed query helpers.
@@ -89,6 +90,18 @@ export function arraySignal<T>(initialValue: T[] = []): ArraySignal<T> {
 
         slice(start?: number, end?: number): Signal<T[]> {
             return computed(() => s().slice(start, end));
+        },
+
+        at(index: number | Signal<number>, options?: PiArrayAtOptions): Signal<T | undefined> {
+            const shouldClone = options?.clone === true;
+            return computed(() => {
+                const current = s();
+                const rawIndex = isSignal(index) ? index() : index;
+                const resolved = resolveArrayIndex(current.length, rawIndex);
+                if (resolved < 0) return undefined;
+                const item = current[resolved];
+                return shouldClone ? cloneArrayItem(item) : item;
+            });
         },
     };
 }
