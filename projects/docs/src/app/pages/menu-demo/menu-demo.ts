@@ -61,8 +61,9 @@ export class MenuExampleComponent {
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'items', kind: 'input', type: 'readonly IPiMenuItem[]', defaultValue: '[]', description: 'NAV_DEMO.MENU.API.ITEMS' },
-        { name: 'mode', kind: 'input', type: "'vertical' | 'horizontal'", defaultValue: "'vertical'", description: 'NAV_DEMO.MENU.API.MODE' },
+        { name: 'mode', kind: 'input', type: "'vertical' | 'horizontal' | 'inline'", defaultValue: "'vertical'", description: 'NAV_DEMO.MENU.API.MODE' },
         { name: 'collapsed', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'NAV_DEMO.MENU.API.COLLAPSED' },
         { name: 'selectedKey', kind: 'model', type: 'string', defaultValue: "''", description: 'NAV_DEMO.MENU.API.SELECTED_KEY' },
+        { name: 'expandedKeys', kind: 'model', type: 'readonly string[]', defaultValue: '[]', description: 'Expanded submenu item keys (auto-expands active child parent).' },
     ];
 }

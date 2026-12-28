@@ -7,6 +7,7 @@
                 variant="text"
                 size="sm"
                 icon="menu"
+                class="docs-nav-toggle"
                 [attr.aria-label]="'SHELL.TOGGLE_NAV' | translate"
                 [attr.aria-expanded]="isNavExpanded()"
                 (click)="onToggleMenu()"
@@ -156,61 +157,27 @@
             </div>
 
             @if (isDocsSection()) {
-                <div class="space-y-4">
-                    @for (group of docsNavGroups(); track group.id) {
-                        <div class="space-y-1">
-                            <div class="px-2.5 text-[10.5px] font-bold uppercase tracking-wider text-pi-text-muted">
-                                {{ group.label }}
-                            </div>
-                            <pi-menu
-                                class="docs-sidebar-menu"
-                                mode="vertical"
-                                [ariaLabel]="group.label"
-                                [items]="group.menuItems"
-                                [selectedKey]="activeDocsItemKey()"
-                                (itemSelect)="onCloseMobileMenu()"
-                            />
-                        </div>
-                    }
-                </div>
+                <pi-menu
+                    class="docs-sidebar-menu"
+                    mode="inline"
+                    [collapsed]="isDesktopCollapsed()"
+                    [ariaLabel]="'SHELL.TAB_DOCS' | translate"
+                    [items]="docsMenuItems()"
+                    [selectedKey]="activeDocsItemKey()"
+                    (itemSelect)="onSidebarItemSelect($event)"
+                />
             } @else {
-                <div class="space-y-2">
-                    <pi-collapse
-                        class="docs-sidebar-collapse"
-                        ghost
-                        [activeKeys]="expandedCategoryList()"
-                        (activeKeysChange)="onExpandedCategoriesChange($event)"
-                    >
-                        @for (group of collapsibleComponentGroups(); track group.name) {
-                            <pi-collapse-panel
-                                [key]="group.name"
-                                [header]="group.label"
-                                [extra]="group.countText"
-                            >
-                                <pi-menu
-                                    class="docs-sidebar-menu"
-                                    mode="vertical"
-                                    [ariaLabel]="group.label"
-                                    [items]="group.menuItems"
-                                    [selectedKey]="activeComponentRoute()"
-                                    (itemSelect)="onCloseMobileMenu()"
-                                />
-                            </pi-collapse-panel>
-                        }
-                    </pi-collapse>
-
-                    @if (standalonePackageMenuItems().length > 0) {
-                        <pi-divider class="my-2" />
-                        <pi-menu
-                            class="docs-sidebar-menu"
-                            mode="vertical"
-                            [ariaLabel]="'NAV.COMPONENTS_NAV_LABEL' | translate"
-                            [items]="standalonePackageMenuItems()"
-                            [selectedKey]="activeComponentRoute()"
-                            (itemSelect)="onCloseMobileMenu()"
-                        />
-                    }
-                </div>
+                <pi-menu
+                    class="docs-sidebar-menu"
+                    mode="inline"
+                    [collapsed]="isDesktopCollapsed()"
+                    [ariaLabel]="'NAV.COMPONENTS_NAV_LABEL' | translate"
+                    [items]="componentsMenuItems()"
+                    [selectedKey]="activeComponentRoute()"
+                    [expandedKeys]="expandedCategoryList()"
+                    (expandedKeysChange)="onExpandedCategoriesChange($event)"
+                    (itemSelect)="onSidebarItemSelect($event)"
+                />
             }
 
             <div class="mt-5 flex items-center justify-between border-t border-pi-border pt-3 sm:hidden">

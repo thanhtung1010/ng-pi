@@ -9,6 +9,17 @@ export const DOCS_LANGUAGE_OPTIONS: readonly IPiSegmentedOption[] = [
     { value: 'vi', label: 'VI' },
 ];
 
+export const DOCS_CATEGORY_ICONS: Readonly<Record<string, string>> = {
+    General: 'sparkles',
+    Layout: 'layout-grid',
+    Navigation: 'compass',
+    'Data Entry': 'text-cursor-input',
+    'Data Display': 'table-2',
+    Feedback: 'bell',
+    Geo: 'globe',
+    Signal: 'zap',
+};
+
 export const DOCS_SHELL_FALLBACK_LABELS: Readonly<Record<string, string>> = {
     'SHELL.TAB_DOCS': 'Docs',
     'SHELL.TAB_COMPONENTS': 'Components',

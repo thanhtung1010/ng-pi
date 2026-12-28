@@ -132,6 +132,17 @@
     view-transition-name: docs-header;
 }
 
+.docs-nav-toggle {
+    &:focus:not(:focus-visible) {
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--pi-primary);
+        outline-offset: 2px;
+    }
+}
+
 .docs-sidebar {
     view-transition-name: docs-sidebar;
     transition:
@@ -184,70 +195,8 @@
 }
 
 .docs-sidebar-menu {
-    .pi-menu {
-        width: 100%;
-        min-width: 0;
-        max-width: none;
-        border: 0;
-        border-radius: 0;
-        background-color: transparent;
-        padding: 0;
-        gap: calc(var(--pi-spacing) * 0.5);
-    }
-
-    .pi-menu .pi-menu-item {
-        height: calc(var(--pi-spacing) * 8.5);
-        min-height: calc(var(--pi-spacing) * 8.5);
-        max-height: calc(var(--pi-spacing) * 8.5);
-        padding-inline: calc(var(--pi-spacing) * 2.5);
-    }
-
-    .pi-menu .pi-menu-icon-wrap {
-        width: calc(var(--pi-spacing) * 5.5);
-        margin-inline-end: calc(var(--pi-spacing) * 1);
-    }
-}
-
-.docs-sidebar-collapse {
-    .pi-collapse-panel--ghost {
-        border-bottom: 0;
-    }
-
-    .pi-collapse-panel--ghost .pi-collapse-header {
-        padding-inline: calc(var(--pi-spacing) * 2);
-        padding-block: calc(var(--pi-spacing) * 1.5);
-        border-radius: var(--pi-radius-md);
-        font-size: 11px;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: var(--pi-text-muted);
-
-        &:hover {
-            background-color: var(--pi-surface-hover);
-            color: var(--pi-text);
-        }
-    }
-
-    .pi-collapse-panel--ghost .pi-collapse-title {
-        font-weight: 700;
-    }
-
-    .pi-collapse-panel--ghost .pi-collapse-extra {
-        font-family: var(--pi-font-mono);
-        font-size: 10px;
-        font-weight: 600;
-        border-radius: 9999px;
-        background-color: var(--pi-bg-subtle);
-        padding-inline: calc(var(--pi-spacing) * 1.5);
-        padding-block: calc(var(--pi-spacing) * 0.5);
-        line-height: 1;
-    }
-
-    .pi-collapse-panel--ghost .pi-collapse-body-content {
-        padding-top: calc(var(--pi-spacing) * 0.5);
-        padding-bottom: calc(var(--pi-spacing) * 2);
-        padding-inline: 0;
-    }
+    display: block;
+    width: 100%;
 }
 
 .docs-demo-card .pi-card-body {

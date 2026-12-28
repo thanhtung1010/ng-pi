@@ -21,12 +21,11 @@ import {
     isPiThemeMode,
     isPiThemePreset,
 } from '@ng-pi/base/theme';
-import { PiCollapse, PiCollapsePanel } from '@ng-pi/data-display/collapse';
 import { PiPopover } from '@ng-pi/data-display/popover';
 import { IPiSegmentedOption, PiSegmented } from '@ng-pi/data-display/segmented';
 import { TagComponent } from '@ng-pi/data-display/tag';
 import { PiTooltipDirective } from '@ng-pi/data-display/tooltip';
-import { IPiMenuItem, PiMenu } from '@ng-pi/navigation/menu';
+import { IPiMenuItem, PI_MENU_ITEM_TYPES, PiMenu } from '@ng-pi/navigation/menu';
 import { PiTabPane, PiTabs } from '@ng-pi/navigation/tabs';
 import { IPiCommandGroup, IPiCommandItem, PiCommand } from '@ng-pi/command';
 import { filter, merge } from 'rxjs';
@@ -43,24 +42,12 @@ import { ThemeService } from '../../services/theme.service';
 import {
     DEFAULT_COMPONENTS_ROUTE,
     DEFAULT_DOCS_ROUTE,
+    DOCS_CATEGORY_ICONS,
     DOCS_LANGUAGE_OPTIONS,
     DOCS_SHELL_FALLBACK_LABELS,
     SIDEBAR_EXPANDED_STORAGE_KEY,
 } from './docs-shell.constant';
 import pkg from '../../../../../../package.json';
-
-interface IDocsComponentGroupView {
-    readonly name: string;
-    readonly label: string;
-    readonly countText: string;
-    readonly menuItems: readonly IPiMenuItem[];
-}
-
-interface IDocsGuideGroupView {
-    readonly id: string;
-    readonly label: string;
-    readonly menuItems: readonly IPiMenuItem[];
-}
 
 @Component({
     selector: 'docs-shell',
@@ -70,8 +57,6 @@ interface IDocsGuideGroupView {
         TranslatePipe,
         ButtonComponent,
         DividerComponent,
-        PiCollapse,
-        PiCollapsePanel,
         PiCommand,
         PiMenu,
         PiPopover,
@@ -108,6 +93,9 @@ export class DocsShellComponent {
     protected readonly desktopSidebarCollapsed = signal(false);
     protected readonly isDesktopViewport = signal(true);
     protected readonly settingsOpen = signal(false);
+    protected readonly isDesktopCollapsed = computed(
+        () => this.isDesktopViewport() && this.desktopSidebarCollapsed()
+    );
     protected readonly isNavExpanded = computed(() =>
         this.isDesktopViewport() ? !this.desktopSidebarCollapsed() : this.mobileMenuOpen()
     );
@@ -189,12 +177,13 @@ export class DocsShellComponent {
         return DEFAULT_DOCS_ROUTE;
     });
 
-    protected readonly docsNavGroups = computed<readonly IDocsGuideGroupView[]>(() => {
+    protected readonly docsMenuItems = computed<readonly IPiMenuItem[]>(() => {
         this._translationTick();
         return DOCS_GUIDE_GROUPS.map((group) => ({
-            id: group.id,
+            key: `docs-group-${group.id}`,
             label: this._t(group.labelKey),
-            menuItems: group.items.map((item) => ({
+            type: PI_MENU_ITEM_TYPES.GROUP,
+            children: group.items.map((item) => ({
                 key: item.route,
                 label: this._t(item.titleKey),
                 icon: item.icon,
@@ -206,33 +195,31 @@ export class DocsShellComponent {
 
     protected readonly activeComponentRoute = computed(() => this.currentPath());
 
-    protected readonly collapsibleComponentGroups = computed<readonly IDocsComponentGroupView[]>(
-        () => {
-            this._translationTick();
-            return this.categories
-                .filter((category) => category.items.length > 1)
-                .map((category) => ({
-                    name: category.name,
+    protected readonly componentsMenuItems = computed<readonly IPiMenuItem[]>(() => {
+        this._translationTick();
+        const categoryItems: IPiMenuItem[] = [];
+        const standaloneItems: IPiMenuItem[] = [];
+
+        for (const category of this.categories) {
+            if (category.items.length > 1) {
+                categoryItems.push({
+                    key: category.name,
                     label: this._t(getDocsCategoryLabelKey(category.name), category.name),
-                    countText: String(category.items.length),
-                    menuItems: category.items.map((item) => ({
+                    icon: DOCS_CATEGORY_ICONS[category.name] ?? 'folder',
+                    badge: String(category.items.length),
+                    children: category.items.map((item) => ({
                         key: item.route ?? item.title,
                         label: item.title,
                         badge: item.subtitle,
                         routerLink: item.status === 'ready' ? item.route : undefined,
                         disabled: item.status !== 'ready',
                     })),
-                }));
-        }
-    );
-
-    protected readonly standalonePackageMenuItems = computed<readonly IPiMenuItem[]>(() => {
-        const items: IPiMenuItem[] = [];
-        for (const category of this.categories) {
-            if (category.items.length !== 1) continue;
+                });
+                continue;
+            }
             const item = category.items[0];
             if (!item) continue;
-            items.push({
+            standaloneItems.push({
                 key: item.route ?? item.title,
                 label: item.title,
                 icon: item.icon,
@@ -241,7 +228,20 @@ export class DocsShellComponent {
                 disabled: item.status !== 'ready',
             });
         }
-        return items;
+
+        if (standaloneItems.length === 0) {
+            return categoryItems;
+        }
+
+        return [
+            ...categoryItems,
+            {
+                key: 'packages-divider',
+                label: '',
+                type: PI_MENU_ITEM_TYPES.DIVIDER,
+            },
+            ...standaloneItems,
+        ];
     });
 
     protected readonly commandGroups = computed<readonly IPiCommandGroup[]>(() => {
@@ -437,7 +437,7 @@ export class DocsShellComponent {
             ? 'fixed top-14 bottom-0 start-0 z-40 h-[calc(100dvh-3.5rem)] w-64 border-e px-3 py-4 translate-x-0 opacity-100 visible pointer-events-auto shadow-lg'
             : 'fixed top-14 bottom-0 start-0 z-40 h-[calc(100dvh-3.5rem)] w-64 border-e px-3 py-4 -translate-x-full opacity-0 invisible pointer-events-none';
         const desktop = this.desktopSidebarCollapsed()
-            ? 'lg:sticky lg:top-14 lg:bottom-auto lg:z-auto lg:h-[calc(100dvh-3.5rem)] lg:w-0 lg:px-0 lg:py-4 lg:border-e-0 lg:overflow-hidden lg:translate-x-0 lg:opacity-0 lg:invisible lg:pointer-events-none lg:shadow-none'
+            ? 'lg:sticky lg:top-14 lg:bottom-auto lg:z-auto lg:h-[calc(100dvh-3.5rem)] lg:w-[4.5rem] lg:px-2 lg:py-4 lg:border-e lg:translate-x-0 lg:opacity-100 lg:visible lg:pointer-events-auto lg:shadow-none'
             : 'lg:sticky lg:top-14 lg:bottom-auto lg:z-auto lg:h-[calc(100dvh-3.5rem)] lg:w-64 lg:px-3 lg:py-4 lg:border-e lg:translate-x-0 lg:opacity-100 lg:visible lg:pointer-events-auto lg:shadow-none';
         return `${base} ${mobile} ${desktop}`;
     });
@@ -462,6 +462,23 @@ export class DocsShellComponent {
 
     protected onCloseMobileMenu(): void {
         this.mobileMenuOpen.set(false);
+    }
+
+    protected onSidebarItemSelect(item: IPiMenuItem): void {
+        if (this.isDesktopCollapsed() && item.children?.length) {
+            this.desktopSidebarCollapsed.set(false);
+            if (
+                this._collapsibleCategorySet.has(item.key) &&
+                !this._expandedCategories().has(item.key)
+            ) {
+                const next = new Set(this._expandedCategories());
+                next.add(item.key);
+                this._expandedCategories.set(next);
+                this._persistExpandedCategories(next);
+            }
+            return;
+        }
+        this.onCloseMobileMenu();
     }
 
     protected onEscapeKey(): void {
