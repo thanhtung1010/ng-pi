@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PiSwitch } from '@ng-pi/data-entry/switch';
 import { IPiTreeNode, PiTree, PiTreeNodeDirective } from '@ng-pi/data-display/tree';
@@ -55,14 +55,28 @@ export class TreeDemoPageComponent {
         { key: 'lazy-root', title: 'Lazy Root (click expand)' },
     ];
 
+    private readonly _destroyRef = inject(DestroyRef);
+    private readonly _pendingTimers = new Set<ReturnType<typeof setTimeout>>();
+
+    constructor() {
+        this._destroyRef.onDestroy(() => {
+            for (const timer of this._pendingTimers) {
+                clearTimeout(timer);
+            }
+            this._pendingTimers.clear();
+        });
+    }
+
     protected readonly loadChildren = async (node: IPiTreeNode): Promise<readonly IPiTreeNode[]> =>
         new Promise((resolve) => {
-            setTimeout(() => {
+            const timer = setTimeout(() => {
+                this._pendingTimers.delete(timer);
                 resolve([
                     { key: `${node.key}-1`, title: `${node.title} / Child A`, isLeaf: true },
                     { key: `${node.key}-2`, title: `${node.title} / Child B`, isLeaf: true },
                 ]);
             }, 300);
+            this._pendingTimers.add(timer);
         });
 
     protected readonly virtualNodes: readonly IPiTreeNode[] = Array.from({ length: 200 }, (_, i) => ({

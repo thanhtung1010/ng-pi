@@ -1,6 +1,6 @@
 import pkg from '../../../../../../package.json';
 
-export const SITE_URL = 'https://pi.tfe.id.vn';
+export const SITE_URL = 'https://ng-pi.tfe.id.vn';
 export const LIBRARY_VERSION = pkg.version;
 
 export const CATEGORY_I18N_PREFIX: ReadonlyMap<string, string> = new Map([

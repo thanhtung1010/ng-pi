@@ -163,6 +163,10 @@
     --pi-border-strong: var(--border-strong, #d1d5db);
     --pi-border-hover: var(--border-hover, #8547e0);
     --pi-border-subtle: var(--border-subtle, #e5e7eb);
+    --pi-ring: var(--ring, color-mix(in srgb, var(--pi-primary) 25%, transparent));
+    --pi-shadow-sm: var(--shadow-sm, 0 1px 2px rgba(19, 26, 34, 0.06));
+    --pi-shadow-md: var(--shadow-md, 0 6px 16px -4px rgba(19, 26, 34, 0.1), 0 2px 6px -2px rgba(19, 26, 34, 0.05));
+    --pi-shadow-lg: var(--shadow-lg, 0 16px 36px -8px rgba(19, 26, 34, 0.16), 0 4px 12px -4px rgba(19, 26, 34, 0.08));
     --pi-tooltip-bg: var(--tooltip-bg, #131a22);
     --pi-tooltip-fg: var(--tooltip-fg, #ffffff);
 
@@ -325,6 +329,10 @@
         --pi-border-strong: var(--border-strong, #374151);
         --pi-border-hover: var(--border-hover, #8b5cf6);
         --pi-border-subtle: var(--border-subtle, #27272a);
+        --pi-ring: var(--ring, color-mix(in srgb, var(--pi-primary) 35%, transparent));
+        --pi-shadow-sm: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.45));
+        --pi-shadow-md: var(--shadow-md, 0 6px 18px -4px rgba(0, 0, 0, 0.55), 0 2px 6px -2px rgba(0, 0, 0, 0.35));
+        --pi-shadow-lg: var(--shadow-lg, 0 18px 40px -8px rgba(0, 0, 0, 0.7), 0 6px 16px -4px rgba(0, 0, 0, 0.45));
         --pi-tooltip-bg: var(--tooltip-bg, #27272a);
         --pi-tooltip-fg: var(--tooltip-fg, #f8f9fa);
 
@@ -384,6 +392,10 @@
     --pi-border-strong: var(--border-strong, #374151);
     --pi-border-hover: var(--border-hover, #8b5cf6);
     --pi-border-subtle: var(--border-subtle, #27272a);
+    --pi-ring: var(--ring, color-mix(in srgb, var(--pi-primary) 35%, transparent));
+    --pi-shadow-sm: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.45));
+    --pi-shadow-md: var(--shadow-md, 0 6px 18px -4px rgba(0, 0, 0, 0.55), 0 2px 6px -2px rgba(0, 0, 0, 0.35));
+    --pi-shadow-lg: var(--shadow-lg, 0 18px 40px -8px rgba(0, 0, 0, 0.7), 0 6px 16px -4px rgba(0, 0, 0, 0.45));
     --pi-tooltip-bg: var(--tooltip-bg, #27272a);
     --pi-tooltip-fg: var(--tooltip-fg, #f8f9fa);
 
@@ -444,6 +456,31 @@
     --pi-success: #059669;
 
     &[data-theme="dark"] {
+        --pi-shadow-sm: 2px 2px 0px #000000;
+        --pi-shadow-md: 3px 3px 0px #000000;
+        --pi-shadow-lg: 4px 4px 0px #000000;
+
+        --pi-primary: #818cf8;
+        --pi-primary-hover: #a5b4fc;
+        --pi-primary-active: #6366f1;
+        --pi-primary-fg: #09090b;
+        --pi-primary-subtle: #1e1b4b;
+        --pi-sweet: #1e1b4b;
+        --pi-sweet-hover: #312e81;
+        --pi-sweet-pressed: #4338ca;
+        --pi-sweet-border: #4338ca;
+        --pi-on-sweet: #c7d2fe;
+        --pi-highlight: #818cf8;
+        --pi-bg-selected: #1e1b4b;
+        --pi-border: #e4e4e7;
+        --pi-border-strong: #e4e4e7;
+        --pi-border-hover: #818cf8;
+        --pi-success: #34d399;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme-preset="pixel"]:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) {
         --pi-shadow-sm: 2px 2px 0px #000000;
         --pi-shadow-md: 3px 3px 0px #000000;
         --pi-shadow-lg: 4px 4px 0px #000000;
@@ -1165,6 +1202,13 @@
 :root {
     --pi-skeleton-base: #e2e8f0;
     --pi-skeleton-highlight: #f8fafc;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) {
+        --pi-skeleton-base: rgba(255, 255, 255, 0.12);
+        --pi-skeleton-highlight: rgba(255, 255, 255, 0.22);
+    }
 }
 
 [data-theme="dark"] {

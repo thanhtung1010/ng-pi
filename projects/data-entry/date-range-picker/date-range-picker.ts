@@ -11,6 +11,7 @@ import {
     model,
     output,
     signal,
+    untracked,
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -228,7 +229,7 @@ export class PiDateRangePicker
         });
 
         effect(() => {
-            if (this.isDisabled() && this.open()) {
+            if (this.isDisabled() && untracked(() => this.open())) {
                 this.open.set(false);
                 this.hoverIso.set(null);
             }

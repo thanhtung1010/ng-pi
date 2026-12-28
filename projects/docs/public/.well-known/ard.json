@@ -2,10 +2,10 @@
   "specVersion": "1.0",
   "entries": [
     {
-      "identifier": "urn:air:pi.tfe.id.vn:content:llms",
+      "identifier": "urn:air:ng-pi.tfe.id.vn:content:llms",
       "displayName": "@ng-pi Documentation Index (llms.txt)",
       "type": "text/plain",
-      "url": "https://pi.tfe.id.vn/llms.txt",
+      "url": "https://ng-pi.tfe.id.vn/llms.txt",
       "description": "Concise AI-readable overview and package map for all 18 @ng-pi Angular 22+ UI component and signal packages.",
       "representativeQueries": [
         "What packages are included in the @ng-pi Angular UI library?",
@@ -14,10 +14,10 @@
       ]
     },
     {
-      "identifier": "urn:air:pi.tfe.id.vn:content:llms-full",
+      "identifier": "urn:air:ng-pi.tfe.id.vn:content:llms-full",
       "displayName": "@ng-pi Full API & Component Reference (llms-full.txt)",
       "type": "text/plain",
-      "url": "https://pi.tfe.id.vn/llms-full.txt",
+      "url": "https://ng-pi.tfe.id.vn/llms-full.txt",
       "description": "Complete machine-readable reference covering inputs, outputs, CSS tokens, and usage examples for every @ng-pi component and signal utility.",
       "representativeQueries": [
         "Show API inputs, outputs, and CSS custom properties for @ng-pi components",
@@ -26,13 +26,13 @@
       ]
     },
     {
-      "identifier": "urn:air:pi.tfe.id.vn:content:sitemap",
+      "identifier": "urn:air:ng-pi.tfe.id.vn:content:sitemap",
       "displayName": "@ng-pi Documentation Sitemap",
       "type": "application/xml",
-      "url": "https://pi.tfe.id.vn/sitemap.xml",
-      "description": "XML sitemap listing all prerendered documentation routes on https://pi.tfe.id.vn.",
+      "url": "https://ng-pi.tfe.id.vn/sitemap.xml",
+      "description": "XML sitemap listing all prerendered documentation routes on https://ng-pi.tfe.id.vn.",
       "representativeQueries": [
-        "List all documentation pages and component routes on pi.tfe.id.vn",
+        "List all documentation pages and component routes on ng-pi.tfe.id.vn",
         "Find URLs for @ng-pi component guides and API pages"
       ]
     }

@@ -56,7 +56,7 @@
         }
 
         &.pi-context-menu-item--danger {
-            color: var(--pi-color-danger, var(--pi-error));
+            color: var(--pi-error);
 
             &:hover:not(.pi-context-menu-item--disabled),
             &:focus-visible:not(.pi-context-menu-item--disabled),
@@ -84,7 +84,7 @@
     }
 
     .pi-context-menu-item--danger .pi-context-menu-item-icon {
-        color: var(--pi-color-danger, var(--pi-error));
+        color: var(--pi-error);
     }
 
     .pi-context-menu-item--disabled .pi-context-menu-item-icon {

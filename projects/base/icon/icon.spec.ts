@@ -79,4 +79,21 @@ describe('IconComponent', () => {
         expect(sanitized).not.toContain('vbscript:');
         expect(sanitized).not.toContain('data:text/html');
     });
+
+    it('should strip external hrefs, animateTransform, feImage, and url() inline styles in svg', () => {
+        const sanitized = service.sanitizeSvg(
+            '<svg viewBox="0 0 24 24">' +
+                '<animateTransform attributeName="transform" type="rotate" from="0" to="360" />' +
+                '<feImage href="https://evil.example/tracker.png" />' +
+                '<use href="https://evil.example/sprite.svg#icon" />' +
+                '<use href="#local-symbol" />' +
+                '<path style="fill:url(https://evil.example/a)" d="M0 0" />' +
+                '</svg>'
+        );
+
+        expect(sanitized).not.toContain('animateTransform');
+        expect(sanitized).not.toContain('feImage');
+        expect(sanitized).not.toContain('https://evil.example');
+        expect(sanitized).toContain('#local-symbol');
+    });
 });

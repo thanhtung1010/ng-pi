@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    DestroyRef,
+    computed,
+    inject,
+    signal,
+} from '@angular/core';
 import { IPiCascaderOption, PiCascader } from '@ng-pi/data-entry/cascader';
 import { ApiTableComponent, IApiTableRow } from '../../components/api-table/api-table';
 import { DemoCardComponent } from '../../components/demo-card/demo-card';
@@ -68,10 +75,28 @@ export class CascaderDemoPageComponent {
         { value: 'data', label: 'Data & Analytics', isLeaf: false },
     ];
 
+    private readonly _destroyRef = inject(DestroyRef);
+    private readonly _pendingTimers = new Set<ReturnType<typeof setTimeout>>();
+
+    constructor() {
+        this._destroyRef.onDestroy(() => {
+            for (const timer of this._pendingTimers) {
+                clearTimeout(timer);
+            }
+            this._pendingTimers.clear();
+        });
+    }
+
     protected readonly loadChildren = async (
         opt: IPiCascaderOption
     ): Promise<readonly IPiCascaderOption[]> => {
-        await new Promise((resolve) => setTimeout(resolve, 350));
+        await new Promise<void>((resolve) => {
+            const timer = setTimeout(() => {
+                this._pendingTimers.delete(timer);
+                resolve();
+            }, 350);
+            this._pendingTimers.add(timer);
+        });
         return [
             { value: `${opt.value}-us`, label: `${opt.label} — US East`, isLeaf: true },
             { value: `${opt.value}-ap`, label: `${opt.label} — Asia Pacific`, isLeaf: true },

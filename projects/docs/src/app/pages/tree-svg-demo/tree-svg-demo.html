@@ -40,7 +40,7 @@
 
             <ng-template #orgCardTpl let-node let-hovered="hovered" let-selected="selected">
                 <div
-                    class="flex h-full w-full flex-col justify-between rounded-pi-lg border bg-pi-surface p-2.5 text-left transition-all duration-150"
+                    class="flex h-full w-full flex-col justify-between rounded-pi-lg border bg-pi-surface p-2.5 text-left transition-[background-color,box-shadow,transform,opacity] duration-150"
                     [class.border-pi-primary]="selected || hovered"
                     [class.ring-2]="selected || hovered"
                     [class.ring-pi-primary/25]="selected"

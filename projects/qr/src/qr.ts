@@ -2,6 +2,7 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     ElementRef,
     PLATFORM_ID,
     booleanAttribute,
@@ -39,6 +40,18 @@ export class PiQrComponent {
     private readonly _platformId = inject(PLATFORM_ID);
     private readonly _document = inject(DOCUMENT);
     private readonly _hostRef = inject(ElementRef<HTMLElement>);
+    private readonly _destroyRef = inject(DestroyRef);
+    private readonly _pendingRevokeTimers = new Map<ReturnType<typeof setTimeout>, string>();
+
+    constructor() {
+        this._destroyRef.onDestroy(() => {
+            for (const [timer, url] of this._pendingRevokeTimers) {
+                clearTimeout(timer);
+                URL.revokeObjectURL(url);
+            }
+            this._pendingRevokeTimers.clear();
+        });
+    }
 
     readonly value = input.required<string>();
     readonly size = input(160, { transform: numberAttribute });
@@ -190,7 +203,11 @@ export class PiQrComponent {
         this._document.body.appendChild(anchor);
         anchor.click();
         anchor.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        const timer = setTimeout(() => {
+            this._pendingRevokeTimers.delete(timer);
+            URL.revokeObjectURL(url);
+        }, 1000);
+        this._pendingRevokeTimers.set(timer, url);
     }
 }
 

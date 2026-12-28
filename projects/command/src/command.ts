@@ -131,12 +131,12 @@ export class PiCommand {
         effect(() => {
             if (!this.useService()) return;
             const serviceOpen = this._commandService.isOpen();
-            if (this.open() !== serviceOpen) {
+            if (untracked(() => this.open()) !== serviceOpen) {
                 this.open.set(serviceOpen);
             }
             if (serviceOpen) {
                 const serviceQuery = this._commandService.query();
-                if (serviceQuery && this.query() !== serviceQuery) {
+                if (serviceQuery && untracked(() => this.query()) !== serviceQuery) {
                     this.query.set(serviceQuery);
                 }
             }

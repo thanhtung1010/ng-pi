@@ -47,7 +47,7 @@ export class PiQrPageComponent {
 
     protected readonly liveQrRef = viewChild<PiQrComponent>('liveQrRef');
 
-    protected readonly qrValue = signal('https://pi.tfe.id.vn/pi-qr');
+    protected readonly qrValue = signal('https://ng-pi.tfe.id.vn/pi-qr');
     protected readonly qrSize = signal<number>(192);
     protected readonly errorLevel = signal<PI_QR_ERROR_LEVEL>('M');
     protected readonly useCustomColors = signal(false);
@@ -153,7 +153,7 @@ import { PiQrComponent } from '@ng-pi/qr';
 })
 export class QrExampleComponent {
     readonly qrRef = viewChild<PiQrComponent>('qrRef');
-    readonly url = signal('https://pi.tfe.id.vn/pi-qr');
+    readonly url = signal('https://ng-pi.tfe.id.vn/pi-qr');
 
     exportPng(): void {
         this.qrRef()?.download('pi-qr', 'png');
@@ -167,15 +167,15 @@ import { PI_QR_STATUS, PiQrComponent } from '@ng-pi/qr';
     selector: 'app-qr-status',
     imports: [PiQrComponent],
     template: \`
-        <pi-qr value="https://pi.tfe.id.vn" status="active" />
-        <pi-qr value="https://pi.tfe.id.vn" status="loading" />
+        <pi-qr value="https://ng-pi.tfe.id.vn" status="active" />
+        <pi-qr value="https://ng-pi.tfe.id.vn" status="loading" />
         <pi-qr
-            value="https://pi.tfe.id.vn"
+            value="https://ng-pi.tfe.id.vn"
             [status]="expiredStatus()"
             (refresh)="onRefresh()"
         />
-        <pi-qr value="https://pi.tfe.id.vn" status="scanned" />
-        <pi-qr value="https://pi.tfe.id.vn" icon="sparkles" />
+        <pi-qr value="https://ng-pi.tfe.id.vn" status="scanned" />
+        <pi-qr value="https://ng-pi.tfe.id.vn" icon="sparkles" />
     \`,
 })
 export class QrStatusComponent {

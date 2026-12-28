@@ -30,6 +30,7 @@ import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@ng-pi/base/internal/ove
             <div
                 #panelRef
                 role="dialog"
+                [attr.aria-label]="popoverAriaLabel()"
                 class="pi-popover"
                 [animate.enter]="enterClass()"
                 [animate.leave]="leaveClass()"
@@ -120,6 +121,9 @@ export class PiPopover {
         this._axis() === 'x' ? 'pi-unroll-x-leave' : 'pi-unroll-down-leave'
     );
     protected readonly resolvedConfirmTitle = computed(() => this.title() || this.defaultConfirmTitle());
+    protected readonly popoverAriaLabel = computed(
+        () => this.title() || (this.confirm() ? this.resolvedConfirmTitle() : 'Popover')
+    );
     protected readonly confirmIconClasses = computed(() =>
         this.danger()
             ? 'pi-popover-confirm-icon pi-popover-confirm-icon--danger'

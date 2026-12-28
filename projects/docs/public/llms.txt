@@ -4,122 +4,122 @@
 
 Install exact versions with `npm install -E @ng-pi/base` and add only the packages you need (`@ng-pi/navigation`, `@ng-pi/data-entry`, `@ng-pi/data-display`, `@ng-pi/feedback`, `@ng-pi/geo`, `@ng-pi/signal`, or standalone packages like `@ng-pi/command`, `@ng-pi/editor`, `@ng-pi/qr`, `@ng-pi/calculator`). Import `@ng-pi/base/styles/theme.css`, `@ng-pi/base/styles/base.css`, and the corresponding package stylesheets in `src/styles.css` (`@ng-pi/signal` has no CSS).
 
-- Full LLM reference: [llms-full.txt](https://pi.tfe.id.vn/llms-full.txt)
+- Full LLM reference: [llms-full.txt](https://ng-pi.tfe.id.vn/llms-full.txt)
 - AI Agent Skill (`npx skills add thanhtung1010/ng-pi-skills`): [ng-pi-skills](https://github.com/thanhtung1010/ng-pi-skills)
 
 ## Docs
 
-- [Overview](https://pi.tfe.id.vn/docs/overview): Architecture overview, 18 modular packages, zoneless Signals, pure native CSS tokens, and SSR readiness.
-- [Getting Started](https://pi.tfe.id.vn/docs/getting-started): Package matrix, `ng add @ng-pi/base`, stylesheet import order, Tailwind v4 bridge, theme tokens, i18n, and first component usage.
-- [Theme & Density](https://pi.tfe.id.vn/docs/theme): Runtime `providePiTheme()` & `PiThemeService` (presets, density scales, dynamic primary palette, radius) (`@ng-pi/base/theme`).
-- [CLI Schematics & AI Skills](https://pi.tfe.id.vn/docs/schematics): `ng add @ng-pi/base`, `ng g @ng-pi/base:crud-table`, `ng-pi-skills`, and ARD/LLM discovery endpoints.
-- [Internationalization (i18n)](https://pi.tfe.id.vn/docs/i18n): EN/VI language switching, `providePiCurrency()` locale configuration, and `@ng-pi/geo` `[locale]` binding.
-- [Changelog](https://pi.tfe.id.vn/docs/changelog): Release highlights across `@ng-pi/*` up to `v1.8.0`.
+- [Overview](https://ng-pi.tfe.id.vn/docs/overview): Architecture overview, 18 modular packages, zoneless Signals, pure native CSS tokens, and SSR readiness.
+- [Getting Started](https://ng-pi.tfe.id.vn/docs/getting-started): Package matrix, `ng add @ng-pi/base`, stylesheet import order, Tailwind v4 bridge, theme tokens, i18n, and first component usage.
+- [Theme & Density](https://ng-pi.tfe.id.vn/docs/theme): Runtime `providePiTheme()` & `PiThemeService` (presets, density scales, dynamic primary palette, radius) (`@ng-pi/base/theme`).
+- [CLI Schematics & AI Skills](https://ng-pi.tfe.id.vn/docs/schematics): `ng add @ng-pi/base`, `ng g @ng-pi/base:crud-table`, `ng-pi-skills`, and ARD/LLM discovery endpoints.
+- [Internationalization (i18n)](https://ng-pi.tfe.id.vn/docs/i18n): EN/VI language switching, `providePiCurrency()` locale configuration, and `@ng-pi/geo` `[locale]` binding.
+- [Changelog](https://ng-pi.tfe.id.vn/docs/changelog): Release highlights across `@ng-pi/*` up to `v1.8.0`.
 
 ## General
 
-- [Icon](https://pi.tfe.id.vn/components/icon): SVG sprite icon component (`pi-icon`), `providePiIcon()`, and `IconService` (`@ng-pi/base/icon`).
-- [Button](https://pi.tfe.id.vn/components/button): Action button directive (`button[pi-button], a[pi-button]`) with `primary`, `default`, `dashed`, `text`, and `link` variants (`@ng-pi/base/button`).
-- [Typography](https://pi.tfe.id.vn/components/typography): 4px-grid typography (`pi-typography`, `[pi-text]`) with `h1`–`h5`, `s1`–`s3`, `b1`–`b3`, `c1`–`c2`, ellipsis, and copyable support (`@ng-pi/base/typography`).
-- [Float Button](https://pi.tfe.id.vn/components/float-button): Floating action button (`pi-float-button`) and expandable group (`pi-float-button-group`) with back-to-top support (`@ng-pi/navigation/float-button`).
+- [Icon](https://ng-pi.tfe.id.vn/components/icon): SVG sprite icon component (`pi-icon`), `providePiIcon()`, and `IconService` (`@ng-pi/base/icon`).
+- [Button](https://ng-pi.tfe.id.vn/components/button): Action button directive (`button[pi-button], a[pi-button]`) with `primary`, `default`, `dashed`, `text`, and `link` variants (`@ng-pi/base/button`).
+- [Typography](https://ng-pi.tfe.id.vn/components/typography): 4px-grid typography (`pi-typography`, `[pi-text]`) with `h1`–`h5`, `s1`–`s3`, `b1`–`b3`, `c1`–`c2`, ellipsis, and copyable support (`@ng-pi/base/typography`).
+- [Float Button](https://ng-pi.tfe.id.vn/components/float-button): Floating action button (`pi-float-button`) and expandable group (`pi-float-button-group`) with back-to-top support (`@ng-pi/navigation/float-button`).
 
 ## Layout
 
-- [Divider](https://pi.tfe.id.vn/components/divider): Horizontal and vertical section dividers (`pi-divider`) with solid, dashed, or dotted variants and optional text (`@ng-pi/base/divider`).
-- [Flex](https://pi.tfe.id.vn/components/flex): Flexbox layout container (`pi-flex`) with `4px`-scale gap presets and alignment controls (`@ng-pi/base/flex`).
-- [Grid](https://pi.tfe.id.vn/components/grid): 24-column responsive grid (`pi-row`, `pi-col`) with breakpoint spans and gutters (`@ng-pi/base/grid`).
-- [Layout](https://pi.tfe.id.vn/components/layout): App shell primitives (`pi-layout`, `pi-header`, `pi-sider`, `pi-content`, `pi-footer`) with collapsible sidebar (`@ng-pi/base/layout`).
-- [Space](https://pi.tfe.id.vn/components/space): Inline/vertical spacing wrapper (`pi-space`) and compact control group (`pi-space-compact`) (`@ng-pi/base/space`).
-- [Splitter](https://pi.tfe.id.vn/components/splitter): Resizable split panes (`pi-splitter`, `pi-splitter-panel`) supporting horizontal and vertical layouts (`@ng-pi/base/splitter`).
+- [Divider](https://ng-pi.tfe.id.vn/components/divider): Horizontal and vertical section dividers (`pi-divider`) with solid, dashed, or dotted variants and optional text (`@ng-pi/base/divider`).
+- [Flex](https://ng-pi.tfe.id.vn/components/flex): Flexbox layout container (`pi-flex`) with `4px`-scale gap presets and alignment controls (`@ng-pi/base/flex`).
+- [Grid](https://ng-pi.tfe.id.vn/components/grid): 24-column responsive grid (`pi-row`, `pi-col`) with breakpoint spans and gutters (`@ng-pi/base/grid`).
+- [Layout](https://ng-pi.tfe.id.vn/components/layout): App shell primitives (`pi-layout`, `pi-header`, `pi-sider`, `pi-content`, `pi-footer`) with collapsible sidebar (`@ng-pi/base/layout`).
+- [Space](https://ng-pi.tfe.id.vn/components/space): Inline/vertical spacing wrapper (`pi-space`) and compact control group (`pi-space-compact`) (`@ng-pi/base/space`).
+- [Splitter](https://ng-pi.tfe.id.vn/components/splitter): Resizable split panes (`pi-splitter`, `pi-splitter-panel`) supporting horizontal and vertical layouts (`@ng-pi/base/splitter`).
 
 ## Navigation
 
-- [Breadcrumb](https://pi.tfe.id.vn/components/breadcrumb): Hierarchical breadcrumb trail (`pi-breadcrumb`, `pi-breadcrumb-item`) with router links and overflow collapsing (`@ng-pi/navigation/breadcrumb`).
-- [Dropdown](https://pi.tfe.id.vn/components/dropdown): Overlay action menu (`pi-dropdown`) anchored to a trigger element (`@ng-pi/navigation/dropdown`).
-- [Menu](https://pi.tfe.id.vn/components/menu): Vertical or horizontal navigation menu (`pi-menu`) with collapsible mode (`@ng-pi/navigation/menu`).
-- [Pagination](https://pi.tfe.id.vn/components/pagination): Page and page-size navigator (`pi-pagination`) with simple mode and total display (`@ng-pi/data-display/pagination`).
-- [Steps](https://pi.tfe.id.vn/components/steps): Multi-step progress and wizard navigation (`pi-steps`, `pi-step`) with optional `AbstractControl` binding (`@ng-pi/data-entry/steps`).
-- [Tabs](https://pi.tfe.id.vn/components/tabs): Tabbed container (`pi-tabs`, `pi-tab-pane`) with `line` and `card` types (`@ng-pi/navigation/tabs`).
-- [Anchor](https://pi.tfe.id.vn/components/anchor): Scroll-spy anchor navigation (`pi-anchor`) in `line`, `pill`, or `dot` variants (`@ng-pi/navigation/anchor`).
-- [Page Header](https://pi.tfe.id.vn/components/page-header): Page title bar (`pi-page-header`) with optional back button and subtitle (`@ng-pi/navigation/page-header`).
-- [Command](https://pi.tfe.id.vn/components/command): `Cmd+K` / `Ctrl+K` command palette modal (`pi-command`) with grouped actions, fuzzy filtering, and keyboard navigation (`@ng-pi/command`).
-- [Context Menu](https://pi.tfe.id.vn/components/context-menu): Viewport-aware right-click and `Shift+F10` menu (`[piContextMenu]`, `PiContextMenu`, `PiContextMenuService`) with nested submenus, shortcuts, dividers, and danger items (`@ng-pi/navigation/context-menu`).
+- [Breadcrumb](https://ng-pi.tfe.id.vn/components/breadcrumb): Hierarchical breadcrumb trail (`pi-breadcrumb`, `pi-breadcrumb-item`) with router links and overflow collapsing (`@ng-pi/navigation/breadcrumb`).
+- [Dropdown](https://ng-pi.tfe.id.vn/components/dropdown): Overlay action menu (`pi-dropdown`) anchored to a trigger element (`@ng-pi/navigation/dropdown`).
+- [Menu](https://ng-pi.tfe.id.vn/components/menu): Vertical or horizontal navigation menu (`pi-menu`) with collapsible mode (`@ng-pi/navigation/menu`).
+- [Pagination](https://ng-pi.tfe.id.vn/components/pagination): Page and page-size navigator (`pi-pagination`) with simple mode and total display (`@ng-pi/data-display/pagination`).
+- [Steps](https://ng-pi.tfe.id.vn/components/steps): Multi-step progress and wizard navigation (`pi-steps`, `pi-step`) with optional `AbstractControl` binding (`@ng-pi/data-entry/steps`).
+- [Tabs](https://ng-pi.tfe.id.vn/components/tabs): Tabbed container (`pi-tabs`, `pi-tab-pane`) with `line` and `card` types (`@ng-pi/navigation/tabs`).
+- [Anchor](https://ng-pi.tfe.id.vn/components/anchor): Scroll-spy anchor navigation (`pi-anchor`) in `line`, `pill`, or `dot` variants (`@ng-pi/navigation/anchor`).
+- [Page Header](https://ng-pi.tfe.id.vn/components/page-header): Page title bar (`pi-page-header`) with optional back button and subtitle (`@ng-pi/navigation/page-header`).
+- [Command](https://ng-pi.tfe.id.vn/components/command): `Cmd+K` / `Ctrl+K` command palette modal (`pi-command`) with grouped actions, fuzzy filtering, and keyboard navigation (`@ng-pi/command`).
+- [Context Menu](https://ng-pi.tfe.id.vn/components/context-menu): Viewport-aware right-click and `Shift+F10` menu (`[piContextMenu]`, `PiContextMenu`, `PiContextMenuService`) with nested submenus, shortcuts, dividers, and danger items (`@ng-pi/navigation/context-menu`).
 
 ## Data Entry
 
-- [Input](https://pi.tfe.id.vn/components/input): Text, password, search, and addon input (`pi-input`) implementing `ControlValueAccessor` and `FormValueControl` (`@ng-pi/data-entry/input`).
-- [Textarea](https://pi.tfe.id.vn/components/textarea): Multi-line text input (`pi-textarea`) with auto-size and character count (`@ng-pi/data-entry/textarea`).
-- [Pi Editor](https://pi.tfe.id.vn/pi-editor): Sanitized rich text editor (`pi-editor`) with formatting toolbar and prose styles (`@ng-pi/editor`).
-- [Form](https://pi.tfe.id.vn/components/form): Vertical/horizontal form wrapper (`pi-form`) and validation field (`pi-form-field`) with automatic `NgControl` error display (`@ng-pi/data-entry/form`).
-- [Input Number](https://pi.tfe.id.vn/components/input-number): Numeric input (`pi-input-number`) with steppers, precision, thousand separators, and `input[piNumberSeparator]` (`@ng-pi/data-entry/input-number`).
-- [Currency](https://pi.tfe.id.vn/components/currency): SSR-safe currency formatting & input masking (`PiCurrencyService`, `providePiCurrency`, `PiCurrencyDirective` `[piCurrency]`, and `PiCurrencyPipe` `piCurrency`) (`@ng-pi/data-entry/currency`).
-- [Checkbox](https://pi.tfe.id.vn/components/checkbox): Checkbox (`pi-checkbox`) and group (`pi-checkbox-group`) with indeterminate state (`@ng-pi/data-entry/checkbox`).
-- [Radio](https://pi.tfe.id.vn/components/radio): Radio (`pi-radio`) and group (`pi-radio-group`) with default or button styles (`@ng-pi/data-entry/radio`).
-- [Switch](https://pi.tfe.id.vn/components/switch): Toggle switch (`pi-switch`) with loading state and custom labels/icons (`@ng-pi/data-entry/switch`).
-- [Select](https://pi.tfe.id.vn/components/select): Single and multiple select dropdown (`pi-select`) with search and clearable options (`@ng-pi/data-entry/select`).
-- [Date Picker](https://pi.tfe.id.vn/components/date-picker): Single and date-range calendar picker (`pi-date-picker`) (`@ng-pi/data-entry/date-picker`).
-- [Time Picker](https://pi.tfe.id.vn/components/time-picker): 12h/24h time picker (`pi-time-picker`) (`@ng-pi/data-entry/time-picker`).
-- [Upload](https://pi.tfe.id.vn/components/upload): File upload button and drag-and-drop zone (`pi-upload`) with custom request hooks (`@ng-pi/data-entry/upload`).
-- [Slider](https://pi.tfe.id.vn/components/slider): Single-value and `[min, max]` range slider (`pi-slider`) with marks and tooltip readout (`@ng-pi/data-entry/slider`).
-- [Autocomplete](https://pi.tfe.id.vn/components/autocomplete): Free-text combobox (`pi-autocomplete`) with virtual scrolling, roving keyboard navigation, async loading, and Signal Forms + CVA (`@ng-pi/data-entry/autocomplete`).
-- [Cascader](https://pi.tfe.id.vn/components/cascader): Multi-level hierarchical option selector (`pi-cascader`) with lazy-loadable children, search filter, click/hover expansion, and Signal Forms + CVA (`@ng-pi/data-entry/cascader`).
-- [Tree Select](https://pi.tfe.id.vn/components/tree-select): Dropdown tree picker (`pi-tree-select`) supporting single/multiple checkable selection, search filtering, and `PiOverlayService` positioning (`@ng-pi/data-entry/tree-select`).
-- [Date Range Picker](https://pi.tfe.id.vn/components/date-range-picker): Dual-calendar range picker (`pi-date-range-picker`) with hover preview range, quick presets, min/max bounds, and Signal Forms + CVA (`@ng-pi/data-entry/date-range-picker`).
-- [OTP Input](https://pi.tfe.id.vn/components/otp-input): Configurable N-digit verification input (`pi-otp-input`) with clipboard paste splitting, auto-advance, backspace navigation, and Signal Forms + CVA (`@ng-pi/otp-input`).
-- [Color Picker](https://pi.tfe.id.vn/components/color-picker): Popover HSV/HEX/RGB color picker (`pi-color-picker`) with preset swatches and Signal Forms + CVA (`@ng-pi/data-entry/color-picker`).
-- [Mention](https://pi.tfe.id.vn/components/mention): Textarea/input trigger (`pi-mention`, `ng-template[piMentionOption]`) with `@` and multi-prefix triggers, caret-anchored `PiOverlayService` suggestion list, `split`, `size`, `loading`, and Signal Forms + CVA (`@ng-pi/data-entry/mention`).
-- [Rate](https://pi.tfe.id.vn/components/rate): Accessible star and custom-character rating control (`pi-rate`) with `allowHalf`, `allowClear`, inline tooltip labels, keyboard slider navigation, and Signal Forms + CVA (`@ng-pi/rate`).
-- [Transfer](https://pi.tfe.id.vn/components/transfer): Dual-list shuttle selector (`pi-transfer`) with per-panel search, select-all checkboxes, `oneWay` mode, `[piTransferItem]` templates, and Signal Forms + CVA (`@ng-pi/transfer`).
-- [Tag Input](https://pi.tfe.id.vn/components/tag-input): Multi-value chip/tag input (`pi-tag-input`) with delimiter keys, clipboard paste splitting, Backspace removal, duplicate/limit/custom validation, and Signal Forms + CVA (`@ng-pi/data-entry/tag-input`).
+- [Input](https://ng-pi.tfe.id.vn/components/input): Text, password, search, and addon input (`pi-input`) implementing `ControlValueAccessor` and `FormValueControl` (`@ng-pi/data-entry/input`).
+- [Textarea](https://ng-pi.tfe.id.vn/components/textarea): Multi-line text input (`pi-textarea`) with auto-size and character count (`@ng-pi/data-entry/textarea`).
+- [Pi Editor](https://ng-pi.tfe.id.vn/pi-editor): Sanitized rich text editor (`pi-editor`) with formatting toolbar and prose styles (`@ng-pi/editor`).
+- [Form](https://ng-pi.tfe.id.vn/components/form): Vertical/horizontal form wrapper (`pi-form`) and validation field (`pi-form-field`) with automatic `NgControl` error display (`@ng-pi/data-entry/form`).
+- [Input Number](https://ng-pi.tfe.id.vn/components/input-number): Numeric input (`pi-input-number`) with steppers, precision, thousand separators, and `input[piNumberSeparator]` (`@ng-pi/data-entry/input-number`).
+- [Currency](https://ng-pi.tfe.id.vn/components/currency): SSR-safe currency formatting & input masking (`PiCurrencyService`, `providePiCurrency`, `PiCurrencyDirective` `[piCurrency]`, and `PiCurrencyPipe` `piCurrency`) (`@ng-pi/data-entry/currency`).
+- [Checkbox](https://ng-pi.tfe.id.vn/components/checkbox): Checkbox (`pi-checkbox`) and group (`pi-checkbox-group`) with indeterminate state (`@ng-pi/data-entry/checkbox`).
+- [Radio](https://ng-pi.tfe.id.vn/components/radio): Radio (`pi-radio`) and group (`pi-radio-group`) with default or button styles (`@ng-pi/data-entry/radio`).
+- [Switch](https://ng-pi.tfe.id.vn/components/switch): Toggle switch (`pi-switch`) with loading state and custom labels/icons (`@ng-pi/data-entry/switch`).
+- [Select](https://ng-pi.tfe.id.vn/components/select): Single and multiple select dropdown (`pi-select`) with search and clearable options (`@ng-pi/data-entry/select`).
+- [Date Picker](https://ng-pi.tfe.id.vn/components/date-picker): Single and date-range calendar picker (`pi-date-picker`) (`@ng-pi/data-entry/date-picker`).
+- [Time Picker](https://ng-pi.tfe.id.vn/components/time-picker): 12h/24h time picker (`pi-time-picker`) (`@ng-pi/data-entry/time-picker`).
+- [Upload](https://ng-pi.tfe.id.vn/components/upload): File upload button and drag-and-drop zone (`pi-upload`) with custom request hooks (`@ng-pi/data-entry/upload`).
+- [Slider](https://ng-pi.tfe.id.vn/components/slider): Single-value and `[min, max]` range slider (`pi-slider`) with marks and tooltip readout (`@ng-pi/data-entry/slider`).
+- [Autocomplete](https://ng-pi.tfe.id.vn/components/autocomplete): Free-text combobox (`pi-autocomplete`) with virtual scrolling, roving keyboard navigation, async loading, and Signal Forms + CVA (`@ng-pi/data-entry/autocomplete`).
+- [Cascader](https://ng-pi.tfe.id.vn/components/cascader): Multi-level hierarchical option selector (`pi-cascader`) with lazy-loadable children, search filter, click/hover expansion, and Signal Forms + CVA (`@ng-pi/data-entry/cascader`).
+- [Tree Select](https://ng-pi.tfe.id.vn/components/tree-select): Dropdown tree picker (`pi-tree-select`) supporting single/multiple checkable selection, search filtering, and `PiOverlayService` positioning (`@ng-pi/data-entry/tree-select`).
+- [Date Range Picker](https://ng-pi.tfe.id.vn/components/date-range-picker): Dual-calendar range picker (`pi-date-range-picker`) with hover preview range, quick presets, min/max bounds, and Signal Forms + CVA (`@ng-pi/data-entry/date-range-picker`).
+- [OTP Input](https://ng-pi.tfe.id.vn/components/otp-input): Configurable N-digit verification input (`pi-otp-input`) with clipboard paste splitting, auto-advance, backspace navigation, and Signal Forms + CVA (`@ng-pi/otp-input`).
+- [Color Picker](https://ng-pi.tfe.id.vn/components/color-picker): Popover HSV/HEX/RGB color picker (`pi-color-picker`) with preset swatches and Signal Forms + CVA (`@ng-pi/data-entry/color-picker`).
+- [Mention](https://ng-pi.tfe.id.vn/components/mention): Textarea/input trigger (`pi-mention`, `ng-template[piMentionOption]`) with `@` and multi-prefix triggers, caret-anchored `PiOverlayService` suggestion list, `split`, `size`, `loading`, and Signal Forms + CVA (`@ng-pi/data-entry/mention`).
+- [Rate](https://ng-pi.tfe.id.vn/components/rate): Accessible star and custom-character rating control (`pi-rate`) with `allowHalf`, `allowClear`, inline tooltip labels, keyboard slider navigation, and Signal Forms + CVA (`@ng-pi/rate`).
+- [Transfer](https://ng-pi.tfe.id.vn/components/transfer): Dual-list shuttle selector (`pi-transfer`) with per-panel search, select-all checkboxes, `oneWay` mode, `[piTransferItem]` templates, and Signal Forms + CVA (`@ng-pi/transfer`).
+- [Tag Input](https://ng-pi.tfe.id.vn/components/tag-input): Multi-value chip/tag input (`pi-tag-input`) with delimiter keys, clipboard paste splitting, Backspace removal, duplicate/limit/custom validation, and Signal Forms + CVA (`@ng-pi/data-entry/tag-input`).
 
 ## Data Display
 
-- [Avatar](https://pi.tfe.id.vn/components/avatar): User avatar (`pi-avatar`) and stacked group (`pi-avatar-group`) (`@ng-pi/data-display/avatar`).
-- [Badge](https://pi.tfe.id.vn/components/badge): Numeric badge, status dot, and standalone pill (`pi-badge`) (`@ng-pi/data-display/badge`).
-- [Card](https://pi.tfe.id.vn/components/card): Content card (`pi-card`) with `[piCardExtra]`, `[piCardCover]`, and `[piCardFooter]` slots (`@ng-pi/data-display/card`).
-- [Collapse](https://pi.tfe.id.vn/components/collapse): Accordion and collapsible panels (`pi-collapse`, `pi-collapse-panel`) (`@ng-pi/data-display/collapse`).
-- [Descriptions](https://pi.tfe.id.vn/components/descriptions): Key-value summary grid (`pi-descriptions`) (`@ng-pi/data-display/descriptions`).
-- [Popover](https://pi.tfe.id.vn/components/popover): Interactive overlay popover and confirmation popup (`pi-popover`) (`@ng-pi/data-display/popover`).
-- [Tooltip](https://pi.tfe.id.vn/components/tooltip): Hover/focus tooltip (`pi-tooltip`) and `[piTooltip]` directive (`@ng-pi/data-display/tooltip`).
-- [Segmented](https://pi.tfe.id.vn/components/segmented): Animated segmented control (`pi-segmented`) (`@ng-pi/data-display/segmented`).
-- [Statistic](https://pi.tfe.id.vn/components/statistic): KPI metric display (`pi-statistic`) with precision, prefix/suffix, and loading skeleton (`@ng-pi/data-display/statistic`).
-- [Table](https://pi.tfe.id.vn/components/table): Enterprise data table (`pi-table`) with zero-CDK virtual scroll (`virtualScroll`, `rowHeight`, `scrollHeight`), expandable detail rows (`[piTableExpand]`, `expandedRowKeys`, `expandRowByClick`, `expandChange`), pointer-drag resizable columns (`resizableColumns`, `columnResize`), sticky header & pinned `left`/`right` columns with scroll-edge shadows, RFC 4180 CSV export (`exportCsv()`), `[piTableCell]`/`[piTableHeader]` templates, `serverSide` mode, sorting, row selection, and pagination (`@ng-pi/data-display/table`).
-- [Tag](https://pi.tfe.id.vn/components/tag): Status, closable, and checkable tags (`pi-tag`) (`@ng-pi/data-display/tag`).
-- [Timeline](https://pi.tfe.id.vn/components/timeline): Vertical event timeline (`pi-timeline`) (`@ng-pi/data-display/timeline`).
-- [Tree](https://pi.tfe.id.vn/components/tree): Expandable, checkable, searchable hierarchical tree (`pi-tree`) powered by `@ng-pi/base/virtual-scroll` (`@ng-pi/data-display/tree`).
-- [Tree SVG](https://pi.tfe.id.vn/components/tree-svg): Zoomable/pannable SVG org-chart tree (`pi-tree-svg`) (`@ng-pi/data-display/tree-svg`).
-- [Image](https://pi.tfe.id.vn/components/image): Lazy-loading image display (`pi-image`) and multi-image gallery (`pi-image-preview-group`) with shimmer placeholder, fallback recovery, and a `PiOverlayService` Lightbox supporting zoom, pan, rotate, flip, and keyboard shortcuts (`@ng-pi/data-display/image`).
-- [Carousel](https://pi.tfe.id.vn/components/carousel): Accessible responsive carousel (`pi-carousel`, `pi-carousel-slide`) with `slide`/`fade` effects, autoplay with hover pause, pointer swipe gestures, arrows, and dot indicators (`@ng-pi/data-display/carousel`).
-- [Calendar](https://pi.tfe.id.vn/components/calendar): Fullscreen and compact card Month/Year calendar (`pi-calendar`) with `[piCalendarDateCell]` / `[piCalendarMonthCell]` custom templates, `disabledDate`, and keyboard grid navigation (`@ng-pi/calendar`).
-- [Schedule](https://pi.tfe.id.vn/components/schedule): Zero-dependency timetable and event scheduler (`pi-schedule`) with Day, Week, Month (`+N more` popover), and Agenda views, all-day banner, overlapping column partitioning, custom `ng-template[piScheduleEvent]`, and SSR-safe current-time line (`@ng-pi/schedule`).
-- [Pi QR](https://pi.tfe.id.vn/pi-qr): Zero-dependency, SSR-safe ISO/IEC 18004 QR Code generator (`pi-qr`) supporting Versions 1–40, Reed-Solomon `GF(256)` error correction, center icon auto-H upgrade, status overlays, and SVG/PNG export (`@ng-pi/qr`).
+- [Avatar](https://ng-pi.tfe.id.vn/components/avatar): User avatar (`pi-avatar`) and stacked group (`pi-avatar-group`) (`@ng-pi/data-display/avatar`).
+- [Badge](https://ng-pi.tfe.id.vn/components/badge): Numeric badge, status dot, and standalone pill (`pi-badge`) (`@ng-pi/data-display/badge`).
+- [Card](https://ng-pi.tfe.id.vn/components/card): Content card (`pi-card`) with `[piCardExtra]`, `[piCardCover]`, and `[piCardFooter]` slots (`@ng-pi/data-display/card`).
+- [Collapse](https://ng-pi.tfe.id.vn/components/collapse): Accordion and collapsible panels (`pi-collapse`, `pi-collapse-panel`) (`@ng-pi/data-display/collapse`).
+- [Descriptions](https://ng-pi.tfe.id.vn/components/descriptions): Key-value summary grid (`pi-descriptions`) (`@ng-pi/data-display/descriptions`).
+- [Popover](https://ng-pi.tfe.id.vn/components/popover): Interactive overlay popover and confirmation popup (`pi-popover`) (`@ng-pi/data-display/popover`).
+- [Tooltip](https://ng-pi.tfe.id.vn/components/tooltip): Hover/focus tooltip (`pi-tooltip`) and `[piTooltip]` directive (`@ng-pi/data-display/tooltip`).
+- [Segmented](https://ng-pi.tfe.id.vn/components/segmented): Animated segmented control (`pi-segmented`) (`@ng-pi/data-display/segmented`).
+- [Statistic](https://ng-pi.tfe.id.vn/components/statistic): KPI metric display (`pi-statistic`) with precision, prefix/suffix, and loading skeleton (`@ng-pi/data-display/statistic`).
+- [Table](https://ng-pi.tfe.id.vn/components/table): Enterprise data table (`pi-table`) with zero-CDK virtual scroll (`virtualScroll`, `rowHeight`, `scrollHeight`), expandable detail rows (`[piTableExpand]`, `expandedRowKeys`, `expandRowByClick`, `expandChange`), pointer-drag resizable columns (`resizableColumns`, `columnResize`), sticky header & pinned `left`/`right` columns with scroll-edge shadows, RFC 4180 CSV export (`exportCsv()`), `[piTableCell]`/`[piTableHeader]` templates, `serverSide` mode, sorting, row selection, and pagination (`@ng-pi/data-display/table`).
+- [Tag](https://ng-pi.tfe.id.vn/components/tag): Status, closable, and checkable tags (`pi-tag`) (`@ng-pi/data-display/tag`).
+- [Timeline](https://ng-pi.tfe.id.vn/components/timeline): Vertical event timeline (`pi-timeline`) (`@ng-pi/data-display/timeline`).
+- [Tree](https://ng-pi.tfe.id.vn/components/tree): Expandable, checkable, searchable hierarchical tree (`pi-tree`) powered by `@ng-pi/base/virtual-scroll` (`@ng-pi/data-display/tree`).
+- [Tree SVG](https://ng-pi.tfe.id.vn/components/tree-svg): Zoomable/pannable SVG org-chart tree (`pi-tree-svg`) (`@ng-pi/data-display/tree-svg`).
+- [Image](https://ng-pi.tfe.id.vn/components/image): Lazy-loading image display (`pi-image`) and multi-image gallery (`pi-image-preview-group`) with shimmer placeholder, fallback recovery, and a `PiOverlayService` Lightbox supporting zoom, pan, rotate, flip, and keyboard shortcuts (`@ng-pi/data-display/image`).
+- [Carousel](https://ng-pi.tfe.id.vn/components/carousel): Accessible responsive carousel (`pi-carousel`, `pi-carousel-slide`) with `slide`/`fade` effects, autoplay with hover pause, pointer swipe gestures, arrows, and dot indicators (`@ng-pi/data-display/carousel`).
+- [Calendar](https://ng-pi.tfe.id.vn/components/calendar): Fullscreen and compact card Month/Year calendar (`pi-calendar`) with `[piCalendarDateCell]` / `[piCalendarMonthCell]` custom templates, `disabledDate`, and keyboard grid navigation (`@ng-pi/calendar`).
+- [Schedule](https://ng-pi.tfe.id.vn/components/schedule): Zero-dependency timetable and event scheduler (`pi-schedule`) with Day, Week, Month (`+N more` popover), and Agenda views, all-day banner, overlapping column partitioning, custom `ng-template[piScheduleEvent]`, and SSR-safe current-time line (`@ng-pi/schedule`).
+- [Pi QR](https://ng-pi.tfe.id.vn/pi-qr): Zero-dependency, SSR-safe ISO/IEC 18004 QR Code generator (`pi-qr`) supporting Versions 1–40, Reed-Solomon `GF(256)` error correction, center icon auto-H upgrade, status overlays, and SVG/PNG export (`@ng-pi/qr`).
 
 ## Feedback
 
-- [Alert](https://pi.tfe.id.vn/components/alert): Inline alert banner (`pi-alert`) with `info`, `success`, `warning`, and `error` types (`@ng-pi/feedback/alert`).
-- [Drawer](https://pi.tfe.id.vn/components/drawer): Slide-over drawer (`pi-drawer`) with left/right placement and custom header/footer slots (`@ng-pi/feedback/drawer`).
-- [Modal](https://pi.tfe.id.vn/components/modal): Dialog modal (`pi-modal`) with confirm/cancel outputs and danger mode (`@ng-pi/feedback/modal`).
-- [Message](https://pi.tfe.id.vn/components/message): Global toast messages via `PiMessageService` and `pi-message-container` (`@ng-pi/feedback/message`).
-- [Loading](https://pi.tfe.id.vn/components/loading): Spinner (`pi-spin`), skeleton loaders (`pi-skeleton`, `pi-skeleton-avatar`, `pi-skeleton-button`, `pi-skeleton-input`), and `pi-loading-bar` (`@ng-pi/base/loading`).
-- [Notification](https://pi.tfe.id.vn/components/notification): Rich toast notifications via `PiNotificationService` and `pi-notification-container` (`@ng-pi/feedback/notification`).
-- [Progress](https://pi.tfe.id.vn/components/progress): Line and circle progress indicators (`pi-progress`) (`@ng-pi/feedback/progress`).
-- [Result](https://pi.tfe.id.vn/components/result): Status and HTTP error result views (`pi-result`) (`@ng-pi/base/result`).
-- [Tour](https://pi.tfe.id.vn/components/tour): Step-by-step spotlight onboarding overlay (`pi-tour`) built on `PiOverlayService` with target element highlighting and step controls (`@ng-pi/tour`).
-- [Watermark](https://pi.tfe.id.vn/components/watermark): Dark-mode-reactive staggered vector/canvas watermark overlay (`pi-watermark`) with multi-line text, custom logo image support, and `MutationObserver` anti-tamper protection (`@ng-pi/watermark`).
+- [Alert](https://ng-pi.tfe.id.vn/components/alert): Inline alert banner (`pi-alert`) with `info`, `success`, `warning`, and `error` types (`@ng-pi/feedback/alert`).
+- [Drawer](https://ng-pi.tfe.id.vn/components/drawer): Slide-over drawer (`pi-drawer`) with left/right placement and custom header/footer slots (`@ng-pi/feedback/drawer`).
+- [Modal](https://ng-pi.tfe.id.vn/components/modal): Dialog modal (`pi-modal`) with confirm/cancel outputs and danger mode (`@ng-pi/feedback/modal`).
+- [Message](https://ng-pi.tfe.id.vn/components/message): Global toast messages via `PiMessageService` and `pi-message-container` (`@ng-pi/feedback/message`).
+- [Loading](https://ng-pi.tfe.id.vn/components/loading): Spinner (`pi-spin`), skeleton loaders (`pi-skeleton`, `pi-skeleton-avatar`, `pi-skeleton-button`, `pi-skeleton-input`), and `pi-loading-bar` (`@ng-pi/base/loading`).
+- [Notification](https://ng-pi.tfe.id.vn/components/notification): Rich toast notifications via `PiNotificationService` and `pi-notification-container` (`@ng-pi/feedback/notification`).
+- [Progress](https://ng-pi.tfe.id.vn/components/progress): Line and circle progress indicators (`pi-progress`) (`@ng-pi/feedback/progress`).
+- [Result](https://ng-pi.tfe.id.vn/components/result): Status and HTTP error result views (`pi-result`) (`@ng-pi/base/result`).
+- [Tour](https://ng-pi.tfe.id.vn/components/tour): Step-by-step spotlight onboarding overlay (`pi-tour`) built on `PiOverlayService` with target element highlighting and step controls (`@ng-pi/tour`).
+- [Watermark](https://ng-pi.tfe.id.vn/components/watermark): Dark-mode-reactive staggered vector/canvas watermark overlay (`pi-watermark`) with multi-line text, custom logo image support, and `MutationObserver` anti-tamper protection (`@ng-pi/watermark`).
 
 ## Geo
 
-- [Country Select](https://pi.tfe.id.vn/geo/country-select): Searchable country dropdown (`pi-country-select`) with flags and dial codes (`@ng-pi/geo/country-select`).
-- [Nationality Select](https://pi.tfe.id.vn/geo/nationality-select): Searchable nationality selector (`pi-nationality-select`) (`@ng-pi/geo/nationality-select`).
-- [Phone Input](https://pi.tfe.id.vn/geo/phone-input): International phone input (`pi-phone-input`) with lazy `libphonenumber-js/min` (`@ng-pi/geo/phone-input`).
-- [Address](https://pi.tfe.id.vn/geo/address): Country-aware structured address form (`pi-address`) with Vietnam 2-tier province/ward support (`@ng-pi/geo/address`).
-- [VN Address Converter](https://pi.tfe.id.vn/geo/vn-address-converter): Legacy Vietnam 3-tier to 2-tier administrative unit converter (`pi-vn-address-converter`) (`@ng-pi/geo/vn-address-converter`).
+- [Country Select](https://ng-pi.tfe.id.vn/geo/country-select): Searchable country dropdown (`pi-country-select`) with flags and dial codes (`@ng-pi/geo/country-select`).
+- [Nationality Select](https://ng-pi.tfe.id.vn/geo/nationality-select): Searchable nationality selector (`pi-nationality-select`) (`@ng-pi/geo/nationality-select`).
+- [Phone Input](https://ng-pi.tfe.id.vn/geo/phone-input): International phone input (`pi-phone-input`) with lazy `libphonenumber-js/min` (`@ng-pi/geo/phone-input`).
+- [Address](https://ng-pi.tfe.id.vn/geo/address): Country-aware structured address form (`pi-address`) with Vietnam 2-tier province/ward support (`@ng-pi/geo/address`).
+- [VN Address Converter](https://ng-pi.tfe.id.vn/geo/vn-address-converter): Legacy Vietnam 3-tier to 2-tier administrative unit converter (`pi-vn-address-converter`) (`@ng-pi/geo/vn-address-converter`).
 
 ## Standalone Packages
 
-- [Pi Calculator](https://pi.tfe.id.vn/pi-calculator): Arbitrary-precision BigInt Pi calculator (`pi-calculator`) powered by Machin's formula in a Web Worker with 60fps progressive typewriter streaming (`@ng-pi/calculator`).
+- [Pi Calculator](https://ng-pi.tfe.id.vn/pi-calculator): Arbitrary-precision BigInt Pi calculator (`pi-calculator`) powered by Machin's formula in a Web Worker with 60fps progressive typewriter streaming (`@ng-pi/calculator`).
 
 ## Signal
 
-- [Array](https://pi.tfe.id.vn/signal/array): Reactive array signal wrapper (`arraySignal`, `ArraySignal`, `PiArrayAtOptions`) with immutable mutations (`push`, `unshift`, `pop`, `shift`, `remove`, `updateAt`, `sort`, `clear`, `clone`), reactive selector (`at(index, { clone? })`), and computed queries (`filter`, `find`, `some`, `map`, `slice`) (`@ng-pi/signal/array`).
-- [Object](https://pi.tfe.id.vn/signal/object): Reactive object signal wrapper (`objectSignal`, `ObjectSignal`) with derived `keys`, `values`, `entries`, `select()`, and `compute()` selectors plus immutable mutations (`set`, `patch`, `setKey`, `updateKey`, `omit`, `reset`, `clone`) (`@ng-pi/signal/object`).
+- [Array](https://ng-pi.tfe.id.vn/signal/array): Reactive array signal wrapper (`arraySignal`, `ArraySignal`, `PiArrayAtOptions`) with immutable mutations (`push`, `unshift`, `pop`, `shift`, `remove`, `updateAt`, `sort`, `clear`, `clone`), reactive selector (`at(index, { clone? })`), and computed queries (`filter`, `find`, `some`, `map`, `slice`) (`@ng-pi/signal/array`).
+- [Object](https://ng-pi.tfe.id.vn/signal/object): Reactive object signal wrapper (`objectSignal`, `ObjectSignal`) with derived `keys`, `values`, `entries`, `select()`, and `compute()` selectors plus immutable mutations (`set`, `patch`, `setKey`, `updateKey`, `omit`, `reset`, `clone`) (`@ng-pi/signal/object`).

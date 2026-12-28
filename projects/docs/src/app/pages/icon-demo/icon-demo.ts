@@ -279,8 +279,8 @@ export class IconDemoPageComponent {
                 name,
                 isCopied,
                 classes: isCopied
-                    ? 'group flex h-19 cursor-pointer flex-col items-center justify-center gap-2 rounded-pi-lg border border-pi-sweet-border bg-pi-sweet px-2 text-pi-on-sweet transition-all'
-                    : 'group flex h-19 cursor-pointer flex-col items-center justify-center gap-2 rounded-pi-lg border border-pi-border bg-pi-surface px-2 text-pi-text-secondary transition-all hover:border-pi-border-hover hover:bg-pi-surface-hover hover:text-pi-highlight',
+                    ? 'group flex h-19 cursor-pointer flex-col items-center justify-center gap-2 rounded-pi-lg border border-pi-sweet-border bg-pi-sweet px-2 text-pi-on-sweet transition-[background-color,box-shadow,transform,opacity]'
+                    : 'group flex h-19 cursor-pointer flex-col items-center justify-center gap-2 rounded-pi-lg border border-pi-border bg-pi-surface px-2 text-pi-text-secondary transition-[background-color,box-shadow,transform,opacity] hover:border-pi-border-hover hover:bg-pi-surface-hover hover:text-pi-highlight',
                 labelClasses: isCopied
                     ? 'max-w-full truncate font-mono text-[10.5px] font-semibold text-pi-on-sweet'
                     : 'max-w-full truncate font-mono text-[10.5px] text-pi-text-muted group-hover:text-pi-highlight',

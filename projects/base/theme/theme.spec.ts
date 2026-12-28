@@ -1,14 +1,16 @@
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
+    PI_DENSITY_OVERRIDE_KEYS,
+    PI_PRIMARY_OVERRIDE_KEYS,
+    PI_RADIUS_OVERRIDE_KEYS,
+} from './theme.constant';
+import {
     PI_THEME_INIT_SCRIPT,
     getPiThemeInitScript,
 } from './theme-init';
 import { PiThemeService, providePiTheme } from './theme.service';
 import {
-    PI_DENSITY_OVERRIDE_KEYS,
-    PI_PRIMARY_OVERRIDE_KEYS,
-    PI_RADIUS_OVERRIDE_KEYS,
     computePrimaryPaletteTokens,
     parseHexColor,
 } from './theme.util';
@@ -232,6 +234,21 @@ describe('PiThemeService (runtime theme, preset & density)', () => {
         expect(() => svc.setPreset('modern')).not.toThrow();
         expect(() => svc.setDensity('compact')).not.toThrow();
         expect(() => svc.resetCustomTokens()).not.toThrow();
+    });
+
+    it('should leave data-theme unset on SSR when defaultMode is system so CSS prefers-color-scheme resolves without flash', () => {
+        TestBed.configureTestingModule({
+            providers: [
+                { provide: PLATFORM_ID, useValue: 'server' },
+                providePiTheme({ defaultMode: 'system' }),
+            ],
+        });
+
+        TestBed.inject(PiThemeService);
+        const root = document.documentElement;
+
+        expect(root.getAttribute('data-theme')).toBeNull();
+        expect(root.style.colorScheme).toBe('');
     });
 
     it('should compute primary palette shades for hex and rgb colors in light and dark modes', () => {

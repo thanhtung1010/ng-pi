@@ -80,7 +80,7 @@ import { PiImage } from '@ng-pi/data-display/image';
     \`,
 })
 export class ImageBasicComponent {
-    readonly heroPoster = 'https://pi.tfe.id.vn/og-cover.png';
+    readonly heroPoster = 'https://ng-pi.tfe.id.vn/og-cover.png';
 }`;
 
     protected readonly galleryCode = `import { Component, signal } from '@angular/core';

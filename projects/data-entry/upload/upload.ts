@@ -14,6 +14,7 @@ import {
     model,
     output,
     signal,
+    untracked,
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -119,13 +120,13 @@ export class PiUpload
     constructor() {
         effect(() => {
             const f = this.files();
-            if (this.value() !== f) {
+            if (untracked(() => this.value()) !== f) {
                 this.value.set(f);
             }
         });
         effect(() => {
             const v = this.value();
-            if (this.files() !== v) {
+            if (untracked(() => this.files()) !== v) {
                 this.files.set(v);
             }
         });

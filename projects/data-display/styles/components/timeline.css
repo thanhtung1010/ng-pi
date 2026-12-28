@@ -126,7 +126,7 @@
         &.pi-timeline-node--status-finish {
             border-color: var(--pi-primary);
             background-color: var(--pi-primary);
-            color: var(--pi-on-primary);
+            color: var(--pi-primary-fg);
         }
         &.pi-timeline-node--status-process {
             border-color: var(--pi-primary);

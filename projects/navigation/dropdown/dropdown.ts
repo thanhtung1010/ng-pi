@@ -191,6 +191,7 @@ export class PiDropdown {
     }
 
     protected onPanelKeyDown(event: KeyboardEvent): void {
+        if (event.defaultPrevented) return;
         const result = this.keyManager.onKeyDown(event);
         if (result.handled && result.index >= 0) {
             this.itemButtons()[result.index]?.nativeElement.focus();

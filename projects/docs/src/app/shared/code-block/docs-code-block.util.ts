@@ -1,5 +1,5 @@
 import type { HLJSApi } from 'highlight.js';
-import { LANGUAGE_LOADERS } from './docs-code-block.constant';
+import { HLJS_TAG_RE, LANGUAGE_LOADERS } from './docs-code-block.constant';
 import { DocsCodeLanguage } from './docs-code-block.types';
 
 let hljsPromise: Promise<HLJSApi> | null = null;
@@ -12,6 +12,40 @@ export function escapeHtml(raw: string): string {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+}
+
+/**
+ * Allowlist sanitizer for highlight.js output and TransferState hydration payloads.
+ * Only permits `<span class="hljs-...">` and `</span>`; any other HTML tag is escaped.
+ */
+export function sanitizeHighlightedHtml(rawHtml: string): string {
+    if (!rawHtml) return '';
+    let result = '';
+    let lastIndex = 0;
+    HLJS_TAG_RE.lastIndex = 0;
+
+    for (const match of rawHtml.matchAll(HLJS_TAG_RE)) {
+        const index = match.index ?? 0;
+        if (index > lastIndex) {
+            result += rawHtml.slice(lastIndex, index).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+        const closingSlash = match[1];
+        const cls = match[3];
+        if (closingSlash) {
+            result += '</span>';
+        } else if (cls) {
+            result += `<span class="${cls}">`;
+        } else {
+            result += '<span>';
+        }
+        lastIndex = index + match[0].length;
+    }
+
+    if (lastIndex < rawHtml.length) {
+        result += rawHtml.slice(lastIndex).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    return result;
 }
 
 export function createCodeStateKeyName(language: DocsCodeLanguage, source: string): string {

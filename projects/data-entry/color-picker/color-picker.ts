@@ -172,7 +172,7 @@ export class PiColorPicker implements ControlValueAccessor, FormValueControl<str
         });
 
         effect(() => {
-            if (this.isDisabled() && this.open()) {
+            if (this.isDisabled() && untracked(() => this.open())) {
                 this._cleanupDrag?.();
                 this._cleanupDrag = null;
                 this._editingHex = false;

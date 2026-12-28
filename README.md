@@ -3,7 +3,7 @@
 A zoneless, SSR-ready **Angular v22+** component library consisting of 18 `@ng-pi/*` packages — 6 core category packages, 11 standalone single-component packages, and `@ng-pi/signal` — built with Signals, `OnPush` change detection, `@angular/aria` accessibility primitives, and pure CSS (`pi-*` class names + CSS custom properties) with zero Tailwind dependency inside the libraries.
 
 - **Repository:** [https://github.com/thanhtung1010/ng-pi](https://github.com/thanhtung1010/ng-pi)
-- **Live Documentation:** [https://pi.tfe.id.vn](https://pi.tfe.id.vn)
+- **Live Documentation:** [https://ng-pi.tfe.id.vn](https://ng-pi.tfe.id.vn)
 
 ## Packages
 

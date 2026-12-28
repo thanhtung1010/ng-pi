@@ -22,6 +22,7 @@ import {
     createCodeStateKeyName,
     escapeHtml,
     highlightCodeWithHljs,
+    sanitizeHighlightedHtml,
 } from './docs-code-block.util';
 
 export type { DocsCodeLanguage } from './docs-code-block.types';
@@ -68,12 +69,14 @@ export class PiDocsCodeBlock {
         const stateKey = makeStateKey<string>(stateKeyName);
 
         if (this.transferState.hasKey(stateKey)) {
-            return this.sanitizer.bypassSecurityTrustHtml(this.transferState.get(stateKey, ''));
+            return this.sanitizer.bypassSecurityTrustHtml(
+                sanitizeHighlightedHtml(this.transferState.get(stateKey, ''))
+            );
         }
 
         const cached = this.asyncHighlighted();
         if (cached && cached.key === stateKeyName) {
-            return this.sanitizer.bypassSecurityTrustHtml(cached.html);
+            return this.sanitizer.bypassSecurityTrustHtml(sanitizeHighlightedHtml(cached.html));
         }
 
         return this.sanitizer.bypassSecurityTrustHtml(escapeHtml(source));

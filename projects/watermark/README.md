@@ -17,4 +17,4 @@ npm install -E @ng-pi/base @ng-pi/watermark
 
 ## Documentation
 
-https://pi.tfe.id.vn
+https://ng-pi.tfe.id.vn

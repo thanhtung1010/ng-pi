@@ -3,10 +3,10 @@ import { TestBed } from '@angular/core/testing';
 import { PiImage } from './image';
 import { PiImagePreviewGroup } from './image-preview-group';
 
-const TINY_SVG_A =
-    'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="%236622cc"/></svg>';
-const TINY_SVG_B =
-    'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="%2310b981"/></svg>';
+const TINY_PNG_A =
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+const TINY_PNG_B =
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
 
 @Component({
     imports: [PiImage, PiImagePreviewGroup],
@@ -18,8 +18,8 @@ const TINY_SVG_B =
     `,
 })
 class GalleryHostComponent {
-    readonly srcA = TINY_SVG_A;
-    readonly srcB = TINY_SVG_B;
+    readonly srcA = TINY_PNG_A;
+    readonly srcB = TINY_PNG_B;
 }
 
 describe('PiImage & PiImagePreviewGroup', () => {
@@ -41,7 +41,7 @@ describe('PiImage & PiImagePreviewGroup', () => {
 
     it('should open standalone lightbox preview with zoom and rotate controls', () => {
         const fixture = TestBed.createComponent(PiImage);
-        fixture.componentRef.setInput('src', TINY_SVG_A);
+        fixture.componentRef.setInput('src', TINY_PNG_A);
         fixture.componentRef.setInput('alt', 'Sample card');
         fixture.detectChanges();
 
@@ -99,5 +99,17 @@ describe('PiImage & PiImagePreviewGroup', () => {
         nextBtn.click();
         fixture.detectChanges();
         expect(counter.textContent?.trim()).toBe('2 / 2');
+    });
+
+    it('should reject unsafe data:image/svg+xml and javascript: URLs and show fallback', () => {
+        const fixture = TestBed.createComponent(PiImage);
+        fixture.componentRef.setInput(
+            'src',
+            'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'
+        );
+        fixture.detectChanges();
+
+        expect(fixture.nativeElement.querySelector('img')).toBeNull();
+        expect(fixture.nativeElement.querySelector('.pi-image-fallback')).toBeTruthy();
     });
 });

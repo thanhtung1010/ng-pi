@@ -376,3 +376,58 @@
 [data-theme="dark"] .hljs-deletion {
     color: #e06c75;
 }
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .hljs-comment,
+    :root:not([data-theme="light"]) .hljs-quote {
+        color: #7f848e;
+    }
+
+    :root:not([data-theme="light"]) .hljs-keyword,
+    :root:not([data-theme="light"]) .hljs-selector-tag,
+    :root:not([data-theme="light"]) .hljs-subst,
+    :root:not([data-theme="light"]) .hljs-meta .hljs-keyword {
+        color: #c678dd;
+    }
+
+    :root:not([data-theme="light"]) .hljs-string,
+    :root:not([data-theme="light"]) .hljs-regexp,
+    :root:not([data-theme="light"]) .hljs-addition,
+    :root:not([data-theme="light"]) .hljs-attribute {
+        color: #98c379;
+    }
+
+    :root:not([data-theme="light"]) .hljs-number,
+    :root:not([data-theme="light"]) .hljs-literal,
+    :root:not([data-theme="light"]) .hljs-variable,
+    :root:not([data-theme="light"]) .hljs-template-variable,
+    :root:not([data-theme="light"]) .hljs-tag .hljs-attr {
+        color: #d19a66;
+    }
+
+    :root:not([data-theme="light"]) .hljs-title,
+    :root:not([data-theme="light"]) .hljs-section,
+    :root:not([data-theme="light"]) .hljs-selector-id,
+    :root:not([data-theme="light"]) .hljs-name,
+    :root:not([data-theme="light"]) .hljs-type,
+    :root:not([data-theme="light"]) .hljs-title.class_,
+    :root:not([data-theme="light"]) .hljs-title.function_ {
+        color: #61afef;
+    }
+
+    :root:not([data-theme="light"]) .hljs-built_in,
+    :root:not([data-theme="light"]) .hljs-symbol,
+    :root:not([data-theme="light"]) .hljs-bullet,
+    :root:not([data-theme="light"]) .hljs-link,
+    :root:not([data-theme="light"]) .hljs-meta,
+    :root:not([data-theme="light"]) .hljs-selector-attr,
+    :root:not([data-theme="light"]) .hljs-selector-pseudo {
+        color: #56b6c2;
+    }
+
+    :root:not([data-theme="light"]) .hljs-attr,
+    :root:not([data-theme="light"]) .hljs-property,
+    :root:not([data-theme="light"]) .hljs-deletion {
+        color: #e06c75;
+    }
+}

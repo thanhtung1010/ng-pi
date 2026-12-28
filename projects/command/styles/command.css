@@ -47,7 +47,7 @@
     padding-top: clamp(48px, 12vh, 120px);
     padding-inline: calc(var(--pi-spacing) * 4);
     box-sizing: border-box;
-    background-color: color-mix(in srgb, var(--pi-text) 42%, transparent);
+    background-color: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(4px);
 }
 
@@ -172,6 +172,11 @@
     font-size: var(--pi-b2-size);
     text-align: start;
     cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid var(--pi-primary);
+        outline-offset: -2px;
+    }
 
     &.pi-command-item--active {
         background-color: var(--pi-bg-selected);

@@ -135,26 +135,23 @@ export class PiContextMenu {
 
             this.updatePosition();
 
-            if (!this.isSubmenu()) {
-                this._unregisterOverlay?.();
-                const ref = this._overlay.registerOverlay({
-                    panelEl: panel,
-                    triggerEl: this.anchorEl(),
-                    closeOnOutsideClick: true,
-                    closeOnEscape: true,
-                    restoreFocus: false,
-                    trackScroll: false,
-                    topLayer: true,
-                    onDismiss: () => this.menuClose.emit(),
-                });
-                this._unregisterOverlay = () => ref.dispose();
+            this._unregisterOverlay?.();
+            const ref = this._overlay.registerOverlay({
+                panelEl: panel,
+                triggerEl: this.anchorEl(),
+                closeOnOutsideClick: true,
+                closeOnEscape: true,
+                restoreFocus: false,
+                trackScroll: false,
+                topLayer: true,
+                onDismiss: () => (this.isSubmenu() ? this.submenuClose.emit() : this.menuClose.emit()),
+            });
+            this._unregisterOverlay = () => ref.dispose();
 
+            if (!this.isSubmenu()) {
                 const onScroll = (event: Event): void => {
                     const target = event.target;
-                    if (
-                        target instanceof Node &&
-                        this._document.querySelector('.pi-context-menu-host')?.contains(target)
-                    ) {
+                    if (target instanceof Element && target.closest('.pi-context-menu')) {
                         return;
                     }
                     this.menuClose.emit();
@@ -173,7 +170,13 @@ export class PiContextMenu {
                     this._document.removeEventListener('scroll', onScroll, { capture: true });
                     win?.removeEventListener('resize', this._onResize);
                 });
+                return;
             }
+
+            onCleanup(() => {
+                ref.dispose();
+                this._unregisterOverlay = null;
+            });
         });
 
         effect(() => {

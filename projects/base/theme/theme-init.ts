@@ -91,7 +91,7 @@ export function getPiThemeInitScript(options: IPiThemeInitScriptOptions = {}): s
         `if(s!=='compact'&&s!=='default'&&s!=='comfortable')s=${defaultDensity};` +
         `if(s==='default'){d.removeAttribute('data-density');}else{d.setAttribute('data-density',s);}` +
         `var done=function(){d.removeAttribute('data-pi-no-transition');};` +
-        `if(window.requestAnimationFrame){window.requestAnimationFrame(done);}else{setTimeout(done,0);}` +
+        `if(window.requestAnimationFrame){window.requestAnimationFrame(function(){window.requestAnimationFrame(done);});}else{setTimeout(done,0);}` +
         `}catch(e){}})();`;
 
     return `<script${nonceAttr}>${code}</script>`;

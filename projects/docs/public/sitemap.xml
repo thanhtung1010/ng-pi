@@ -1,529 +1,529 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>https://pi.tfe.id.vn/</loc>
+        <loc>https://ng-pi.tfe.id.vn/</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/docs/overview</loc>
+        <loc>https://ng-pi.tfe.id.vn/docs/overview</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/docs/getting-started</loc>
+        <loc>https://ng-pi.tfe.id.vn/docs/getting-started</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/docs/theme</loc>
+        <loc>https://ng-pi.tfe.id.vn/docs/theme</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/docs/schematics</loc>
+        <loc>https://ng-pi.tfe.id.vn/docs/schematics</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/docs/i18n</loc>
+        <loc>https://ng-pi.tfe.id.vn/docs/i18n</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/docs/changelog</loc>
+        <loc>https://ng-pi.tfe.id.vn/docs/changelog</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/cascader</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/cascader</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/tree-select</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/tree-select</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/date-range-picker</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/date-range-picker</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/otp-input</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/otp-input</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/color-picker</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/color-picker</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/mention</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/mention</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/rate</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/rate</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/transfer</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/transfer</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/tag-input</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/tag-input</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/command</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/command</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/context-menu</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/context-menu</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/tour</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/tour</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/watermark</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/watermark</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/pi-calculator</loc>
+        <loc>https://ng-pi.tfe.id.vn/pi-calculator</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/pi-editor</loc>
+        <loc>https://ng-pi.tfe.id.vn/pi-editor</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/pi-qr</loc>
+        <loc>https://ng-pi.tfe.id.vn/pi-qr</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/icon</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/icon</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/button</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/button</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/typography</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/typography</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/float-button</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/float-button</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/divider</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/divider</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/flex</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/flex</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/grid</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/grid</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/layout</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/layout</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/space</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/space</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/splitter</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/splitter</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/input</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/input</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/textarea</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/textarea</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/checkbox</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/checkbox</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/radio</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/radio</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/switch</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/switch</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/input-number</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/input-number</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/currency</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/currency</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/alert</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/alert</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/avatar</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/avatar</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/badge</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/badge</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/tag</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/tag</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/loading</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/loading</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/progress</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/progress</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/result</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/result</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/breadcrumb</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/breadcrumb</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/page-header</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/page-header</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/steps</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/steps</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/pagination</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/pagination</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/tabs</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/tabs</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/segmented</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/segmented</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/anchor</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/anchor</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/card</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/card</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/descriptions</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/descriptions</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/collapse</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/collapse</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/timeline</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/timeline</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/modal</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/modal</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/drawer</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/drawer</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/message</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/message</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/notification</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/notification</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/tooltip</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/tooltip</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/popover</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/popover</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/dropdown</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/dropdown</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/menu</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/menu</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/form</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/form</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/upload</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/upload</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/slider</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/slider</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/autocomplete</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/autocomplete</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/select</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/select</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/date-picker</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/date-picker</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/time-picker</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/time-picker</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/table</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/table</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/statistic</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/statistic</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/tree</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/tree</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/tree-svg</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/tree-svg</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/image</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/image</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/carousel</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/carousel</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/calendar</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/calendar</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/components/schedule</loc>
+        <loc>https://ng-pi.tfe.id.vn/components/schedule</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/geo/country-select</loc>
+        <loc>https://ng-pi.tfe.id.vn/geo/country-select</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/geo/nationality-select</loc>
+        <loc>https://ng-pi.tfe.id.vn/geo/nationality-select</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/geo/phone-input</loc>
+        <loc>https://ng-pi.tfe.id.vn/geo/phone-input</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/geo/address</loc>
+        <loc>https://ng-pi.tfe.id.vn/geo/address</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/geo/vn-address-converter</loc>
+        <loc>https://ng-pi.tfe.id.vn/geo/vn-address-converter</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/signal/array</loc>
+        <loc>https://ng-pi.tfe.id.vn/signal/array</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://pi.tfe.id.vn/signal/object</loc>
+        <loc>https://ng-pi.tfe.id.vn/signal/object</loc>
         <lastmod>2026-12-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>

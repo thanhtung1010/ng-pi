@@ -8,17 +8,17 @@ describe('QR Encoder (qr-encoder.ts)', () => {
     it('should encode short numeric, alphanumeric, and byte strings deterministically', () => {
         expect(selectQrMode('1234567890')).toBe('numeric');
         expect(selectQrMode('HELLO WORLD 42')).toBe('alphanumeric');
-        expect(selectQrMode('https://pi.tfe.id.vn/pi-qr')).toBe('byte');
+        expect(selectQrMode('https://ng-pi.tfe.id.vn/pi-qr')).toBe('byte');
 
-        const m1 = encodeQrMatrix('https://pi.tfe.id.vn', 'M');
-        const m2 = encodeQrMatrix('https://pi.tfe.id.vn', 'M');
+        const m1 = encodeQrMatrix('https://ng-pi.tfe.id.vn', 'M');
+        const m2 = encodeQrMatrix('https://ng-pi.tfe.id.vn', 'M');
         expect(m1.size).toBe(m1.version * 4 + 17);
         expect(m1.modules).toEqual(m2.modules);
         expect(buildQrSvgPath(m1).length).toBeGreaterThan(0);
     });
 
     it('should scale across versions for long strings and all error correction levels L-H', () => {
-        const longPayload = 'https://pi.tfe.id.vn/components/qr?token=' + 'A1B2C3D4E5'.repeat(18);
+        const longPayload = 'https://ng-pi.tfe.id.vn/components/qr?token=' + 'A1B2C3D4E5'.repeat(18);
         const levels: readonly PI_QR_ERROR_LEVEL[] = ['L', 'M', 'Q', 'H'];
         const versions = levels.map((lvl) => {
             const mat = encodeQrMatrix(longPayload, lvl);
@@ -35,7 +35,7 @@ describe('QR Encoder (qr-encoder.ts)', () => {
 describe('PiQrComponent', () => {
     it('should create and render SVG path modules', () => {
         const fixture = TestBed.createComponent(PiQrComponent);
-        fixture.componentRef.setInput('value', 'https://pi.tfe.id.vn');
+        fixture.componentRef.setInput('value', 'https://ng-pi.tfe.id.vn');
         fixture.detectChanges();
 
         const svg = fixture.nativeElement.querySelector('svg.pi-qr-svg');
@@ -47,7 +47,7 @@ describe('PiQrComponent', () => {
 
     it('should auto-upgrade effectiveErrorLevel to H when icon is provided', () => {
         const fixture = TestBed.createComponent(PiQrComponent);
-        fixture.componentRef.setInput('value', 'https://pi.tfe.id.vn');
+        fixture.componentRef.setInput('value', 'https://ng-pi.tfe.id.vn');
         fixture.componentRef.setInput('errorLevel', 'L');
         fixture.componentRef.setInput('icon', 'sparkles');
         fixture.detectChanges();
@@ -58,7 +58,7 @@ describe('PiQrComponent', () => {
 
     it('should render loading, scanned, and expired overlays and emit refresh on expired click', () => {
         const fixture = TestBed.createComponent(PiQrComponent);
-        fixture.componentRef.setInput('value', 'https://pi.tfe.id.vn');
+        fixture.componentRef.setInput('value', 'https://ng-pi.tfe.id.vn');
 
         fixture.componentRef.setInput('status', 'loading');
         fixture.detectChanges();
@@ -89,7 +89,7 @@ describe('PiQrComponent', () => {
         });
 
         const fixture = TestBed.createComponent(PiQrComponent);
-        fixture.componentRef.setInput('value', 'https://pi.tfe.id.vn/pi-qr');
+        fixture.componentRef.setInput('value', 'https://ng-pi.tfe.id.vn/pi-qr');
         fixture.componentRef.setInput('icon', '/logo.svg');
         fixture.detectChanges();
 

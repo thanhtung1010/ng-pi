@@ -63,7 +63,11 @@
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-md);
     background-color: var(--pi-surface);
-    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
 
     &.pi-input--sm {
         height: calc(var(--pi-spacing) * 8);
@@ -261,7 +265,11 @@
     border-radius: var(--pi-radius-md);
     border: 1px solid var(--pi-border-strong);
     background-color: var(--pi-surface);
-    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
 
     &:hover:not(.pi-textarea--disabled):not(.pi-textarea--focused):not(.pi-textarea--error) {
         border-color: var(--pi-border-hover);
@@ -367,7 +375,11 @@
     border-radius: var(--pi-radius-md);
     border: 1px solid var(--pi-border-strong);
     background-color: var(--pi-surface);
-    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
 
     &:hover:not(.pi-input-number--disabled):not(.pi-input-number--focused):not(.pi-input-number--error) {
         border-color: var(--pi-border-hover);
@@ -685,7 +697,11 @@
         justify-content: center;
         border: 1.5px solid var(--pi-border-strong);
         background-color: var(--pi-surface);
-        transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition:
+        background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .pi-checkbox-icon {
@@ -911,7 +927,11 @@
         border-radius: 9999px;
         border: 1.5px solid var(--pi-border-strong);
         background-color: var(--pi-surface);
-        transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition:
+        background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .pi-radio-dot {
@@ -1321,7 +1341,11 @@
     padding-inline: calc(var(--pi-spacing) * 3);
     padding-block: calc(var(--pi-spacing) * 1);
     cursor: pointer;
-    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
 
     &.pi-select-trigger--sm {
         min-height: calc(var(--pi-spacing) * 8);
@@ -1581,7 +1605,11 @@
     border: 1px solid var(--pi-border-strong);
     background-color: var(--pi-surface);
     padding-inline: 0;
-    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
 
     &.pi-date-picker-trigger--sm {
         height: calc(var(--pi-spacing) * 8);
@@ -1798,7 +1826,11 @@
     border: 1px solid var(--pi-border-strong);
     background-color: var(--pi-surface);
     padding-inline: 0;
-    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+        background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
 
     &.pi-time-picker-trigger--sm {
         height: calc(var(--pi-spacing) * 8);
@@ -2111,10 +2143,15 @@
         border: 0;
         border-radius: var(--pi-radius-sm);
         background-color: rgba(0, 0, 0, 0.4);
-        color: var(--pi-on-primary);
+        color: var(--pi-primary-fg);
 
         &:hover:not(:disabled) {
             background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--pi-primary);
+            outline-offset: 2px;
         }
 
         &.pi-upload-card-action--remove:hover:not(:disabled) {
@@ -2151,6 +2188,11 @@
             color: var(--pi-primary);
         }
 
+        &:focus-visible {
+            outline: 2px solid var(--pi-primary);
+            outline-offset: 2px;
+        }
+
         &:disabled {
             cursor: not-allowed;
             border-color: var(--pi-border);
@@ -2177,6 +2219,11 @@
 
         &:hover:not(.pi-upload-dropzone--disabled):not(.pi-upload-dropzone--dragging) {
             border-color: var(--pi-border-hover);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--pi-primary);
+            outline-offset: 2px;
         }
 
         &.pi-upload-dropzone--dragging {
@@ -2896,8 +2943,8 @@
             align-items: center;
             justify-content: center;
             background-color: var(--pi-color-bg-elevated, var(--pi-surface));
-            border-color: var(--pi-color-primary, var(--pi-primary));
-            color: var(--pi-color-primary, var(--pi-primary));
+            border-color: var(--pi-primary);
+            color: var(--pi-primary);
         }
 
         .pi-slider-thumb-icon {

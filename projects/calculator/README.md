@@ -17,4 +17,4 @@ npm install -E @ng-pi/base @ng-pi/data-entry @ng-pi/data-display @ng-pi/feedback
 
 ## Documentation
 
-https://pi.tfe.id.vn/pi-calculator
+https://ng-pi.tfe.id.vn/pi-calculator

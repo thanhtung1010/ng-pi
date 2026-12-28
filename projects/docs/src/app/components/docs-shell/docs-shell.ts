@@ -331,8 +331,6 @@ export class DocsShellComponent {
     private _initialScrollDone = false;
     private _scrollTimer: ReturnType<typeof setTimeout> | null = null;
     private _rafHandle: number | null = null;
-    private _idleHandle: number | null = null;
-    private _idleFallbackTimer: ReturnType<typeof setTimeout> | null = null;
     private _desktopMediaQuery: MediaQueryList | null = null;
     private _desktopMediaListener: ((event: MediaQueryListEvent) => void) | null = null;
 
@@ -359,14 +357,6 @@ export class DocsShellComponent {
                 cancelAnimationFrame(this._rafHandle);
                 this._rafHandle = null;
             }
-            if (this._idleHandle !== null && typeof cancelIdleCallback === 'function') {
-                cancelIdleCallback(this._idleHandle);
-                this._idleHandle = null;
-            }
-            if (this._idleFallbackTimer !== null) {
-                clearTimeout(this._idleFallbackTimer);
-                this._idleFallbackTimer = null;
-            }
         });
 
         afterNextRender(() => {
@@ -384,24 +374,14 @@ export class DocsShellComponent {
                 this._desktopMediaListener = listener;
             }
 
-            const runRestore = () => {
-                this._idleHandle = null;
-                this._idleFallbackTimer = null;
-                this._initialScrollDone = true;
-                const restored = this._restoreExpandedCategories();
-                const autoExpanded = this._expandCategoryForUrl(this._router.url);
-                if (restored || autoExpanded) {
-                    this._scheduleScrollIntoView('instant', false);
-                    return;
-                }
-                this._scrollActiveIntoView('instant', false);
-            };
-
-            if (typeof requestIdleCallback === 'function') {
-                this._idleHandle = requestIdleCallback(runRestore, { timeout: 2000 });
-            } else {
-                this._idleFallbackTimer = setTimeout(runRestore, 150);
+            this._initialScrollDone = true;
+            const restored = this._restoreExpandedCategories();
+            const autoExpanded = this._expandCategoryForUrl(this._router.url);
+            if (restored || autoExpanded) {
+                this._scheduleScrollIntoView('instant', false);
+                return;
             }
+            this._scrollActiveIntoView('instant', false);
         });
 
         this._router.events
@@ -638,16 +618,19 @@ export class DocsShellComponent {
     }
 
     private _scheduleScrollIntoView(behavior: ScrollBehavior, onlyIfOutOfView: boolean): void {
-        if (!isPlatformBrowser(this._platformId) || typeof requestAnimationFrame !== 'function') {
-            return;
-        }
+        if (!isPlatformBrowser(this._platformId)) return;
         if (this._rafHandle !== null && typeof cancelAnimationFrame === 'function') {
             cancelAnimationFrame(this._rafHandle);
-        }
-        this._rafHandle = requestAnimationFrame(() => {
             this._rafHandle = null;
-            this._scrollActiveIntoView(behavior, onlyIfOutOfView);
-        });
+        }
+        if (typeof requestAnimationFrame === 'function') {
+            this._rafHandle = requestAnimationFrame(() => {
+                this._rafHandle = null;
+                this._scrollActiveIntoView(behavior, onlyIfOutOfView);
+            });
+            return;
+        }
+        this._scrollActiveIntoView(behavior, onlyIfOutOfView);
     }
 
     private _scrollActiveIntoView(behavior: ScrollBehavior, onlyIfOutOfView: boolean): void {

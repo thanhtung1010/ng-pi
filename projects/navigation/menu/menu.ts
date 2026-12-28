@@ -12,7 +12,7 @@ import {
     model,
     output,
     untracked,
-    viewChildren,
+    viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { createRovingKeyManager } from '@ng-pi/base/a11y';
@@ -62,7 +62,7 @@ export class PiMenu {
 
     readonly itemSelect = output<IPiMenuItem>();
 
-    protected readonly menuItemEls = viewChildren<ElementRef<HTMLElement>>('menuItemEl');
+    protected readonly navRef = viewChild<ElementRef<HTMLElement>>('navRef');
 
     protected readonly isHorizontal = computed(() => this.mode() === PI_MENU_MODES.HORIZONTAL);
     protected readonly isInline = computed(() => this.mode() === PI_MENU_MODES.INLINE);
@@ -113,6 +113,9 @@ export class PiMenu {
             const submenuOpen = hasChildren && isExpanded && !isCollapsed;
 
             const btnClasses = ['pi-menu-item'];
+            if (!item.icon) {
+                btnClasses.push('pi-menu-item--no-icon');
+            }
             if (hasChildren) {
                 btnClasses.push('pi-menu-item--parent');
             }
@@ -128,6 +131,9 @@ export class PiMenu {
                 const childActive = child.key === active;
                 const baseClass = isGroup ? 'pi-menu-item' : 'pi-menu-subitem';
                 const childClasses = [baseClass];
+                if (isGroup && !child.icon) {
+                    childClasses.push('pi-menu-item--no-icon');
+                }
                 if (child.disabled) {
                     childClasses.push(`${baseClass}--disabled`);
                 } else if (childActive) {
@@ -161,6 +167,7 @@ export class PiMenu {
 
     private readonly _focusableItems = computed<readonly IPiMenuItem[]>(() => {
         const result: IPiMenuItem[] = [];
+        const includeSubmenuChildren = !this.isHorizontal() && !this.collapsed();
         for (const item of this.renderedItems()) {
             if (item.isDivider) continue;
             if (item.isGroup) {
@@ -170,6 +177,11 @@ export class PiMenu {
                 continue;
             }
             result.push(item);
+            if (includeSubmenuChildren && item.hasChildren && item.isExpanded) {
+                for (const child of item.children) {
+                    result.push(child);
+                }
+            }
         }
         return result;
     });
@@ -213,14 +225,25 @@ export class PiMenu {
     }
 
     protected onMenuKeyDown(event: KeyboardEvent): void {
+        if (event.defaultPrevented) return;
         const result = this.keyManager.onKeyDown(event);
         if (result.handled && result.index >= 0) {
-            this.menuItemEls()[result.index]?.nativeElement.focus();
+            const target = this._focusableItems()[result.index];
+            if (target) {
+                this._focusItemByKey(target.key);
+            }
         }
     }
 
-    protected onItemClick(item: IPiMenuItem & { hasChildren?: boolean }): void {
-        if (item.disabled) return;
+    protected onItemClick(
+        item: IPiMenuItem & { hasChildren?: boolean },
+        event?: MouseEvent
+    ): void {
+        if (item.disabled) {
+            event?.preventDefault();
+            event?.stopPropagation();
+            return;
+        }
         if (item.hasChildren && !this.isHorizontal()) {
             if (this.collapsed()) {
                 this.itemSelect.emit(item);
@@ -236,17 +259,45 @@ export class PiMenu {
         this.itemSelect.emit(item);
     }
 
-    protected onChildClick(child: IPiMenuItem): void {
-        if (child.disabled) return;
+    protected onChildClick(child: IPiMenuItem, event?: MouseEvent): void {
+        if (child.disabled) {
+            event?.preventDefault();
+            event?.stopPropagation();
+            return;
+        }
         this.selectedKey.set(child.key);
         this.itemSelect.emit(child);
+    }
+
+    protected onHorizontalItemClick(item: IPiMenuItem, event: MouseEvent): void {
+        if (item.disabled) {
+            event.preventDefault();
+            event.stopPropagation();
+            return;
+        }
+        this.selectedKey.set(item.key);
+        this.itemSelect.emit(item);
     }
 
     protected onAriaMenuBarSelect(key: string | undefined): void {
         if (!key) return;
         const item = this.items().find((i) => i.key === key);
         if (!item || item.disabled) return;
-        this.selectedKey.set(item.key);
-        this.itemSelect.emit(item);
+        if (this.selectedKey() !== item.key) {
+            this.selectedKey.set(item.key);
+            this.itemSelect.emit(item);
+        }
+    }
+
+    private _focusItemByKey(key: string): void {
+        const nav = this.navRef()?.nativeElement;
+        if (!nav) return;
+        const elements = nav.querySelectorAll<HTMLElement>('[data-pi-menu-key]');
+        for (const el of Array.from(elements)) {
+            if (el.dataset['piMenuKey'] === key) {
+                el.focus();
+                return;
+            }
+        }
     }
 }

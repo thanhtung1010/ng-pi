@@ -9,7 +9,7 @@ const rootDir = path.resolve(__dirname, '..');
 const routesFile = path.join(rootDir, 'projects/docs/src/app/app.routes.ts');
 const publicDir = path.join(rootDir, 'projects/docs/public');
 
-const rawSiteUrl = process.env.SITE_URL || 'https://pi.tfe.id.vn';
+const rawSiteUrl = process.env.SITE_URL || 'https://ng-pi.tfe.id.vn';
 const siteUrl = rawSiteUrl.replace(/\/+$/, '');
 const lastmod = new Date().toISOString().slice(0, 10);
 

@@ -186,11 +186,14 @@ describe('PiContextMenu', () => {
         fixture.detectChanges();
         expect(document.querySelectorAll('.pi-context-menu').length).toBe(1);
 
-        // Re-open submenu and click child
+        // Re-open submenu and simulate real pointerdown + click on child item
         press(rootPanel, 'ArrowRight');
         fixture.detectChanges();
         const childBtn = document.querySelector('[data-key="share-email"]') as HTMLButtonElement;
         expect(childBtn).toBeTruthy();
+        childBtn.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        fixture.detectChanges();
+        expect(document.querySelectorAll('.pi-context-menu').length).toBe(2);
         childBtn.click();
         fixture.detectChanges();
 

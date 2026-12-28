@@ -105,10 +105,15 @@
         border: 0;
         border-radius: var(--pi-radius-sm);
         background-color: rgba(0, 0, 0, 0.4);
-        color: var(--pi-on-primary);
+        color: var(--pi-primary-fg);
 
         &:hover:not(:disabled) {
             background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--pi-primary);
+            outline-offset: 2px;
         }
 
         &.pi-upload-card-action--remove:hover:not(:disabled) {
@@ -145,6 +150,11 @@
             color: var(--pi-primary);
         }
 
+        &:focus-visible {
+            outline: 2px solid var(--pi-primary);
+            outline-offset: 2px;
+        }
+
         &:disabled {
             cursor: not-allowed;
             border-color: var(--pi-border);
@@ -171,6 +181,11 @@
 
         &:hover:not(.pi-upload-dropzone--disabled):not(.pi-upload-dropzone--dragging) {
             border-color: var(--pi-border-hover);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--pi-primary);
+            outline-offset: 2px;
         }
 
         &.pi-upload-dropzone--dragging {
@@ -226,6 +241,11 @@
 
         &:hover:not(:disabled) {
             background-color: var(--pi-surface-hover);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--pi-primary);
+            outline-offset: 2px;
         }
 
         &:disabled {
@@ -368,6 +388,11 @@
         &:hover:not(:disabled) {
             background-color: var(--pi-surface-hover);
             color: var(--pi-text);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--pi-primary);
+            outline-offset: 1px;
         }
 
         &:disabled {

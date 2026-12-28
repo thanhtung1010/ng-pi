@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PiModal } from '@ng-pi/feedback/modal';
 import { IPiUploadFile, IPiUploadRequest, PiUpload } from '@ng-pi/data-entry/upload';
@@ -44,6 +44,18 @@ export class UploadDemoPageComponent {
     protected readonly previewModalOpen = signal(false);
     protected readonly previewFile = signal<IPiUploadFile | null>(null);
 
+    private readonly _destroyRef = inject(DestroyRef);
+    private readonly _activeTimers = new Set<ReturnType<typeof setInterval>>();
+
+    constructor() {
+        this._destroyRef.onDestroy(() => {
+            for (const timer of this._activeTimers) {
+                clearInterval(timer);
+            }
+            this._activeTimers.clear();
+        });
+    }
+
     protected readonly simulatedRequest = (req: IPiUploadRequest): { unsubscribe: () => void } => {
         let progress = 0;
         const timer = setInterval(() => {
@@ -52,11 +64,16 @@ export class UploadDemoPageComponent {
                 req.onProgress(progress);
             } else {
                 clearInterval(timer);
+                this._activeTimers.delete(timer);
                 req.onSuccess({ ok: true });
             }
         }, 300);
+        this._activeTimers.add(timer);
         return {
-            unsubscribe: () => clearInterval(timer),
+            unsubscribe: () => {
+                clearInterval(timer);
+                this._activeTimers.delete(timer);
+            },
         };
     };
 

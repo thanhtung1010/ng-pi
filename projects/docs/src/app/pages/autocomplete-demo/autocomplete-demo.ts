@@ -22,8 +22,8 @@ export class AutocompleteDemoPageComponent {
     ];
 
     protected readonly emailSuggestions = signal<readonly string[]>([
-        'team@pi.tfe.id.vn',
-        'support@pi.tfe.id.vn',
+        'team@ng-pi.tfe.id.vn',
+        'support@ng-pi.tfe.id.vn',
         'hello@angular.dev',
     ]);
 

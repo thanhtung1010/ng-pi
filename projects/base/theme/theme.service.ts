@@ -270,15 +270,26 @@ export class PiThemeService {
         const root = this._document?.documentElement;
         if (!root) return;
 
+        const isBrowser = isPlatformBrowser(this._platformId);
+        const mode = this.mode();
         const resolved = this.resolvedTheme();
         const preset = this.preset();
         const density = this.density();
 
-        if (root.getAttribute('data-theme') !== resolved) {
-            root.setAttribute('data-theme', resolved);
-        }
-        if (root.style.colorScheme !== resolved) {
-            root.style.colorScheme = resolved;
+        if (!isBrowser && mode === PI_THEME_MODE.SYSTEM) {
+            if (root.hasAttribute('data-theme')) {
+                root.removeAttribute('data-theme');
+            }
+            if (root.style.colorScheme) {
+                root.style.removeProperty('color-scheme');
+            }
+        } else {
+            if (root.getAttribute('data-theme') !== resolved) {
+                root.setAttribute('data-theme', resolved);
+            }
+            if (root.style.colorScheme !== resolved) {
+                root.style.colorScheme = resolved;
+            }
         }
         if (preset === PI_THEME_PRESET.MODERN) {
             if (root.hasAttribute('data-theme-preset')) {

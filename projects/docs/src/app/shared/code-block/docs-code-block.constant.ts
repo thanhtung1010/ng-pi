@@ -18,3 +18,6 @@ export const LANGUAGE_LOADERS: Readonly<Record<string, () => Promise<{ default: 
 };
 
 export const COPY_RESET_DELAY_MS = 1800;
+
+export const HLJS_TAG_RE =
+    /<(\/?)(span)(?:\s+class="(hljs-[a-z0-9_-]+(?:\s+(?:hljs-[a-z0-9_-]+|[a-z0-9_-]+))*)")?>/gi;

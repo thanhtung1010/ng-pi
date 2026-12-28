@@ -120,18 +120,18 @@
     >
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             <div class="flex flex-col items-center gap-2">
-                <pi-qr value="https://pi.tfe.id.vn" [size]="132" status="active" />
+                <pi-qr value="https://ng-pi.tfe.id.vn" [size]="132" status="active" />
                 <span class="text-xs font-medium text-pi-text-secondary">Active</span>
             </div>
 
             <div class="flex flex-col items-center gap-2">
-                <pi-qr value="https://pi.tfe.id.vn" [size]="132" status="loading" />
+                <pi-qr value="https://ng-pi.tfe.id.vn" [size]="132" status="loading" />
                 <span class="text-xs font-medium text-pi-text-secondary">Loading</span>
             </div>
 
             <div class="flex flex-col items-center gap-2">
                 <pi-qr
-                    value="https://pi.tfe.id.vn"
+                    value="https://ng-pi.tfe.id.vn"
                     [size]="132"
                     [status]="expiredDemoStatus()"
                     (refresh)="onRefreshExpired()"
@@ -149,12 +149,12 @@
             </div>
 
             <div class="flex flex-col items-center gap-2">
-                <pi-qr value="https://pi.tfe.id.vn" [size]="132" status="scanned" />
+                <pi-qr value="https://ng-pi.tfe.id.vn" [size]="132" status="scanned" />
                 <span class="text-xs font-medium text-pi-text-secondary">Scanned</span>
             </div>
 
             <div class="flex flex-col items-center gap-2">
-                <pi-qr value="https://pi.tfe.id.vn/pi-qr" [size]="132" icon="sparkles" [iconSize]="28" />
+                <pi-qr value="https://ng-pi.tfe.id.vn/pi-qr" [size]="132" icon="sparkles" [iconSize]="28" />
                 <span class="text-xs font-medium text-pi-text-secondary">Icon Sprite</span>
             </div>
         </div>

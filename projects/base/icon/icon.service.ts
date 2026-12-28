@@ -200,16 +200,16 @@ export class IconService {
 
         return raw
             .replace(
-                /<(script|foreignObject|iframe|object|embed|style|animate|set|handler|listener|link|meta|base)\b[\s\S]*?<\/\1>/gi,
+                /<(script|foreignObject|iframe|object|embed|style|animate|animateTransform|animateMotion|mpath|set|feImage|discard|handler|listener|link|meta|base)\b[\s\S]*?<\/\1>/gi,
                 ''
             )
             .replace(
-                /<(script|foreignObject|iframe|object|embed|style|animate|set|handler|listener|link|meta|base)\b[^>]*\/?>/gi,
+                /<(script|foreignObject|iframe|object|embed|style|animate|animateTransform|animateMotion|mpath|set|feImage|discard|handler|listener|link|meta|base)\b[^>]*\/?>/gi,
                 ''
             )
             .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
             .replace(
-                /\s(href|xlink:href|src|data)\s*=\s*(?:"\s*(?:javascript|vbscript|data:text\/html)[^"]*"|'\s*(?:javascript|vbscript|data:text\/html)[^']*'|\s*(?:javascript|vbscript|data:text\/html)[^\s>]+)/gi,
+                /\s(href|xlink:href|src|data)\s*=\s*(?:"\s*(?:javascript|vbscript|data:text\/html|data:image\/svg\+xml|https?:|\/\/)[^"]*"|'\s*(?:javascript|vbscript|data:text\/html|data:image\/svg\+xml|https?:|\/\/)[^']*'|\s*(?:javascript|vbscript|data:text\/html|data:image\/svg\+xml|https?:|\/\/)[^\s>]+)/gi,
                 ''
             );
     }
@@ -393,7 +393,7 @@ export class IconService {
 
     private _stripUnsafeNodesAndAttributes(root: Element): void {
         const unsafeNodes = root.querySelectorAll(
-            'script, foreignObject, iframe, object, embed, style, animate, set, handler, listener, link, meta, base'
+            'script, foreignObject, iframe, object, embed, style, animate, animateTransform, animateMotion, mpath, set, feImage, discard, handler, listener, link, meta, base'
         );
         for (const node of Array.from(unsafeNodes)) {
             node.remove();
@@ -419,13 +419,18 @@ export class IconService {
                         normalizedValue.startsWith('javascript:') ||
                         normalizedValue.startsWith('vbscript:') ||
                         normalizedValue.startsWith('data:text/html') ||
-                        normalizedValue.startsWith('data:image/svg+xml')
+                        normalizedValue.startsWith('data:image/svg+xml') ||
+                        normalizedValue.startsWith('http:') ||
+                        normalizedValue.startsWith('https:') ||
+                        normalizedValue.startsWith('//')
                     ) {
                         el.removeAttribute(attr.name);
                     }
                 } else if (
                     name === 'style' &&
-                    /expression\s*\(|javascript:|vbscript:|data:text\/html/i.test(normalizedValue)
+                    /expression\s*\(|url\s*\(|javascript:|vbscript:|data:text\/html/i.test(
+                        normalizedValue
+                    )
                 ) {
                     el.removeAttribute(attr.name);
                 }

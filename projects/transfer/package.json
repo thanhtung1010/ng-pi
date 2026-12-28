@@ -8,7 +8,7 @@
         "url": "git+https://github.com/thanhtung1010/ng-pi.git",
         "directory": "projects/transfer"
     },
-    "homepage": "https://pi.tfe.id.vn",
+    "homepage": "https://ng-pi.tfe.id.vn",
     "keywords": [
         "angular",
         "angular-21",

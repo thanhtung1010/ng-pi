@@ -41,5 +41,5 @@ user.updateKey('role', (prev) => `${prev} (Lead)`);
 
 ## Links
 
-- Documentation: [https://pi.tfe.id.vn](https://pi.tfe.id.vn)
+- Documentation: [https://ng-pi.tfe.id.vn](https://ng-pi.tfe.id.vn)
 - Agent Skills: `npx skills add thanhtung1010/ng-pi-skills`
