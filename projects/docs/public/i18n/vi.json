@@ -1,6 +1,11 @@
 {
     "SHELL": {
         "TOGGLE_NAV": "Bật/tắt thanh điều hướng",
+        "SETTINGS": "Cài đặt",
+        "THEME_GROUP": "Giao diện",
+        "THEME_LIGHT": "Sáng",
+        "THEME_DARK": "Tối",
+        "LANGUAGE_GROUP": "Ngôn ngữ",
         "SWITCH_LANGUAGE": "Đổi ngôn ngữ",
         "SWITCH_TO_LIGHT": "Chuyển sang chế độ sáng",
         "SWITCH_TO_DARK": "Chuyển sang chế độ tối",

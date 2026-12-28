@@ -4,6 +4,8 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AlertComponent } from '@ng-pi/feedback/alert';
 import { ButtonComponent } from '@ng-pi/base/button';
 import { IconComponent } from '@ng-pi/base/icon';
+import { PiCard } from '@ng-pi/data-display/card';
+import { TagComponent } from '@ng-pi/data-display/tag';
 import { DOCS_NAV_CATEGORIES, getDocsCategoryLabelKey } from '../../data/nav';
 import { PiDocsCodeBlock } from '../../shared/code-block/docs-code-block';
 
@@ -15,7 +17,16 @@ interface IOverviewHighlight {
 
 @Component({
     selector: 'docs-overview-page',
-    imports: [RouterLink, TranslatePipe, AlertComponent, ButtonComponent, IconComponent, PiDocsCodeBlock],
+    imports: [
+        RouterLink,
+        TranslatePipe,
+        AlertComponent,
+        ButtonComponent,
+        IconComponent,
+        PiCard,
+        TagComponent,
+        PiDocsCodeBlock,
+    ],
     templateUrl: './overview.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })

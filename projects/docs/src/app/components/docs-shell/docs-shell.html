@@ -1,6 +1,6 @@
 <div class="flex min-h-dvh flex-col bg-pi-bg text-pi-text">
     <header class="docs-header sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-pi-border bg-pi-surface/95 px-3 backdrop-blur-md sm:px-4 lg:px-6">
-        <div class="flex h-full items-center gap-2 sm:gap-3">
+        <div class="flex h-full items-center gap-2 sm:gap-2.5">
             <button
                 pi-button
                 type="button"
@@ -12,138 +12,127 @@
                 (click)="onToggleMenu()"
             ></button>
 
-            <a routerLink="/" aria-label="Pi UI" class="flex items-center gap-2 no-underline sm:gap-2.5">
+            <a routerLink="/" aria-label="ng-pi" class="flex items-center gap-2 no-underline sm:gap-2.5">
                 <img src="/logo.svg" alt="" width="32" height="32" class="size-8 shrink-0" />
-                <span class="hidden rounded-pi-sm border border-pi-sweet-border bg-pi-sweet px-2 py-0.5 font-mono text-[11px] font-semibold text-pi-on-sweet sm:inline-flex">
+                <span class="text-sm font-bold tracking-tight text-pi-text">ng-pi</span>
+                <pi-tag variant="primary" size="sm" bordered class="hidden font-mono sm:inline-flex">
                     {{ appVersion }}
-                </span>
+                </pi-tag>
             </a>
-
-            <span class="hidden h-5 w-px bg-pi-border md:block" aria-hidden="true"></span>
-
-            <nav
-                [attr.aria-label]="'SHELL.PRIMARY_NAV' | translate"
-                class="hidden h-full items-stretch gap-1 md:flex"
-            >
-                <a
-                    [routerLink]="docsTabRoute()"
-                    [attr.aria-current]="isDocsSection() ? 'true' : null"
-                    class="relative inline-flex items-center gap-1.5 px-3 text-[13.5px] no-underline transition-colors"
-                    [class.font-semibold]="isDocsSection()"
-                    [class.text-pi-primary]="isDocsSection()"
-                    [class.font-medium]="!isDocsSection()"
-                    [class.text-pi-text-secondary]="!isDocsSection()"
-                    [class.hover:text-pi-text]="!isDocsSection()"
-                >
-                    <pi-icon name="book-open" [size]="14" />
-                    <span>{{ 'SHELL.TAB_DOCS' | translate }}</span>
-                    @if (isDocsSection()) {
-                        <span
-                            class="pointer-events-none absolute inset-x-1.5 bottom-0 h-0.5 rounded-t-full bg-pi-primary"
-                            aria-hidden="true"
-                        ></span>
-                    }
-                </a>
-
-                <a
-                    [routerLink]="componentsTabRoute()"
-                    [attr.aria-current]="isComponentsSection() ? 'true' : null"
-                    class="relative inline-flex items-center gap-1.5 px-3 text-[13.5px] no-underline transition-colors"
-                    [class.font-semibold]="isComponentsSection()"
-                    [class.text-pi-primary]="isComponentsSection()"
-                    [class.font-medium]="!isComponentsSection()"
-                    [class.text-pi-text-secondary]="!isComponentsSection()"
-                    [class.hover:text-pi-text]="!isComponentsSection()"
-                >
-                    <pi-icon name="blocks" [size]="14" />
-                    <span>{{ 'SHELL.TAB_COMPONENTS' | translate }}</span>
-                    @if (isComponentsSection()) {
-                        <span
-                            class="pointer-events-none absolute inset-x-1.5 bottom-0 h-0.5 rounded-t-full bg-pi-primary"
-                            aria-hidden="true"
-                        ></span>
-                    }
-                </a>
-            </nav>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <div class="flex h-full items-center gap-2 sm:gap-2.5">
             <button
                 #searchTrigger
+                pi-button
                 type="button"
+                variant="default"
+                size="sm"
+                icon="search"
+                class="docs-search-trigger"
+                [attr.aria-label]="'SHELL.SEARCH_COMPONENTS' | translate"
                 (focus)="onPreloadCommand()"
                 (click)="onOpenCommand()"
-                class="inline-flex h-8 cursor-pointer items-center gap-2 rounded-pi-md border border-pi-border bg-pi-bg-subtle px-2.5 text-xs text-pi-text-secondary transition-colors hover:border-pi-border-hover hover:text-pi-text"
-                [attr.aria-label]="'SHELL.SEARCH_COMPONENTS' | translate"
             >
-                <pi-icon name="search" [size]="13" />
                 <span class="hidden lg:inline">{{ 'SHELL.SEARCH_COMPONENTS' | translate }}</span>
-                <kbd class="rounded border border-pi-border-strong bg-pi-surface px-1 py-0.5 font-mono text-[10px] font-semibold text-pi-text-muted">⌘K</kbd>
+                <kbd class="rounded border border-pi-border-strong bg-pi-bg-subtle px-1 py-0.5 font-mono text-[10px] leading-none font-semibold text-pi-text-muted">⌘K</kbd>
             </button>
 
-            <div
-                role="group"
-                [attr.aria-label]="'SHELL.DENSITY_GROUP' | translate"
-                class="hidden items-center gap-0.5 rounded-pi-md border border-pi-border bg-pi-bg-subtle p-0.5 xl:inline-flex"
-            >
-                @for (item of themeService.densities; track item.value) {
-                    <button
-                        type="button"
-                        (click)="onSelectDensity(item.value)"
-                        class="cursor-pointer rounded-pi-sm px-2 py-1 text-xs font-medium transition-colors"
-                        [class.bg-pi-surface]="themeService.density() === item.value"
-                        [class.text-pi-primary]="themeService.density() === item.value"
-                        [class.font-semibold]="themeService.density() === item.value"
-                        [class.shadow-pi-sm]="themeService.density() === item.value"
-                        [class.text-pi-text-secondary]="themeService.density() !== item.value"
-                    >
-                        {{ item.labelKey | translate }}
-                    </button>
-                }
-            </div>
+            <pi-divider type="vertical" class="hidden md:inline-flex" />
 
-            <div
-                role="group"
-                [attr.aria-label]="'SHELL.PRESET_GROUP' | translate"
-                class="hidden items-center gap-0.5 rounded-pi-md border border-pi-border bg-pi-bg-subtle p-0.5 sm:inline-flex"
+            <pi-tabs
+                class="docs-header-tabs hidden md:block"
+                type="line"
+                size="md"
+                [activeKey]="activeSection()"
+                (activeKeyChange)="onSectionChange($event)"
             >
-                @for (item of themeService.presets; track item.value) {
-                    <button
-                        type="button"
-                        (click)="onSelectPreset(item.value)"
-                        class="cursor-pointer rounded-pi-sm px-2.5 py-1 text-xs font-medium transition-colors"
-                        [class.bg-pi-surface]="themeService.preset() === item.value"
-                        [class.text-pi-primary]="themeService.preset() === item.value"
-                        [class.font-semibold]="themeService.preset() === item.value"
-                        [class.shadow-pi-sm]="themeService.preset() === item.value"
-                        [class.text-pi-text-secondary]="themeService.preset() !== item.value"
-                    >
-                        {{ item.labelKey | translate }}
-                    </button>
-                }
-            </div>
+                <pi-tab-pane
+                    [key]="docsSectionKey"
+                    [label]="'SHELL.TAB_DOCS' | translate"
+                    icon="book-open"
+                />
+                <pi-tab-pane
+                    [key]="componentsSectionKey"
+                    [label]="'SHELL.TAB_COMPONENTS' | translate"
+                    icon="blocks"
+                />
+            </pi-tabs>
 
-            <button
-                pi-button
-                type="button"
-                variant="default"
-                size="sm"
-                [attr.aria-label]="'SHELL.SWITCH_LANGUAGE' | translate"
-                (click)="onToggleLanguage()"
+            <pi-divider type="vertical" />
+
+            <pi-popover
+                placement="bottom-end"
+                [(open)]="settingsOpen"
+                [title]="'SHELL.SETTINGS' | translate"
             >
-                <span class="font-mono text-xs font-semibold">{{ languageService.activeLangLabel() }}</span>
-            </button>
-            <button
-                pi-button
-                type="button"
-                variant="default"
-                shape="circle"
-                size="sm"
-                [attr.aria-label]="themeService.themeLabelKey() | translate"
-                (click)="onToggleTheme()"
-            >
-                <pi-icon [name]="themeService.themeIcon()" [size]="14" />
-            </button>
+                <button
+                    pi-button
+                    type="button"
+                    variant="default"
+                    shape="circle"
+                    size="sm"
+                    icon="settings"
+                    [piTooltip]="'SHELL.SETTINGS' | translate"
+                    piTooltipPlacement="bottom-end"
+                    [attr.aria-label]="'SHELL.SETTINGS' | translate"
+                    [attr.aria-expanded]="settingsOpen()"
+                ></button>
+
+                <div piPopoverContent class="space-y-3.5 pt-1">
+                    <div class="space-y-1.5">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-pi-text-muted">
+                            {{ 'SHELL.THEME_GROUP' | translate }}
+                        </div>
+                        <pi-segmented
+                            block
+                            size="sm"
+                            [options]="themeOptions()"
+                            [value]="themeService.resolvedTheme()"
+                            (valueChange)="onSelectThemeMode($event)"
+                        />
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-pi-text-muted">
+                            {{ 'SHELL.DENSITY_GROUP' | translate }}
+                        </div>
+                        <pi-segmented
+                            block
+                            size="sm"
+                            [options]="densityOptions()"
+                            [value]="themeService.density()"
+                            (valueChange)="onSelectDensity($event)"
+                        />
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-pi-text-muted">
+                            {{ 'SHELL.PRESET_GROUP' | translate }}
+                        </div>
+                        <pi-segmented
+                            block
+                            size="sm"
+                            [options]="presetOptions()"
+                            [value]="themeService.preset()"
+                            (valueChange)="onSelectPreset($event)"
+                        />
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-pi-text-muted">
+                            {{ 'SHELL.LANGUAGE_GROUP' | translate }}
+                        </div>
+                        <pi-segmented
+                            block
+                            size="sm"
+                            [options]="languageOptions"
+                            [value]="languageService.lang()"
+                            (valueChange)="onSelectLanguage($event)"
+                        />
+                    </div>
+                </div>
+            </pi-popover>
         </div>
     </header>
 
@@ -156,212 +145,79 @@
     <div class="mx-auto flex w-full max-w-360 flex-1 items-start">
         <aside #sidebarRef [class]="sidebarClasses()">
             <!-- Mobile Docs / Components Switcher -->
-            <div
-                role="navigation"
-                [attr.aria-label]="'SHELL.PRIMARY_NAV' | translate"
-                class="mb-4 grid grid-cols-2 gap-1 rounded-pi-md border border-pi-border bg-pi-bg-subtle p-1 lg:hidden"
-            >
-                <a
-                    [routerLink]="docsTabRoute()"
-                    [attr.aria-current]="isDocsSection() ? 'true' : null"
-                    class="inline-flex items-center justify-center gap-1.5 rounded-pi-sm px-2.5 py-1.5 text-xs no-underline transition-colors"
-                    [class.bg-pi-surface]="isDocsSection()"
-                    [class.text-pi-primary]="isDocsSection()"
-                    [class.font-semibold]="isDocsSection()"
-                    [class.shadow-pi-sm]="isDocsSection()"
-                    [class.font-medium]="!isDocsSection()"
-                    [class.text-pi-text-secondary]="!isDocsSection()"
-                >
-                    <pi-icon name="book-open" [size]="13" />
-                    <span>{{ 'SHELL.TAB_DOCS' | translate }}</span>
-                </a>
-                <a
-                    [routerLink]="componentsTabRoute()"
-                    [attr.aria-current]="isComponentsSection() ? 'true' : null"
-                    class="inline-flex items-center justify-center gap-1.5 rounded-pi-sm px-2.5 py-1.5 text-xs no-underline transition-colors"
-                    [class.bg-pi-surface]="isComponentsSection()"
-                    [class.text-pi-primary]="isComponentsSection()"
-                    [class.font-semibold]="isComponentsSection()"
-                    [class.shadow-pi-sm]="isComponentsSection()"
-                    [class.font-medium]="!isComponentsSection()"
-                    [class.text-pi-text-secondary]="!isComponentsSection()"
-                >
-                    <pi-icon name="blocks" [size]="13" />
-                    <span>{{ 'SHELL.TAB_COMPONENTS' | translate }}</span>
-                </a>
+            <div class="mb-4 md:hidden">
+                <pi-segmented
+                    block
+                    size="sm"
+                    [options]="sectionTabOptions()"
+                    [value]="activeSection()"
+                    (valueChange)="onSectionChange($event)"
+                />
             </div>
 
             @if (isDocsSection()) {
-                <nav [attr.aria-label]="'NAV.DOCS_NAV_LABEL' | translate" class="space-y-4">
-                    <div class="flex items-center justify-between px-3 pb-0.5">
-                        <span class="text-[10.5px] font-bold uppercase tracking-wider text-pi-text-muted">
-                            {{ 'SHELL.TAB_DOCS' | translate }}
-                        </span>
-                    </div>
-
+                <div class="space-y-4">
                     @for (group of docsNavGroups(); track group.id) {
                         <div class="space-y-1">
-                            <div class="px-3 text-[10.5px] font-bold uppercase tracking-wider text-pi-text-muted">
-                                {{ group.labelKey | translate }}
+                            <div class="px-2.5 text-[10.5px] font-bold uppercase tracking-wider text-pi-text-muted">
+                                {{ group.label }}
                             </div>
-                            <ul class="space-y-0.5">
-                                @for (item of group.items; track item.id) {
-                                    <li>
-                                        <a
-                                            [routerLink]="item.route"
-                                            [attr.aria-current]="item.isActive ? 'page' : null"
-                                            class="flex items-center justify-between gap-2 rounded-pi-md border px-3 py-2 text-[13.5px] no-underline transition-colors"
-                                            [class.border-pi-sweet-border]="item.isActive"
-                                            [class.bg-pi-sweet]="item.isActive"
-                                            [class.text-pi-on-sweet]="item.isActive"
-                                            [class.font-semibold]="item.isActive"
-                                            [class.border-transparent]="!item.isActive"
-                                            [class.font-medium]="!item.isActive"
-                                            [class.text-pi-text-secondary]="!item.isActive"
-                                            [class.hover:bg-pi-surface-hover]="!item.isActive"
-                                            [class.hover:text-pi-text]="!item.isActive"
-                                            (click)="onCloseMobileMenu()"
-                                        >
-                                            <span class="flex min-w-0 items-center gap-2">
-                                                <pi-icon [name]="item.icon" [size]="15" class="shrink-0" />
-                                                <span class="truncate">{{ item.titleKey | translate }}</span>
-                                            </span>
-                                            @if (item.badge) {
-                                                <span class="shrink-0 rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-[10px] font-medium text-pi-text-muted">
-                                                    {{ item.badge }}
-                                                </span>
-                                            }
-                                        </a>
-                                    </li>
-                                }
-                            </ul>
+                            <pi-menu
+                                class="docs-sidebar-menu"
+                                mode="vertical"
+                                [ariaLabel]="group.label"
+                                [items]="group.menuItems"
+                                [selectedKey]="activeDocsItemKey()"
+                                (itemSelect)="onCloseMobileMenu()"
+                            />
                         </div>
                     }
-                </nav>
+                </div>
             } @else {
-                <nav [attr.aria-label]="'NAV.COMPONENTS_NAV_LABEL' | translate" class="space-y-3">
-                    <div class="flex items-center justify-between px-3 pb-0.5">
-                        <span class="text-[10.5px] font-bold uppercase tracking-wider text-pi-text-muted">
-                            {{ 'SHELL.TAB_COMPONENTS' | translate }}
-                        </span>
-                        <button
-                            type="button"
-                            class="-me-1.75 inline-flex size-7 cursor-pointer items-center justify-center rounded-pi-sm border border-transparent text-pi-text-muted transition-colors hover:border-pi-border hover:bg-pi-surface-hover hover:text-pi-text focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pi-primary"
-                            [attr.aria-label]="toggleAllLabelKey() | translate"
-                            [piTooltip]="toggleAllLabelKey() | translate"
-                            piTooltipPlacement="bottom-end"
-                            (click)="onToggleAllCategories()"
-                        >
-                            <pi-icon [name]="toggleAllIcon()" [size]="14" />
-                        </button>
-                    </div>
-
-                    @for (group of navGroups(); track group.name) {
-                        @if (group.isCollapsible) {
-                            <div>
-                                <button
-                                    type="button"
-                                    class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-pi-md px-3 py-1.5 text-start transition-colors hover:bg-pi-surface-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-pi-primary"
-                                    [attr.aria-expanded]="group.expanded"
-                                    [attr.aria-controls]="group.panelId"
-                                    (click)="onToggleCategory(group.name)"
-                                >
-                                    <span class="flex min-w-0 items-center gap-1.5">
-                                        <span class="truncate text-[10.5px] font-bold uppercase tracking-wider text-pi-text-muted">
-                                            {{ group.labelKey | translate }}
-                                        </span>
-                                        <span class="rounded-full bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-[10px] leading-none font-semibold tabular-nums text-pi-text-muted">
-                                            {{ group.itemCount }}
-                                        </span>
-                                    </span>
-                                    <pi-icon
-                                        name="chevron-right"
-                                        [size]="13"
-                                        class="docs-nav-chevron shrink-0 text-pi-text-muted"
-                                        [attr.data-expanded]="group.expanded"
-                                    />
-                                </button>
-
-                                <div
-                                    [id]="group.panelId"
-                                    class="docs-nav-panel"
-                                    [attr.data-expanded]="group.expanded"
-                                    [attr.inert]="group.inert"
-                                >
-                                    <div class="docs-nav-panel-inner">
-                                        <ul class="space-y-0.5 pt-1">
-                                            @for (item of group.items; track item.title) {
-                                                <li>
-                                                    @if (item.status === 'ready' && item.route) {
-                                                        <a
-                                                            [routerLink]="item.route"
-                                                            routerLinkActive="border-pi-sweet-border bg-pi-sweet text-pi-on-sweet font-semibold"
-                                                            ariaCurrentWhenActive="page"
-                                                            class="flex items-center justify-between rounded-pi-md border border-transparent px-3 py-1.5 text-[13px] font-medium text-pi-text-secondary no-underline transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
-                                                            (click)="onCloseMobileMenu()"
-                                                        >
-                                                            <span>{{ item.title }}</span>
-                                                            @if (item.subtitle) {
-                                                                <span class="text-[10.5px] text-pi-text-muted">
-                                                                    {{ item.subtitle }}
-                                                                </span>
-                                                            }
-                                                        </a>
-                                                    } @else {
-                                                        <div class="flex items-center justify-between rounded-pi-md px-3 py-1.5 text-[13px] text-pi-text-disabled">
-                                                            <span>{{ item.title }}</span>
-                                                            <span class="rounded-sm border border-pi-border px-1.5 py-0.5 text-[10px] font-medium text-pi-text-disabled">
-                                                                {{ 'STATUS.PLANNED' | translate }}
-                                                            </span>
-                                                        </div>
-                                                    }
-                                                </li>
-                                            }
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        } @else if (group.singleItem; as item) {
-                            <div class="border-t border-pi-border pt-2">
-                                @if (item.status === 'ready' && item.route) {
-                                    <a
-                                        [routerLink]="item.route"
-                                        routerLinkActive="border-pi-sweet-border bg-pi-sweet text-pi-on-sweet font-semibold"
-                                        ariaCurrentWhenActive="page"
-                                        class="flex items-center justify-between gap-2 rounded-pi-md border border-transparent px-3 py-2 text-[13.5px] font-medium text-pi-text-secondary no-underline transition-colors hover:bg-pi-surface-hover hover:text-pi-text"
-                                        (click)="onCloseMobileMenu()"
-                                    >
-                                        <span class="flex min-w-0 items-center gap-2">
-                                            @if (item.icon) {
-                                                <pi-icon [name]="item.icon" [size]="15" class="shrink-0" />
-                                            }
-                                            <span class="truncate">{{ item.title }}</span>
-                                        </span>
-                                        @if (item.subtitle) {
-                                            <span class="shrink-0 rounded-pi-sm border border-pi-border bg-pi-bg-subtle px-1.5 py-0.5 font-mono text-[10px] font-medium text-pi-text-muted">
-                                                {{ item.subtitle }}
-                                            </span>
-                                        }
-                                    </a>
-                                } @else {
-                                    <div class="flex items-center justify-between rounded-pi-md px-3 py-2 text-[13.5px] text-pi-text-disabled">
-                                        <span>{{ item.title }}</span>
-                                        <span class="rounded-sm border border-pi-border px-1.5 py-0.5 text-[10px] font-medium text-pi-text-disabled">
-                                            {{ 'STATUS.PLANNED' | translate }}
-                                        </span>
-                                    </div>
-                                }
-                            </div>
+                <div class="space-y-2">
+                    <pi-collapse
+                        class="docs-sidebar-collapse"
+                        ghost
+                        [activeKeys]="expandedCategoryList()"
+                        (activeKeysChange)="onExpandedCategoriesChange($event)"
+                    >
+                        @for (group of collapsibleComponentGroups(); track group.name) {
+                            <pi-collapse-panel
+                                [key]="group.name"
+                                [header]="group.label"
+                                [extra]="group.countText"
+                            >
+                                <pi-menu
+                                    class="docs-sidebar-menu"
+                                    mode="vertical"
+                                    [ariaLabel]="group.label"
+                                    [items]="group.menuItems"
+                                    [selectedKey]="activeComponentRoute()"
+                                    (itemSelect)="onCloseMobileMenu()"
+                                />
+                            </pi-collapse-panel>
                         }
+                    </pi-collapse>
+
+                    @if (standalonePackageMenuItems().length > 0) {
+                        <pi-divider class="my-2" />
+                        <pi-menu
+                            class="docs-sidebar-menu"
+                            mode="vertical"
+                            [ariaLabel]="'NAV.COMPONENTS_NAV_LABEL' | translate"
+                            [items]="standalonePackageMenuItems()"
+                            [selectedKey]="activeComponentRoute()"
+                            (itemSelect)="onCloseMobileMenu()"
+                        />
                     }
-                </nav>
+                </div>
             }
 
             <div class="mt-5 flex items-center justify-between border-t border-pi-border pt-3 sm:hidden">
-                <span class="text-xs font-medium text-pi-text-muted">Pi UI</span>
-                <span class="rounded-pi-sm border border-pi-sweet-border bg-pi-sweet px-2 py-0.5 font-mono text-[11px] font-semibold text-pi-on-sweet">
+                <span class="text-xs font-semibold text-pi-text-muted">ng-pi</span>
+                <pi-tag variant="primary" size="sm" bordered class="font-mono">
                     {{ appVersion }}
-                </span>
+                </pi-tag>
             </div>
         </aside>
 

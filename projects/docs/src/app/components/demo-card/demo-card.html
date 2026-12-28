@@ -1,4 +1,4 @@
-<section class="overflow-hidden rounded-pi-xl border border-pi-border bg-pi-surface">
+<pi-card class="docs-demo-card">
     <div class="p-5">
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -19,9 +19,9 @@
             <div class="flex h-11 items-center justify-between border-t border-pi-border bg-pi-bg-subtle px-4">
                 <div class="flex items-center gap-2">
                     @if (showCode()) {
-                        <span class="rounded-pi-sm border border-pi-border bg-pi-surface px-2 py-0.5 font-mono text-[11px] font-medium text-pi-text-muted">
+                        <pi-tag size="sm" bordered class="font-mono">
                             Angular · component.ts
-                        </span>
+                        </pi-tag>
                     }
                 </div>
 
@@ -59,4 +59,4 @@
             }
         }
     }
-</section>
+</pi-card>
