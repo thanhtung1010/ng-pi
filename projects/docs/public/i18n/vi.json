@@ -651,6 +651,29 @@
                 "STATUS": "Trạng thái làm nổi bật kết quả kiểm tra."
             }
         },
+        "CURRENCY": {
+            "TITLE": "Currency (Tiền tệ)",
+            "DESC": "Định dạng tiền tệ an toàn SSR, directive mặt nạ nhập liệu ([piCurrency]), service cấu hình toàn cục (PiCurrencyService) và pipe thuần (piCurrency) dùng Intl.NumberFormat.",
+            "PRESETS_TITLE": "Ô nhập tiền tệ VND & USD",
+            "PRESETS_DESC": "Gắn [piCurrency] lên pi-input hoặc <input> gốc với dấu phân cách hàng nghìn theo locale trong khi FormControl luôn nhận giá trị số sạch.",
+            "CLAMPING_TITLE": "Giới hạn Min / Max & Chặn số âm",
+            "CLAMPING_DESC": "Giá trị ngoài khoảng [10.000, 5.000.000] được tự động ép biên khi blur và chặn dấu trừ.",
+            "FORMAT_ON_TITLE": "So sánh formatOn=\"input\" và formatOn=\"blur\"",
+            "FORMAT_ON_DESC": "So sánh định dạng trực tiếp giữ vị trí con trỏ khi gõ với định dạng khi rời khỏi ô nhập.",
+            "PIPE_TITLE": "Pipe piCurrency & Định dạng rút gọn (Compact)",
+            "PIPE_DESC": "Hiển thị số tiền theo các preset tiền tệ (VND, USD, EUR, JPY, KRW) và chế độ rút gọn.",
+            "API": {
+                "CURRENCY": "Mã tiền tệ ISO-4217 (preset sẵn: VND, USD, EUR, JPY, KRW).",
+                "LOCALE": "Mã locale BCP 47 cho dấu phân cách hàng nghìn và thập phân.",
+                "PRECISION": "Số chữ số thập phân (mặc định 0 cho VND/JPY/KRW, 2 cho USD/EUR).",
+                "FORMAT_ON": "Chọn định dạng ngay khi nhập ('input') hoặc khi rời ô ('blur').",
+                "MIN_MAX": "Cận dưới và cận trên tuỳ chọn, ép biên khi blur và trong parseCurrencyValue().",
+                "ALLOW_NEGATIVE": "Cho phép hoặc chặn nhập giá trị âm.",
+                "SHOW_SYMBOL": "Hiển thị ký hiệu tiền tệ hay chỉ nhóm dấu phân cách số.",
+                "PIPE": "Pipe thuần định dạng hiển thị tiền tệ và tuỳ chọn rút gọn compact.",
+                "PROVIDER": "Hàm cung cấp cấu hình tiền tệ và locale mặc định toàn ứng dụng."
+            }
+        },
         "CHECKBOX": {
             "TITLE": "Checkbox (Hộp kiểm)",
             "DESC": "Thành phần chọn nhị phân và trạng thái lửng (indeterminate) hỗ trợ signal model(), ControlValueAccessor và PiCheckboxGroup.",

@@ -202,6 +202,12 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 entryPoint: '@ng-pi/data-entry/input-number',
             },
             {
+                title: 'Currency',
+                route: '/components/currency',
+                status: 'ready',
+                entryPoint: '@ng-pi/data-entry/currency',
+            },
+            {
                 title: 'Checkbox',
                 route: '/components/checkbox',
                 status: 'ready',

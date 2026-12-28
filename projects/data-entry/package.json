@@ -161,6 +161,7 @@
       "./cascader": "./cascader/index.ts",
       "./checkbox": "./checkbox/index.ts",
       "./color-picker": "./color-picker/index.ts",
+      "./currency": "./currency/index.ts",
       "./date-picker": "./date-picker/index.ts",
       "./date-range-picker": "./date-range-picker/index.ts",
       "./form": "./form/index.ts",

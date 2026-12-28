@@ -251,6 +251,14 @@ export const routes: Routes = [
             ),
     },
     {
+        path: 'components/currency',
+        title: 'Currency — Pi UI',
+        loadComponent: () =>
+            import('./pages/currency-demo/currency-demo').then(
+                (m) => m.CurrencyDemoPageComponent
+            ),
+    },
+    {
         path: 'components/alert',
         title: 'Alert — Pi UI',
         loadComponent: () =>

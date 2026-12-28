@@ -49,6 +49,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the packag
 - [Pi Editor](https://pi.tfe.id.vn/pi-editor): Sanitized rich text editor (`pi-editor`) with formatting toolbar and prose styles (`@ng-pi/editor`).
 - [Form](https://pi.tfe.id.vn/components/form): Vertical/horizontal form wrapper (`pi-form`) and validation field (`pi-form-field`) with automatic `NgControl` error display (`@ng-pi/data-entry/form`).
 - [Input Number](https://pi.tfe.id.vn/components/input-number): Numeric input (`pi-input-number`) with steppers, precision, thousand separators, and `input[piNumberSeparator]` (`@ng-pi/data-entry/input-number`).
+- [Currency](https://pi.tfe.id.vn/components/currency): SSR-safe currency formatting & input masking (`PiCurrencyService`, `providePiCurrency`, `PiCurrencyDirective` `[piCurrency]`, and `PiCurrencyPipe` `piCurrency`) (`@ng-pi/data-entry/currency`).
 - [Checkbox](https://pi.tfe.id.vn/components/checkbox): Checkbox (`pi-checkbox`) and group (`pi-checkbox-group`) with indeterminate state (`@ng-pi/data-entry/checkbox`).
 - [Radio](https://pi.tfe.id.vn/components/radio): Radio (`pi-radio`) and group (`pi-radio-group`) with default or button styles (`@ng-pi/data-entry/radio`).
 - [Switch](https://pi.tfe.id.vn/components/switch): Toggle switch (`pi-switch`) with loading state and custom labels/icons (`@ng-pi/data-entry/switch`).
