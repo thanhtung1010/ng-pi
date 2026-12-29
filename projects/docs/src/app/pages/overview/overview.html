@@ -85,9 +85,9 @@
     @defer (hydrate never) {
         <section class="space-y-4">
             <h2 class="text-lg font-semibold text-pi-text">{{ 'OVERVIEW.ROADMAP_TITLE' | translate }}</h2>
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="docs-overview-categories">
                 @for (category of categories; track category.name) {
-                    <pi-card size="sm">
+                    <pi-card size="sm" class="docs-overview-category-card">
                         <h3 class="text-[11px] font-bold uppercase tracking-wider text-pi-text-muted">
                             {{ category.labelKey | translate }}
                         </h3>

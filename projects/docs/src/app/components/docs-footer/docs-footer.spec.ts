@@ -29,7 +29,7 @@ describe('DocsFooterComponent', () => {
         expect(text).toContain('fl-pi');
         expect(text).toContain('Flutter');
         expect(text).toContain('Send Feedback');
-        expect(text).toContain('Made with ❤️ by Tùng Trịnh');
+        expect(text).toContain('Made with ❤️ by Pi team');
 
         const navs = el.querySelectorAll('nav[aria-label]');
         expect(navs.length).toBe(3);

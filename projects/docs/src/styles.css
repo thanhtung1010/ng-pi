@@ -220,10 +220,31 @@
     view-transition-name: docs-main;
 }
 
-.docs-footer-link {
+.docs-overview-categories {
+    column-count: 1;
+    column-gap: var(--pi-space-4, calc(var(--pi-spacing) * 4));
+
+    @media (min-width: 768px) {
+        column-count: 2;
+    }
+}
+
+.docs-overview-category-card {
+    display: block;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: var(--pi-space-4, calc(var(--pi-spacing) * 4));
+}
+
+.pi-flex.docs-footer-links {
+    gap: calc(var(--pi-spacing) * 1);
+}
+
+.pi-button.docs-footer-link {
     padding-inline: 0;
+    padding-block: calc(var(--pi-spacing) * 0.5);
     height: auto;
-    min-height: var(--pi-control-sm);
+    min-height: calc(var(--pi-spacing) * 6);
     color: var(--pi-text-secondary);
     justify-content: flex-start;
     max-width: 100%;

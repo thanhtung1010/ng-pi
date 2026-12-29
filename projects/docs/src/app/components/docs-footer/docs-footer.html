@@ -9,7 +9,7 @@
                                 {{ column.title }}
                             </pi-typography>
 
-                            <pi-flex vertical gap="xs" align="start">
+                            <pi-flex vertical gap="sm" align="start" class="docs-footer-links">
                                 @for (item of column.items; track item.id) {
                                     @if (item.action === 'feedback') {
                                         <button

@@ -6,7 +6,7 @@ import {
 
 export const FEEDBACK_GITHUB_ISSUE_URL = 'https://github.com/thanhtung1010/ng-pi/issues/new';
 export const FEEDBACK_EMAIL_ADDRESS = 'tungthedev@gmail.com';
-export const FOOTER_SIGNATURE_TEXT = 'Made with ❤️ by Tùng Trịnh';
+export const FOOTER_SIGNATURE_TEXT = 'Made with ❤️ by Pi team';
 
 export const FEEDBACK_CATEGORY_OPTIONS: readonly IPiSelectOption[] = [
     {
