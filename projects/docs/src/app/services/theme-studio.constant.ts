@@ -32,9 +32,9 @@ export const THEME_STUDIO_PRIMARY_SWATCHES: readonly IThemeColorSwatch[] = [
     { name: 'Pi Purple', hex: '#6622cc' },
     { name: 'Indigo', hex: '#4f46e5' },
     { name: 'Ocean Blue', hex: '#2563eb' },
-    { name: 'Emerald', hex: '#059669' },
+    { name: 'Emerald', hex: '#047857' },
     { name: 'Rose', hex: '#e11d48' },
-    { name: 'Amber', hex: '#d97706' },
+    { name: 'Amber', hex: '#b45309' },
 ];
 
 export const THEME_STUDIO_SURFACE_PRESETS: readonly IThemeSurfacePreset[] = [

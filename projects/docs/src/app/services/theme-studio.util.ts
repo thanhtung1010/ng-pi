@@ -132,9 +132,11 @@ export function buildThemeStudioCssSnippet(input: IThemeStudioSnippetInput): str
     }
 
     if (lines.length === 2) {
+        const defaultPrimary = input.resolvedTheme === 'dark' ? '#7c3aed' : '#6622cc';
+        const defaultSurface = input.resolvedTheme === 'dark' ? '#141418' : '#ffffff';
         lines.push('    /* Using default @ng-pi/base semantic tokens */');
-        lines.push('    --pi-primary: #6622cc;');
-        lines.push('    --pi-surface: #ffffff;');
+        lines.push(`    --pi-primary: ${defaultPrimary};`);
+        lines.push(`    --pi-surface: ${defaultSurface};`);
         lines.push('    --pi-radius-md: 8px;');
     }
 

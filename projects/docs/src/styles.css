@@ -167,9 +167,22 @@
     }
 }
 
+.docs-header-divider {
+    display: none;
+
+    @media (min-width: 768px) {
+        display: inline-flex;
+    }
+}
+
 .docs-header-tabs {
+    display: none;
     width: auto;
     height: 100%;
+
+    @media (min-width: 768px) {
+        display: block;
+    }
 
     .pi-tabs {
         height: 100%;
