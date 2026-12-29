@@ -5,6 +5,7 @@
 Install exact versions with `npm install -E @ng-pi/base` and add only the packages you need (`@ng-pi/navigation`, `@ng-pi/data-entry`, `@ng-pi/data-display`, `@ng-pi/feedback`, `@ng-pi/geo`, `@ng-pi/signal`, or standalone packages like `@ng-pi/command`, `@ng-pi/editor`, `@ng-pi/qr`, `@ng-pi/calculator`). Import `@ng-pi/base/styles/theme.css`, `@ng-pi/base/styles/base.css`, and the corresponding package stylesheets in `src/styles.css` (`@ng-pi/signal` has no CSS).
 
 - Full LLM reference: [llms-full.txt](https://ng-pi.tfe.id.vn/llms-full.txt)
+- Agentic Resource Discovery (ARD): [ard.json](https://ng-pi.tfe.id.vn/.well-known/ard.json)
 - AI Agent Skill (`npx skills add thanhtung1010/ng-pi-skills`): [ng-pi-skills](https://github.com/thanhtung1010/ng-pi-skills)
 
 ## Docs
@@ -14,7 +15,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the packag
 - [Theme & Density](https://ng-pi.tfe.id.vn/docs/theme): Runtime `providePiTheme()` & `PiThemeService` (presets, density scales, dynamic primary palette, radius) (`@ng-pi/base/theme`).
 - [CLI Schematics & AI Skills](https://ng-pi.tfe.id.vn/docs/schematics): `ng add @ng-pi/base`, `ng g @ng-pi/base:crud-table`, `ng-pi-skills`, and ARD/LLM discovery endpoints.
 - [Internationalization (i18n)](https://ng-pi.tfe.id.vn/docs/i18n): EN/VI language switching, `providePiCurrency()` locale configuration, and `@ng-pi/geo` `[locale]` binding.
-- [Changelog](https://ng-pi.tfe.id.vn/docs/changelog): Release highlights across `@ng-pi/*` up to `v1.8.0`.
+- [Changelog](https://ng-pi.tfe.id.vn/docs/changelog): Release highlights across `@ng-pi/*` up to `v1.10.1`.
 
 ## General
 
@@ -36,7 +37,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the packag
 
 - [Breadcrumb](https://ng-pi.tfe.id.vn/components/breadcrumb): Hierarchical breadcrumb trail (`pi-breadcrumb`, `pi-breadcrumb-item`) with router links and overflow collapsing (`@ng-pi/navigation/breadcrumb`).
 - [Dropdown](https://ng-pi.tfe.id.vn/components/dropdown): Overlay action menu (`pi-dropdown`) anchored to a trigger element (`@ng-pi/navigation/dropdown`).
-- [Menu](https://ng-pi.tfe.id.vn/components/menu): Vertical or horizontal navigation menu (`pi-menu`) with collapsible mode (`@ng-pi/navigation/menu`).
+- [Menu](https://ng-pi.tfe.id.vn/components/menu): Vertical, horizontal, or inline sidebar navigation menu (`pi-menu`) with collapsible mode, `expandedKeys` model, `group`/`divider` item types, smooth submenu transitions, and active-child auto-expansion (`@ng-pi/navigation/menu`).
 - [Pagination](https://ng-pi.tfe.id.vn/components/pagination): Page and page-size navigator (`pi-pagination`) with simple mode and total display (`@ng-pi/data-display/pagination`).
 - [Steps](https://ng-pi.tfe.id.vn/components/steps): Multi-step progress and wizard navigation (`pi-steps`, `pi-step`) with optional `AbstractControl` binding (`@ng-pi/data-entry/steps`).
 - [Tabs](https://ng-pi.tfe.id.vn/components/tabs): Tabbed container (`pi-tabs`, `pi-tab-pane`) with `line` and `card` types (`@ng-pi/navigation/tabs`).

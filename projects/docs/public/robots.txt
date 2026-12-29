@@ -1,4 +1,27 @@
 User-agent: *
 Allow: /
 
+# AI Search & Assistant Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Agentmap: https://ng-pi.tfe.id.vn/.well-known/ard.json
 Sitemap: https://ng-pi.tfe.id.vn/sitemap.xml

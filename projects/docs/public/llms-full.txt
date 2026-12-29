@@ -1,7 +1,7 @@
 # ng-pi — Full LLM Reference
 
 > Angular 22+ standalone UI library (`@ng-pi/*`) consisting of 18 packages: 6 core category packages (`base`, `navigation`, `data-entry`, `data-display`, `feedback`, `geo`), 11 standalone single-component packages (`command`, `editor`, `otp-input`, `rate`, `transfer`, `qr`, `calendar`, `schedule`, `tour`, `watermark`, `calculator`), and `@ng-pi/signal` (`arraySignal`, `objectSignal`), built on a `4px` design system with `--pi-*` CSS custom properties, signal-based APIs, and zero-Tailwind native nested CSS.
-> Live docs: https://ng-pi.tfe.id.vn | AI Agent Skill: https://github.com/thanhtung1010/ng-pi-skills
+> Live docs: https://ng-pi.tfe.id.vn | ARD: https://ng-pi.tfe.id.vn/.well-known/ard.json | AI Agent Skill: https://github.com/thanhtung1010/ng-pi-skills
 
 ---
 
@@ -86,7 +86,7 @@ export const appConfig = {
 - **Breadcrumb (`@ng-pi/navigation/breadcrumb`, route `/components/breadcrumb`)**: `BreadcrumbComponent` (`pi-breadcrumb`: `items`, `separator`, `maxItems`, `itemClick`), `BreadcrumbItemComponent` (`pi-breadcrumb-item`: `label`, `href`, `routerLink`, `icon`, `active`, `disabled`, `itemClick`).
 - **Dropdown (`@ng-pi/navigation/dropdown`, route `/components/dropdown`)**: `PiDropdown` (`pi-dropdown`) — inputs: `items`, `placement`, `open` (model); output: `itemSelect`.
 - **Float Button (`@ng-pi/navigation/float-button`, route `/components/float-button`)**: `FloatButtonComponent` (`pi-float-button`), `FloatButtonGroupComponent` (`pi-float-button-group`).
-- **Menu (`@ng-pi/navigation/menu`, route `/components/menu`)**: `PiMenu` (`pi-menu`) — inputs: `items`, `mode` (`'vertical' | 'horizontal'`), `collapsed`, `selectedKey` (model); output: `itemSelect`.
+- **Menu (`@ng-pi/navigation/menu`, route `/components/menu`)**: `PiMenu` (`pi-menu`) — inputs: `items` (`readonly IPiMenuItem[]` with optional `type?: 'item' | 'group' | 'divider'`, `routerLink`, `href`, `icon`, `badge`, `disabled`, `children`), `mode` (`'vertical' | 'horizontal' | 'inline'`), `collapsed`, `selectedKey` (model), `expandedKeys` (model; auto-expands parent of active child), `ariaLabel`; output: `itemSelect`. Supports collapsible sidebar transitions and category group hierarchy (`PI_MENU_MODES`, `PI_MENU_ITEM_TYPES`).
 - **Page Header (`@ng-pi/navigation/page-header`, route `/components/page-header`)**: `PageHeaderComponent` (`pi-page-header`) — inputs: `title`, `subTitle`, `showBack`, `bordered`; output: `backClick`.
 - **Tabs (`@ng-pi/navigation/tabs`, route `/components/tabs`)**: `PiTabs` (`pi-tabs`: `activeKey` model, `type` `'line' | 'card'`, `orientation`, `size`, `animated`), `PiTabPane` (`pi-tab-pane`: `key`, `label`, `icon`, `badge`, `disabled`).
 
@@ -201,3 +201,77 @@ Configure lazy datasets with `providePiGeo(config)` (`countriesUrl`, `nationalit
 ### Signal (`@ng-pi/signal`)
 - `@ng-pi/signal/array` (`arraySignal`, `ArraySignal`, `PiArrayAtOptions`, route `/signal/array`): Signal-backed array state with reactive `items`, `length`, `isEmpty`, immutable mutations (`set`, `push`, `unshift`, `pop`, `shift`, `remove`, `updateAt`, `sort`, `clear`, `clone`), reactive `at(index: number | Signal<number>, options?: { clone?: boolean })` selector (supports negative indices, `Math.trunc`, out-of-bounds `undefined`, default `Object.is` reference preservation, and opt-in `{ clone: true }` deep clone via `structuredClone` + safe recursive fallback), and computed query helpers (`filter`, `find`, `some`, `map`, `slice`).
 - `@ng-pi/signal/object` (`objectSignal`, `ObjectSignal`, route `/signal/object`): Signal-backed object state with reactive `value`, `keys`, `values`, `entries`, `select(key)`, `compute(selector)`, and immutable mutations (`set`, `patch`, `setKey`, `updateKey`, `omit`, `reset`, `clone`).
+
+---
+
+## 8. Signals Usage Snippets (Angular 22+)
+
+### Sidebar Navigation with `<pi-menu>` (`@ng-pi/navigation/menu`)
+
+```typescript
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { IPiMenuItem, PI_MENU_ITEM_TYPES, PiMenu } from '@ng-pi/navigation/menu';
+
+@Component({
+  selector: 'app-sidebar',
+  imports: [PiMenu],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <pi-menu
+      mode="inline"
+      [items]="items"
+      [collapsed]="collapsed()"
+      [(selectedKey)]="selectedKey"
+      [(expandedKeys)]="expandedKeys"
+      (itemSelect)="onSelect($event)"
+    />
+  `,
+})
+export class SidebarComponent {
+  protected readonly collapsed = signal(false);
+  protected readonly selectedKey = signal('/components/menu');
+  protected readonly expandedKeys = signal<readonly string[]>(['navigation']);
+
+  protected readonly items: readonly IPiMenuItem[] = [
+    {
+      key: 'docs',
+      label: 'Guides',
+      type: PI_MENU_ITEM_TYPES.GROUP,
+      children: [{ key: '/docs/overview', label: 'Overview', icon: 'book-open', routerLink: '/docs/overview' }],
+    },
+    { key: 'sep-1', label: '', type: PI_MENU_ITEM_TYPES.DIVIDER },
+    {
+      key: 'navigation',
+      label: 'Navigation',
+      icon: 'compass',
+      children: [
+        { key: '/components/menu', label: 'Menu', routerLink: '/components/menu' },
+        { key: '/components/tabs', label: 'Tabs', routerLink: '/components/tabs' },
+      ],
+    },
+  ];
+
+  protected onSelect(item: IPiMenuItem): void {
+    this.selectedKey.set(item.key);
+  }
+}
+```
+
+### Reactive Collections with `@ng-pi/signal`
+
+```typescript
+import { computed, signal } from '@angular/core';
+import { arraySignal } from '@ng-pi/signal/array';
+import { objectSignal } from '@ng-pi/signal/object';
+
+const todos = arraySignal<{ id: number; title: string; done: boolean }>([
+  { id: 1, title: 'Configure providePiTheme()', done: true },
+]);
+const activeIndex = signal(0);
+const activeTodo = todos.at(activeIndex);
+const pendingCount = computed(() => todos.filter((t) => !t.done)().length);
+
+const filters = objectSignal({ query: '', page: 1, pageSize: 20 });
+const currentPage = filters.select('page');
+filters.patch({ query: 'menu', page: 1 });
+```
