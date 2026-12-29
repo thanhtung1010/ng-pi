@@ -1,0 +1,63 @@
+<pi-footer class="docs-footer border-t border-pi-border bg-pi-surface px-4 py-10 sm:px-6 lg:px-10">
+    <div class="mx-auto max-w-243">
+        <pi-row [gutter]="[32, 28]">
+            @for (column of columns; track column.id) {
+                <pi-col [xs]="24" [sm]="12" [md]="8">
+                    <pi-flex vertical gap="sm">
+                        <pi-typography variant="s2" class="text-pi-text">
+                            {{ column.title }}
+                        </pi-typography>
+
+                        <pi-flex vertical gap="xs" align="start">
+                            @for (item of column.items; track item.id) {
+                                @if (item.action === 'feedback') {
+                                    <button
+                                        pi-button
+                                        type="button"
+                                        variant="link"
+                                        size="sm"
+                                        [icon]="item.icon"
+                                        class="docs-footer-link"
+                                        (click)="onOpenFeedback()"
+                                    >
+                                        {{ item.label }}
+                                    </button>
+                                } @else {
+                                    <a
+                                        pi-button
+                                        variant="link"
+                                        size="sm"
+                                        [icon]="item.icon"
+                                        class="docs-footer-link"
+                                        [href]="item.href"
+                                        [attr.target]="item.external ? '_blank' : null"
+                                        [attr.rel]="item.external ? 'noopener noreferrer' : null"
+                                    >
+                                        <span>{{ item.label }}</span>
+                                        @if (item.subtitle) {
+                                            <pi-tag variant="primary" size="sm" bordered class="ms-1">
+                                                {{ item.subtitle }}
+                                            </pi-tag>
+                                        }
+                                    </a>
+                                }
+                            }
+                        </pi-flex>
+                    </pi-flex>
+                </pi-col>
+            }
+        </pi-row>
+
+        <pi-divider class="my-6" />
+
+        <pi-flex justify="center" align="center" gap="sm" wrap>
+            <pi-typography variant="b3" color="tertiary">
+                {{ signatureText }}
+            </pi-typography>
+        </pi-flex>
+    </div>
+</pi-footer>
+
+@defer (when feedbackOpen()) {
+    <docs-feedback-modal [(open)]="feedbackOpen" />
+}

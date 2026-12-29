@@ -28,6 +28,8 @@
         "OVERVIEW": "Overview",
         "GETTING_STARTED": "Getting Started",
         "THEME_GUIDE": "Theme & Density",
+        "THEME_STUDIO": "Theme Studio",
+        "BLOCKS": "Blocks",
         "SCHEMATICS_GUIDE": "CLI Schematics & AI Skills",
         "I18N_GUIDE": "Internationalization (i18n)",
         "CHANGELOG": "Changelog",

@@ -1,0 +1,314 @@
+<div class="space-y-6">
+    <header class="space-y-2">
+        <div class="inline-flex items-center gap-2 rounded-full border border-pi-sweet-border bg-pi-sweet px-3 py-1 text-xs font-medium text-pi-on-sweet">
+            <pi-icon name="layout-template" [size]="14" />
+            <span>Page Blocks</span>
+        </div>
+        <h1 class="text-3xl leading-9.5 font-bold tracking-[-0.015em] text-pi-text">
+            Copy-Paste Page Blocks
+        </h1>
+        <p class="max-w-3xl text-[15px] leading-5.5 text-pi-text-secondary">
+            Production-ready multi-component templates composed with standalone <code class="font-mono text-pi-text">&#64;ng-pi/*</code> primitives,
+            Signals, and <code class="font-mono text-pi-text">--pi-*</code> tokens. Expand any block to copy the standalone Angular component.
+        </p>
+    </header>
+
+    <div>
+        <pi-segmented
+            size="sm"
+            [options]="filterOptions"
+            [value]="sectionFilter()"
+            (valueChange)="onSectionFilterChange($event)"
+        />
+    </div>
+
+    @if (showAuth()) {
+        <docs-demo-card
+            title="Auth — Sign In & Create Account"
+            description="Centered authentication card combining PiCard, PiTabs, PiInput, PiCheckbox, PiAlert, PiDivider, and PiButton."
+            [code]="authCode"
+        >
+            <div class="mx-auto max-w-md py-2">
+                <pi-card title="Welcome to Acme Workspace">
+                    <pi-tabs
+                        type="line"
+                        size="sm"
+                        [activeKey]="authTab()"
+                        (activeKeyChange)="authTab.set($event)"
+                    >
+                        <pi-tab-pane key="signin" label="Sign In" icon="log-in" />
+                        <pi-tab-pane key="signup" label="Create Account" icon="user-plus" />
+                    </pi-tabs>
+
+                    <div class="mt-4 space-y-3.5">
+                        @if (authBanner()) {
+                            <pi-alert type="success" [title]="authBanner()" showIcon />
+                        }
+
+                        <div class="space-y-1">
+                            <pi-typography variant="s3" color="secondary">Work Email</pi-typography>
+                            <pi-input
+                                [(value)]="authEmail"
+                                type="email"
+                                placeholder="you@company.com"
+                            />
+                        </div>
+
+                        <div class="space-y-1">
+                            <pi-typography variant="s3" color="secondary">Password</pi-typography>
+                            <pi-input
+                                [(value)]="authPassword"
+                                type="password"
+                                placeholder="Enter password"
+                            />
+                        </div>
+
+                        <pi-flex justify="between" align="center" wrap gap="sm">
+                            <pi-checkbox [(checked)]="authRemember" size="sm">
+                                Keep me signed in
+                            </pi-checkbox>
+                            <button pi-button type="button" variant="link" size="sm">
+                                Forgot password?
+                            </button>
+                        </pi-flex>
+
+                        <button
+                            pi-button
+                            type="button"
+                            variant="primary"
+                            block
+                            (click)="onAuthSubmit()"
+                        >
+                            {{ authTab() === 'signin' ? 'Sign In' : 'Create Account' }}
+                        </button>
+
+                        <pi-divider text="or" />
+
+                        <button pi-button type="button" variant="default" block icon="github">
+                            Continue with GitHub
+                        </button>
+                    </div>
+                </pi-card>
+            </div>
+        </docs-demo-card>
+    }
+
+    @if (showAdminCrud()) {
+        <docs-demo-card
+            title="Admin CRUD Table — Server-Side, TrackBy, Infinite Scroll & Expandable Rows"
+            description="Demonstrates [serverSide]=&quot;true&quot;, [trackBy], SSR-safe (loadMore), smart single [loading] bottom spinner, and expandable pi-descriptions detail rows."
+            [code]="adminCrudCode"
+            defaultExpanded
+        >
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="w-56">
+                            <pi-input
+                                [(value)]="adminQuery"
+                                size="sm"
+                                placeholder="Filter name, email, role..."
+                            />
+                        </div>
+                        <div class="w-40">
+                            <pi-select
+                                size="sm"
+                                [options]="adminStatusOptions"
+                                [(value)]="adminStatus"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <pi-tag size="sm" bordered>{{ adminCountSummary() }}</pi-tag>
+                        <button
+                            pi-button
+                            type="button"
+                            size="sm"
+                            variant="default"
+                            icon="plus"
+                            [disabled]="!adminHasMore() || adminLoading()"
+                            (click)="onAdminLoadMore()"
+                        >
+                            Load Next Batch
+                        </button>
+                        <button
+                            pi-button
+                            type="button"
+                            size="sm"
+                            variant="dashed"
+                            icon="rotate-ccw"
+                            (click)="onAdminResetStream()"
+                        >
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <pi-table
+                    [columns]="adminColumns"
+                    [data]="adminVisibleRows()"
+                    [serverSide]="true"
+                    [trackBy]="trackByAccountId"
+                    [loading]="adminLoading()"
+                    [showPagination]="false"
+                    [scrollHeight]="290"
+                    [stickyHeader]="true"
+                    [sort]="true"
+                    selectable
+                    expandable
+                    [(selectedKeys)]="adminSelectedKeys"
+                    [(expandedRowKeys)]="adminExpandedKeys"
+                    (sortChange)="onAdminSortChange($event)"
+                    (loadMore)="onAdminLoadMore()"
+                >
+                    <ng-template piTableCell="status" let-val>
+                        <pi-tag
+                            size="sm"
+                            bordered
+                            [variant]="val === 'Active' ? 'success' : val === 'Invited' ? 'warning' : 'error'"
+                        >
+                            {{ val }}
+                        </pi-tag>
+                    </ng-template>
+
+                    <ng-template piTableExpand let-row>
+                        <pi-descriptions bordered size="sm" [column]="{ xs: 1, sm: 3 }">
+                            <pi-descriptions-item label="Email" icon="mail">
+                                {{ row['email'] }}
+                            </pi-descriptions-item>
+                            <pi-descriptions-item label="Region" icon="globe">
+                                <span class="font-mono">{{ row['region'] }}</span>
+                            </pi-descriptions-item>
+                            <pi-descriptions-item label="MFA" icon="shield-check">
+                                <pi-tag
+                                    size="sm"
+                                    bordered
+                                    [variant]="row['mfaEnabled'] ? 'success' : 'warning'"
+                                >
+                                    {{ row['mfaEnabled'] ? 'Enforced' : 'Pending' }}
+                                </pi-tag>
+                            </pi-descriptions-item>
+                        </pi-descriptions>
+                    </ng-template>
+                </pi-table>
+            </div>
+        </docs-demo-card>
+    }
+
+    @if (showSettings()) {
+        <docs-demo-card
+            title="Settings — Workspace & Security Configuration"
+            description="Structured organization settings screen combining PiCard, PiDescriptions, PiInput, PiSelect, PiSegmented, PiTextarea, and PiSwitch."
+            [code]="settingsCode"
+        >
+            <pi-card title="Workspace Settings">
+                <div class="space-y-5">
+                    @if (settingsSaved()) {
+                        <pi-alert
+                            type="success"
+                            title="Settings saved"
+                            description="Workspace metadata and security defaults were updated."
+                            showIcon
+                            closable
+                            (closed)="settingsSaved.set(false)"
+                        />
+                    }
+
+                    <pi-descriptions
+                        title="Organization Summary"
+                        bordered
+                        size="sm"
+                        [column]="{ xs: 1, sm: 2, lg: 3 }"
+                    >
+                        <pi-descriptions-item label="Workspace ID" icon="fingerprint">
+                            <span class="font-mono">ws_ngpi_prod</span>
+                        </pi-descriptions-item>
+                        <pi-descriptions-item label="Plan" icon="sparkles">
+                            <pi-tag variant="primary" size="sm" bordered>{{ activePlan() }}</pi-tag>
+                        </pi-descriptions-item>
+                        <pi-descriptions-item label="SSO Policy" icon="shield">
+                            <pi-tag
+                                size="sm"
+                                bordered
+                                [variant]="enforceSso() ? 'success' : 'default'"
+                            >
+                                {{ enforceSso() ? 'Required' : 'Optional' }}
+                            </pi-tag>
+                        </pi-descriptions-item>
+                    </pi-descriptions>
+
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div class="space-y-1">
+                            <pi-typography variant="s3" color="secondary">Workspace Name</pi-typography>
+                            <pi-input [(value)]="workspaceName" placeholder="Workspace name" />
+                        </div>
+                        <div class="space-y-1">
+                            <pi-typography variant="s3" color="secondary">URL Slug</pi-typography>
+                            <pi-input [(value)]="workspaceSlug" placeholder="workspace-slug" />
+                        </div>
+                        <div class="space-y-1">
+                            <pi-typography variant="s3" color="secondary">Default Timezone</pi-typography>
+                            <pi-select [options]="timezoneOptions" [(value)]="timezone" />
+                        </div>
+                        <div class="space-y-1">
+                            <pi-typography variant="s3" color="secondary">Billing Tier</pi-typography>
+                            <pi-segmented
+                                block
+                                size="sm"
+                                [options]="planOptions"
+                                [value]="activePlan()"
+                                (valueChange)="activePlan.set($event)"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <pi-typography variant="s3" color="secondary">Description</pi-typography>
+                        <pi-textarea
+                            [(value)]="workspaceBio"
+                            [rows]="3"
+                            [maxLength]="240"
+                            showCount
+                        />
+                    </div>
+
+                    <pi-divider />
+
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex flex-wrap items-center gap-5">
+                            <pi-switch [(checked)]="enforceSso" size="sm">
+                                Enforce SAML SSO
+                            </pi-switch>
+                            <pi-switch [(checked)]="auditLogs" size="sm">
+                                Stream Audit Logs
+                            </pi-switch>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button
+                                pi-button
+                                type="button"
+                                variant="default"
+                                size="sm"
+                                (click)="onResetSettings()"
+                            >
+                                Reset
+                            </button>
+                            <button
+                                pi-button
+                                type="button"
+                                variant="primary"
+                                size="sm"
+                                icon="check"
+                                (click)="onSaveSettings()"
+                            >
+                                Save Settings
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </pi-card>
+        </docs-demo-card>
+    }
+</div>

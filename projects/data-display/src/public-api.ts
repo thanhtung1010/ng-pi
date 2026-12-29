@@ -1,0 +1,26 @@
+export const PI_DATA_DISPLAY_VERSION = '0.0.1';
+
+export {
+    DEFAULT_DESCRIPTIONS_COLUMNS,
+    MAX_DESCRIPTIONS_COLUMNS,
+    MIN_DESCRIPTIONS_COLUMNS,
+    PI_DESCRIPTIONS_SIZE,
+    PI_DESCRIPTIONS_SIZE_SET,
+    PiDescriptions,
+    PiDescriptionsComponent,
+    PiDescriptionsExtraDirective,
+    PiDescriptionsItem,
+    PiDescriptionsItemComponent,
+    clampDescriptionsColumn,
+    isPiDescriptionsSize,
+    resolveDescriptionSpanStyle,
+    resolveDescriptionsColumns,
+    type IPiDescriptionItem,
+    type IPiDescriptionsResponsiveColumn,
+    type IPiResolvedDescriptionsColumns,
+    type PI_DESCRIPTIONS_COLUMN,
+    type PI_DESCRIPTIONS_ICON_POSITION,
+    type PI_DESCRIPTIONS_LAYOUT,
+    type PiDescriptionsColumn,
+    type PiDescriptionsSize,
+} from '@ng-pi/data-display/descriptions';

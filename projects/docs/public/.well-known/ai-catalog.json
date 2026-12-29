@@ -22,9 +22,9 @@
       "description": "Complete machine-readable reference covering inputs, outputs, signals, CSS tokens, and usage examples for every @ng-pi component and signal utility.",
       "representativeQueries": [
         "Show API inputs, outputs, and CSS custom properties for @ng-pi components",
-        "How to use @ng-pi/signal arraySignal and objectSignal reactive utilities",
-        "Full Angular 22+ code examples for @ng-pi data-entry, navigation, and feedback components",
-        "How to configure pi-menu sidebar navigation with inline mode and expandedKeys"
+        "How to use pi-table with serverSide, trackBy, loadMore infinite scroll, and expandable rows",
+        "How to use pi-descriptions and pi-descriptions-item with responsive column counts",
+        "How to customize presets, density, surface colors, and radius in @ng-pi Theme Studio and Page Blocks"
       ]
     },
     {
@@ -51,6 +51,18 @@
         "Build a collapsible Angular sidebar navigation menu with @ng-pi/navigation/menu",
         "Use pi-tabs, pi-dropdown, pi-breadcrumb, and pi-context-menu in Angular 22+",
         "How to render menu groups, dividers, and auto-expanded submenus in pi-menu"
+      ]
+    },
+    {
+      "identifier": "urn:air:ng-pi.tfe.id.vn:skill:ng-pi-data-display",
+      "displayName": "@ng-pi Data Display, Enterprise Table & Descriptions Skill Reference",
+      "type": "application/ai-skill+md",
+      "url": "https://raw.githubusercontent.com/thanhtung1010/ng-pi-skills/master/skills/ng-pi/references/data-display.md",
+      "description": "Focused skill reference for @ng-pi/data-display including pi-table ([serverSide], [trackBy], (loadMore), smart [loading], expandable rows), pi-descriptions / pi-descriptions-item, pi-card, and pi-tree.",
+      "representativeQueries": [
+        "How to configure pi-table serverSide pagination, trackBy, loadMore infinite scroll, and expandable rows",
+        "How to build bordered and responsive key-value grids with pi-descriptions and pi-descriptions-item",
+        "How to use pi-table smart single loading state without losing scroll position on append"
       ]
     },
     {

@@ -23,9 +23,20 @@ import {
 } from '@angular/core';
 import { PiCheckbox } from '@ng-pi/data-entry/checkbox';
 import { IconComponent } from '@ng-pi/base/icon';
+import { PiSpinComponent } from '@ng-pi/base/loading';
 import { PaginationComponent } from '@ng-pi/data-display/pagination';
 import { ResultComponent } from '@ng-pi/base/result';
 import { createVirtualScrollWindow } from '@ng-pi/base/virtual-scroll';
+import {
+    CSV_DEFAULT_FILENAME,
+    DEFAULT_FIXED_COL_WIDTH_PX,
+    DEFAULT_LOADING_MORE_TEXT,
+    EXPAND_COL_WIDTH_PX,
+    LOAD_MORE_ROOT_MARGIN,
+    SELECTION_COL_WIDTH_PX,
+    UNSAFE_OBJECT_KEYS,
+    UTF8_BOM,
+} from './table.constant';
 import {
     IPiTableCellContext,
     IPiTableColumn,
@@ -39,7 +50,21 @@ import {
     IPiTableSort,
     PI_TABLE_ROW_KEY,
     PI_TABLE_SORT_DIRECTION,
+    PiTableTrackBy,
 } from './table.types';
+import {
+    clampColumnWidth,
+    escapeCsvCell,
+    matchesTableFilters,
+    normalizeScrollHeight,
+    parseOptionalNumber,
+    parsePixelWidth,
+    parseViewportPixelHeight,
+    readSafeProperty,
+    resolveRowTrackKey,
+    sanitizeDownloadFilename,
+    sortTableRows,
+} from './table.util';
 
 @Directive({ selector: 'ng-template[piTableCell]' })
 export class PiTableCellDirective {
@@ -58,26 +83,6 @@ export class PiTableExpandDirective {
     readonly templateRef = inject(TemplateRef<IPiTableExpandContext>);
 }
 
-import {
-    CSV_DEFAULT_FILENAME,
-    DEFAULT_FIXED_COL_WIDTH_PX,
-    DEFAULT_MIN_COL_WIDTH_PX,
-    EXPAND_COL_WIDTH_PX,
-    SELECTION_COL_WIDTH_PX,
-    UNSAFE_OBJECT_KEYS,
-    UTF8_BOM,
-} from './table.constant';
-import {
-    clampColumnWidth,
-    escapeCsvCell,
-    normalizeScrollHeight,
-    parseOptionalNumber,
-    parsePixelWidth,
-    parseViewportPixelHeight,
-    readSafeProperty,
-    sanitizeDownloadFilename,
-} from './table.util';
-
 interface IActiveColumnResize {
     readonly col: IPiTableColumn;
     readonly startX: number;
@@ -87,33 +92,72 @@ interface IActiveColumnResize {
 
 @Component({
     selector: 'pi-table',
-    imports: [IconComponent, NgTemplateOutlet, PaginationComponent, PiCheckbox, ResultComponent],
+    imports: [
+        IconComponent,
+        NgTemplateOutlet,
+        PaginationComponent,
+        PiCheckbox,
+        PiSpinComponent,
+        ResultComponent,
+    ],
     templateUrl: './table.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
         class: 'pi-table-host',
     },
 })
-export class PiTable {
+export class PiTable<T extends Record<string, unknown> = Record<string, unknown>> {
     private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
     readonly columns = input<readonly IPiTableColumn[]>([]);
-    readonly data = input<readonly Record<string, unknown>[]>([]);
+    /**
+     * Rows rendered by the table. Keep `<pi-table>` purely presentational:
+     * pass already-fetched arrays from your container or store.
+     */
+    readonly data = input<readonly T[]>([]);
     readonly rowKey = input<string>('id');
+    /**
+     * Tracks row identity in `@for` so existing `<tr>` DOM nodes remain mounted
+     * and scroll position is preserved when appending infinite-scroll batches.
+     * Accepts a property key on `T` or a `(index, item) => unknown` track function.
+     */
+    readonly trackBy = input<PiTableTrackBy<T> | undefined>(undefined);
     readonly selectable = input(false, { transform: booleanAttribute });
     readonly selectedKeys = model<readonly string[]>([]);
+    /**
+     * Smart single loading indicator:
+     * - When `loading()` is `true` and `data().length === 0`, renders table skeleton rows.
+     * - When `loading()` is `true` and `data().length > 0`, keeps all mounted `<tr>` rows
+     *   in place and appends a single compact spinner row at the bottom of `<tbody>`.
+     */
     readonly loading = input(false, { transform: booleanAttribute });
+    readonly loadingMoreText = input<string>(DEFAULT_LOADING_MORE_TEXT);
     readonly emptyText = input<string>('No matching records');
     readonly totalPrefixText = input<string>('Total');
     readonly totalSuffixText = input<string>('items');
+    /**
+     * Current 1-based page number (two-way bindable via `[(page)]`, emits `(pageChange)`).
+     * Changing the page resets the table scroll container to `scrollTop = 0`.
+     */
     readonly page = model<number>(1);
     readonly pageSize = model<number>(10);
     readonly showPagination = input(true, { transform: booleanAttribute });
     readonly sort = input(false, { transform: booleanAttribute });
     readonly multiSort = input(false, { transform: booleanAttribute });
     readonly sortState = model<readonly IPiTableSort[]>([]);
+    /**
+     * Controls whether data processing happens locally or externally:
+     * - `false` (default): `<pi-table>` filters, sorts, and slices `[data]` internally.
+     * - `true`: `<pi-table>` renders `[data]` as-is without re-slicing, re-sorting, or
+     *   re-filtering so external API pagination, sorting, and infinite scroll work without
+     *   empty-slice bugs.
+     */
     readonly serverSide = input(false, { transform: booleanAttribute });
     readonly total = input<number | undefined>(undefined);
+    /**
+     * Enables the expandable row toggle column even before a custom `ng-template[piTableExpand]`
+     * is projected, and pairs with `ng-template[piTableExpand]` for expandable detail rows.
+     */
     readonly expandable = input(false, { transform: booleanAttribute });
     readonly expandedKeys = model<readonly string[]>([]);
     readonly expandedRowKeys = model<readonly PI_TABLE_ROW_KEY[]>([]);
@@ -130,11 +174,19 @@ export class PiTable {
     readonly virtualHeight = input(420, { transform: numberAttribute });
     readonly virtualOverscan = input(5, { transform: numberAttribute });
 
+    /** Emitted when column sorting changes. Also resets `scrollTop = 0`. */
     readonly sortChange = output<readonly IPiTableSort[]>();
+    /** Emitted with `{ page, pageSize }` when page or page size changes. Also resets `scrollTop = 0`. */
     readonly paginationChange = output<IPiTablePageEvent>();
+    /** Emitted when active column filters change via `setFilter(...)`. Also resets `scrollTop = 0`. */
     readonly filterChange = output<IPiTableFilterState>();
-    readonly rowClick = output<Record<string, unknown>>();
-    readonly expandChange = output<IPiTableExpandEvent>();
+    /**
+     * Emitted when the SSR-safe `IntersectionObserver` sentinel at the bottom of `<tbody>`
+     * intersects the scroll viewport while `loading()` is `false`.
+     */
+    readonly loadMore = output<void>();
+    readonly rowClick = output<T>();
+    readonly expandChange = output<IPiTableExpandEvent<T>>();
     readonly columnResize = output<IPiTableColumnResizeEvent>();
 
     private readonly _cellTemplates = contentChildren(PiTableCellDirective);
@@ -193,11 +245,19 @@ export class PiTable {
 
     protected readonly scrollRef = viewChild<ElementRef<HTMLElement>>('scrollRef');
     protected readonly tableRef = viewChild<ElementRef<HTMLTableElement>>('tableRef');
+    protected readonly loadMoreSentinel = viewChild<ElementRef<HTMLElement>>('loadMoreSentinel');
     protected readonly expandHeaderCell =
         viewChild<ElementRef<HTMLTableCellElement>>('expandHeaderCell');
     protected readonly selectionHeaderCell =
         viewChild<ElementRef<HTMLTableCellElement>>('selectionHeaderCell');
     protected readonly headerCells = viewChildren<ElementRef<HTMLTableCellElement>>('headerCell');
+
+    protected readonly isInitialLoading = computed(
+        () => this.loading() && this.data().length === 0
+    );
+    protected readonly isAppendingLoading = computed(
+        () => this.loading() && this.data().length > 0
+    );
 
     private readonly _virtualViewportHeight = signal(0);
     private readonly _resizedWidths = signal<Readonly<Record<string, number>>>({});
@@ -368,7 +428,25 @@ export class PiTable {
         });
     });
 
-    protected readonly totalCount = computed(() => this.total() ?? this.data().length);
+    private readonly _filteredRows = computed<readonly T[]>(() => {
+        const raw = this.data();
+        if (this.serverSide()) return raw;
+        const activeFilters = this.filters();
+        if (Object.keys(activeFilters).length === 0) return raw;
+        return raw.filter((row) => matchesTableFilters(row, activeFilters));
+    });
+
+    private readonly _sortedRows = computed<readonly T[]>(() => {
+        const rows = this._filteredRows();
+        if (this.serverSide()) return rows;
+        const sorts = this.sortState();
+        if (sorts.length === 0) return rows;
+        return sortTableRows(rows, sorts);
+    });
+
+    protected readonly totalCount = computed(
+        () => this.total() ?? (this.serverSide() ? this.data().length : this._filteredRows().length)
+    );
     protected readonly totalPages = computed(() =>
         Math.max(1, Math.ceil(this.totalCount() / Math.max(1, this.pageSize())))
     );
@@ -396,14 +474,14 @@ export class PiTable {
         }));
     });
 
-    private readonly _sourceRows = computed(() => {
-        const raw = this.data();
+    private readonly _sourceRows = computed<readonly T[]>(() => {
+        const rows = this._sortedRows();
         if (this.effectivePagination() && !this.serverSide()) {
             const size = Math.max(1, this.pageSize());
             const start = (this.currentPage() - 1) * size;
-            return raw.slice(start, start + size);
+            return rows.slice(start, start + size);
         }
-        return raw;
+        return rows;
     });
 
     private readonly _effectiveExpandedKeySet = computed(() => {
@@ -443,6 +521,7 @@ export class PiTable {
     protected readonly displayedRows = computed(() => {
         const entries = this._visibleEntries();
         const keyField = this.rowKey();
+        const trackByFn = this.trackBy();
         const selected = new Set(this.selectedKeys());
         const expanded = this._effectiveExpandedKeySet();
         const meta = this.columnMeta();
@@ -452,8 +531,15 @@ export class PiTable {
         const selectionBase = this.selectionCellBaseClasses();
 
         return entries.map(({ row, index }) => {
-            const rawKey = row[keyField];
-            const rk = String(rawKey ?? index);
+            const trackKey = resolveRowTrackKey(row, index, trackByFn, keyField);
+            const rawKeyCandidate = readSafeProperty(row, keyField);
+            const resolvedRawKey =
+                rawKeyCandidate !== undefined && rawKeyCandidate !== null
+                    ? rawKeyCandidate
+                    : typeof trackKey === 'string' || typeof trackKey === 'number'
+                      ? trackKey
+                      : index;
+            const rk = String(resolvedRawKey);
             const isSelected = selected.has(rk);
             const isExpanded = expanded.has(rk);
             const stickyBg = isSelected
@@ -461,27 +547,28 @@ export class PiTable {
                 : 'pi-table-sticky-bg';
 
             return {
+                trackKey,
                 key: rk,
-                rawKey: (typeof rawKey === 'string' || typeof rawKey === 'number'
-                    ? rawKey
+                rawKey: (typeof resolvedRawKey === 'string' || typeof resolvedRawKey === 'number'
+                    ? resolvedRawKey
                     : rk) as PI_TABLE_ROW_KEY,
                 raw: row,
                 index,
                 selected: isSelected,
                 expanded: isExpanded,
-                expandContext: { $implicit: row, row, index } as IPiTableExpandContext,
+                expandContext: { $implicit: row, row, index } as IPiTableExpandContext<T>,
                 expandCellClasses: hasLeft ? `${expandBase} ${stickyBg}` : expandBase,
                 selectionCellClasses: hasLeft ? `${selectionBase} ${stickyBg}` : selectionBase,
                 cells: meta.map((m) => ({
                     key: m.col.key,
-                    value: String(row[m.col.key] ?? ''),
+                    value: String(readSafeProperty(row, m.col.key) ?? ''),
                     template: cellMap.get(m.col.key) ?? null,
                     context: {
-                        $implicit: row[m.col.key],
+                        $implicit: readSafeProperty(row, m.col.key),
                         row,
                         column: m.col,
                         index,
-                    } as IPiTableCellContext,
+                    } as IPiTableCellContext<T>,
                     meta: m,
                     classes: m.isFixed
                         ? `${m.cellStickyClasses} ${stickyBg}`
@@ -558,6 +645,43 @@ export class PiTable {
             }
             onCleanup(() => observer.disconnect());
         });
+
+        effect((onCleanup) => {
+            if (!this._isBrowser || typeof IntersectionObserver === 'undefined') return;
+            const sentinelEl = this.loadMoreSentinel()?.nativeElement;
+            if (!sentinelEl) return;
+
+            const hasScrollContainer =
+                this.scrollMaxHeight() !== null || this.stickyHeader() || this.virtualScroll();
+            const root = hasScrollContainer ? (this.scrollRef()?.nativeElement ?? null) : null;
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    if (!this.loading() && entries.some((entry) => entry.isIntersecting)) {
+                        this.loadMore.emit();
+                    }
+                },
+                {
+                    root,
+                    rootMargin: LOAD_MORE_ROOT_MARGIN,
+                    threshold: 0,
+                }
+            );
+
+            observer.observe(sentinelEl);
+            onCleanup(() => observer.disconnect());
+        });
+    }
+
+    private _resetScrollTop(): void {
+        if (!this._isBrowser) return;
+        const scrollEl = this.scrollRef()?.nativeElement;
+        if (scrollEl) {
+            scrollEl.scrollTop = 0;
+        }
+        if (this.virtualScroll()) {
+            this._virtualWindow.scrollTop.set(0);
+        }
     }
 
     private _updateScrollShadows(el?: HTMLElement): void {
@@ -639,6 +763,7 @@ export class PiTable {
 
         this.sortState.set(next);
         this.sortChange.emit(next);
+        this._resetScrollTop();
     }
 
     protected toggleAll(): void {
@@ -660,11 +785,7 @@ export class PiTable {
         );
     }
 
-    private _setExpanded(
-        key: string,
-        rawKey: PI_TABLE_ROW_KEY,
-        row: Record<string, unknown>
-    ): void {
+    private _setExpanded(key: string, rawKey: PI_TABLE_ROW_KEY, row: T): void {
         const isCurrentlyExpanded = this._effectiveExpandedKeySet().has(key);
         const nextExpanded = !isCurrentlyExpanded;
 
@@ -690,18 +811,14 @@ export class PiTable {
     protected toggleExpand(
         key: string,
         rawKey: PI_TABLE_ROW_KEY,
-        row: Record<string, unknown>,
+        row: T,
         event: Event
     ): void {
         event.stopPropagation();
         this._setExpanded(key, rawKey, row);
     }
 
-    protected onRowClick(
-        key: string,
-        rawKey: PI_TABLE_ROW_KEY,
-        row: Record<string, unknown>
-    ): void {
+    protected onRowClick(key: string, rawKey: PI_TABLE_ROW_KEY, row: T): void {
         this.rowClick.emit(row);
         if (this.expandRowByClick() && this.hasExpandColumn()) {
             this._setExpanded(key, rawKey, row);
@@ -776,11 +893,13 @@ export class PiTable {
     protected onPageModelChange(nextPage: number): void {
         this.page.set(nextPage);
         this.paginationChange.emit({ page: nextPage, pageSize: this.pageSize() });
+        this._resetScrollTop();
     }
 
     protected onPageSizeModelChange(nextSize: number): void {
         this.pageSize.set(nextSize);
         this.paginationChange.emit({ page: this.page(), pageSize: nextSize });
+        this._resetScrollTop();
     }
 
     protected onScroll(event: Event): void {
@@ -799,6 +918,7 @@ export class PiTable {
         const next: Record<string, unknown> = { ...this.filters(), [key]: value };
         this.filters.set(next);
         this.filterChange.emit(next);
+        this._resetScrollTop();
     }
 
     exportCsv(options?: IPiTableCsvExportOptions): string {

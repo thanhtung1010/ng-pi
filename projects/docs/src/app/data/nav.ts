@@ -53,6 +53,20 @@ export const DOCS_GUIDE_GROUPS: readonly IDocsGuideNavGroup[] = [
                 icon: 'palette',
             },
             {
+                id: 'theme-studio',
+                titleKey: 'NAV.THEME_STUDIO',
+                route: '/docs/theme-studio',
+                icon: 'swatch-book',
+                badge: 'New',
+            },
+            {
+                id: 'blocks',
+                titleKey: 'NAV.BLOCKS',
+                route: '/docs/blocks',
+                icon: 'layout-template',
+                badge: 'New',
+            },
+            {
                 id: 'schematics',
                 titleKey: 'NAV.SCHEMATICS_GUIDE',
                 route: '/docs/schematics',

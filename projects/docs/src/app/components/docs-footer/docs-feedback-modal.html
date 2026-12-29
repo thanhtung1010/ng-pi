@@ -1,0 +1,72 @@
+<pi-modal [(open)]="open" title="Send Feedback" width="520px">
+    <pi-flex vertical gap="md">
+        <pi-flex vertical gap="xs">
+            <pi-typography variant="s3" color="secondary">Category</pi-typography>
+            <pi-select
+                [options]="categoryOptions"
+                [value]="category()"
+                placeholder="Select feedback category"
+                (valueChange)="onCategoryChange($event)"
+            />
+        </pi-flex>
+
+        <pi-flex vertical gap="xs">
+            <pi-typography variant="s3" color="secondary">Experience Rating</pi-typography>
+            <pi-rate
+                [(value)]="rating"
+                [tooltips]="rateTooltips"
+                showTooltipLabel
+                ariaLabel="Rate ng-pi experience"
+            />
+        </pi-flex>
+
+        <pi-flex vertical gap="xs">
+            <pi-typography variant="s3" color="secondary">Message</pi-typography>
+            <pi-textarea
+                [(value)]="message"
+                [rows]="4"
+                [maxLength]="1000"
+                showCount
+                placeholder="Describe a bug, component idea, docs improvement, or question..."
+                ariaLabel="Feedback message"
+            />
+        </pi-flex>
+
+        <pi-flex align="center" gap="xs" wrap>
+            <pi-tag variant="primary" size="sm" bordered>{{ appVersion }}</pi-tag>
+            <pi-tag variant="default" size="sm" bordered>preset: {{ activePreset() }}</pi-tag>
+            <pi-tag variant="default" size="sm" bordered>density: {{ activeDensity() }}</pi-tag>
+            <pi-tag variant="default" size="sm" bordered>mode: {{ activeThemeMode() }}</pi-tag>
+        </pi-flex>
+    </pi-flex>
+
+    <div piModalFooter class="w-full">
+        <pi-flex justify="end" align="center" gap="sm" wrap>
+            <button pi-button type="button" variant="text" size="sm" (click)="onClose()">
+                Cancel
+            </button>
+            <a
+                pi-button
+                variant="default"
+                size="sm"
+                icon="mail"
+                [href]="mailtoUrl()"
+                (click)="onClose()"
+            >
+                Send via Email
+            </a>
+            <a
+                pi-button
+                variant="primary"
+                size="sm"
+                icon="external-link"
+                [href]="githubIssueUrl()"
+                target="_blank"
+                rel="noopener noreferrer"
+                (click)="onClose()"
+            >
+                Open GitHub Issue
+            </a>
+        </pi-flex>
+    </div>
+</pi-modal>

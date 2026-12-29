@@ -2,6 +2,9 @@ export type PI_TABLE_SORT_DIR = 'asc' | 'desc' | null;
 export type PI_TABLE_SORT_DIRECTION = 'asc' | 'desc';
 export type PI_TABLE_FIXED_POS = 'left' | 'right';
 export type PI_TABLE_ROW_KEY = string | number;
+export type PiTableTrackBy<T = Record<string, unknown>> =
+    | keyof T
+    | ((index: number, item: T) => unknown);
 
 export interface IPiTableSort {
     readonly key: string;

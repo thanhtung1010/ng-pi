@@ -36,6 +36,8 @@ export const DOCS_SHELL_FALLBACK_LABELS: Readonly<Record<string, string>> = {
     'NAV.OVERVIEW': 'Overview',
     'NAV.GETTING_STARTED': 'Getting Started',
     'NAV.THEME_GUIDE': 'Theme & Density',
+    'NAV.THEME_STUDIO': 'Theme Studio',
+    'NAV.BLOCKS': 'Blocks',
     'NAV.SCHEMATICS_GUIDE': 'CLI Schematics & AI Skills',
     'NAV.I18N_GUIDE': 'Internationalization (i18n)',
     'NAV.CHANGELOG': 'Changelog',

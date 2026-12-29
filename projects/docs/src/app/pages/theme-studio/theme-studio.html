@@ -1,0 +1,219 @@
+<div class="space-y-6">
+    <header class="space-y-2">
+        <div class="inline-flex items-center gap-2 rounded-full border border-pi-sweet-border bg-pi-sweet px-3 py-1 text-xs font-medium text-pi-on-sweet">
+            <pi-icon name="swatch-book" [size]="14" />
+            <span>Interactive Theme Studio</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h1 class="text-3xl leading-9.5 font-bold tracking-[-0.015em] text-pi-text">
+                Theme Studio
+            </h1>
+            <div class="flex flex-wrap items-center gap-2">
+                <button
+                    pi-button
+                    type="button"
+                    size="sm"
+                    variant="default"
+                    icon="sliders-horizontal"
+                    (click)="studio.openDrawer()"
+                >
+                    Open as Drawer
+                </button>
+                <button
+                    pi-button
+                    type="button"
+                    size="sm"
+                    variant="dashed"
+                    icon="rotate-ccw"
+                    (click)="studio.resetAll()"
+                >
+                    Reset Tokens
+                </button>
+            </div>
+        </div>
+        <p class="max-w-3xl text-[15px] leading-5.5 text-pi-text-secondary">
+            Switch between <strong>Modern</strong> and <strong>Pixel</strong> presets, tune UI density,
+            customize primary &amp; surface colors and border radius live, and export pure native CSS custom properties.
+        </p>
+    </header>
+
+    <div class="grid gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+            <pi-card title="Token Controls">
+                <pi-flex vertical gap="md">
+                    <pi-flex vertical gap="xs">
+                        <pi-typography variant="s3" color="secondary">Color Mode</pi-typography>
+                        <pi-segmented
+                            block
+                            size="sm"
+                            [options]="modeOptions"
+                            [value]="studio.mode()"
+                            (valueChange)="onModeChange($event)"
+                        />
+                    </pi-flex>
+
+                    <pi-flex vertical gap="xs">
+                        <pi-typography variant="s3" color="secondary">Theme Preset</pi-typography>
+                        <pi-segmented
+                            block
+                            size="sm"
+                            [options]="presetOptions"
+                            [value]="studio.preset()"
+                            (valueChange)="onPresetChange($event)"
+                        />
+                    </pi-flex>
+
+                    <pi-flex vertical gap="xs">
+                        <pi-typography variant="s3" color="secondary">UI Density</pi-typography>
+                        <pi-segmented
+                            block
+                            size="sm"
+                            [options]="densityOptions"
+                            [value]="studio.density()"
+                            (valueChange)="onDensityChange($event)"
+                        />
+                    </pi-flex>
+
+                    <pi-divider />
+
+                    <pi-flex vertical gap="xs">
+                        <pi-typography variant="s3" color="secondary">Primary Color</pi-typography>
+                        <pi-flex gap="xs" wrap>
+                            @for (swatch of primarySwatches; track swatch.hex) {
+                                <button
+                                    pi-button
+                                    type="button"
+                                    size="sm"
+                                    [variant]="studio.activePrimaryHex() === swatch.hex ? 'primary' : 'default'"
+                                    (click)="onPrimaryColorChange(swatch.hex)"
+                                >
+                                    {{ swatch.name }}
+                                </button>
+                            }
+                        </pi-flex>
+                        <pi-color-picker
+                            [value]="studio.activePrimaryHex()"
+                            (colorChange)="onPrimaryColorChange($event)"
+                        />
+                    </pi-flex>
+
+                    <pi-flex vertical gap="xs">
+                        <pi-typography variant="s3" color="secondary">Surface &amp; Canvas</pi-typography>
+                        <pi-flex gap="xs" wrap>
+                            @for (item of surfacePresets; track item.id) {
+                                <button
+                                    pi-button
+                                    type="button"
+                                    size="sm"
+                                    [variant]="studio.surfacePresetId() === item.id ? 'primary' : 'default'"
+                                    (click)="onSelectSurfacePreset(item)"
+                                >
+                                    {{ item.name }}
+                                </button>
+                            }
+                        </pi-flex>
+                        <pi-color-picker
+                            [value]="studio.activeSurfaceHex()"
+                            (colorChange)="onSurfaceColorChange($event)"
+                        />
+                    </pi-flex>
+
+                    <pi-flex vertical gap="xs">
+                        <pi-flex justify="between" align="center">
+                            <pi-typography variant="s3" color="secondary">Border Radius</pi-typography>
+                            <pi-tag variant="primary" size="sm" bordered>{{ radiusBadge() }}</pi-tag>
+                        </pi-flex>
+                        <pi-slider
+                            [min]="0"
+                            [max]="16"
+                            [step]="2"
+                            [disabled]="studio.isPixelPreset()"
+                            [value]="studio.activeRadius()"
+                            (valueChange)="onRadiusChange($event)"
+                        />
+                    </pi-flex>
+                </pi-flex>
+            </pi-card>
+        </div>
+
+        <div class="space-y-6 lg:col-span-7">
+            <pi-card title="Live Preview">
+                <div class="space-y-5">
+                    <pi-alert
+                        type="info"
+                        title="Live CSS Custom Properties"
+                        description="Every @ng-pi/* component on this page reacts immediately to --pi-* variables with zero CSS-in-JS runtime overhead."
+                    />
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button pi-button type="button" variant="primary" icon="sparkles">
+                            Primary Action
+                        </button>
+                        <button pi-button type="button" variant="default">
+                            Secondary
+                        </button>
+                        <button pi-button type="button" variant="dashed">
+                            Dashed
+                        </button>
+                        <pi-badge [count]="4">
+                            <pi-tag variant="primary" bordered>v1.10.1</pi-tag>
+                        </pi-badge>
+                    </div>
+
+                    <div class="grid gap-3 sm:grid-cols-2">
+                        <pi-input placeholder="Workspace name..." />
+                        <div class="flex items-center gap-4">
+                            <pi-switch [(checked)]="previewNotifications" size="sm">
+                                Alerts
+                            </pi-switch>
+                            <pi-switch [(checked)]="previewBordered" size="sm">
+                                Bordered
+                            </pi-switch>
+                        </div>
+                    </div>
+
+                    <pi-descriptions
+                        title="Active Token Summary"
+                        [bordered]="previewBordered()"
+                        [column]="{ xs: 1, sm: 2 }"
+                        size="sm"
+                    >
+                        <pi-descriptions-item label="Preset" icon="palette">
+                            <pi-tag variant="primary" size="sm" bordered>{{ studio.preset() }}</pi-tag>
+                        </pi-descriptions-item>
+                        <pi-descriptions-item label="Density" icon="sliders-horizontal">
+                            {{ studio.density() }}
+                        </pi-descriptions-item>
+                        <pi-descriptions-item label="Primary" icon="droplet">
+                            <span class="font-mono">{{ studio.activePrimaryHex() }}</span>
+                        </pi-descriptions-item>
+                        <pi-descriptions-item label="Surface" icon="layers">
+                            <span class="font-mono">{{ studio.activeSurfaceHex() }}</span>
+                        </pi-descriptions-item>
+                    </pi-descriptions>
+                </div>
+            </pi-card>
+
+            <pi-card title="Generated CSS Custom Properties">
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <pi-typography variant="b3" color="secondary">
+                            Paste into your global <code class="font-mono text-pi-text">src/styles.css</code> after importing <code class="font-mono text-pi-text">&#64;ng-pi/base/styles/theme.css</code>.
+                        </pi-typography>
+                        <button
+                            pi-button
+                            type="button"
+                            size="sm"
+                            variant="primary"
+                            [icon]="copied() ? 'check' : 'copy'"
+                            (click)="onCopyCss()"
+                        >
+                            {{ copied() ? 'Copied CSS' : 'Copy CSS' }}
+                        </button>
+                    </div>
+                    <pre class="docs-code-pre overflow-x-auto rounded-pi-md border border-pi-border p-4 font-mono text-xs leading-5"><code>{{ studio.generatedCss() }}</code></pre>
+                </div>
+            </pi-card>
+        </div>
+    </div>
+</div>

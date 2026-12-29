@@ -1,0 +1,12 @@
+<div class="pi-descriptions-label">
+    @if (icon() && iconPosition() !== 'suffix') {
+        <pi-icon [name]="icon()!" [size]="14" class="pi-descriptions-icon" />
+    }
+    <span>{{ label() }}</span>
+    @if (icon() && iconPosition() === 'suffix') {
+        <pi-icon [name]="icon()!" [size]="14" class="pi-descriptions-icon" />
+    }
+</div>
+<div class="pi-descriptions-value">
+    <ng-content />
+</div>

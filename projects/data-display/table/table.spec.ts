@@ -313,4 +313,183 @@ describe('PiTable', () => {
         expect(fixture.componentInstance.filters()).toEqual({ status: 'active' });
         expect(({} as Record<string, unknown>)['polluted']).toBeUndefined();
     });
+
+    it('should sort, filter, and slice locally when serverSide is false, and render data as-is when serverSide is true', () => {
+        const rows = [
+            { id: '1', name: 'Charlie', score: 70, status: 'Active' },
+            { id: '2', name: 'Alice', score: 95, status: 'Pending' },
+            { id: '3', name: 'Bob', score: 85, status: 'Active' },
+        ];
+        fixture.componentRef.setInput('columns', [
+            { key: 'name', title: 'Name', sortable: true },
+            { key: 'score', title: 'Score', sortable: true },
+            { key: 'status', title: 'Status' },
+        ]);
+        fixture.componentRef.setInput('data', rows);
+        fixture.componentRef.setInput('sort', true);
+        fixture.componentRef.setInput('pageSize', 2);
+        fixture.componentRef.setInput('page', 1);
+        fixture.componentRef.setInput('sortState', [{ key: 'name', direction: 'asc' }]);
+        fixture.detectChanges();
+
+        const el: HTMLElement = fixture.nativeElement;
+        let rendered = Array.from(el.querySelectorAll('tr.pi-table-row')).map(
+            (tr) => tr.querySelector('td')?.textContent?.trim() ?? ''
+        );
+        expect(rendered).toEqual(['Alice', 'Bob']);
+
+        // Client-side filter
+        fixture.componentInstance.setFilter('status', 'Active');
+        fixture.detectChanges();
+        rendered = Array.from(el.querySelectorAll('tr.pi-table-row')).map(
+            (tr) => tr.querySelector('td')?.textContent?.trim() ?? ''
+        );
+        expect(rendered).toEqual(['Bob', 'Charlie']);
+
+        // Server-side mode: renders provided data as-is without re-slicing, re-sorting, or re-filtering
+        fixture.componentRef.setInput('serverSide', true);
+        fixture.componentRef.setInput('page', 3);
+        fixture.componentRef.setInput('total', 30);
+        fixture.detectChanges();
+
+        rendered = Array.from(el.querySelectorAll('tr.pi-table-row')).map(
+            (tr) => tr.querySelector('td')?.textContent?.trim() ?? ''
+        );
+        expect(rendered).toEqual(['Charlie', 'Alice', 'Bob']);
+    });
+
+    it('should preserve mounted tr DOM nodes via trackBy and show compact bottom spinner when loading with existing rows', () => {
+        fixture.componentRef.setInput('columns', [{ key: 'name', title: 'Name' }]);
+        fixture.componentRef.setInput('trackBy', (_index: number, item: Record<string, unknown>) => item['uid']);
+        fixture.componentRef.setInput('showPagination', false);
+        fixture.componentRef.setInput('data', []);
+        fixture.componentRef.setInput('loading', true);
+        fixture.detectChanges();
+
+        const el: HTMLElement = fixture.nativeElement;
+        // Initial loading with empty data -> skeletons
+        expect(el.querySelectorAll('.pi-table-skeleton-bar').length).toBeGreaterThan(0);
+        expect(el.querySelector('.pi-table-loading-more-row')).toBeNull();
+
+        // Populate initial batch
+        const batch1 = [
+            { uid: 'u-1', name: 'Row A' },
+            { uid: 'u-2', name: 'Row B' },
+        ];
+        fixture.componentRef.setInput('data', batch1);
+        fixture.componentRef.setInput('loading', false);
+        fixture.detectChanges();
+
+        const firstTrBefore = el.querySelectorAll('tr.pi-table-row')[0];
+        const secondTrBefore = el.querySelectorAll('tr.pi-table-row')[1];
+        expect(firstTrBefore).toBeTruthy();
+
+        // Appending loading state -> keep mounted rows & render compact spinner row
+        fixture.componentRef.setInput('loading', true);
+        fixture.detectChanges();
+
+        expect(el.querySelectorAll('.pi-table-skeleton-bar').length).toBe(0);
+        expect(el.querySelector('.pi-table-loading-more-row')).toBeTruthy();
+        expect(el.querySelectorAll('tr.pi-table-row')[0]).toBe(firstTrBefore);
+        expect(el.querySelectorAll('tr.pi-table-row')[1]).toBe(secondTrBefore);
+
+        // Append second batch -> first two DOM nodes remain identical
+        fixture.componentRef.setInput('data', [...batch1, { uid: 'u-3', name: 'Row C' }]);
+        fixture.componentRef.setInput('loading', false);
+        fixture.detectChanges();
+
+        const rowsAfter = el.querySelectorAll('tr.pi-table-row');
+        expect(rowsAfter.length).toBe(3);
+        expect(rowsAfter[0]).toBe(firstTrBefore);
+        expect(rowsAfter[1]).toBe(secondTrBefore);
+    });
+
+    it('should preserve scrollTop on data updates and reset scrollTop only on page, sort, or filter changes', () => {
+        fixture.componentRef.setInput('columns', [{ key: 'name', title: 'Name', sortable: true }]);
+        fixture.componentRef.setInput('sort', true);
+        fixture.componentRef.setInput('scrollHeight', 200);
+        fixture.componentRef.setInput('data', [
+            { id: '1', name: 'Alpha' },
+            { id: '2', name: 'Beta' },
+        ]);
+        fixture.detectChanges();
+
+        const scrollEl = fixture.nativeElement.querySelector('.pi-table-scroll') as HTMLElement;
+        scrollEl.scrollTop = 120;
+
+        // Appending data must NOT reset scrollTop
+        fixture.componentRef.setInput('data', [
+            { id: '1', name: 'Alpha' },
+            { id: '2', name: 'Beta' },
+            { id: '3', name: 'Gamma' },
+        ]);
+        fixture.detectChanges();
+        expect(scrollEl.scrollTop).toBe(120);
+
+        // Sorting resets scrollTop to 0
+        const sortBtn = fixture.nativeElement.querySelector('.pi-table-sort-btn') as HTMLButtonElement;
+        sortBtn.click();
+        fixture.detectChanges();
+        expect(scrollEl.scrollTop).toBe(0);
+
+        // Filtering resets scrollTop to 0
+        scrollEl.scrollTop = 80;
+        fixture.componentInstance.setFilter('name', 'Alpha');
+        fixture.detectChanges();
+        expect(scrollEl.scrollTop).toBe(0);
+    });
+
+    it('should emit loadMore when the tbody sentinel intersects and loading is false', () => {
+        let capturedCallback: IntersectionObserverCallback | null = null;
+        const originalIO = globalThis.IntersectionObserver;
+
+        class MockIntersectionObserver {
+            constructor(cb: IntersectionObserverCallback) {
+                capturedCallback = cb;
+            }
+            observe(): void {}
+            unobserve(): void {}
+            disconnect(): void {}
+            takeRecords(): IntersectionObserverEntry[] {
+                return [];
+            }
+            readonly root = null;
+            readonly rootMargin = '';
+            readonly thresholds = [0];
+        }
+
+        (globalThis as unknown as { IntersectionObserver: unknown }).IntersectionObserver =
+            MockIntersectionObserver;
+
+        try {
+            const localFixture = TestBed.createComponent(PiTable);
+            let loadMoreCount = 0;
+            localFixture.componentInstance.loadMore.subscribe(() => loadMoreCount++);
+            localFixture.componentRef.setInput('columns', [{ key: 'name', title: 'Name' }]);
+            localFixture.componentRef.setInput('data', [{ id: '1', name: 'Row 1' }]);
+            localFixture.componentRef.setInput('scrollHeight', 240);
+            localFixture.detectChanges();
+
+            expect(capturedCallback).toBeTruthy();
+
+            // Intersect while loading=false -> emits loadMore
+            capturedCallback!(
+                [{ isIntersecting: true } as IntersectionObserverEntry],
+                {} as IntersectionObserver
+            );
+            expect(loadMoreCount).toBe(1);
+
+            // Intersect while loading=true -> does NOT emit loadMore
+            localFixture.componentRef.setInput('loading', true);
+            localFixture.detectChanges();
+            capturedCallback!(
+                [{ isIntersecting: true } as IntersectionObserverEntry],
+                {} as IntersectionObserver
+            );
+            expect(loadMoreCount).toBe(1);
+        } finally {
+            (globalThis as unknown as { IntersectionObserver: unknown }).IntersectionObserver =
+                originalIO;
+        }
+    });
 });

@@ -39,6 +39,9 @@ import {
 } from '../../data/nav';
 import { LanguageService } from '../../services/language.service';
 import { ThemeService } from '../../services/theme.service';
+import { DocsFooterComponent } from '../docs-footer/docs-footer';
+import { DocsThemeStudioDrawerComponent } from '../theme-studio-drawer/theme-studio-drawer';
+import { ThemeStudioService } from '../../services/theme-studio.service';
 import {
     DEFAULT_COMPONENTS_ROUTE,
     DEFAULT_DOCS_ROUTE,
@@ -57,6 +60,8 @@ import pkg from '../../../../../../package.json';
         TranslatePipe,
         ButtonComponent,
         DividerComponent,
+        DocsFooterComponent,
+        DocsThemeStudioDrawerComponent,
         PiCommand,
         PiMenu,
         PiPopover,
@@ -87,6 +92,7 @@ export class DocsShellComponent {
     protected readonly languageOptions = DOCS_LANGUAGE_OPTIONS;
 
     protected readonly themeService = inject(ThemeService);
+    protected readonly themeStudio = inject(ThemeStudioService);
     protected readonly languageService = inject(LanguageService);
     protected readonly categories = DOCS_NAV_CATEGORIES;
     protected readonly mobileMenuOpen = signal(false);
@@ -272,6 +278,20 @@ export class DocsShellComponent {
                         description: 'Runtime providePiTheme, presets & tokens',
                         icon: 'palette',
                         keywords: ['density', 'preset', 'color', 'dark', 'radius'],
+                    },
+                    {
+                        id: '/docs/theme-studio',
+                        label: 'Interactive Theme Studio',
+                        description: 'Live Modern/Pixel presets, surface/primary colors, radius & CSS export',
+                        icon: 'swatch-book',
+                        keywords: ['theme studio', 'tokens', 'css', 'pixel', 'surface', 'radius'],
+                    },
+                    {
+                        id: '/docs/blocks',
+                        label: 'Page Blocks',
+                        description: 'Copy-paste Auth, Admin CRUD Table (serverSide/loadMore), and Settings templates',
+                        icon: 'layout-template',
+                        keywords: ['blocks', 'templates', 'auth', 'crud', 'admin', 'settings', 'table'],
                     },
                     {
                         id: '/docs/schematics',
@@ -496,6 +516,11 @@ export class DocsShellComponent {
         if (isPiThemeDensity(value)) {
             this.themeService.setDensity(value);
         }
+    }
+
+    protected onOpenThemeStudio(): void {
+        this.settingsOpen.set(false);
+        this.themeStudio.openDrawer();
     }
 
     protected onSelectLanguage(value: string): void {

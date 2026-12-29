@@ -132,6 +132,20 @@
                             (valueChange)="onSelectLanguage($event)"
                         />
                     </div>
+
+                    <pi-divider />
+
+                    <button
+                        pi-button
+                        type="button"
+                        variant="default"
+                        size="sm"
+                        block
+                        icon="swatch-book"
+                        (click)="onOpenThemeStudio()"
+                    >
+                        Theme Studio Drawer
+                    </button>
                 </div>
             </pi-popover>
         </div>
@@ -188,11 +202,14 @@
             </div>
         </aside>
 
-        <main class="docs-main min-w-0 flex-1 px-4 py-5 sm:px-5 sm:py-6 lg:px-9 lg:py-8">
-            <div class="mx-auto max-w-243 min-w-0">
-                <router-outlet />
-            </div>
-        </main>
+        <div class="flex min-w-0 flex-1 flex-col">
+            <main class="docs-main min-w-0 flex-1 px-4 py-5 sm:px-5 sm:py-6 lg:px-9 lg:py-8">
+                <div class="mx-auto max-w-243 min-w-0">
+                    <router-outlet />
+                </div>
+            </main>
+            <docs-footer />
+        </div>
     </div>
 
     @defer (on interaction(searchTrigger); when commandLoaded() || commandOpen()) {
@@ -203,5 +220,9 @@
             placeholder="Search docs, components, or packages..."
             (itemSelect)="onCommandSelect($event)"
         />
+    }
+
+    @defer (when themeStudio.drawerOpen()) {
+        <docs-theme-studio-drawer />
     }
 </div>

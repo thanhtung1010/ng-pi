@@ -1,0 +1,144 @@
+<pi-drawer
+    [(open)]="studio.drawerOpen"
+    title="Interactive Theme Studio"
+    placement="right"
+    width="420px"
+>
+    <pi-flex vertical gap="md">
+        <pi-flex vertical gap="xs">
+            <pi-typography variant="s3" color="secondary">Color Mode</pi-typography>
+            <pi-segmented
+                block
+                size="sm"
+                [options]="modeOptions"
+                [value]="studio.mode()"
+                (valueChange)="onModeChange($event)"
+            />
+        </pi-flex>
+
+        <pi-flex vertical gap="xs">
+            <pi-typography variant="s3" color="secondary">Preset</pi-typography>
+            <pi-segmented
+                block
+                size="sm"
+                [options]="presetOptions"
+                [value]="studio.preset()"
+                (valueChange)="onPresetChange($event)"
+            />
+        </pi-flex>
+
+        <pi-flex vertical gap="xs">
+            <pi-typography variant="s3" color="secondary">Density</pi-typography>
+            <pi-segmented
+                block
+                size="sm"
+                [options]="densityOptions"
+                [value]="studio.density()"
+                (valueChange)="onDensityChange($event)"
+            />
+        </pi-flex>
+
+        <pi-divider />
+
+        <pi-flex vertical gap="xs">
+            <pi-typography variant="s3" color="secondary">Primary Color</pi-typography>
+            <pi-flex gap="xs" wrap>
+                @for (swatch of primarySwatches; track swatch.hex) {
+                    <button
+                        pi-button
+                        type="button"
+                        size="sm"
+                        [variant]="studio.activePrimaryHex() === swatch.hex ? 'primary' : 'default'"
+                        (click)="onPrimaryColorChange(swatch.hex)"
+                    >
+                        {{ swatch.name }}
+                    </button>
+                }
+            </pi-flex>
+            <pi-color-picker
+                [value]="studio.activePrimaryHex()"
+                (colorChange)="onPrimaryColorChange($event)"
+            />
+        </pi-flex>
+
+        <pi-flex vertical gap="xs">
+            <pi-typography variant="s3" color="secondary">Surface &amp; Canvas</pi-typography>
+            <pi-flex gap="xs" wrap>
+                @for (item of surfacePresets; track item.id) {
+                    <button
+                        pi-button
+                        type="button"
+                        size="sm"
+                        [variant]="studio.surfacePresetId() === item.id ? 'primary' : 'default'"
+                        (click)="onSelectSurfacePreset(item)"
+                    >
+                        {{ item.name }}
+                    </button>
+                }
+            </pi-flex>
+            <pi-color-picker
+                [value]="studio.activeSurfaceHex()"
+                (colorChange)="onSurfaceColorChange($event)"
+            />
+        </pi-flex>
+
+        <pi-flex vertical gap="xs">
+            <pi-flex justify="between" align="center">
+                <pi-typography variant="s3" color="secondary">Border Radius</pi-typography>
+                <pi-tag size="sm" bordered>{{ radiusLabel() }}</pi-tag>
+            </pi-flex>
+            <pi-slider
+                [min]="0"
+                [max]="16"
+                [step]="2"
+                [disabled]="studio.isPixelPreset()"
+                [value]="studio.activeRadius()"
+                (valueChange)="onRadiusChange($event)"
+            />
+        </pi-flex>
+
+        <pi-divider />
+
+        <pi-flex vertical gap="xs">
+            <pi-flex justify="between" align="center">
+                <pi-typography variant="s3" color="secondary">CSS Custom Properties</pi-typography>
+                <button
+                    pi-button
+                    type="button"
+                    size="sm"
+                    variant="default"
+                    [icon]="copied() ? 'check' : 'copy'"
+                    (click)="onCopyCss()"
+                >
+                    {{ copied() ? 'Copied' : 'Copy CSS' }}
+                </button>
+            </pi-flex>
+            <pre class="docs-code-pre max-h-52 overflow-auto rounded-pi-md border border-pi-border p-3 font-mono text-xs leading-5"><code>{{ studio.generatedCss() }}</code></pre>
+        </pi-flex>
+    </pi-flex>
+
+    <div piDrawerFooter class="w-full">
+        <pi-flex justify="between" align="center" gap="sm" wrap>
+            <button
+                pi-button
+                type="button"
+                variant="dashed"
+                size="sm"
+                icon="rotate-ccw"
+                (click)="studio.resetAll()"
+            >
+                Reset
+            </button>
+            <a
+                pi-button
+                variant="primary"
+                size="sm"
+                icon="palette"
+                routerLink="/docs/theme-studio"
+                (click)="studio.closeDrawer()"
+            >
+                Full Studio Page
+            </a>
+        </pi-flex>
+    </div>
+</pi-drawer>

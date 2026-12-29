@@ -25,7 +25,14 @@ const uniqueRoutes = [...new Set(pathMatches)];
 
 function getPriority(routePath) {
     if (routePath === '') return '1.0';
-    if (routePath === 'docs/overview' || routePath === 'docs/getting-started') return '0.9';
+    if (
+        routePath === 'docs/overview' ||
+        routePath === 'docs/getting-started' ||
+        routePath === 'docs/theme-studio' ||
+        routePath === 'docs/blocks'
+    ) {
+        return '0.9';
+    }
     return '0.8';
 }
 

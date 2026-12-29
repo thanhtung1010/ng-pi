@@ -1,6 +1,6 @@
 <div class="space-y-6">
     <header class="space-y-1.5">
-        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;pi/data-display/descriptions</div>
+        <div class="font-mono text-xs font-semibold text-pi-highlight">&#64;ng-pi/data-display/descriptions</div>
         <h1 class="text-[28px] leading-9 font-bold tracking-[-0.01em] text-pi-text">{{ 'DATA_DISPLAY.DESCRIPTIONS.TITLE' | translate }}</h1>
         <p class="text-[14.5px] text-pi-text-secondary">
             {{ 'DATA_DISPLAY.DESCRIPTIONS.DESC' | translate }}
@@ -9,8 +9,27 @@
 
     <docs-demo-card title="DATA_DISPLAY.DESCRIPTIONS.BASIC_TITLE" description="DATA_DISPLAY.DESCRIPTIONS.BASIC_DESC" [code]="code" defaultExpanded>
         <div class="space-y-6">
-            <pi-descriptions title="Service Metadata" [items]="items" bordered [column]="2" />
-            <pi-descriptions title="Vertical Summary" [items]="items" layout="vertical" [column]="3" />
+            <pi-descriptions
+                title="Declarative Items &amp; Responsive Columns"
+                bordered
+                [column]="{ xs: 1, sm: 2, lg: 3 }"
+            >
+                <button piDescriptionsExtra pi-button type="button" size="sm" variant="default" icon="sliders-horizontal">
+                    Configure
+                </button>
+                <pi-descriptions-item label="Service" icon="server">ng-pi-edge</pi-descriptions-item>
+                <pi-descriptions-item label="Status" icon="activity">
+                    <pi-tag variant="success" size="sm" bordered>Healthy</pi-tag>
+                </pi-descriptions-item>
+                <pi-descriptions-item label="Region" icon="globe">ap-southeast-1</pi-descriptions-item>
+                <pi-descriptions-item label="Release" icon="tag">v1.10.1</pi-descriptions-item>
+                <pi-descriptions-item label="Endpoint" [span]="2" icon="link">
+                    <span class="font-mono">https://ng-pi.tfe.id.vn</span>
+                </pi-descriptions-item>
+            </pi-descriptions>
+
+            <pi-descriptions title="Data-Driven Bordered" [items]="items" bordered [column]="2" size="sm" />
+            <pi-descriptions title="Vertical Borderless" [items]="items" layout="vertical" [column]="3" colon />
         </div>
     </docs-demo-card>
 

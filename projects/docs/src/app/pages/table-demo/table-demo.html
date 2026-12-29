@@ -124,17 +124,43 @@
     </docs-demo-card>
 
     <docs-demo-card
-        title="Custom Cell / Header Templates &amp; Server-Side Pagination"
-        description="Use [piTableCell], [piTableHeader], [serverSide], and [total] for remote data tables."
+        title="Server-Side Mode, TrackBy &amp; Infinite Scroll (loadMore)"
+        description="Pass [serverSide]=&quot;true&quot; and [trackBy] to render remote rows without re-slicing, preserve mounted <tr> DOM nodes on batch append, and trigger (loadMore) via an SSR-safe IntersectionObserver sentinel."
         [code]="enterpriseCode"
     >
-        <p class="text-xs text-pi-text-secondary">
-            Bind <code class="font-mono text-pi-text">ng-template[piTableCell]</code> and
-            <code class="font-mono text-pi-text">[serverSide]="true"</code> with
-            <code class="font-mono text-pi-text">(paginationChange)</code>,
-            <code class="font-mono text-pi-text">(sortChange)</code>, and
-            <code class="font-mono text-pi-text">(filterChange)</code>.
-        </p>
+        <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs text-pi-text-muted">
+                    Loaded <strong class="font-mono text-pi-text">{{ infiniteRows().length }}</strong> / 24 rows (page {{ infinitePage() }})
+                </div>
+                <div class="flex items-center gap-2">
+                    <button
+                        pi-button
+                        size="sm"
+                        variant="default"
+                        type="button"
+                        [disabled]="!infiniteHasMore() || infiniteLoading()"
+                        (click)="onInfiniteLoadMore()"
+                    >
+                        Append Batch
+                    </button>
+                    <button pi-button size="sm" variant="dashed" type="button" (click)="onResetInfinite()">
+                        Reset
+                    </button>
+                </div>
+            </div>
+            <pi-table
+                [columns]="columns"
+                [data]="infiniteRows()"
+                [serverSide]="true"
+                [trackBy]="trackByMemberId"
+                [loading]="infiniteLoading()"
+                [showPagination]="false"
+                [stickyHeader]="true"
+                [scrollHeight]="260"
+                (loadMore)="onInfiniteLoadMore()"
+            />
+        </div>
     </docs-demo-card>
 
     <docs-api-table [rows]="apiRows" />

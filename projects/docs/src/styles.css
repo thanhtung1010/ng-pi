@@ -207,6 +207,18 @@
     view-transition-name: docs-main;
 }
 
+.docs-footer-link {
+    padding-inline: 0;
+    height: auto;
+    min-height: calc(var(--pi-spacing) * 7);
+    color: var(--pi-text-secondary);
+    justify-content: flex-start;
+
+    &:hover {
+        color: var(--pi-primary);
+    }
+}
+
 @keyframes docs-page-fade-in {
     from {
         opacity: 0;

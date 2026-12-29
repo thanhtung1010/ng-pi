@@ -87,7 +87,7 @@
                 </tr>
             </thead>
             <tbody class="pi-table-tbody">
-                @if (loading()) {
+                @if (isInitialLoading()) {
                     @for (sk of skeletonRows(); track sk.key) {
                         <tr>
                             @if (hasExpandColumn()) {
@@ -123,7 +123,7 @@
                             <td [attr.colspan]="totalColSpan()" [style.height.px]="virtualOffsetTop()"></td>
                         </tr>
                     }
-                    @for (row of displayedRows(); track row.key) {
+                    @for (row of displayedRows(); track row.trackKey) {
                         <tr
                             class="pi-table-row"
                             [class.pi-table-row--selected]="row.selected"
@@ -204,6 +204,21 @@
                     @if (virtualOffsetBottom() > 0) {
                         <tr class="pi-table-virtual-spacer" aria-hidden="true">
                             <td [attr.colspan]="totalColSpan()" [style.height.px]="virtualOffsetBottom()"></td>
+                        </tr>
+                    }
+                    @if (isAppendingLoading()) {
+                        <tr class="pi-table-loading-more-row" role="status" aria-live="polite">
+                            <td [attr.colspan]="totalColSpan()" class="pi-table-loading-more-td">
+                                <div class="pi-table-loading-more">
+                                    <pi-spin size="sm" />
+                                    <span class="pi-table-loading-more-text">{{ loadingMoreText() }}</span>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (displayedRows().length > 0) {
+                        <tr #loadMoreSentinel class="pi-table-sentinel" aria-hidden="true">
+                            <td [attr.colspan]="totalColSpan()"></td>
                         </tr>
                     }
                 }

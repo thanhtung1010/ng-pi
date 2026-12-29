@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, signal, viewChild } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    DestroyRef,
+    computed,
+    inject,
+    signal,
+    viewChild,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ButtonComponent } from '@ng-pi/base/button';
 import { PiSwitch } from '@ng-pi/data-entry/switch';
@@ -65,10 +73,65 @@ export class TableDemoPageComponent {
     protected readonly lastExpandSummary = signal('Row 1 expanded');
 
     // Resizable + Pinned + CSV Export demo state
+    private readonly _destroyRef = inject(DestroyRef);
     private readonly _resizeExportTable = viewChild<PiTable>('resizeExportTable');
     protected readonly lastResizeSummary = signal('Drag any column edge to resize');
     protected readonly exportSelectedKeys = signal<readonly string[]>(['1', '3']);
     protected readonly lastExportCount = signal<number | null>(null);
+
+    // Server-side infinite scroll + trackBy demo state
+    private _infiniteTimer: ReturnType<typeof setTimeout> | null = null;
+    protected readonly infiniteRows = signal<readonly IDemoMemberRow[]>([]);
+    protected readonly infiniteLoading = signal(false);
+    protected readonly infinitePage = signal(1);
+    protected readonly trackByMemberId = (_index: number, item: IDemoMemberRow): string => item.id;
+
+    protected readonly infiniteHasMore = computed(() => this.infiniteRows().length < 24);
+
+    constructor() {
+        this.infiniteRows.set(this.rawData.slice(0, 4));
+        this._destroyRef.onDestroy(() => {
+            if (this._infiniteTimer !== null) {
+                clearTimeout(this._infiniteTimer);
+                this._infiniteTimer = null;
+            }
+        });
+    }
+
+    protected onInfiniteLoadMore(): void {
+        if (this.infiniteLoading() || !this.infiniteHasMore()) return;
+        this.infiniteLoading.set(true);
+        if (this._infiniteTimer !== null) {
+            clearTimeout(this._infiniteTimer);
+        }
+        this._infiniteTimer = setTimeout(() => {
+            this._infiniteTimer = null;
+            const current = this.infiniteRows();
+            const nextPage = this.infinitePage() + 1;
+            const batch: IDemoMemberRow[] = Array.from({ length: 4 }, (_, idx) => {
+                const n = current.length + idx + 1;
+                const template = this.rawData[(n - 1) % this.rawData.length];
+                return {
+                    ...template,
+                    id: `srv-${n}`,
+                    name: `${template.name} #${n}`,
+                };
+            });
+            this.infinitePage.set(nextPage);
+            this.infiniteRows.set([...current, ...batch]);
+            this.infiniteLoading.set(false);
+        }, 500);
+    }
+
+    protected onResetInfinite(): void {
+        if (this._infiniteTimer !== null) {
+            clearTimeout(this._infiniteTimer);
+            this._infiniteTimer = null;
+        }
+        this.infiniteLoading.set(false);
+        this.infinitePage.set(1);
+        this.infiniteRows.set(this.rawData.slice(0, 4));
+    }
 
     protected readonly columns: readonly IPiTableColumn[] = [
         { key: 'name', title: 'Name', sortable: true, fixed: 'left', width: '160px' },
@@ -343,20 +406,36 @@ export class TableResizeExportComponent {
 import {
     PiTable,
     PiTableCellDirective,
+    PiTableExpandDirective,
     PiTableHeaderDirective,
     IPiTablePageEvent,
+    IPiTableSort,
 } from '@ng-pi/data-display/table';
+
+interface IUserRow extends Record<string, unknown> {
+    readonly id: string;
+    readonly name: string;
+    readonly status: string;
+}
 
 @Component({
     selector: 'app-enterprise-table',
-    imports: [PiTable, PiTableCellDirective, PiTableHeaderDirective],
+    imports: [PiTable, PiTableCellDirective, PiTableExpandDirective, PiTableHeaderDirective],
     template: \`
         <pi-table
             [columns]="columns"
             [data]="rows()"
             [serverSide]="true"
+            [trackBy]="trackById"
+            [loading]="loading()"
             [total]="totalRows()"
-            (paginationChange)="onPage($event)"
+            [scrollHeight]="320"
+            [stickyHeader]="true"
+            expandable
+            (pageChange)="onPage($event)"
+            (paginationChange)="onPagination($event)"
+            (sortChange)="onSort($event)"
+            (loadMore)="onLoadMore()"
         >
             <ng-template piTableHeader="status" let-col>
                 <span class="font-semibold text-pi-primary">{{ col.title }}</span>
@@ -364,23 +443,43 @@ import {
             <ng-template piTableCell="status" let-val>
                 <span class="font-mono">{{ val }}</span>
             </ng-template>
+            <ng-template piTableExpand let-row>
+                <div>Details for {{ row['name'] }}</div>
+            </ng-template>
         </pi-table>
     \`,
 })
 export class EnterpriseTableComponent {
-    readonly rows = signal([]);
+    readonly rows = signal<readonly IUserRow[]>([]);
+    readonly loading = signal(false);
     readonly totalRows = signal(250);
-    onPage(event: IPiTablePageEvent): void {
+    readonly trackById = (_index: number, item: IUserRow) => item.id;
+    onPage(page: number): void {
+        console.log('Fetch page', page);
+    }
+    onPagination(event: IPiTablePageEvent): void {
         console.log('Fetch page', event.page, event.pageSize);
+    }
+    onSort(sorts: readonly IPiTableSort[]): void {
+        console.log('Fetch sorted', sorts);
+    }
+    onLoadMore(): void {
+        // Append next batch while loading() shows compact bottom spinner
     }
 }`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
         { name: 'columns', kind: 'input', type: 'readonly IPiTableColumn[]', defaultValue: '[]', description: 'DATA_DISPLAY.TABLE.API_COLUMNS' },
-        { name: 'data', kind: 'input', type: 'readonly Record<string, unknown>[]', defaultValue: '[]', description: 'DATA_DISPLAY.TABLE.API_DATA' },
+        { name: 'data', kind: 'input', type: 'readonly T[]', defaultValue: '[]', description: 'DATA_DISPLAY.TABLE.API_DATA' },
+        { name: 'serverSide', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'When false, slices/sorts/filters [data] internally; when true, renders [data] as-is for API pagination, sorting, and infinite scroll.' },
+        { name: 'trackBy', kind: 'input', type: 'keyof T | ((index: number, item: T) => unknown)', defaultValue: 'undefined', description: 'Tracks row identity in @for so mounted <tr> nodes and scroll position stay intact when appending infinite-scroll batches.' },
+        { name: 'loadMore', kind: 'output', type: 'void', defaultValue: '—', description: 'Emitted by an SSR-safe IntersectionObserver sentinel at the bottom of <tbody> when loading() is false.' },
         { name: 'selectable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_SELECTABLE' },
-        { name: 'loading', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_LOADING' },
-        { name: 'page / pageSize', kind: 'model', type: 'number / number', defaultValue: '1 / 10', description: 'DATA_DISPLAY.TABLE.API_PAGE' },
+        { name: 'loading', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Smart loading: renders skeletons when data is empty, or keeps rows mounted with a compact bottom spinner when data has rows.' },
+        { name: 'loadingMoreText', kind: 'input', type: 'string', defaultValue: "'Loading more...'", description: 'Label shown inside the compact bottom spinner row when loading() is true with mounted rows.' },
+        { name: 'page / pageSize', kind: 'model', type: 'number / number', defaultValue: '1 / 10', description: 'Two-way pagination models exposing (pageChange) and (pageSizeChange); resets scrollTop = 0 on change.' },
+        { name: 'paginationChange', kind: 'output', type: 'IPiTablePageEvent', defaultValue: '—', description: 'Emitted with { page, pageSize } on page or pageSize updates; resets scrollTop = 0.' },
+        { name: 'filterChange', kind: 'output', type: 'IPiTableFilterState', defaultValue: '—', description: 'Emitted when setFilter(...) updates active filters; resets scrollTop = 0.' },
         { name: 'showPagination', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'DATA_DISPLAY.TABLE.API_SHOW_PAGINATION' },
         { name: 'sort', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_SORT' },
         { name: 'multiSort', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_DISPLAY.TABLE.API_MULTI_SORT' },
@@ -390,6 +489,7 @@ export class EnterpriseTableComponent {
         { name: 'rowHeight', kind: 'input', type: 'number', defaultValue: '44', description: 'Row height in pixels used by virtual scrolling (falls back to virtualItemSize).' },
         { name: 'scrollHeight', kind: 'input', type: 'number | string | null', defaultValue: 'null', description: 'Maximum vertical scroll height (px or CSS length) for virtual/sticky tables.' },
         { name: 'stickyHeader', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Keeps the table header pinned to the top during vertical scrolling.' },
+        { name: 'expandable', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Enables the expandable detail row toggle column.' },
         { name: 'expandedRowKeys', kind: 'model', type: 'readonly (string | number)[]', defaultValue: '[]', description: 'Two-way bound keys of currently expanded detail rows.' },
         { name: 'expandRowByClick', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Toggles row expansion when clicking anywhere on the row.' },
         { name: 'expandChange', kind: 'output', type: 'IPiTableExpandEvent', defaultValue: '—', description: 'Emitted when a row expands or collapses with { row, expanded, keys }.' },

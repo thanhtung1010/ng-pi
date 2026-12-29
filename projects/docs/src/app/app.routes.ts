@@ -33,6 +33,18 @@ export const routes: Routes = [
             import('./pages/theme-demo/theme-demo').then((m) => m.ThemeDemoPageComponent),
     },
     {
+        path: 'docs/theme-studio',
+        title: 'Theme Studio — Pi UI',
+        loadComponent: () =>
+            import('./pages/theme-studio/theme-studio').then((m) => m.ThemeStudioPageComponent),
+    },
+    {
+        path: 'docs/blocks',
+        title: 'Page Blocks — Pi UI',
+        loadComponent: () =>
+            import('./pages/docs-blocks/docs-blocks').then((m) => m.DocsBlocksPageComponent),
+    },
+    {
         path: 'docs/schematics',
         title: 'CLI Schematics & AI Skills — Pi UI',
         loadComponent: () =>
