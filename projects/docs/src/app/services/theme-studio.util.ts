@@ -7,6 +7,14 @@ import {
     PiThemePreset,
     computePrimaryPaletteTokens,
 } from '@ng-pi/base/theme';
+import {
+    CSS_INJECTION_PATTERN,
+    SAFE_CSS_HEX_COLOR_PATTERN,
+    SAFE_CSS_HSL_COLOR_PATTERN,
+    SAFE_CSS_RGB_COLOR_PATTERN,
+    THEME_STUDIO_MAX_RADIUS,
+    THEME_STUDIO_MIN_RADIUS,
+} from './theme-studio.constant';
 
 export interface IThemeStudioSnippetInput {
     readonly resolvedTheme: PiResolvedTheme;
@@ -19,6 +27,38 @@ export interface IThemeStudioSnippetInput {
     readonly radius: number | null;
 }
 
+export function sanitizeCssTokenValue(value: string | null | undefined): string | null {
+    if (typeof value !== 'string') return null;
+    const trimmed = value.trim();
+    if (!trimmed || CSS_INJECTION_PATTERN.test(trimmed)) {
+        return null;
+    }
+    return trimmed;
+}
+
+export function sanitizeCssColorValue(value: string | null | undefined): string | null {
+    const safe = sanitizeCssTokenValue(value);
+    if (!safe) return null;
+    if (
+        SAFE_CSS_HEX_COLOR_PATTERN.test(safe) ||
+        SAFE_CSS_RGB_COLOR_PATTERN.test(safe) ||
+        SAFE_CSS_HSL_COLOR_PATTERN.test(safe)
+    ) {
+        return safe;
+    }
+    return null;
+}
+
+export function sanitizeCssRadius(value: number | null | undefined): number | null {
+    if (value === null || value === undefined || !Number.isFinite(value)) {
+        return null;
+    }
+    return Math.min(
+        THEME_STUDIO_MAX_RADIUS,
+        Math.max(THEME_STUDIO_MIN_RADIUS, Math.round(value))
+    );
+}
+
 export function buildThemeStudioCssSnippet(input: IThemeStudioSnippetInput): string {
     const lines: string[] = [];
     const selector =
@@ -28,24 +68,35 @@ export function buildThemeStudioCssSnippet(input: IThemeStudioSnippetInput): str
               ? ':root[data-theme="dark"]'
               : ':root';
 
-    lines.push(`/* @ng-pi Theme Studio — preset: ${input.preset}, density: ${input.density}, mode: ${input.resolvedTheme} */`);
+    const safePrimary = sanitizeCssColorValue(input.primaryColor);
+    const safeSurface = sanitizeCssColorValue(input.surfaceColor);
+    const safeCanvas = sanitizeCssColorValue(input.canvasColor);
+    const safeSubtle = sanitizeCssColorValue(input.subtleColor);
+    const safeRadius = sanitizeCssRadius(input.radius);
+
+    lines.push(
+        `/* @ng-pi Theme Studio — preset: ${input.preset}, density: ${input.density}, mode: ${input.resolvedTheme} */`
+    );
     lines.push(`${selector} {`);
 
-    if (input.primaryColor) {
-        const palette = computePrimaryPaletteTokens(input.primaryColor, input.resolvedTheme);
+    if (safePrimary) {
+        const palette = computePrimaryPaletteTokens(safePrimary, input.resolvedTheme);
         if (palette) {
             lines.push('    /* Primary Palette */');
             for (const [token, value] of Object.entries(palette)) {
-                lines.push(`    ${token}: ${value};`);
+                const safeVal = sanitizeCssTokenValue(value);
+                if (safeVal) {
+                    lines.push(`    ${token}: ${safeVal};`);
+                }
             }
         }
     }
 
-    if (input.surfaceColor || input.canvasColor || input.subtleColor) {
+    if (safeSurface || safeCanvas || safeSubtle) {
         lines.push('    /* Surface & Canvas */');
-        if (input.canvasColor) lines.push(`    --pi-bg: ${input.canvasColor};`);
-        if (input.surfaceColor) lines.push(`    --pi-surface: ${input.surfaceColor};`);
-        if (input.subtleColor) lines.push(`    --pi-bg-subtle: ${input.subtleColor};`);
+        if (safeCanvas) lines.push(`    --pi-bg: ${safeCanvas};`);
+        if (safeSurface) lines.push(`    --pi-surface: ${safeSurface};`);
+        if (safeSubtle) lines.push(`    --pi-bg-subtle: ${safeSubtle};`);
     }
 
     if (input.density !== PI_THEME_DENSITY.DEFAULT) {
@@ -64,8 +115,8 @@ export function buildThemeStudioCssSnippet(input: IThemeStudioSnippetInput): str
         lines.push('    --pi-radius-md: 0px;');
         lines.push('    --pi-radius-lg: 0px;');
         lines.push('    --pi-radius-xl: 0px;');
-    } else if (input.radius !== null) {
-        const r = input.radius;
+    } else if (safeRadius !== null) {
+        const r = safeRadius;
         lines.push('    /* Border Radius */');
         if (r === 0) {
             lines.push('    --pi-radius-sm: 0px;');

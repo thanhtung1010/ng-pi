@@ -14,7 +14,11 @@ import {
     THEME_STUDIO_SURFACE_KEYS,
     THEME_STUDIO_SURFACE_PRESETS,
 } from './theme-studio.constant';
-import { buildThemeStudioCssSnippet } from './theme-studio.util';
+import {
+    buildThemeStudioCssSnippet,
+    sanitizeCssColorValue,
+    sanitizeCssRadius,
+} from './theme-studio.util';
 
 @Injectable({
     providedIn: 'root',
@@ -120,11 +124,17 @@ export class ThemeStudioService {
     }
 
     setPrimaryColor(hex: string | null): void {
-        this._piTheme.setPrimaryColor(hex);
+        if (!hex || !hex.trim()) {
+            this._piTheme.setPrimaryColor(null);
+            return;
+        }
+        const safe = sanitizeCssColorValue(hex);
+        if (!safe) return;
+        this._piTheme.setPrimaryColor(safe);
     }
 
     setRadius(radiusPx: number | null): void {
-        this._piTheme.setRadius(radiusPx);
+        this._piTheme.setRadius(sanitizeCssRadius(radiusPx));
     }
 
     selectSurfacePreset(preset: IThemeSurfacePreset): void {
@@ -138,8 +148,10 @@ export class ThemeStudioService {
             this.customSurfaceColor.set(null);
             return;
         }
+        const safe = sanitizeCssColorValue(trimmed);
+        if (!safe) return;
         this.surfacePresetId.set('custom');
-        this.customSurfaceColor.set(trimmed);
+        this.customSurfaceColor.set(safe);
     }
 
     resetAll(): void {
@@ -158,25 +170,29 @@ export class ThemeStudioService {
         const root = this._document?.documentElement;
         if (!root) return;
 
-        if (!surface && !bg && !subtle) {
+        const safeSurface = sanitizeCssColorValue(surface);
+        const safeBg = sanitizeCssColorValue(bg);
+        const safeSubtle = sanitizeCssColorValue(subtle);
+
+        if (!safeSurface && !safeBg && !safeSubtle) {
             for (const key of THEME_STUDIO_SURFACE_KEYS) {
                 root.style.removeProperty(key);
             }
             return;
         }
 
-        if (surface) {
-            root.style.setProperty('--pi-surface', surface);
+        if (safeSurface) {
+            root.style.setProperty('--pi-surface', safeSurface);
         } else {
             root.style.removeProperty('--pi-surface');
         }
-        if (bg) {
-            root.style.setProperty('--pi-bg', bg);
+        if (safeBg) {
+            root.style.setProperty('--pi-bg', safeBg);
         } else {
             root.style.removeProperty('--pi-bg');
         }
-        if (subtle) {
-            root.style.setProperty('--pi-bg-subtle', subtle);
+        if (safeSubtle) {
+            root.style.setProperty('--pi-bg-subtle', safeSubtle);
         } else {
             root.style.removeProperty('--pi-bg-subtle');
         }

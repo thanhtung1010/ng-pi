@@ -18,6 +18,15 @@ export interface IThemeSurfacePreset {
 
 export const THEME_STUDIO_DEFAULT_PRIMARY = '#6622cc';
 export const THEME_STUDIO_DEFAULT_RADIUS = 8;
+export const THEME_STUDIO_MIN_RADIUS = 0;
+export const THEME_STUDIO_MAX_RADIUS = 24;
+
+export const CSS_INJECTION_PATTERN = /[;{}\r\n\0]|\/\*|\*\/|url\s*\(|expression\s*\(|@import|javascript:/i;
+export const SAFE_CSS_HEX_COLOR_PATTERN = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+export const SAFE_CSS_RGB_COLOR_PATTERN =
+    /^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\)$/i;
+export const SAFE_CSS_HSL_COLOR_PATTERN =
+    /^hsla?\(\s*\d{1,3}\s*,\s*\d{1,3}%\s*,\s*\d{1,3}%(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\)$/i;
 
 export const THEME_STUDIO_PRIMARY_SWATCHES: readonly IThemeColorSwatch[] = [
     { name: 'Pi Purple', hex: '#6622cc' },

@@ -492,4 +492,83 @@ describe('PiTable', () => {
                 originalIO;
         }
     });
+
+    it('should disconnect IntersectionObserver on destroy and reset scrollTop on page change', () => {
+        let disconnectCount = 0;
+        const originalIO = globalThis.IntersectionObserver;
+
+        class TrackingIntersectionObserver {
+            observe(): void {}
+            unobserve(): void {}
+            disconnect(): void {
+                disconnectCount++;
+            }
+            takeRecords(): IntersectionObserverEntry[] {
+                return [];
+            }
+            readonly root = null;
+            readonly rootMargin = '';
+            readonly thresholds = [0];
+        }
+
+        (globalThis as unknown as { IntersectionObserver: unknown }).IntersectionObserver =
+            TrackingIntersectionObserver;
+
+        try {
+            const localFixture = TestBed.createComponent(PiTable);
+            localFixture.componentRef.setInput('columns', [{ key: 'name', title: 'Name' }]);
+            localFixture.componentRef.setInput(
+                'data',
+                Array.from({ length: 15 }, (_, i) => ({ id: String(i + 1), name: `Item ${i + 1}` }))
+            );
+            localFixture.componentRef.setInput('pageSize', 5);
+            localFixture.componentRef.setInput('scrollHeight', 180);
+            localFixture.detectChanges();
+
+            const scrollEl = localFixture.nativeElement.querySelector(
+                '.pi-table-scroll'
+            ) as HTMLElement;
+            scrollEl.scrollTop = 95;
+
+            const nextPageBtn = localFixture.nativeElement.querySelector(
+                'pi-pagination button[aria-label="Next page"]'
+            ) as HTMLButtonElement | null;
+            if (nextPageBtn) {
+                nextPageBtn.click();
+                localFixture.detectChanges();
+                expect(scrollEl.scrollTop).toBe(0);
+            }
+
+            localFixture.destroy();
+            expect(disconnectCount).toBeGreaterThan(0);
+        } finally {
+            (globalThis as unknown as { IntersectionObserver: unknown }).IntersectionObserver =
+                originalIO;
+        }
+    });
+
+    it('should support keyboard Enter/Space and ARIA controls on expandable rows', () => {
+        const hostFixture = TestBed.createComponent(ExpandHostComponent);
+        hostFixture.componentInstance.expandRowByClick.set(true);
+        hostFixture.detectChanges();
+        const el: HTMLElement = hostFixture.nativeElement;
+
+        const expandBtn = el.querySelector('button.pi-table-expand-btn') as HTMLButtonElement;
+        expect(expandBtn.getAttribute('aria-controls')).toBe('pi-table-expand-1');
+        expect(expandBtn.getAttribute('aria-label')).toBe('Expand row details');
+
+        const firstRow = el.querySelector('tr.pi-table-row') as HTMLTableRowElement;
+        expect(firstRow.getAttribute('tabindex')).toBe('0');
+
+        firstRow.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+        hostFixture.detectChanges();
+        expect(hostFixture.componentInstance.expandedRowKeys()).toEqual(['1']);
+        expect(el.querySelector('#pi-table-expand-1')).toBeTruthy();
+        expect(expandBtn.getAttribute('aria-label')).toBe('Collapse row details');
+
+        firstRow.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+        hostFixture.detectChanges();
+        expect(hostFixture.componentInstance.expandedRowKeys()).toEqual([]);
+        expect(el.querySelector('#pi-table-expand-1')).toBeNull();
+    });
 });

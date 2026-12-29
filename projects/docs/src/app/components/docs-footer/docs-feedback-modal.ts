@@ -1,14 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, model, signal } from '@angular/core';
 import { ButtonComponent } from '@ng-pi/base/button';
 import { FlexComponent } from '@ng-pi/base/flex';
-import { TypographyComponent } from '@ng-pi/base/typography';
 import { TagComponent } from '@ng-pi/data-display/tag';
 import { PiSelect } from '@ng-pi/data-entry/select';
 import { PiTextareaComponent } from '@ng-pi/data-entry/textarea';
 import { PiModal, PiModalFooterDirective } from '@ng-pi/feedback/modal';
 import { PiRate } from '@ng-pi/rate';
 import { ThemeService } from '../../services/theme.service';
-import pkg from '../../../../../../package.json';
+import { version as APP_VERSION } from '../../../../../../package.json';
 import {
     FEEDBACK_CATEGORY_OPTIONS,
     FEEDBACK_RATE_TOOLTIPS,
@@ -35,7 +34,6 @@ import {
         PiSelect,
         PiTextareaComponent,
         TagComponent,
-        TypographyComponent,
     ],
     templateUrl: './docs-feedback-modal.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,7 +48,7 @@ export class DocsFeedbackModalComponent {
 
     protected readonly categoryOptions = FEEDBACK_CATEGORY_OPTIONS;
     protected readonly rateTooltips = FEEDBACK_RATE_TOOLTIPS;
-    protected readonly appVersion = `v${pkg.version}`;
+    protected readonly appVersion = `v${APP_VERSION}`;
 
     protected readonly category = signal<DocsFeedbackCategory>(
         DOCS_FEEDBACK_CATEGORY.GENERAL_CONTACT

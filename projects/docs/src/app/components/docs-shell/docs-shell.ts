@@ -50,7 +50,7 @@ import {
     DOCS_SHELL_FALLBACK_LABELS,
     SIDEBAR_EXPANDED_STORAGE_KEY,
 } from './docs-shell.constant';
-import pkg from '../../../../../../package.json';
+import { version as APP_VERSION } from '../../../../../../package.json';
 
 @Component({
     selector: 'docs-shell',
@@ -86,7 +86,7 @@ export class DocsShellComponent {
     private readonly _destroyRef = inject(DestroyRef);
     private readonly _translate = inject(TranslateService);
 
-    protected readonly appVersion = `v${pkg.version}`;
+    protected readonly appVersion = `v${APP_VERSION}`;
     protected readonly docsSectionKey = DOCS_SECTION.DOCS;
     protected readonly componentsSectionKey = DOCS_SECTION.COMPONENTS;
     protected readonly languageOptions = DOCS_LANGUAGE_OPTIONS;

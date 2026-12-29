@@ -825,6 +825,20 @@ export class PiTable<T extends Record<string, unknown> = Record<string, unknown>
         }
     }
 
+    protected onRowKeydown(
+        key: string,
+        rawKey: PI_TABLE_ROW_KEY,
+        row: T,
+        event: KeyboardEvent
+    ): void {
+        if (!this.expandRowByClick() || !this.hasExpandColumn()) return;
+        if (event.target !== event.currentTarget) return;
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            this._setExpanded(key, rawKey, row);
+        }
+    }
+
     protected onResizeStart(event: PointerEvent, col: IPiTableColumn): void {
         if (!this._isBrowser) return;
         event.preventDefault();

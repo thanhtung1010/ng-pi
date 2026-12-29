@@ -1,17 +1,22 @@
 <pi-modal [(open)]="open" title="Send Feedback" width="520px">
     <pi-flex vertical gap="md">
         <pi-flex vertical gap="xs">
-            <pi-typography variant="s3" color="secondary">Category</pi-typography>
+            <label id="docs-feedback-category-label" class="text-xs font-semibold text-pi-text-secondary">
+                Category
+            </label>
             <pi-select
                 [options]="categoryOptions"
                 [value]="category()"
                 placeholder="Select feedback category"
+                aria-labelledby="docs-feedback-category-label"
                 (valueChange)="onCategoryChange($event)"
             />
         </pi-flex>
 
         <pi-flex vertical gap="xs">
-            <pi-typography variant="s3" color="secondary">Experience Rating</pi-typography>
+            <span id="docs-feedback-rating-label" class="text-xs font-semibold text-pi-text-secondary">
+                Experience Rating
+            </span>
             <pi-rate
                 [(value)]="rating"
                 [tooltips]="rateTooltips"
@@ -21,8 +26,11 @@
         </pi-flex>
 
         <pi-flex vertical gap="xs">
-            <pi-typography variant="s3" color="secondary">Message</pi-typography>
+            <label for="docs-feedback-message" class="text-xs font-semibold text-pi-text-secondary">
+                Message
+            </label>
             <pi-textarea
+                inputId="docs-feedback-message"
                 [(value)]="message"
                 [rows]="4"
                 [maxLength]="1000"

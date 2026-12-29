@@ -128,8 +128,10 @@
                             class="pi-table-row"
                             [class.pi-table-row--selected]="row.selected"
                             [class.pi-table-row--expandable]="expandRowByClick() && hasExpandColumn()"
+                            [attr.tabindex]="expandRowByClick() && hasExpandColumn() ? 0 : null"
                             [style.height.px]="virtualScroll() ? effectiveRowHeight() : null"
                             (click)="onRowClick(row.key, row.rawKey, row.raw)"
+                            (keydown)="onRowKeydown(row.key, row.rawKey, row.raw, $event)"
                         >
                             @if (hasExpandColumn()) {
                                 <td
@@ -141,7 +143,8 @@
                                         type="button"
                                         class="pi-table-expand-btn"
                                         [attr.aria-expanded]="row.expanded"
-                                        aria-label="Toggle row details"
+                                        [attr.aria-controls]="'pi-table-expand-' + row.key"
+                                        [attr.aria-label]="row.expanded ? 'Collapse row details' : 'Expand row details'"
                                         (click)="toggleExpand(row.key, row.rawKey, row.raw, $event)"
                                     >
                                         <pi-icon
@@ -185,7 +188,7 @@
                             }
                         </tr>
                         @if (row.expanded && expandTemplate()) {
-                            <tr class="pi-table-expanded-row">
+                            <tr class="pi-table-expanded-row" [attr.id]="'pi-table-expand-' + row.key">
                                 <td [attr.colspan]="totalColSpan()" class="pi-table-expanded-td">
                                     <ng-container
                                         [ngTemplateOutlet]="expandTemplate()!"

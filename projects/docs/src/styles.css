@@ -210,12 +210,19 @@
 .docs-footer-link {
     padding-inline: 0;
     height: auto;
-    min-height: calc(var(--pi-spacing) * 7);
+    min-height: var(--pi-control-sm);
     color: var(--pi-text-secondary);
     justify-content: flex-start;
+    max-width: 100%;
 
     &:hover {
         color: var(--pi-primary);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--pi-primary);
+        outline-offset: 2px;
+        border-radius: var(--pi-radius-sm);
     }
 }
 

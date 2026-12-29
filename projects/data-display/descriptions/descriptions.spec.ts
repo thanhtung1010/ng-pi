@@ -81,4 +81,26 @@ describe('PiDescriptionsComponent', () => {
         expect(grid.classList.contains('pi-descriptions-grid--vertical')).toBe(true);
         expect(grid.classList.contains('pi-descriptions-grid--sm')).toBe(true);
     });
+
+    it('should apply colon modifier in borderless mode only and clamp out-of-range spans', () => {
+        fixture.componentRef.setInput('items', [
+            { label: 'Owner', value: 'Core Team', span: 99 },
+            { label: 'Tier', value: 'Production', span: 1 },
+        ]);
+        fixture.componentRef.setInput('colon', true);
+        fixture.componentRef.setInput('bordered', false);
+        fixture.detectChanges();
+
+        const el: HTMLElement = fixture.nativeElement;
+        const grid = el.querySelector('.pi-descriptions-grid') as HTMLElement;
+        expect(grid.classList.contains('pi-descriptions-grid--colon')).toBe(true);
+
+        const renderedItems = el.querySelectorAll<HTMLElement>('.pi-descriptions-item');
+        expect(renderedItems[0].style.gridColumn).toContain('span 6');
+        expect(renderedItems[1].style.gridColumn).toBe('');
+
+        fixture.componentRef.setInput('bordered', true);
+        fixture.detectChanges();
+        expect(grid.classList.contains('pi-descriptions-grid--colon')).toBe(false);
+    });
 });

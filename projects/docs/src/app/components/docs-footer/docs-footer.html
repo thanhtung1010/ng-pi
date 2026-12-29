@@ -1,49 +1,51 @@
-<pi-footer class="docs-footer border-t border-pi-border bg-pi-surface px-4 py-10 sm:px-6 lg:px-10">
-    <div class="mx-auto max-w-243">
-        <pi-row [gutter]="[32, 28]">
+<pi-footer class="docs-footer overflow-x-clip border-t border-pi-border bg-pi-surface px-4 py-10 sm:px-6 lg:px-10">
+    <div class="mx-auto max-w-243 min-w-0">
+        <pi-row [gutter]="[0, 28]">
             @for (column of columns; track column.id) {
-                <pi-col [xs]="24" [sm]="12" [md]="8">
-                    <pi-flex vertical gap="sm">
-                        <pi-typography variant="s2" class="text-pi-text">
-                            {{ column.title }}
-                        </pi-typography>
+                <pi-col [xs]="24" [sm]="12" [md]="8" class="min-w-0 sm:pe-6">
+                    <nav [attr.aria-label]="column.title">
+                        <pi-flex vertical gap="sm">
+                            <pi-typography variant="s2" class="text-pi-text">
+                                {{ column.title }}
+                            </pi-typography>
 
-                        <pi-flex vertical gap="xs" align="start">
-                            @for (item of column.items; track item.id) {
-                                @if (item.action === 'feedback') {
-                                    <button
-                                        pi-button
-                                        type="button"
-                                        variant="link"
-                                        size="sm"
-                                        [icon]="item.icon"
-                                        class="docs-footer-link"
-                                        (click)="onOpenFeedback()"
-                                    >
-                                        {{ item.label }}
-                                    </button>
-                                } @else {
-                                    <a
-                                        pi-button
-                                        variant="link"
-                                        size="sm"
-                                        [icon]="item.icon"
-                                        class="docs-footer-link"
-                                        [href]="item.href"
-                                        [attr.target]="item.external ? '_blank' : null"
-                                        [attr.rel]="item.external ? 'noopener noreferrer' : null"
-                                    >
-                                        <span>{{ item.label }}</span>
-                                        @if (item.subtitle) {
-                                            <pi-tag variant="primary" size="sm" bordered class="ms-1">
-                                                {{ item.subtitle }}
-                                            </pi-tag>
-                                        }
-                                    </a>
+                            <pi-flex vertical gap="xs" align="start">
+                                @for (item of column.items; track item.id) {
+                                    @if (item.action === 'feedback') {
+                                        <button
+                                            pi-button
+                                            type="button"
+                                            variant="link"
+                                            size="sm"
+                                            [icon]="item.icon"
+                                            class="docs-footer-link"
+                                            (click)="onOpenFeedback()"
+                                        >
+                                            {{ item.label }}
+                                        </button>
+                                    } @else {
+                                        <a
+                                            pi-button
+                                            variant="link"
+                                            size="sm"
+                                            [icon]="item.icon"
+                                            class="docs-footer-link"
+                                            [href]="item.href"
+                                            [attr.target]="item.external ? '_blank' : null"
+                                            [attr.rel]="item.external ? 'noopener noreferrer' : null"
+                                        >
+                                            <span>{{ item.label }}</span>
+                                            @if (item.subtitle) {
+                                                <pi-tag variant="primary" size="sm" bordered class="ms-1">
+                                                    {{ item.subtitle }}
+                                                </pi-tag>
+                                            }
+                                        </a>
+                                    }
                                 }
-                            }
+                            </pi-flex>
                         </pi-flex>
-                    </pi-flex>
+                    </nav>
                 </pi-col>
             }
         </pi-row>
