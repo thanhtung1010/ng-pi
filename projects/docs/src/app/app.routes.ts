@@ -77,6 +77,16 @@ export const routes: Routes = [
         pathMatch: 'full',
     },
     {
+        path: 'theme-studio',
+        redirectTo: 'docs/theme-studio',
+        pathMatch: 'full',
+    },
+    {
+        path: 'blocks',
+        redirectTo: 'docs/blocks',
+        pathMatch: 'full',
+    },
+    {
         path: 'components/cascader',
         title: 'Cascader — Pi UI',
         loadComponent: () =>
@@ -646,7 +656,15 @@ export const routes: Routes = [
             ),
     },
     {
+        path: '404',
+        title: '404 — Page Not Found — @ng-pi',
+        loadComponent: () =>
+            import('./pages/not-found/not-found').then((m) => m.NotFoundPageComponent),
+    },
+    {
         path: '**',
-        redirectTo: '',
+        title: '404 — Page Not Found — @ng-pi',
+        loadComponent: () =>
+            import('./pages/not-found/not-found').then((m) => m.NotFoundPageComponent),
     },
 ];

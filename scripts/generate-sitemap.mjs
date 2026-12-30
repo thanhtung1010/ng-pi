@@ -19,7 +19,7 @@ const redirectPaths = new Set(
 );
 const pathMatches = [...routesContent.matchAll(/path:\s*'([^']*)'/g)]
     .map((m) => m[1])
-    .filter((routePath) => routePath !== '**' && !redirectPaths.has(routePath));
+    .filter((routePath) => routePath !== '**' && routePath !== '404' && !redirectPaths.has(routePath));
 
 const uniqueRoutes = [...new Set(pathMatches)];
 
@@ -67,11 +67,24 @@ const robotsTxt = [
     'User-agent: *',
     'Allow: /',
     '',
+    '# Google Search & AI Crawlers',
+    'User-agent: Googlebot',
+    'Allow: /',
+    '',
+    'User-agent: Google-Extended',
+    'Allow: /',
+    '',
     '# AI Search & Assistant Crawlers',
+    'User-agent: OAI-SearchBot',
+    'Allow: /',
+    '',
     'User-agent: GPTBot',
     'Allow: /',
     '',
     'User-agent: ChatGPT-User',
+    'Allow: /',
+    '',
+    'User-agent: Claude-SearchBot',
     'Allow: /',
     '',
     'User-agent: ClaudeBot',
@@ -81,9 +94,6 @@ const robotsTxt = [
     'Allow: /',
     '',
     'User-agent: PerplexityBot',
-    'Allow: /',
-    '',
-    'User-agent: Google-Extended',
     'Allow: /',
     '',
     'User-agent: Applebot-Extended',

@@ -47,23 +47,46 @@
                 "@graph": [
                     {
                         "@type": "WebSite",
-                        "name": "@ng-pi",
-                        "url": "https://ng-pi.tfe.id.vn/"
+                        "@id": "https://ng-pi.tfe.id.vn/#website",
+                        "name": "ng-pi",
+                        "alternateName": "@ng-pi",
+                        "url": "https://ng-pi.tfe.id.vn/",
+                        "description": "Modular, signal-first Angular 22+ UI library on a 4px grid with pure CSS tokens (--pi-*) and localized geo inputs for countries, phones, and addresses.",
+                        "inLanguage": "en",
+                        "publisher": {
+                            "@id": "https://tfe.id.vn/#organization"
+                        }
                     },
                     {
-                        "@type": "SoftwareSourceCode",
-                        "name": "@ng-pi",
-                        "version": "1.10.1",
-                        "description": "Modular, signal-first Angular 22+ UI library on a 4px grid with pure CSS tokens (--pi-*) and localized geo inputs for countries, phones, and addresses.",
-                        "programmingLanguage": "TypeScript",
-                        "runtimePlatform": "Angular 22+",
-                        "url": "https://ng-pi.tfe.id.vn/",
-                        "codeRepository": "https://github.com/thanhtung1010/ng-pi",
+                        "@type": "Organization",
+                        "@id": "https://tfe.id.vn/#organization",
+                        "name": "Pi Team",
+                        "url": "https://tfe.id.vn",
+                        "logo": "https://ng-pi.tfe.id.vn/logo.svg",
                         "sameAs": [
-                            "https://www.npmjs.com/org/ng-pi",
+                            "https://fl-pi.tfe.id.vn",
                             "https://github.com/thanhtung1010/ng-pi",
-                            "https://github.com/thanhtung1010/ng-pi-skills"
+                            "https://www.npmjs.com/org/ng-pi"
                         ]
+                    },
+                    {
+                        "@type": "SoftwareApplication",
+                        "@id": "https://ng-pi.tfe.id.vn/#software",
+                        "name": "ng-pi",
+                        "alternateName": "@ng-pi",
+                        "applicationCategory": "DeveloperApplication",
+                        "operatingSystem": "Web",
+                        "license": "https://opensource.org/licenses/MIT",
+                        "url": "https://ng-pi.tfe.id.vn/",
+                        "description": "Modular, signal-first Angular 22+ UI library on a 4px grid with pure CSS tokens (--pi-*) and localized geo inputs for countries, phones, and addresses.",
+                        "author": {
+                            "@id": "https://tfe.id.vn/#organization"
+                        },
+                        "offers": {
+                            "@type": "Offer",
+                            "price": "0",
+                            "priceCurrency": "USD"
+                        }
                     }
                 ]
             }
