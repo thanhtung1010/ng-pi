@@ -87,6 +87,7 @@
             #listbox="ngListbox"
             [activeDescendant]="listbox.activeDescendant()"
             [multi]="multiple()"
+            selectionMode="explicit"
             [disabled]="isDisabled()"
             [value]="ariaSelectedValues()"
             (valueChange)="onAriaValueChange($event)"
@@ -144,6 +145,7 @@
                             [label]="opt.label"
                             [disabled]="opt.disabled ?? false"
                             [class]="opt.classes"
+                            (click)="onOptionClick(opt)"
                         >
                             @if (optionTemplate(); as optTpl) {
                                 <ng-container

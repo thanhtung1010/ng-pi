@@ -311,6 +311,13 @@ export class PiSelect
         this.searchChange.emit(val);
     }
 
+    protected onOptionClick(opt: IPiSelectOption): void {
+        if (this.isDisabled() || opt.disabled || this.multiple()) return;
+        if (this.selectedArray()[0] === opt.value) {
+            this.open.set(false);
+        }
+    }
+
     protected onAriaValueChange(values: string[]): void {
         if (this.isDisabled()) return;
         if (this.multiple()) {

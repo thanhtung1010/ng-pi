@@ -24,6 +24,7 @@ import { PiDocsCodeBlock } from '../../shared/code-block/docs-code-block';
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
         class: 'block',
+        '[attr.title]': 'null',
     },
 })
 export class DemoCardComponent {
