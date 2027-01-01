@@ -56,7 +56,6 @@ jobs:
             'projects/rate/**' \
             'projects/transfer/**' \
             'projects/qr/**' \
-            'projects/calendar/**' \
             'projects/schedule/**' \
             'projects/tour/**' \
             'projects/watermark/**' \
@@ -96,13 +95,12 @@ jobs:
             dist/rate
             dist/transfer
             dist/qr
-            dist/calendar
             dist/schedule
             dist/tour
             dist/watermark
             dist/calculator
             dist/signal
-          key: ${{ runner.os }}-ng-pi-libs-${{ hashFiles('projects/base/**', 'projects/navigation/**', 'projects/data-entry/**', 'projects/data-display/**', 'projects/feedback/**', 'projects/geo/**', 'projects/command/**', 'projects/editor/**', 'projects/otp-input/**', 'projects/rate/**', 'projects/transfer/**', 'projects/qr/**', 'projects/calendar/**', 'projects/schedule/**', 'projects/tour/**', 'projects/watermark/**', 'projects/calculator/**', 'projects/signal/**', 'package-lock.json', 'tsconfig*.json', 'angular.json') }}
+          key: ${{ runner.os }}-ng-pi-libs-${{ hashFiles('projects/base/**', 'projects/navigation/**', 'projects/data-entry/**', 'projects/data-display/**', 'projects/feedback/**', 'projects/geo/**', 'projects/command/**', 'projects/editor/**', 'projects/otp-input/**', 'projects/rate/**', 'projects/transfer/**', 'projects/qr/**', 'projects/schedule/**', 'projects/tour/**', 'projects/watermark/**', 'projects/calculator/**', 'projects/signal/**', 'package-lock.json', 'tsconfig*.json', 'angular.json') }}
 
       - name: Bump version from commit history
         if: steps.changes.outputs.libs_changed == 'true'
@@ -145,7 +143,7 @@ jobs:
             const fs = require('node:fs');
             const path = require('node:path');
             const version = JSON.parse(fs.readFileSync('package.json', 'utf8')).version;
-            const pkgs = ['base', 'navigation', 'data-entry', 'data-display', 'feedback', 'geo', 'command', 'editor', 'otp-input', 'rate', 'transfer', 'qr', 'calendar', 'schedule', 'tour', 'watermark', 'calculator', 'signal'];
+            const pkgs = ['base', 'navigation', 'data-entry', 'data-display', 'feedback', 'geo', 'command', 'editor', 'otp-input', 'rate', 'transfer', 'qr', 'schedule', 'tour', 'watermark', 'calculator', 'signal'];
 
             for (const name of pkgs) {
               const pkgPath = path.join('dist', name, 'package.json');
@@ -191,7 +189,6 @@ jobs:
             dist/rate
             dist/transfer
             dist/qr
-            dist/calendar
             dist/schedule
             dist/tour
             dist/watermark
@@ -238,7 +235,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
-          for pkg in base navigation data-entry data-display feedback geo command editor otp-input rate transfer qr calendar schedule tour watermark calculator signal; do
+          for pkg in base navigation data-entry data-display feedback geo command editor otp-input rate transfer qr schedule tour watermark calculator signal; do
             ver="$(node -p "require('./dist/' + '${pkg}' + '/package.json').version")"
             if npm view "@ng-pi/${pkg}@${ver}" version >/dev/null 2>&1; then
               echo "Skipping @ng-pi/${pkg}@${ver} (already published)"
