@@ -3,6 +3,8 @@ import { IPiSegmentedOption } from '@ng-pi/data-display/segmented';
 export const SIDEBAR_EXPANDED_STORAGE_KEY = 'pi-docs-sidebar-expanded';
 export const DEFAULT_DOCS_ROUTE = '/docs/overview';
 export const DEFAULT_COMPONENTS_ROUTE = '/components/button';
+export const ROUTE_LOADER_HIDE_DELAY_MS = 180;
+export const ROUTE_LOADER_SAFETY_TIMEOUT_MS = 3000;
 
 export const DOCS_LANGUAGE_OPTIONS: readonly IPiSegmentedOption[] = [
     { value: 'en', label: 'EN' },

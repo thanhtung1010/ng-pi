@@ -24,15 +24,23 @@ import {
     providePiFormControlBridge,
 } from '@ng-pi/data-entry/form';
 
-import { pad2 } from '@ng-pi/base/utils';
+import {
+    PI_DATE_VALUE_FORMAT,
+    PiDateValueFormat,
+    formatDateValue,
+    pad2,
+    parseIsoOrDate,
+} from '@ng-pi/base/utils';
 import {
     ALLOWED_NAV_KEYS,
     HOURS_12,
     HOURS_24,
+    ISO_INPUT_KEY_REGEX,
+    MERIDIEM_KEY_REGEX,
+    MERIDIEM_REGEX,
     MINUTES_60,
-    SIZE_CLASSES,
 } from './time-picker.constant';
-import { clampNumber } from './time-picker.util';
+import { clampNumber, parseTimePickerValue } from './time-picker.util';
 
 @Component({
     selector: 'pi-time-picker',
@@ -56,6 +64,7 @@ export class PiTimePicker implements ControlValueAccessor, FormValueControl<stri
     private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
 
     readonly value = model<string | null>(null);
+    readonly valueFormat = input<PiDateValueFormat>(PI_DATE_VALUE_FORMAT.ISO);
     readonly placeholder = input<string>('HH:mm');
     readonly use12Hours = input(false, { transform: booleanAttribute });
     readonly allowInput = input(true, { transform: booleanAttribute });
@@ -105,12 +114,12 @@ export class PiTimePicker implements ControlValueAccessor, FormValueControl<stri
     private _onTouched: () => void = () => undefined;
 
     constructor() {
-        // Default to now (ISO 8601) after hydration if no value was provided
+        // Default to now (ISO 8601 with local timezone offset) after hydration if no value was provided
         afterNextRender(() => {
             if (!this._hasExplicitWrite && this.value() === null) {
-                const nowIso = new Date().toISOString();
-                this.value.set(nowIso);
-                this._onChange(nowIso);
+                const nowFormatted = formatDateValue(new Date(), this.valueFormat());
+                this.value.set(nowFormatted);
+                this._onChange(nowFormatted);
             }
         });
 
@@ -264,8 +273,8 @@ export class PiTimePicker implements ControlValueAccessor, FormValueControl<stri
 
         if (event.ctrlKey || event.metaKey || event.altKey) return;
         if (ALLOWED_NAV_KEYS.has(event.key)) return;
-        if (/^\d$/.test(event.key)) return;
-        if (this.use12Hours() && /^[aApPmM ]$/.test(event.key)) return;
+        if (ISO_INPUT_KEY_REGEX.test(event.key)) return;
+        if (this.use12Hours() && MERIDIEM_KEY_REGEX.test(event.key)) return;
 
         event.preventDefault();
     }
@@ -273,6 +282,17 @@ export class PiTimePicker implements ControlValueAccessor, FormValueControl<stri
     protected onTimeInput(event: Event): void {
         if (this.isDisabled() || !this.allowInput()) return;
         const inputEl = event.target as HTMLInputElement;
+        if (inputEl.value.includes('-')) {
+            this.inputText.set(inputEl.value);
+            const parsed = parseIsoOrDate(inputEl.value);
+            if (parsed) {
+                this._syncDraftFromDate(parsed);
+                if (this.open()) {
+                    this._scrollAllColumns('smooth');
+                }
+            }
+            return;
+        }
         this._applyMaskedInput(inputEl, inputEl.value);
     }
 
@@ -300,10 +320,10 @@ export class PiTimePicker implements ControlValueAccessor, FormValueControl<stri
         const now = new Date();
         this._syncDraftFromDate(now);
         this._scrollAllColumns('smooth');
-        const iso = now.toISOString();
-        this.value.set(iso);
+        const formatted = formatDateValue(now, this.valueFormat());
+        this.value.set(formatted);
         this.inputText.set(this._formatDateForDisplay(now));
-        this._onChange(iso);
+        this._onChange(formatted);
         this._onTouched();
         this.touch.emit();
         this.open.set(false);
@@ -320,10 +340,10 @@ export class PiTimePicker implements ControlValueAccessor, FormValueControl<stri
             0
         );
 
-        const iso = next.toISOString();
-        this.value.set(iso);
+        const formatted = formatDateValue(next, this.valueFormat());
+        this.value.set(formatted);
         this.inputText.set(this._formatDateForDisplay(next));
-        this._onChange(iso);
+        this._onChange(formatted);
         this._onTouched();
         this.touch.emit();
         this.open.set(false);
@@ -361,29 +381,7 @@ export class PiTimePicker implements ControlValueAccessor, FormValueControl<stri
     }
 
     private _parseToDate(raw: string | null): Date | null {
-        if (!raw) return null;
-        const trimmed = raw.trim();
-        if (!trimmed) return null;
-
-        // Graceful support for legacy HH:mm:ss / hh:mm:ss AM|PM strings
-        const timeMatch = trimmed.match(/^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?(?:\s*(AM|PM))?$/i);
-        if (timeMatch) {
-            const now = new Date();
-            let h = Number.parseInt(timeMatch[1], 10);
-            const m = clampNumber(Number.parseInt(timeMatch[2], 10), 0, 59);
-            const s = timeMatch[3] ? clampNumber(Number.parseInt(timeMatch[3], 10), 0, 59) : 0;
-            if (timeMatch[4]) {
-                const isPm = timeMatch[4].toUpperCase() === 'PM';
-                h = (clampNumber(h, 1, 12) % 12) + (isPm ? 12 : 0);
-            } else {
-                h = clampNumber(h, 0, 23);
-            }
-            now.setHours(h, m, s, 0);
-            return now;
-        }
-
-        const parsed = new Date(trimmed);
-        return Number.isNaN(parsed.getTime()) ? null : parsed;
+        return parseTimePickerValue(raw);
     }
 
     private _formatDateForDisplay(d: Date): string {
@@ -417,7 +415,7 @@ export class PiTimePicker implements ControlValueAccessor, FormValueControl<stri
         const digits = raw.replace(/\D+/g, '').slice(0, 6);
         let meridiemMatch = '';
         if (is12h) {
-            const m = raw.match(/[aApP][mM]?/);
+            const m = raw.match(MERIDIEM_REGEX);
             if (m) {
                 meridiemMatch = m[0].toUpperCase().startsWith('P') ? 'PM' : 'AM';
             }
@@ -481,6 +479,21 @@ export class PiTimePicker implements ControlValueAccessor, FormValueControl<stri
             return;
         }
 
+        if (raw.includes('-')) {
+            const parsedIso = parseIsoOrDate(raw);
+            if (!parsedIso) {
+                const prev = this._parseToDate(this.value());
+                this.inputText.set(prev ? this._formatDateForDisplay(prev) : '');
+                return;
+            }
+            this._syncDraftFromDate(parsedIso);
+            const formattedIso = formatDateValue(parsedIso, this.valueFormat());
+            this.value.set(formattedIso);
+            this.inputText.set(this._formatDateForDisplay(parsedIso));
+            this._onChange(formattedIso);
+            return;
+        }
+
         const is12h = this.use12Hours();
         const digits = raw.replace(/\D+/g, '');
         if (digits.length === 0) {
@@ -505,7 +518,7 @@ export class PiTimePicker implements ControlValueAccessor, FormValueControl<stri
 
         let meridiem = this.draftMeridiem();
         if (is12h) {
-            const m = raw.match(/[aApP][mM]?/);
+            const m = raw.match(MERIDIEM_REGEX);
             if (m) {
                 meridiem = m[0].toUpperCase().startsWith('P') ? 'PM' : 'AM';
             }
@@ -520,10 +533,10 @@ export class PiTimePicker implements ControlValueAccessor, FormValueControl<stri
         const next = new Date(base.getTime());
         next.setHours(this._draftTo24Hour(), clampedMin, clampedSec, 0);
 
-        const iso = next.toISOString();
-        this.value.set(iso);
+        const formatted = formatDateValue(next, this.valueFormat());
+        this.value.set(formatted);
         this.inputText.set(this._formatDateForDisplay(next));
-        this._onChange(iso);
+        this._onChange(formatted);
     }
 
     private _scrollAllColumns(behavior: ScrollBehavior): void {

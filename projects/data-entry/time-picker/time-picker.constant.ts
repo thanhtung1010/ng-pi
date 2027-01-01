@@ -19,3 +19,8 @@ export const ALLOWED_NAV_KEYS = new Set([
 export const MINUTES_60 = rangeStrings(60);
 export const HOURS_24 = rangeStrings(24);
 export const HOURS_12 = rangeStrings(12, 1);
+
+export const LEGACY_TIME_REGEX = /^(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?(?:\s*(AM|PM))?$/i;
+export const MERIDIEM_REGEX = /[aApP][mM]?/;
+export const MERIDIEM_KEY_REGEX = /^[aApPmM ]$/;
+export const ISO_INPUT_KEY_REGEX = /^[\d:TtZz+\-. ]$/;

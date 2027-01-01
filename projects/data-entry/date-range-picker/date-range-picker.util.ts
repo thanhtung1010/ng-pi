@@ -1,27 +1,35 @@
-import { formatYmd } from '@ng-pi/base/utils';
+import {
+    PI_DATE_VALUE_FORMAT,
+    PiDateValueFormat,
+    formatDateValue,
+    formatYmd,
+    parseIsoOrDate,
+} from '@ng-pi/base/utils';
 import { IPiDateRangeCell } from './date-range-picker.types';
 
 export function parseYmd(
     iso: string | null | undefined
 ): { year: number; month: number; day: number } | null {
-    if (!iso) return null;
-    const trimmed = iso.trim();
-    const match = trimmed.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
-    if (!match) return null;
-    const year = Number(match[1]);
-    const month = Number(match[2]) - 1;
-    const day = Number(match[3]);
-    if (month < 0 || month > 11 || day < 1 || day > 31) return null;
-    const check = new Date(year, month, day);
-    if (check.getFullYear() !== year || check.getMonth() !== month || check.getDate() !== day) {
-        return null;
-    }
-    return { year, month, day };
+    const parsed = parseIsoOrDate(iso);
+    if (!parsed) return null;
+    return {
+        year: parsed.getFullYear(),
+        month: parsed.getMonth(),
+        day: parsed.getDate(),
+    };
 }
 
 export function normalizeIsoDate(iso: string | null | undefined): string | null {
     const parsed = parseYmd(iso);
     return parsed ? formatYmd(parsed.year, parsed.month, parsed.day) : null;
+}
+
+export function formatRangeDateValue(
+    raw: string | null | undefined,
+    valueFormat: PiDateValueFormat = PI_DATE_VALUE_FORMAT.ISO
+): string | null {
+    const parsed = parseIsoOrDate(raw);
+    return parsed ? formatDateValue(parsed, valueFormat) : null;
 }
 
 export function addMonths(year: number, month: number, delta: number): { year: number; month: number } {

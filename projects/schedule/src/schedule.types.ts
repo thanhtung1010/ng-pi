@@ -12,12 +12,13 @@ export function isPiScheduleView(value: unknown): value is PI_SCHEDULE_VIEW {
 
 export type PI_SCHEDULE_SLOT_DURATION = 30 | 60;
 export type PI_SCHEDULE_FIRST_DAY = 0 | 1;
+export type PiScheduleDateInput = Date | string;
 
 export interface IPiScheduleEvent<T = unknown> {
     readonly id: string;
     readonly title: string;
-    readonly start: Date;
-    readonly end: Date;
+    readonly start: PiScheduleDateInput;
+    readonly end: PiScheduleDateInput;
     readonly allDay?: boolean;
     readonly color?: string;
     readonly category?: string;
@@ -26,13 +27,13 @@ export interface IPiScheduleEvent<T = unknown> {
 }
 
 export interface IPiScheduleSlotClick {
-    readonly date: Date;
+    readonly date: string;
     readonly allDay: boolean;
 }
 
 export interface IPiScheduleRangeChange {
-    readonly start: Date;
-    readonly end: Date;
+    readonly start: string;
+    readonly end: string;
     readonly view: PI_SCHEDULE_VIEW;
 }
 

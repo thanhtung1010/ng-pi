@@ -17,7 +17,6 @@ import {
     NavigationEnd,
     NavigationError,
     NavigationStart,
-    RouteConfigLoadStart,
     Router,
     RouterLink,
     RouterOutlet,
@@ -39,7 +38,6 @@ import { IPiMenuItem, PI_MENU_ITEM_TYPES, PiMenu } from '@ng-pi/navigation/menu'
 import { PiTabPane, PiTabs } from '@ng-pi/navigation/tabs';
 import { IPiCommandGroup, IPiCommandItem, PiCommand } from '@ng-pi/command';
 import { filter, merge } from 'rxjs';
-import { routes } from '../../app.routes';
 import {
     DOCS_GUIDE_GROUPS,
     DOCS_NAV_CATEGORIES,
@@ -59,6 +57,8 @@ import {
     DOCS_CATEGORY_ICONS,
     DOCS_LANGUAGE_OPTIONS,
     DOCS_SHELL_FALLBACK_LABELS,
+    ROUTE_LOADER_HIDE_DELAY_MS,
+    ROUTE_LOADER_SAFETY_TIMEOUT_MS,
     SIDEBAR_EXPANDED_STORAGE_KEY,
 } from './docs-shell.constant';
 import { version as APP_VERSION } from '../../../../../../package.json';
@@ -364,8 +364,7 @@ export class DocsShellComponent {
     private _initialScrollDone = false;
     private _scrollTimer: ReturnType<typeof setTimeout> | null = null;
     private _routeLoaderTimer: ReturnType<typeof setTimeout> | null = null;
-    private _preloadTimer: ReturnType<typeof setTimeout> | null = null;
-    private _preloadIdleId: number | null = null;
+    private _routeLoaderSafetyTimer: ReturnType<typeof setTimeout> | null = null;
     private _rafHandle: number | null = null;
     private _desktopMediaQuery: MediaQueryList | null = null;
     private _desktopMediaListener: ((event: MediaQueryListEvent) => void) | null = null;
@@ -393,19 +392,9 @@ export class DocsShellComponent {
                 clearTimeout(this._routeLoaderTimer);
                 this._routeLoaderTimer = null;
             }
-            if (this._preloadTimer !== null) {
-                clearTimeout(this._preloadTimer);
-                this._preloadTimer = null;
-            }
-            if (
-                this._preloadIdleId !== null &&
-                typeof window !== 'undefined' &&
-                'cancelIdleCallback' in window
-            ) {
-                (window as Window & { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(
-                    this._preloadIdleId
-                );
-                this._preloadIdleId = null;
+            if (this._routeLoaderSafetyTimer !== null) {
+                clearTimeout(this._routeLoaderSafetyTimer);
+                this._routeLoaderSafetyTimer = null;
             }
             if (this._rafHandle !== null && typeof cancelAnimationFrame === 'function') {
                 cancelAnimationFrame(this._rafHandle);
@@ -429,7 +418,6 @@ export class DocsShellComponent {
             }
 
             this._initialScrollDone = true;
-            this._scheduleRoutePreload();
             const restored = this._restoreExpandedCategories();
             const autoExpanded = this._expandCategoryForUrl(this._router.url);
             if (restored || autoExpanded) {
@@ -442,15 +430,20 @@ export class DocsShellComponent {
         this._router.events
             .pipe(takeUntilDestroyed(this._destroyRef))
             .subscribe((event) => {
-                if (
-                    event instanceof NavigationStart ||
-                    event instanceof RouteConfigLoadStart
-                ) {
+                if (event instanceof NavigationStart) {
                     if (this._routeLoaderTimer !== null) {
                         clearTimeout(this._routeLoaderTimer);
                         this._routeLoaderTimer = null;
                     }
+                    if (this._routeLoaderSafetyTimer !== null) {
+                        clearTimeout(this._routeLoaderSafetyTimer);
+                        this._routeLoaderSafetyTimer = null;
+                    }
                     this.isRouteLoading.set(true);
+                    this._routeLoaderSafetyTimer = setTimeout(() => {
+                        this._routeLoaderSafetyTimer = null;
+                        this.isRouteLoading.set(false);
+                    }, ROUTE_LOADER_SAFETY_TIMEOUT_MS);
                     return;
                 }
 
@@ -459,13 +452,17 @@ export class DocsShellComponent {
                     event instanceof NavigationCancel ||
                     event instanceof NavigationError
                 ) {
+                    if (this._routeLoaderSafetyTimer !== null) {
+                        clearTimeout(this._routeLoaderSafetyTimer);
+                        this._routeLoaderSafetyTimer = null;
+                    }
                     if (this._routeLoaderTimer !== null) {
                         clearTimeout(this._routeLoaderTimer);
                     }
                     this._routeLoaderTimer = setTimeout(() => {
                         this._routeLoaderTimer = null;
                         this.isRouteLoading.set(false);
-                    }, 180);
+                    }, ROUTE_LOADER_HIDE_DELAY_MS);
                 }
             });
 
@@ -702,50 +699,6 @@ export class DocsShellComponent {
             }
         }
         return null;
-    }
-
-    private _scheduleRoutePreload(): void {
-        if (!isPlatformBrowser(this._platformId)) return;
-        const loaders = routes
-            .map((r) => r.loadComponent)
-            .filter((fn): fn is NonNullable<typeof fn> => typeof fn === 'function');
-        if (loaders.length === 0) return;
-
-        let index = 0;
-        const runBatch = (): void => {
-            this._preloadIdleId = null;
-            const end = Math.min(index + 3, loaders.length);
-            for (; index < end; index++) {
-                try {
-                    void loaders[index]();
-                } catch {
-                    // Ignore speculative preload failures.
-                }
-            }
-            if (index < loaders.length) {
-                scheduleNext();
-            }
-        };
-
-        const scheduleNext = (): void => {
-            if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-                this._preloadIdleId = (
-                    window as Window & {
-                        requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number;
-                    }
-                ).requestIdleCallback(runBatch, { timeout: 2000 });
-            } else {
-                this._preloadTimer = setTimeout(() => {
-                    this._preloadTimer = null;
-                    runBatch();
-                }, 150);
-            }
-        };
-
-        this._preloadTimer = setTimeout(() => {
-            this._preloadTimer = null;
-            scheduleNext();
-        }, 1200);
     }
 
     private _normalizePath(url: string): string {

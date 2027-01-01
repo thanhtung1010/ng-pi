@@ -20,12 +20,13 @@ import { PiTimePicker } from '@ng-pi/data-entry/time-picker';
 
 @Component({
     selector: 'app-time-picker-example',
-    standalone: true,
     imports: [PiTimePicker],
     template: \`
         <pi-time-picker [(value)]="time24" />
         <pi-time-picker use12Hours [(value)]="time12" />
         <pi-time-picker [allowInput]="false" [(value)]="selectOnlyTime" />
+        <!-- Opt in to calendar date-only (YYYY-MM-DD) emission: -->
+        <!-- <pi-time-picker valueFormat="date" [(value)]="time24" /> -->
     \`,
 })
 export class TimePickerExampleComponent {
@@ -35,7 +36,8 @@ export class TimePickerExampleComponent {
 }`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [
-        { name: 'value', kind: 'model', type: 'string | null', defaultValue: 'new Date().toISOString()', description: 'DATA_ENTRY.TIME_PICKER.API.VALUE' },
+        { name: 'value', kind: 'model', type: 'string | null', defaultValue: 'YYYY-MM-DDTHH:mm:ss±HH:mm', description: 'DATA_ENTRY.TIME_PICKER.API.VALUE' },
+        { name: 'valueFormat', kind: 'input', type: "'iso' | 'date'", defaultValue: "'iso'", description: 'DATA_ENTRY.TIME_PICKER.API.VALUE_FORMAT' },
         { name: 'use12Hours', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_ENTRY.TIME_PICKER.API.USE_12_HOURS' },
         { name: 'allowInput', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'DATA_ENTRY.TIME_PICKER.API.ALLOW_INPUT' },
         { name: 'size', kind: 'input', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", description: 'DATA_ENTRY.TIME_PICKER.API.SIZE' },

@@ -17,3 +17,6 @@ export const SHORT_MONTHS = [
     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
     'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
 ] as const;
+
+export const DMY_SLASH_REGEX = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/;
+export const DATE_FORMAT_TOKEN_REGEX = /YYYY|YY|MMM|MM|M|DD|D/g;

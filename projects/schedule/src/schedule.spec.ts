@@ -1,6 +1,13 @@
 import { TestBed } from '@angular/core/testing';
+import { formatIsoWithOffset } from '@ng-pi/base/utils';
 import { PiSchedule } from './schedule';
-import { IPiScheduleEvent } from './schedule.types';
+import {
+    IPiScheduleEvent,
+    IPiScheduleRangeChange,
+    IPiScheduleSlotClick,
+} from './schedule.types';
+
+const ISO_OFFSET_REGEX = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/;
 
 function makeEvent(
     id: string,
@@ -31,6 +38,74 @@ describe('PiSchedule', () => {
 
         expect(fixture.componentInstance).toBeTruthy();
         expect(fixture.nativeElement.querySelectorAll('.pi-schedule-day-col').length).toBe(7);
+    });
+
+    it('should accept full ISO 8601 and YYYY-MM-DD inputs and emit full ISO 8601 with offset by default', () => {
+        const fixture = TestBed.createComponent(PiSchedule);
+        const ranges: IPiScheduleRangeChange[] = [];
+        const slots: IPiScheduleSlotClick[] = [];
+        fixture.componentInstance.rangeChange.subscribe((r) => ranges.push(r));
+        fixture.componentInstance.slotClick.subscribe((s) => slots.push(s));
+
+        const startIso = formatIsoWithOffset(new Date(2026, 4, 13, 10, 0, 0));
+        const endIso = formatIsoWithOffset(new Date(2026, 4, 13, 12, 0, 0));
+        fixture.componentRef.setInput('date', '2026-05-13');
+        fixture.componentRef.setInput('events', [
+            {
+                id: 'iso-1',
+                title: 'ISO Event',
+                start: startIso,
+                end: endIso,
+            },
+        ]);
+        fixture.detectChanges();
+
+        expect(fixture.nativeElement.querySelectorAll('.pi-schedule-event').length).toBe(1);
+        expect(ranges.length).toBeGreaterThan(0);
+        const latestRange = ranges[ranges.length - 1];
+        expect(latestRange.start).toMatch(ISO_OFFSET_REGEX);
+        expect(latestRange.end).toMatch(ISO_OFFSET_REGEX);
+
+        // Click a slot and verify full ISO 8601 Date-Time emission
+        const firstSlot = fixture.nativeElement.querySelector(
+            '.pi-schedule-slot'
+        ) as HTMLElement;
+        firstSlot.click();
+        fixture.detectChanges();
+        expect(slots.length).toBe(1);
+        expect(slots[0].date).toMatch(ISO_OFFSET_REGEX);
+        expect(slots[0].allDay).toBe(false);
+
+        // Navigating emits full ISO 8601 date string on model
+        const nextBtn = fixture.nativeElement.querySelectorAll(
+            '.pi-schedule-icon-btn'
+        )[1] as HTMLButtonElement;
+        nextBtn.click();
+        fixture.detectChanges();
+        expect(fixture.componentInstance.date()).toMatch(ISO_OFFSET_REGEX);
+    });
+
+    it('should emit calendar YYYY-MM-DD when valueFormat is date', () => {
+        const fixture = TestBed.createComponent(PiSchedule);
+        const ranges: IPiScheduleRangeChange[] = [];
+        const slots: IPiScheduleSlotClick[] = [];
+        fixture.componentInstance.rangeChange.subscribe((r) => ranges.push(r));
+        fixture.componentInstance.slotClick.subscribe((s) => slots.push(s));
+
+        fixture.componentRef.setInput('valueFormat', 'date');
+        fixture.componentRef.setInput('date', '2026-05-13T09:00:00+07:00');
+        fixture.detectChanges();
+
+        const latestRange = ranges[ranges.length - 1];
+        expect(latestRange.start).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(latestRange.end).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+
+        const firstSlot = fixture.nativeElement.querySelector(
+            '.pi-schedule-slot'
+        ) as HTMLElement;
+        firstSlot.click();
+        fixture.detectChanges();
+        expect(slots[0].date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     });
 
     it('should partition overlapping events side-by-side in week view', () => {

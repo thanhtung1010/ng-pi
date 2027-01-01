@@ -22,10 +22,15 @@ import {
     PiSignalValidationError,
     providePiFormControlBridge,
 } from '@ng-pi/data-entry/form';
-import { formatYmd } from '@ng-pi/base/utils';
+import {
+    PI_DATE_VALUE_FORMAT,
+    PiDateValueFormat,
+    formatDateValue,
+    formatYmd,
+    hasIsoTimeComponent,
+} from '@ng-pi/base/utils';
 import {
     MONTHS,
-    SIZE_CLASSES,
     WEEKDAYS,
 } from './date-picker.constant';
 import {
@@ -35,9 +40,9 @@ import {
     PI_DATE_PICKER_SIZE,
 } from './date-picker.types';
 import {
-    buildIsoFromYmd,
-    formatDateWithPattern,
+    buildDateValueFromYmd,
     formatDisplayFromRaw,
+    formatRawToValueFormat,
     parseToDate,
     toLocalYmd,
 } from './date-picker.util';
@@ -67,6 +72,7 @@ export class PiDatePicker
 
     readonly mode = input<PI_DATE_PICKER_MODE>('single');
     readonly value = model<string | IPiDateRange | null>(null);
+    readonly valueFormat = input<PiDateValueFormat>(PI_DATE_VALUE_FORMAT.ISO);
     readonly placeholder = input<string>('YYYY-MM-DD');
     readonly format = input<string>('YYYY-MM-DD');
     readonly allowInput = input(true, { transform: booleanAttribute });
@@ -349,7 +355,15 @@ export class PiDatePicker
 
     protected selectPreset(preset: IPiDatePreset): void {
         if (this.isDisabled()) return;
-        this._commit(preset.value);
+        const fmt = this.valueFormat();
+        if (typeof preset.value === 'string') {
+            this._commit(formatRawToValueFormat(preset.value, fmt) ?? preset.value);
+        } else {
+            this._commit({
+                start: formatRawToValueFormat(preset.value.start, fmt) ?? preset.value.start,
+                end: formatRawToValueFormat(preset.value.end, fmt) ?? preset.value.end,
+            });
+        }
         this.open.set(false);
     }
 
@@ -403,9 +417,10 @@ export class PiDatePicker
 
     protected selectDay(ymd: string): void {
         if (!ymd || this.isDateDisabled(ymd)) return;
+        const fmt = this.valueFormat();
         if (this.mode() === 'single') {
             const existing = typeof this.value() === 'string' ? (this.value() as string) : null;
-            this._commit(buildIsoFromYmd(ymd, existing));
+            this._commit(buildDateValueFromYmd(ymd, existing, fmt));
             this.open.set(false);
             return;
         }
@@ -416,17 +431,17 @@ export class PiDatePicker
         const startYmd = toLocalYmd(range.start);
 
         if (!startYmd || (startYmd && range.end)) {
-            this._commit({ start: buildIsoFromYmd(ymd, range.start), end: null });
+            this._commit({ start: buildDateValueFromYmd(ymd, range.start, fmt), end: null });
         } else if (ymd < startYmd) {
             this._commit({
-                start: buildIsoFromYmd(ymd, null),
-                end: buildIsoFromYmd(startYmd, range.start),
+                start: buildDateValueFromYmd(ymd, null, fmt),
+                end: buildDateValueFromYmd(startYmd, range.start, fmt),
             });
             this.open.set(false);
         } else {
             this._commit({
-                start: buildIsoFromYmd(startYmd, range.start),
-                end: buildIsoFromYmd(ymd, range.end),
+                start: buildDateValueFromYmd(startYmd, range.start, fmt),
+                end: buildDateValueFromYmd(ymd, range.end, fmt),
             });
             this.open.set(false);
         }
@@ -438,13 +453,23 @@ export class PiDatePicker
             this._commit(null);
             return;
         }
-        const ymd = toLocalYmd(raw, this.format());
-        if (!ymd) {
+        const parsed = parseToDate(raw, this.format());
+        if (!parsed) {
             this.inputText.set(this.displayText());
             return;
         }
-        const existing = typeof this.value() === 'string' ? (this.value() as string) : null;
-        this._commit(buildIsoFromYmd(ymd, existing));
+        const ymd = formatYmd(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+        if (this.isDateDisabled(ymd)) {
+            this.inputText.set(this.displayText());
+            return;
+        }
+        const fmt = this.valueFormat();
+        if (hasIsoTimeComponent(raw)) {
+            this._commit(formatDateValue(parsed, fmt));
+        } else {
+            const existing = typeof this.value() === 'string' ? (this.value() as string) : null;
+            this._commit(buildDateValueFromYmd(ymd, existing, fmt));
+        }
         this._syncCalendarViewFromValue();
     }
 

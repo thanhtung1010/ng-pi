@@ -799,27 +799,29 @@
         },
         "DATE_PICKER": {
             "TITLE": "Date Picker (Chọn ngày)",
-            "DESC": "Ô chọn ngày 40px mặc định trống (null), phát chuỗi chuẩn ISO 8601 với chế độ chọn đơn, chỉ chọn và khoảng ngày.",
+            "DESC": "Ô chọn ngày 40px mặc định trống (null), phát chuỗi ISO 8601 đầy đủ kèm múi giờ địa phương (YYYY-MM-DDTHH:mm:ss±HH:mm) và chấp nhận cả ISO 8601 lẫn YYYY-MM-DD.",
             "BASIC_TITLE": "Chọn ngày đơn, Chỉ chọn & Khoảng ngày",
-            "BASIC_DESC": "Nhập trực tiếp YYYY-MM-DD hoặc chọn từ lịch thả xuống.",
+            "BASIC_DESC": "Nhập trực tiếp YYYY-MM-DD hoặc ISO 8601, hoặc chọn từ lịch thả xuống. Ô nhập hiển thị gọn gàng trong khi giá trị phát ra là ISO 8601 đầy đủ.",
             "API": {
                 "MODE": "Chọn một ngày đơn hoặc khoảng ngày bắt đầu/kết thúc.",
-                "VALUE": "Chuỗi ISO 8601 hoặc khoảng ngày (mặc định null; hỗ trợ CVA).",
-                "FORMAT": "Mẫu định dạng hiển thị (vd. DD/MM/YYYY, MMM D, YYYY); đầu ra vẫn là ISO 8601.",
-                "ALLOW_INPUT": "Cho phép gõ YYYY-MM-DD ở chế độ đơn; đặt false để chỉ chọn từ lịch.",
+                "VALUE": "Giá trị liên kết phát chuỗi ISO 8601 kèm múi giờ (YYYY-MM-DDTHH:mm:ss±HH:mm) theo mặc định; chấp nhận cả ISO 8601 và YYYY-MM-DD (hỗ trợ CVA + Signal Forms).",
+                "VALUE_FORMAT": "Định dạng giá trị phát ra: 'iso' phát chuỗi ISO 8601 đầy đủ kèm múi giờ địa phương (YYYY-MM-DDTHH:mm:ss±HH:mm); 'date' phát ngày lịch YYYY-MM-DD.",
+                "FORMAT": "Mẫu định dạng hiển thị (vd. YYYY-MM-DD, DD/MM/YYYY, MMM D, YYYY); đầu ra tuân theo valueFormat.",
+                "ALLOW_INPUT": "Cho phép gõ YYYY-MM-DD hoặc ISO 8601 ở chế độ đơn; đặt false để chỉ chọn từ lịch.",
                 "SIZE": "Chiều cao ô chọn (32px, 36px hoặc 40px).",
                 "DISABLED": "Vô hiệu hóa tương tác."
             }
         },
         "TIME_PICKER": {
             "TITLE": "Time Picker (Chọn giờ)",
-            "DESC": "Ô chọn giờ 40px mặc định theo giờ hiện tại (ISO 8601), cuộn cột tự động, hỗ trợ gõ phím có mặt nạ và chế độ chỉ chọn.",
+            "DESC": "Ô chọn giờ 40px mặc định theo giờ hiện tại chuẩn ISO 8601 kèm múi giờ địa phương (YYYY-MM-DDTHH:mm:ss±HH:mm), cuộn cột tự động, hỗ trợ gõ phím có mặt nạ và chế độ chỉ chọn.",
             "BASIC_TITLE": "Chọn giờ 24h, 12h & Chỉ chọn",
-            "BASIC_DESC": "Gõ giờ trực tiếp (tự chèn ':') hoặc đặt [allowInput]='false' để chỉ chọn từ danh sách.",
+            "BASIC_DESC": "Gõ giờ trực tiếp (tự chèn ':') hoặc ISO 8601, hoặc đặt [allowInput]='false' để chỉ chọn từ danh sách.",
             "API": {
-                "VALUE": "Chuỗi thời gian ISO 8601 (mặc định giờ hiện tại khi khởi tạo; hỗ trợ CVA).",
+                "VALUE": "Chuỗi thời gian ISO 8601 kèm múi giờ (YYYY-MM-DDTHH:mm:ss±HH:mm, mặc định giờ hiện tại khi khởi tạo; hỗ trợ CVA + Signal Forms).",
+                "VALUE_FORMAT": "Định dạng giá trị phát ra: 'iso' phát chuỗi ISO 8601 đầy đủ kèm múi giờ địa phương (YYYY-MM-DDTHH:mm:ss±HH:mm); 'date' phát ngày lịch YYYY-MM-DD.",
                 "USE_12_HOURS": "Bật cột AM/PM và định dạng 12 giờ.",
-                "ALLOW_INPUT": "Cho phép gõ phím trực tiếp với tự động chèn dấu ':'; đặt false để chỉ chọn.",
+                "ALLOW_INPUT": "Cho phép gõ phím trực tiếp với tự động chèn dấu ':' hoặc chuỗi ISO 8601; đặt false để chỉ chọn.",
                 "SIZE": "Chiều cao ô chọn (32px, 36px hoặc 40px).",
                 "DISABLED": "Vô hiệu hóa tương tác."
             }

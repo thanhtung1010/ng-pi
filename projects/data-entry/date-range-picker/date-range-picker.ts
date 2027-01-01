@@ -18,7 +18,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiOverlayService } from '@ng-pi/base/overlay';
-import { formatYmd } from '@ng-pi/base/utils';
+import { PI_DATE_VALUE_FORMAT, PiDateValueFormat, formatYmd } from '@ng-pi/base/utils';
 import {
     PI_FORM_FIELD_CONTEXT,
     PiSignalValidationError,
@@ -38,6 +38,7 @@ import {
 import {
     addMonths,
     buildMonthGrid,
+    formatRangeDateValue,
     isIsoDateDisabled,
     normalizeIsoDate,
     parseYmd,
@@ -67,6 +68,7 @@ export class PiDateRangePicker
     private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
 
     readonly value = model<IPiDateRangeValue | null>(null);
+    readonly valueFormat = input<PiDateValueFormat>(PI_DATE_VALUE_FORMAT.ISO);
     readonly startPlaceholder = input<string>('YYYY-MM-DD');
     readonly endPlaceholder = input<string>('YYYY-MM-DD');
     readonly editable = input(true, { transform: booleanAttribute });
@@ -140,8 +142,8 @@ export class PiDateRangePicker
     protected readonly normalizedMinDate = computed(() => normalizeIsoDate(this.minDate()));
     protected readonly normalizedMaxDate = computed(() => normalizeIsoDate(this.maxDate()));
 
-    protected readonly startText = computed(() => this.value()?.start ?? '');
-    protected readonly endText = computed(() => this.value()?.end ?? '');
+    protected readonly startText = computed(() => normalizeIsoDate(this.value()?.start) ?? '');
+    protected readonly endText = computed(() => normalizeIsoDate(this.value()?.end) ?? '');
     protected readonly hasValue = computed(() =>
         Boolean(this.startText() || this.endText() || this.startInputText() || this.endInputText())
     );
@@ -243,8 +245,8 @@ export class PiDateRangePicker
     constructor() {
         effect(() => {
             const current = this.value();
-            const s = current?.start ?? null;
-            const e = current?.end ?? null;
+            const s = normalizeIsoDate(current?.start);
+            const e = normalizeIsoDate(current?.end);
             this.draftStart.set(s);
             this.draftEnd.set(e);
             this.startInputText.set(s ?? '');
@@ -290,17 +292,20 @@ export class PiDateRangePicker
     }
 
     writeValue(value: IPiDateRangeValue | null): void {
+        const fmt = this.valueFormat();
         const next = value
             ? {
-                  start: normalizeIsoDate(value.start) ?? value.start ?? null,
-                  end: normalizeIsoDate(value.end) ?? value.end ?? null,
+                  start: formatRangeDateValue(value.start, fmt) ?? value.start ?? null,
+                  end: formatRangeDateValue(value.end, fmt) ?? value.end ?? null,
               }
             : null;
+        const startYmd = normalizeIsoDate(next?.start);
+        const endYmd = normalizeIsoDate(next?.end);
         this.value.set(next);
-        this.draftStart.set(next?.start ?? null);
-        this.draftEnd.set(next?.end ?? null);
-        this.startInputText.set(next?.start ?? '');
-        this.endInputText.set(next?.end ?? '');
+        this.draftStart.set(startYmd);
+        this.draftEnd.set(endYmd);
+        this.startInputText.set(startYmd ?? '');
+        this.endInputText.set(endYmd ?? '');
         this.startInputInvalid.set(false);
         this.endInputInvalid.set(false);
         this.hoverIso.set(null);
@@ -330,10 +335,12 @@ export class PiDateRangePicker
     protected openPanel(): void {
         if (this.isDisabled() || this.open()) return;
         const current = this.value();
-        this.draftStart.set(current?.start ?? null);
-        this.draftEnd.set(current?.end ?? null);
+        const startYmd = normalizeIsoDate(current?.start);
+        const endYmd = normalizeIsoDate(current?.end);
+        this.draftStart.set(startYmd);
+        this.draftEnd.set(endYmd);
         this.hoverIso.set(null);
-        this._syncPanelsToRange(current?.start ?? null, current?.end ?? null);
+        this._syncPanelsToRange(startYmd, endYmd);
         this.open.set(true);
     }
 
@@ -499,15 +506,21 @@ export class PiDateRangePicker
             return;
         }
 
-        const ordered: IPiDateRangeValue =
+        const orderedYmd =
             cell.iso < start
                 ? { start: cell.iso, end: start }
                 : { start, end: cell.iso };
 
-        this.draftStart.set(ordered.start);
-        this.draftEnd.set(ordered.end);
-        this.startInputText.set(ordered.start ?? '');
-        this.endInputText.set(ordered.end ?? '');
+        const fmt = this.valueFormat();
+        const ordered: IPiDateRangeValue = {
+            start: formatRangeDateValue(orderedYmd.start, fmt),
+            end: formatRangeDateValue(orderedYmd.end, fmt),
+        };
+
+        this.draftStart.set(orderedYmd.start);
+        this.draftEnd.set(orderedYmd.end);
+        this.startInputText.set(orderedYmd.start);
+        this.endInputText.set(orderedYmd.end);
         this.startInputInvalid.set(false);
         this.endInputInvalid.set(false);
         this._commit(ordered);
@@ -528,22 +541,26 @@ export class PiDateRangePicker
             return;
         }
 
-        const ordered: IPiDateRangeValue =
-            normStart && normEnd && normStart > normEnd
-                ? { start: normEnd, end: normStart }
-                : {
-                      start: normStart ?? preset.value.start,
-                      end: normEnd ?? preset.value.end,
-                  };
+        const swapped = Boolean(normStart && normEnd && normStart > normEnd);
+        const orderedStartYmd = swapped ? normEnd : normStart;
+        const orderedEndYmd = swapped ? normStart : normEnd;
+        const rawStart = swapped ? preset.value.end : preset.value.start;
+        const rawEnd = swapped ? preset.value.start : preset.value.end;
+        const fmt = this.valueFormat();
 
-        this.draftStart.set(ordered.start);
-        this.draftEnd.set(ordered.end);
-        this.startInputText.set(ordered.start ?? '');
-        this.endInputText.set(ordered.end ?? '');
+        const ordered: IPiDateRangeValue = {
+            start: formatRangeDateValue(rawStart, fmt) ?? rawStart,
+            end: formatRangeDateValue(rawEnd, fmt) ?? rawEnd,
+        };
+
+        this.draftStart.set(orderedStartYmd);
+        this.draftEnd.set(orderedEndYmd);
+        this.startInputText.set(orderedStartYmd ?? '');
+        this.endInputText.set(orderedEndYmd ?? '');
         this.startInputInvalid.set(false);
         this.endInputInvalid.set(false);
         this.hoverIso.set(null);
-        this._syncPanelsToRange(ordered.start, ordered.end);
+        this._syncPanelsToRange(orderedStartYmd, orderedEndYmd);
         this._commit(ordered);
         this.close(false);
     }
@@ -621,6 +638,9 @@ export class PiDateRangePicker
         if (this.isDisabled()) return;
         const raw = (field === 'start' ? this.startInputText() : this.endInputText()).trim();
         const current = this.value();
+        const currentStartYmd = normalizeIsoDate(current?.start);
+        const currentEndYmd = normalizeIsoDate(current?.end);
+        const fmt = this.valueFormat();
 
         if (!raw) {
             if (field === 'start') {
@@ -630,14 +650,27 @@ export class PiDateRangePicker
                 this.endInputInvalid.set(false);
                 this.draftEnd.set(null);
             }
-            const nextStart = this.draftStart();
-            const nextEnd = this.draftEnd();
-            if (!nextStart && !nextEnd) {
+            const nextStartYmd = this.draftStart();
+            const nextEndYmd = this.draftEnd();
+            if (!nextStartYmd && !nextEndYmd) {
                 if (current !== null) {
                     this._commit(null);
                 }
             } else {
-                this._commit({ start: nextStart, end: nextEnd });
+                this._commit({
+                    start: nextStartYmd
+                        ? formatRangeDateValue(
+                              nextStartYmd === currentStartYmd ? current?.start : nextStartYmd,
+                              fmt
+                          )
+                        : null,
+                    end: nextEndYmd
+                        ? formatRangeDateValue(
+                              nextEndYmd === currentEndYmd ? current?.end : nextEndYmd,
+                              fmt
+                          )
+                        : null,
+                });
             }
             return;
         }
@@ -654,17 +687,17 @@ export class PiDateRangePicker
 
         if (!normalized || disabled) {
             if (field === 'start') {
-                const reverted = current?.start ?? '';
+                const reverted = currentStartYmd ?? '';
                 this.startInputInvalid.set(true);
                 this.startInputText.set(reverted);
-                this.draftStart.set(current?.start ?? null);
+                this.draftStart.set(currentStartYmd);
                 const el = this.startInputRef()?.nativeElement;
                 if (el) el.value = reverted;
             } else {
-                const reverted = current?.end ?? '';
+                const reverted = currentEndYmd ?? '';
                 this.endInputInvalid.set(true);
                 this.endInputText.set(reverted);
-                this.draftEnd.set(current?.end ?? null);
+                this.draftEnd.set(currentEndYmd);
                 const el = this.endInputRef()?.nativeElement;
                 if (el) el.value = reverted;
             }
@@ -673,18 +706,33 @@ export class PiDateRangePicker
             return;
         }
 
-        const nextStart = field === 'start' ? normalized : (this.draftStart() ?? current?.start ?? null);
-        const nextEnd = field === 'end' ? normalized : (this.draftEnd() ?? current?.end ?? null);
+        const nextStartYmd = field === 'start' ? normalized : (this.draftStart() ?? currentStartYmd);
+        const nextEndYmd = field === 'end' ? normalized : (this.draftEnd() ?? currentEndYmd);
+        const rawStart =
+            field === 'start'
+                ? raw
+                : nextStartYmd === currentStartYmd
+                  ? (current?.start ?? nextStartYmd)
+                  : nextStartYmd;
+        const rawEnd =
+            field === 'end'
+                ? raw
+                : nextEndYmd === currentEndYmd
+                  ? (current?.end ?? nextEndYmd)
+                  : nextEndYmd;
 
-        const ordered: IPiDateRangeValue =
-            nextStart && nextEnd && nextStart > nextEnd
-                ? { start: nextEnd, end: nextStart }
-                : { start: nextStart, end: nextEnd };
+        const swapped = Boolean(nextStartYmd && nextEndYmd && nextStartYmd > nextEndYmd);
+        const orderedStartYmd = swapped ? nextEndYmd : nextStartYmd;
+        const orderedEndYmd = swapped ? nextStartYmd : nextEndYmd;
+        const ordered: IPiDateRangeValue = {
+            start: formatRangeDateValue(swapped ? rawEnd : rawStart, fmt),
+            end: formatRangeDateValue(swapped ? rawStart : rawEnd, fmt),
+        };
 
-        this.draftStart.set(ordered.start);
-        this.draftEnd.set(ordered.end);
-        this.startInputText.set(ordered.start ?? '');
-        this.endInputText.set(ordered.end ?? '');
+        this.draftStart.set(orderedStartYmd);
+        this.draftEnd.set(orderedEndYmd);
+        this.startInputText.set(orderedStartYmd ?? '');
+        this.endInputText.set(orderedEndYmd ?? '');
         this.startInputInvalid.set(false);
         this.endInputInvalid.set(false);
 

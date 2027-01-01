@@ -3,8 +3,13 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { FormField, disabled as formDisabled, form, required } from '@angular/forms/signals';
 import { PiOverlayService } from '@ng-pi/base/overlay';
+import { formatIsoWithOffset } from '@ng-pi/base/utils';
 import { PiDateRangePicker } from './date-range-picker';
 import { IPiDateRangePreset, IPiDateRangeValue } from './date-range-picker.types';
+
+function isoMidnight(year: number, month: number, day: number): string {
+    return formatIsoWithOffset(new Date(year, month - 1, day, 0, 0, 0, 0));
+}
 
 function getTrigger(fixture: ComponentFixture<unknown>): HTMLElement {
     return fixture.nativeElement.querySelector('.pi-date-range-trigger') as HTMLElement;
@@ -118,8 +123,25 @@ describe('PiDateRangePicker', () => {
         expect(sepEl.textContent?.trim()).toBe('to');
     });
 
-    it('should normalize non-padded ISO dates to YYYY-MM-DD in writeValue', () => {
+    it('should normalize non-padded dates to full ISO 8601 by default while keeping YYYY-MM-DD display', () => {
         const fixture = TestBed.createComponent(PiDateRangePicker);
+        fixture.componentInstance.writeValue({ start: '2026/5/3', end: '2026-5-9' });
+        fixture.detectChanges();
+
+        expect(fixture.componentInstance.value()).toEqual({
+            start: isoMidnight(2026, 5, 3),
+            end: isoMidnight(2026, 5, 9),
+        });
+        const inputs = fixture.nativeElement.querySelectorAll(
+            'input.pi-date-range-input'
+        ) as NodeListOf<HTMLInputElement>;
+        expect(inputs[0].value).toBe('2026-05-03');
+        expect(inputs[1].value).toBe('2026-05-09');
+    });
+
+    it('should emit calendar YYYY-MM-DD when valueFormat is date', () => {
+        const fixture = TestBed.createComponent(PiDateRangePicker);
+        fixture.componentRef.setInput('valueFormat', 'date');
         fixture.componentInstance.writeValue({ start: '2026/5/3', end: '2026-5-9' });
         fixture.detectChanges();
 
@@ -127,11 +149,46 @@ describe('PiDateRangePicker', () => {
             start: '2026-05-03',
             end: '2026-05-09',
         });
-        const inputs = fixture.nativeElement.querySelectorAll(
-            'input.pi-date-range-input'
-        ) as NodeListOf<HTMLInputElement>;
-        expect(inputs[0].value).toBe('2026-05-03');
-        expect(inputs[1].value).toBe('2026-05-09');
+
+        getTrigger(fixture).click();
+        fixture.detectChanges();
+        getInMonthCell(fixture, '2026-05-10')!.click();
+        fixture.detectChanges();
+        getInMonthCell(fixture, '2026-05-20')!.click();
+        fixture.detectChanges();
+
+        expect(fixture.componentInstance.value()).toEqual({
+            start: '2026-05-10',
+            end: '2026-05-20',
+        });
+    });
+
+    it('should parse full ISO 8601 strings with offset or Z in value, minDate, maxDate, and manual input', () => {
+        const fixture = TestBed.createComponent(PiDateRangePicker);
+        fixture.componentRef.setInput('minDate', '2027-01-01T00:00:00+07:00');
+        fixture.componentRef.setInput('maxDate', '2027-01-31T23:59:59+07:00');
+        fixture.componentInstance.writeValue({
+            start: '2027-01-02T00:25:00+07:00',
+            end: '2027-01-10T17:25:00.000Z',
+        });
+        fixture.detectChanges();
+
+        expect(fixture.componentInstance.value()).toEqual({
+            start: formatIsoWithOffset(new Date('2027-01-02T00:25:00+07:00')),
+            end: formatIsoWithOffset(new Date('2027-01-10T17:25:00.000Z')),
+        });
+
+        const [startInput] = Array.from(
+            fixture.nativeElement.querySelectorAll('input.pi-date-range-input')
+        ) as HTMLInputElement[];
+        startInput.value = '2027-01-05T08:15:00+07:00';
+        startInput.dispatchEvent(new Event('input'));
+        startInput.dispatchEvent(new Event('blur'));
+        fixture.detectChanges();
+
+        expect(fixture.componentInstance.value()?.start).toBe(
+            formatIsoWithOffset(new Date('2027-01-05T08:15:00+07:00'))
+        );
     });
 
     it('should render start and end dates in editable inputs after writeValue', () => {
@@ -207,8 +264,8 @@ describe('PiDateRangePicker', () => {
         fixture.detectChanges();
 
         expect(fixture.componentInstance.value()).toEqual({
-            start: '2026-06-15',
-            end: '2026-06-25',
+            start: isoMidnight(2026, 6, 15),
+            end: isoMidnight(2026, 6, 25),
         });
 
         // Invalid date reverts on blur without corrupting value
@@ -217,8 +274,8 @@ describe('PiDateRangePicker', () => {
         endInput.dispatchEvent(new Event('blur'));
         fixture.detectChanges();
         expect(fixture.componentInstance.value()).toEqual({
-            start: '2026-06-15',
-            end: '2026-06-25',
+            start: isoMidnight(2026, 6, 15),
+            end: isoMidnight(2026, 6, 25),
         });
         expect(endInput.value).toBe('2026-06-25');
     });
@@ -244,12 +301,13 @@ describe('PiDateRangePicker', () => {
         getInMonthCell(fixture, '2026-06-05')!.click();
         fixture.detectChanges();
 
-        expect(fixture.componentInstance.value()).toEqual({
-            start: '2026-05-20',
-            end: '2026-06-05',
-        });
+        const expected = {
+            start: isoMidnight(2026, 5, 20),
+            end: isoMidnight(2026, 6, 5),
+        };
+        expect(fixture.componentInstance.value()).toEqual(expected);
         expect(rangeSpy).toHaveBeenCalledTimes(1);
-        expect(rangeSpy).toHaveBeenCalledWith({ start: '2026-05-20', end: '2026-06-05' });
+        expect(rangeSpy).toHaveBeenCalledWith(expected);
         expect(touchSpy).toHaveBeenCalledTimes(1);
         expect(getPanel(fixture)).toBeNull();
     });
@@ -269,11 +327,12 @@ describe('PiDateRangePicker', () => {
         getInMonthCell(fixture, '2026-05-10')!.click();
         fixture.detectChanges();
 
-        expect(fixture.componentInstance.value()).toEqual({
-            start: '2026-05-10',
-            end: '2026-05-25',
-        });
-        expect(rangeSpy).toHaveBeenCalledWith({ start: '2026-05-10', end: '2026-05-25' });
+        const expected = {
+            start: isoMidnight(2026, 5, 10),
+            end: isoMidnight(2026, 5, 25),
+        };
+        expect(fixture.componentInstance.value()).toEqual(expected);
+        expect(rangeSpy).toHaveBeenCalledWith(expected);
     });
 
     it('should support single-day range selection when clicking the same date twice', () => {
@@ -291,8 +350,8 @@ describe('PiDateRangePicker', () => {
         fixture.detectChanges();
 
         expect(fixture.componentInstance.value()).toEqual({
-            start: '2026-05-15',
-            end: '2026-05-15',
+            start: isoMidnight(2026, 5, 15),
+            end: isoMidnight(2026, 5, 15),
         });
         expect(getPanel(fixture)).toBeNull();
     });
@@ -376,8 +435,8 @@ describe('PiDateRangePicker', () => {
         presetBtns[1].click();
         fixture.detectChanges();
         expect(fixture.componentInstance.value()).toEqual({
-            start: '2026-05-12',
-            end: '2026-05-18',
+            start: isoMidnight(2026, 5, 12),
+            end: isoMidnight(2026, 5, 18),
         });
         expect(getPanel(fixture)).toBeNull();
 
@@ -418,8 +477,8 @@ describe('PiDateRangePicker', () => {
         customDisabled.click();
         fixture.detectChanges();
         expect(fixture.componentInstance.value()).toEqual({
-            start: '2026-05-12',
-            end: '2026-05-14',
+            start: isoMidnight(2026, 5, 12),
+            end: isoMidnight(2026, 5, 14),
         });
     });
 
@@ -515,8 +574,8 @@ describe('PiDateRangePicker', () => {
         fixture.detectChanges();
         expect(getPanel(fixture)).toBeNull();
         expect(fixture.componentInstance.value()).toEqual({
-            start: '2026-05-12',
-            end: '2026-05-18',
+            start: isoMidnight(2026, 5, 12),
+            end: isoMidnight(2026, 5, 18),
         });
     });
 
@@ -558,7 +617,10 @@ describe('PiDateRangePicker', () => {
         (fixture.nativeElement.querySelector('.pi-date-range-preset-btn') as HTMLButtonElement).click();
         fixture.detectChanges();
 
-        expect(host.ctrl.value).toEqual({ start: '2026-05-04', end: '2026-05-15' });
+        expect(host.ctrl.value).toEqual({
+            start: isoMidnight(2026, 5, 4),
+            end: isoMidnight(2026, 5, 15),
+        });
         expect(host.ctrl.touched).toBe(true);
 
         // Disable via FormControl
@@ -587,8 +649,12 @@ describe('PiDateRangePicker', () => {
         getInMonthCell(fixture, '2026-05-09')!.click();
         fixture.detectChanges();
 
-        expect(host.model().range).toEqual({ start: '2026-05-03', end: '2026-05-09' });
-        expect(host.rangeForm.range().value()).toEqual({ start: '2026-05-03', end: '2026-05-09' });
+        const expected = {
+            start: isoMidnight(2026, 5, 3),
+            end: isoMidnight(2026, 5, 9),
+        };
+        expect(host.model().range).toEqual(expected);
+        expect(host.rangeForm.range().value()).toEqual(expected);
         expect(host.rangeForm.range().touched()).toBe(true);
 
         // Clear updates signal form value to null and triggers required validation

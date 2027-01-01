@@ -1,10 +1,15 @@
-import { startOfDay } from '@ng-pi/base/utils';
+import { parseIsoOrDate, startOfDay } from '@ng-pi/base/utils';
 import { DEFAULT_EVENT_COLOR } from './schedule.constant';
 import {
     IPiScheduleEvent,
     IPiSchedulePositionedEvent,
     PI_SCHEDULE_FIRST_DAY,
+    PiScheduleDateInput,
 } from './schedule.types';
+
+export function toScheduleDate(value: PiScheduleDateInput | null | undefined): Date {
+    return parseIsoOrDate(value) ?? new Date();
+}
 
 export function addDays(d: Date, days: number): Date {
     return new Date(d.getFullYear(), d.getMonth(), d.getDate() + days);
@@ -30,16 +35,18 @@ export function formatHour(hour: number, minute: number): string {
 
 export function formatEventTimeRange(ev: IPiScheduleEvent): string {
     if (ev.allDay) return 'All day';
-    const sh = formatHour(ev.start.getHours(), ev.start.getMinutes());
-    const eh = formatHour(ev.end.getHours(), ev.end.getMinutes());
+    const start = toScheduleDate(ev.start);
+    const end = toScheduleDate(ev.end);
+    const sh = formatHour(start.getHours(), start.getMinutes());
+    const eh = formatHour(end.getHours(), end.getMinutes());
     return `${sh} – ${eh}`;
 }
 
 export function eventOverlapsDay(ev: IPiScheduleEvent, day: Date): boolean {
     const dStart = startOfDay(day).getTime();
     const dEnd = addDays(day, 1).getTime();
-    const eStart = ev.start.getTime();
-    const eEnd = ev.end.getTime();
+    const eStart = toScheduleDate(ev.start).getTime();
+    const eEnd = toScheduleDate(ev.end).getTime();
     if (eEnd <= eStart) {
         return eStart >= dStart && eStart < dEnd;
     }
@@ -67,8 +74,10 @@ export function layoutTimedEventsForDay(
     const entries: IEntry[] = [];
     for (const ev of events) {
         if (ev.allDay || !eventOverlapsDay(ev, day)) continue;
-        const clampedStartMs = Math.max(ev.start.getTime(), dStart.getTime());
-        const clampedEndMs = Math.min(ev.end.getTime(), dEnd.getTime());
+        const evStart = toScheduleDate(ev.start);
+        const evEnd = toScheduleDate(ev.end);
+        const clampedStartMs = Math.max(evStart.getTime(), dStart.getTime());
+        const clampedEndMs = Math.min(evEnd.getTime(), dEnd.getTime());
         const sDate = new Date(clampedStartMs);
         const eDate = new Date(clampedEndMs);
         const rawStart = sDate.getHours() * 60 + sDate.getMinutes();

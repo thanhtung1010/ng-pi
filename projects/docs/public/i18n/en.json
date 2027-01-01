@@ -799,27 +799,29 @@
         },
         "DATE_PICKER": {
             "TITLE": "Date Picker",
-            "DESC": "40px date trigger defaulting to blank (null), emitting ISO 8601 strings across single, select-only, and range modes.",
+            "DESC": "40px date trigger defaulting to blank (null), emitting full ISO 8601 Date-Time strings with local timezone offset (YYYY-MM-DDTHH:mm:ss±HH:mm) by default while accepting both full ISO 8601 and YYYY-MM-DD inputs.",
             "BASIC_TITLE": "Single, Select-Only & Range Selection",
-            "BASIC_DESC": "Type YYYY-MM-DD or pick from the floating calendar popover.",
+            "BASIC_DESC": "Type YYYY-MM-DD or full ISO 8601, or pick from the floating calendar popover. Visible display stays readable while bound values emit full ISO 8601 timestamps.",
             "API": {
                 "MODE": "Single date or start/end range selection.",
-                "VALUE": "Bound ISO 8601 timestamp string or range (blank null by default; supports CVA).",
-                "FORMAT": "Display format pattern (e.g. DD/MM/YYYY, MMM D, YYYY); output remains ISO 8601.",
-                "ALLOW_INPUT": "Allows typing YYYY-MM-DD directly in single mode; set false for select-only.",
+                "VALUE": "Bound value emitting full ISO 8601 Date-Time with local timezone offset (YYYY-MM-DDTHH:mm:ss±HH:mm) by default; accepts both full ISO 8601 and YYYY-MM-DD (supports CVA + Signal Forms).",
+                "VALUE_FORMAT": "Emitted value format: 'iso' emits full ISO 8601 Date-Time with local timezone offset (YYYY-MM-DDTHH:mm:ss±HH:mm); 'date' emits calendar YYYY-MM-DD.",
+                "FORMAT": "Display format pattern (e.g. YYYY-MM-DD, DD/MM/YYYY, MMM D, YYYY); emitted value follows valueFormat.",
+                "ALLOW_INPUT": "Allows typing YYYY-MM-DD or full ISO 8601 directly in single mode; set false for select-only.",
                 "SIZE": "Trigger height (32px, 36px, or 40px).",
                 "DISABLED": "Disables interaction."
             }
         },
         "TIME_PICKER": {
             "TITLE": "Time Picker",
-            "DESC": "40px time trigger defaulting to current time (ISO 8601), with auto-scrolled columns, masked keyboard input, and select-only mode.",
+            "DESC": "40px time trigger defaulting to current time as full ISO 8601 Date-Time with local timezone offset (YYYY-MM-DDTHH:mm:ss±HH:mm), with auto-scrolled columns, masked keyboard input, and select-only mode.",
             "BASIC_TITLE": "24-Hour, 12-Hour & Select-Only Pickers",
-            "BASIC_DESC": "Type a time directly (auto-inserts ':') or set [allowInput]='false' for select-only mode.",
+            "BASIC_DESC": "Type a time directly (auto-inserts ':') or full ISO 8601, or set [allowInput]='false' for select-only mode.",
             "API": {
-                "VALUE": "ISO 8601 timestamp string (defaults to current time on mount; supports CVA).",
+                "VALUE": "Bound value emitting full ISO 8601 Date-Time with local timezone offset (YYYY-MM-DDTHH:mm:ss±HH:mm) by default (defaults to current time on mount; supports CVA + Signal Forms).",
+                "VALUE_FORMAT": "Emitted value format: 'iso' emits full ISO 8601 Date-Time with local timezone offset (YYYY-MM-DDTHH:mm:ss±HH:mm); 'date' emits calendar YYYY-MM-DD.",
                 "USE_12_HOURS": "Enables 12-hour AM/PM column and formatting.",
-                "ALLOW_INPUT": "Allows direct keyboard input with auto-colon masking; set false for select-only mode.",
+                "ALLOW_INPUT": "Allows direct keyboard input with auto-colon masking or full ISO 8601 input; set false for select-only mode.",
                 "SIZE": "Trigger height (32px, 36px, or 40px).",
                 "DISABLED": "Disables interaction."
             }
