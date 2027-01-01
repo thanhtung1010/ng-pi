@@ -1,6 +1,6 @@
 {
     "name": "@ng-pi/rate",
-    "version": "0.0.1",
+    "version": "1.12.1",
     "description": "Star rating input component for @ng-pi.",
     "license": "MIT",
     "repository": {
@@ -27,16 +27,16 @@
         "@angular/common": ">=22.0.0",
         "@angular/core": ">=22.0.0",
         "@angular/forms": ">=22.0.0",
-        "@ng-pi/base": "^0.0.1",
-        "@ng-pi/data-entry": "^0.0.1"
+        "@ng-pi/base": "^1.12.1",
+        "@ng-pi/data-entry": "^1.12.1"
     },
     "exports": {
-      "./rate.css": {
-        "default": "./styles/rate.css"
-      },
-      "./styles/rate.css": {
-        "default": "./styles/rate.css"
-      },
-      ".": "./src/index.ts"
+        "./rate.css": {
+            "default": "./styles/rate.css"
+        },
+        "./styles/rate.css": {
+            "default": "./styles/rate.css"
+        },
+        ".": "./src/index.ts"
     }
 }

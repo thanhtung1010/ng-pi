@@ -1,6 +1,6 @@
 {
     "name": "@ng-pi/editor",
-    "version": "0.0.1",
+    "version": "1.12.1",
     "description": "Rich text editor component (HTML/JSON output, built-in HTML sanitizer) for @ng-pi.",
     "license": "MIT",
     "repository": {
@@ -28,16 +28,16 @@
         "@angular/common": ">=22.0.0",
         "@angular/core": ">=22.0.0",
         "@angular/forms": ">=22.0.0",
-        "@ng-pi/base": "^0.0.1",
-        "@ng-pi/data-entry": "^0.0.1"
+        "@ng-pi/base": "^1.12.1",
+        "@ng-pi/data-entry": "^1.12.1"
     },
     "exports": {
-      "./editor.css": {
-        "default": "./styles/editor.css"
-      },
-      "./styles/editor.css": {
-        "default": "./styles/editor.css"
-      },
-      ".": "./src/index.ts"
+        "./editor.css": {
+            "default": "./styles/editor.css"
+        },
+        "./styles/editor.css": {
+            "default": "./styles/editor.css"
+        },
+        ".": "./src/index.ts"
     }
 }

@@ -1,6 +1,6 @@
 {
     "name": "@ng-pi/signal",
-    "version": "0.0.1",
+    "version": "1.12.1",
     "description": "Signal-first reactive array and object state utilities for Angular 21+ (@ng-pi).",
     "license": "MIT",
     "repository": {

@@ -1,6 +1,6 @@
 {
     "name": "@ng-pi/otp-input",
-    "version": "0.0.1",
+    "version": "1.12.1",
     "description": "One-time passcode (OTP) input component for @ng-pi.",
     "license": "MIT",
     "repository": {
@@ -27,16 +27,16 @@
         "@angular/common": ">=22.0.0",
         "@angular/core": ">=22.0.0",
         "@angular/forms": ">=22.0.0",
-        "@ng-pi/base": "^0.0.1",
-        "@ng-pi/data-entry": "^0.0.1"
+        "@ng-pi/base": "^1.12.1",
+        "@ng-pi/data-entry": "^1.12.1"
     },
     "exports": {
-      "./otp-input.css": {
-        "default": "./styles/otp-input.css"
-      },
-      "./styles/otp-input.css": {
-        "default": "./styles/otp-input.css"
-      },
-      ".": "./src/index.ts"
+        "./otp-input.css": {
+            "default": "./styles/otp-input.css"
+        },
+        "./styles/otp-input.css": {
+            "default": "./styles/otp-input.css"
+        },
+        ".": "./src/index.ts"
     }
 }

@@ -1,6 +1,6 @@
 {
     "name": "@ng-pi/data-display",
-    "version": "0.0.1",
+    "version": "1.12.1",
     "description": "Data display components (avatar, badge, card, collapse, descriptions, pagination, popover, segmented, table, tag, timeline, tooltip, tree, tree-svg) for @ng-pi.",
     "license": "MIT",
     "repository": {
@@ -27,135 +27,135 @@
         "@angular/common": ">=22.0.0",
         "@angular/core": ">=22.0.0",
         "@angular/forms": ">=22.0.0",
-        "@ng-pi/base": "^0.0.1",
-        "@ng-pi/data-entry": "^0.0.1"
+        "@ng-pi/base": "^1.12.1",
+        "@ng-pi/data-entry": "^1.12.1"
     },
     "exports": {
-      "./data-display.css": {
-        "default": "./styles/data-display.css"
-      },
-      "./styles/data-display.css": {
-        "default": "./styles/data-display.css"
-      },
-      "./avatar.css": {
-        "default": "./styles/components/avatar.css"
-      },
-      "./styles/components/avatar.css": {
-        "default": "./styles/components/avatar.css"
-      },
-      "./badge.css": {
-        "default": "./styles/components/badge.css"
-      },
-      "./styles/components/badge.css": {
-        "default": "./styles/components/badge.css"
-      },
-      "./card.css": {
-        "default": "./styles/components/card.css"
-      },
-      "./styles/components/card.css": {
-        "default": "./styles/components/card.css"
-      },
-      "./collapse.css": {
-        "default": "./styles/components/collapse.css"
-      },
-      "./styles/components/collapse.css": {
-        "default": "./styles/components/collapse.css"
-      },
-      "./descriptions.css": {
-        "default": "./styles/components/descriptions.css"
-      },
-      "./styles/components/descriptions.css": {
-        "default": "./styles/components/descriptions.css"
-      },
-      "./pagination.css": {
-        "default": "./styles/components/pagination.css"
-      },
-      "./styles/components/pagination.css": {
-        "default": "./styles/components/pagination.css"
-      },
-      "./popover.css": {
-        "default": "./styles/components/popover.css"
-      },
-      "./styles/components/popover.css": {
-        "default": "./styles/components/popover.css"
-      },
-      "./segmented.css": {
-        "default": "./styles/components/segmented.css"
-      },
-      "./styles/components/segmented.css": {
-        "default": "./styles/components/segmented.css"
-      },
-      "./table.css": {
-        "default": "./styles/components/table.css"
-      },
-      "./styles/components/table.css": {
-        "default": "./styles/components/table.css"
-      },
-      "./tag.css": {
-        "default": "./styles/components/tag.css"
-      },
-      "./styles/components/tag.css": {
-        "default": "./styles/components/tag.css"
-      },
-      "./timeline.css": {
-        "default": "./styles/components/timeline.css"
-      },
-      "./styles/components/timeline.css": {
-        "default": "./styles/components/timeline.css"
-      },
-      "./tooltip.css": {
-        "default": "./styles/components/tooltip.css"
-      },
-      "./styles/components/tooltip.css": {
-        "default": "./styles/components/tooltip.css"
-      },
-      "./tree.css": {
-        "default": "./styles/components/tree.css"
-      },
-      "./styles/components/tree.css": {
-        "default": "./styles/components/tree.css"
-      },
-      "./tree-svg.css": {
-        "default": "./styles/components/tree-svg.css"
-      },
-      "./styles/components/tree-svg.css": {
-        "default": "./styles/components/tree-svg.css"
-      },
-      "./statistic.css": {
-        "default": "./styles/components/statistic.css"
-      },
-      "./styles/components/statistic.css": {
-        "default": "./styles/components/statistic.css"
-      },
-      "./image.css": {
-        "default": "./styles/components/image.css"
-      },
-      "./styles/components/image.css": {
-        "default": "./styles/components/image.css"
-      },
-      "./carousel.css": {
-        "default": "./styles/components/carousel.css"
-      },
-      "./styles/components/carousel.css": {
-        "default": "./styles/components/carousel.css"
-      },
-      ".": "./src/index.ts",
-      "./avatar": "./avatar/index.ts",
-      "./badge": "./badge/index.ts",
-      "./card": "./card/index.ts",
-      "./carousel": "./carousel/index.ts",
-      "./collapse": "./collapse/index.ts",
-      "./descriptions": "./descriptions/index.ts",
-      "./image": "./image/index.ts",
-      "./pagination": "./pagination/index.ts",
-      "./popover": "./popover/index.ts",
-      "./segmented": "./segmented/index.ts",
-      "./statistic": "./statistic/index.ts",
-      "./table": "./table/index.ts",
-      "./tag": "./tag/index.ts",
-      "./timeline": "./timeline/index.ts",
-      "./tooltip": "./tooltip/index.ts",
-      "./tree": "./tree/index.ts",
-      "./tree-svg": "./tree-svg/index.ts"
+        "./data-display.css": {
+            "default": "./styles/data-display.css"
+        },
+        "./styles/data-display.css": {
+            "default": "./styles/data-display.css"
+        },
+        "./avatar.css": {
+            "default": "./styles/components/avatar.css"
+        },
+        "./styles/components/avatar.css": {
+            "default": "./styles/components/avatar.css"
+        },
+        "./badge.css": {
+            "default": "./styles/components/badge.css"
+        },
+        "./styles/components/badge.css": {
+            "default": "./styles/components/badge.css"
+        },
+        "./card.css": {
+            "default": "./styles/components/card.css"
+        },
+        "./styles/components/card.css": {
+            "default": "./styles/components/card.css"
+        },
+        "./collapse.css": {
+            "default": "./styles/components/collapse.css"
+        },
+        "./styles/components/collapse.css": {
+            "default": "./styles/components/collapse.css"
+        },
+        "./descriptions.css": {
+            "default": "./styles/components/descriptions.css"
+        },
+        "./styles/components/descriptions.css": {
+            "default": "./styles/components/descriptions.css"
+        },
+        "./pagination.css": {
+            "default": "./styles/components/pagination.css"
+        },
+        "./styles/components/pagination.css": {
+            "default": "./styles/components/pagination.css"
+        },
+        "./popover.css": {
+            "default": "./styles/components/popover.css"
+        },
+        "./styles/components/popover.css": {
+            "default": "./styles/components/popover.css"
+        },
+        "./segmented.css": {
+            "default": "./styles/components/segmented.css"
+        },
+        "./styles/components/segmented.css": {
+            "default": "./styles/components/segmented.css"
+        },
+        "./table.css": {
+            "default": "./styles/components/table.css"
+        },
+        "./styles/components/table.css": {
+            "default": "./styles/components/table.css"
+        },
+        "./tag.css": {
+            "default": "./styles/components/tag.css"
+        },
+        "./styles/components/tag.css": {
+            "default": "./styles/components/tag.css"
+        },
+        "./timeline.css": {
+            "default": "./styles/components/timeline.css"
+        },
+        "./styles/components/timeline.css": {
+            "default": "./styles/components/timeline.css"
+        },
+        "./tooltip.css": {
+            "default": "./styles/components/tooltip.css"
+        },
+        "./styles/components/tooltip.css": {
+            "default": "./styles/components/tooltip.css"
+        },
+        "./tree.css": {
+            "default": "./styles/components/tree.css"
+        },
+        "./styles/components/tree.css": {
+            "default": "./styles/components/tree.css"
+        },
+        "./tree-svg.css": {
+            "default": "./styles/components/tree-svg.css"
+        },
+        "./styles/components/tree-svg.css": {
+            "default": "./styles/components/tree-svg.css"
+        },
+        "./statistic.css": {
+            "default": "./styles/components/statistic.css"
+        },
+        "./styles/components/statistic.css": {
+            "default": "./styles/components/statistic.css"
+        },
+        "./image.css": {
+            "default": "./styles/components/image.css"
+        },
+        "./styles/components/image.css": {
+            "default": "./styles/components/image.css"
+        },
+        "./carousel.css": {
+            "default": "./styles/components/carousel.css"
+        },
+        "./styles/components/carousel.css": {
+            "default": "./styles/components/carousel.css"
+        },
+        ".": "./src/index.ts",
+        "./avatar": "./avatar/index.ts",
+        "./badge": "./badge/index.ts",
+        "./card": "./card/index.ts",
+        "./carousel": "./carousel/index.ts",
+        "./collapse": "./collapse/index.ts",
+        "./descriptions": "./descriptions/index.ts",
+        "./image": "./image/index.ts",
+        "./pagination": "./pagination/index.ts",
+        "./popover": "./popover/index.ts",
+        "./segmented": "./segmented/index.ts",
+        "./statistic": "./statistic/index.ts",
+        "./table": "./table/index.ts",
+        "./tag": "./tag/index.ts",
+        "./timeline": "./timeline/index.ts",
+        "./tooltip": "./tooltip/index.ts",
+        "./tree": "./tree/index.ts",
+        "./tree-svg": "./tree-svg/index.ts"
     }
 }

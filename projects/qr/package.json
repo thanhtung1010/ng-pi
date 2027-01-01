@@ -1,6 +1,6 @@
 {
     "name": "@ng-pi/qr",
-    "version": "0.0.1",
+    "version": "1.12.1",
     "description": "Zero-dependency ISO/IEC 18004 QR Code component for @ng-pi.",
     "license": "MIT",
     "repository": {
@@ -26,15 +26,15 @@
     "peerDependencies": {
         "@angular/common": ">=22.0.0",
         "@angular/core": ">=22.0.0",
-        "@ng-pi/base": "^0.0.1"
+        "@ng-pi/base": "^1.12.1"
     },
     "exports": {
-      "./qr.css": {
-        "default": "./styles/qr.css"
-      },
-      "./styles/qr.css": {
-        "default": "./styles/qr.css"
-      },
-      ".": "./src/index.ts"
+        "./qr.css": {
+            "default": "./styles/qr.css"
+        },
+        "./styles/qr.css": {
+            "default": "./styles/qr.css"
+        },
+        ".": "./src/index.ts"
     }
 }

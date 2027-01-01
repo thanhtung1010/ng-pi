@@ -1,6 +1,6 @@
 {
     "name": "@ng-pi/navigation",
-    "version": "0.0.1",
+    "version": "1.12.1",
     "description": "Navigation components (anchor, breadcrumb, dropdown, float-button, menu, page-header, tabs) for @ng-pi.",
     "license": "MIT",
     "repository": {
@@ -26,71 +26,71 @@
         "@angular/aria": ">=22.0.0",
         "@angular/common": ">=22.0.0",
         "@angular/core": ">=22.0.0",
-        "@ng-pi/base": "^0.0.1"
+        "@ng-pi/base": "^1.12.1"
     },
     "exports": {
-      "./navigation.css": {
-        "default": "./styles/navigation.css"
-      },
-      "./styles/navigation.css": {
-        "default": "./styles/navigation.css"
-      },
-      "./anchor.css": {
-        "default": "./styles/components/anchor.css"
-      },
-      "./styles/components/anchor.css": {
-        "default": "./styles/components/anchor.css"
-      },
-      "./breadcrumb.css": {
-        "default": "./styles/components/breadcrumb.css"
-      },
-      "./styles/components/breadcrumb.css": {
-        "default": "./styles/components/breadcrumb.css"
-      },
-      "./dropdown.css": {
-        "default": "./styles/components/dropdown.css"
-      },
-      "./styles/components/dropdown.css": {
-        "default": "./styles/components/dropdown.css"
-      },
-      "./float-button.css": {
-        "default": "./styles/components/float-button.css"
-      },
-      "./styles/components/float-button.css": {
-        "default": "./styles/components/float-button.css"
-      },
-      "./menu.css": {
-        "default": "./styles/components/menu.css"
-      },
-      "./styles/components/menu.css": {
-        "default": "./styles/components/menu.css"
-      },
-      "./page-header.css": {
-        "default": "./styles/components/page-header.css"
-      },
-      "./styles/components/page-header.css": {
-        "default": "./styles/components/page-header.css"
-      },
-      "./tabs.css": {
-        "default": "./styles/components/tabs.css"
-      },
-      "./styles/components/tabs.css": {
-        "default": "./styles/components/tabs.css"
-      },
-      "./context-menu.css": {
-        "default": "./styles/components/context-menu.css"
-      },
-      "./styles/components/context-menu.css": {
-        "default": "./styles/components/context-menu.css"
-      },
-      ".": "./src/index.ts",
-      "./anchor": "./anchor/index.ts",
-      "./breadcrumb": "./breadcrumb/index.ts",
-      "./context-menu": "./context-menu/index.ts",
-      "./dropdown": "./dropdown/index.ts",
-      "./float-button": "./float-button/index.ts",
-      "./menu": "./menu/index.ts",
-      "./page-header": "./page-header/index.ts",
-      "./tabs": "./tabs/index.ts"
+        "./navigation.css": {
+            "default": "./styles/navigation.css"
+        },
+        "./styles/navigation.css": {
+            "default": "./styles/navigation.css"
+        },
+        "./anchor.css": {
+            "default": "./styles/components/anchor.css"
+        },
+        "./styles/components/anchor.css": {
+            "default": "./styles/components/anchor.css"
+        },
+        "./breadcrumb.css": {
+            "default": "./styles/components/breadcrumb.css"
+        },
+        "./styles/components/breadcrumb.css": {
+            "default": "./styles/components/breadcrumb.css"
+        },
+        "./dropdown.css": {
+            "default": "./styles/components/dropdown.css"
+        },
+        "./styles/components/dropdown.css": {
+            "default": "./styles/components/dropdown.css"
+        },
+        "./float-button.css": {
+            "default": "./styles/components/float-button.css"
+        },
+        "./styles/components/float-button.css": {
+            "default": "./styles/components/float-button.css"
+        },
+        "./menu.css": {
+            "default": "./styles/components/menu.css"
+        },
+        "./styles/components/menu.css": {
+            "default": "./styles/components/menu.css"
+        },
+        "./page-header.css": {
+            "default": "./styles/components/page-header.css"
+        },
+        "./styles/components/page-header.css": {
+            "default": "./styles/components/page-header.css"
+        },
+        "./tabs.css": {
+            "default": "./styles/components/tabs.css"
+        },
+        "./styles/components/tabs.css": {
+            "default": "./styles/components/tabs.css"
+        },
+        "./context-menu.css": {
+            "default": "./styles/components/context-menu.css"
+        },
+        "./styles/components/context-menu.css": {
+            "default": "./styles/components/context-menu.css"
+        },
+        ".": "./src/index.ts",
+        "./anchor": "./anchor/index.ts",
+        "./breadcrumb": "./breadcrumb/index.ts",
+        "./context-menu": "./context-menu/index.ts",
+        "./dropdown": "./dropdown/index.ts",
+        "./float-button": "./float-button/index.ts",
+        "./menu": "./menu/index.ts",
+        "./page-header": "./page-header/index.ts",
+        "./tabs": "./tabs/index.ts"
     }
 }

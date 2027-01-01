@@ -1,6 +1,6 @@
 {
     "name": "@ng-pi/data-entry",
-    "version": "0.0.1",
+    "version": "1.12.1",
     "description": "Data entry components (input, textarea, form, input-number, checkbox, radio, switch, select, date-picker, time-picker, upload, steps) for @ng-pi.",
     "license": "MIT",
     "repository": {
@@ -27,156 +27,156 @@
         "@angular/common": ">=22.0.0",
         "@angular/core": ">=22.0.0",
         "@angular/forms": ">=22.0.0",
-        "@ng-pi/base": "^0.0.1"
+        "@ng-pi/base": "^1.12.1"
     },
     "exports": {
-      "./data-entry.css": {
-        "default": "./styles/data-entry.css"
-      },
-      "./styles/data-entry.css": {
-        "default": "./styles/data-entry.css"
-      },
-      "./checkbox.css": {
-        "default": "./styles/components/checkbox.css"
-      },
-      "./styles/components/checkbox.css": {
-        "default": "./styles/components/checkbox.css"
-      },
-      "./date-picker.css": {
-        "default": "./styles/components/date-picker.css"
-      },
-      "./styles/components/date-picker.css": {
-        "default": "./styles/components/date-picker.css"
-      },
-      "./form.css": {
-        "default": "./styles/components/form.css"
-      },
-      "./styles/components/form.css": {
-        "default": "./styles/components/form.css"
-      },
-      "./input.css": {
-        "default": "./styles/components/input.css"
-      },
-      "./styles/components/input.css": {
-        "default": "./styles/components/input.css"
-      },
-      "./input-number.css": {
-        "default": "./styles/components/input-number.css"
-      },
-      "./styles/components/input-number.css": {
-        "default": "./styles/components/input-number.css"
-      },
-      "./radio.css": {
-        "default": "./styles/components/radio.css"
-      },
-      "./styles/components/radio.css": {
-        "default": "./styles/components/radio.css"
-      },
-      "./select.css": {
-        "default": "./styles/components/select.css"
-      },
-      "./styles/components/select.css": {
-        "default": "./styles/components/select.css"
-      },
-      "./steps.css": {
-        "default": "./styles/components/steps.css"
-      },
-      "./styles/components/steps.css": {
-        "default": "./styles/components/steps.css"
-      },
-      "./switch.css": {
-        "default": "./styles/components/switch.css"
-      },
-      "./styles/components/switch.css": {
-        "default": "./styles/components/switch.css"
-      },
-      "./textarea.css": {
-        "default": "./styles/components/textarea.css"
-      },
-      "./styles/components/textarea.css": {
-        "default": "./styles/components/textarea.css"
-      },
-      "./time-picker.css": {
-        "default": "./styles/components/time-picker.css"
-      },
-      "./styles/components/time-picker.css": {
-        "default": "./styles/components/time-picker.css"
-      },
-      "./upload.css": {
-        "default": "./styles/components/upload.css"
-      },
-      "./styles/components/upload.css": {
-        "default": "./styles/components/upload.css"
-      },
-      "./slider.css": {
-        "default": "./styles/components/slider.css"
-      },
-      "./styles/components/slider.css": {
-        "default": "./styles/components/slider.css"
-      },
-      "./autocomplete.css": {
-        "default": "./styles/components/autocomplete.css"
-      },
-      "./styles/components/autocomplete.css": {
-        "default": "./styles/components/autocomplete.css"
-      },
-      "./cascader.css": {
-        "default": "./styles/components/cascader.css"
-      },
-      "./styles/components/cascader.css": {
-        "default": "./styles/components/cascader.css"
-      },
-      "./tree-select.css": {
-        "default": "./styles/components/tree-select.css"
-      },
-      "./styles/components/tree-select.css": {
-        "default": "./styles/components/tree-select.css"
-      },
-      "./date-range-picker.css": {
-        "default": "./styles/components/date-range-picker.css"
-      },
-      "./styles/components/date-range-picker.css": {
-        "default": "./styles/components/date-range-picker.css"
-      },
-      "./color-picker.css": {
-        "default": "./styles/components/color-picker.css"
-      },
-      "./styles/components/color-picker.css": {
-        "default": "./styles/components/color-picker.css"
-      },
-      "./mention.css": {
-        "default": "./styles/components/mention.css"
-      },
-      "./styles/components/mention.css": {
-        "default": "./styles/components/mention.css"
-      },
-      "./tag-input.css": {
-        "default": "./styles/components/tag-input.css"
-      },
-      "./styles/components/tag-input.css": {
-        "default": "./styles/components/tag-input.css"
-      },
-      ".": "./src/index.ts",
-      "./autocomplete": "./autocomplete/index.ts",
-      "./cascader": "./cascader/index.ts",
-      "./checkbox": "./checkbox/index.ts",
-      "./color-picker": "./color-picker/index.ts",
-      "./currency": "./currency/index.ts",
-      "./date-picker": "./date-picker/index.ts",
-      "./date-range-picker": "./date-range-picker/index.ts",
-      "./form": "./form/index.ts",
-      "./input": "./input/index.ts",
-      "./input-number": "./input-number/index.ts",
-      "./mention": "./mention/index.ts",
-      "./radio": "./radio/index.ts",
-      "./select": "./select/index.ts",
-      "./slider": "./slider/index.ts",
-      "./steps": "./steps/index.ts",
-      "./switch": "./switch/index.ts",
-      "./tag-input": "./tag-input/index.ts",
-      "./textarea": "./textarea/index.ts",
-      "./time-picker": "./time-picker/index.ts",
-      "./tree-select": "./tree-select/index.ts",
-      "./upload": "./upload/index.ts"
+        "./data-entry.css": {
+            "default": "./styles/data-entry.css"
+        },
+        "./styles/data-entry.css": {
+            "default": "./styles/data-entry.css"
+        },
+        "./checkbox.css": {
+            "default": "./styles/components/checkbox.css"
+        },
+        "./styles/components/checkbox.css": {
+            "default": "./styles/components/checkbox.css"
+        },
+        "./date-picker.css": {
+            "default": "./styles/components/date-picker.css"
+        },
+        "./styles/components/date-picker.css": {
+            "default": "./styles/components/date-picker.css"
+        },
+        "./form.css": {
+            "default": "./styles/components/form.css"
+        },
+        "./styles/components/form.css": {
+            "default": "./styles/components/form.css"
+        },
+        "./input.css": {
+            "default": "./styles/components/input.css"
+        },
+        "./styles/components/input.css": {
+            "default": "./styles/components/input.css"
+        },
+        "./input-number.css": {
+            "default": "./styles/components/input-number.css"
+        },
+        "./styles/components/input-number.css": {
+            "default": "./styles/components/input-number.css"
+        },
+        "./radio.css": {
+            "default": "./styles/components/radio.css"
+        },
+        "./styles/components/radio.css": {
+            "default": "./styles/components/radio.css"
+        },
+        "./select.css": {
+            "default": "./styles/components/select.css"
+        },
+        "./styles/components/select.css": {
+            "default": "./styles/components/select.css"
+        },
+        "./steps.css": {
+            "default": "./styles/components/steps.css"
+        },
+        "./styles/components/steps.css": {
+            "default": "./styles/components/steps.css"
+        },
+        "./switch.css": {
+            "default": "./styles/components/switch.css"
+        },
+        "./styles/components/switch.css": {
+            "default": "./styles/components/switch.css"
+        },
+        "./textarea.css": {
+            "default": "./styles/components/textarea.css"
+        },
+        "./styles/components/textarea.css": {
+            "default": "./styles/components/textarea.css"
+        },
+        "./time-picker.css": {
+            "default": "./styles/components/time-picker.css"
+        },
+        "./styles/components/time-picker.css": {
+            "default": "./styles/components/time-picker.css"
+        },
+        "./upload.css": {
+            "default": "./styles/components/upload.css"
+        },
+        "./styles/components/upload.css": {
+            "default": "./styles/components/upload.css"
+        },
+        "./slider.css": {
+            "default": "./styles/components/slider.css"
+        },
+        "./styles/components/slider.css": {
+            "default": "./styles/components/slider.css"
+        },
+        "./autocomplete.css": {
+            "default": "./styles/components/autocomplete.css"
+        },
+        "./styles/components/autocomplete.css": {
+            "default": "./styles/components/autocomplete.css"
+        },
+        "./cascader.css": {
+            "default": "./styles/components/cascader.css"
+        },
+        "./styles/components/cascader.css": {
+            "default": "./styles/components/cascader.css"
+        },
+        "./tree-select.css": {
+            "default": "./styles/components/tree-select.css"
+        },
+        "./styles/components/tree-select.css": {
+            "default": "./styles/components/tree-select.css"
+        },
+        "./date-range-picker.css": {
+            "default": "./styles/components/date-range-picker.css"
+        },
+        "./styles/components/date-range-picker.css": {
+            "default": "./styles/components/date-range-picker.css"
+        },
+        "./color-picker.css": {
+            "default": "./styles/components/color-picker.css"
+        },
+        "./styles/components/color-picker.css": {
+            "default": "./styles/components/color-picker.css"
+        },
+        "./mention.css": {
+            "default": "./styles/components/mention.css"
+        },
+        "./styles/components/mention.css": {
+            "default": "./styles/components/mention.css"
+        },
+        "./tag-input.css": {
+            "default": "./styles/components/tag-input.css"
+        },
+        "./styles/components/tag-input.css": {
+            "default": "./styles/components/tag-input.css"
+        },
+        ".": "./src/index.ts",
+        "./autocomplete": "./autocomplete/index.ts",
+        "./cascader": "./cascader/index.ts",
+        "./checkbox": "./checkbox/index.ts",
+        "./color-picker": "./color-picker/index.ts",
+        "./currency": "./currency/index.ts",
+        "./date-picker": "./date-picker/index.ts",
+        "./date-range-picker": "./date-range-picker/index.ts",
+        "./form": "./form/index.ts",
+        "./input": "./input/index.ts",
+        "./input-number": "./input-number/index.ts",
+        "./mention": "./mention/index.ts",
+        "./radio": "./radio/index.ts",
+        "./select": "./select/index.ts",
+        "./slider": "./slider/index.ts",
+        "./steps": "./steps/index.ts",
+        "./switch": "./switch/index.ts",
+        "./tag-input": "./tag-input/index.ts",
+        "./textarea": "./textarea/index.ts",
+        "./time-picker": "./time-picker/index.ts",
+        "./tree-select": "./tree-select/index.ts",
+        "./upload": "./upload/index.ts"
     }
 }

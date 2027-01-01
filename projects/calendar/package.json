@@ -1,6 +1,6 @@
 {
     "name": "@ng-pi/calendar",
-    "version": "0.0.1",
+    "version": "1.12.1",
     "description": "Full-size calendar display component for @ng-pi.",
     "license": "MIT",
     "repository": {
@@ -26,15 +26,15 @@
     "peerDependencies": {
         "@angular/common": ">=22.0.0",
         "@angular/core": ">=22.0.0",
-        "@ng-pi/base": "^0.0.1"
+        "@ng-pi/base": "^1.12.1"
     },
     "exports": {
-      "./calendar.css": {
-        "default": "./styles/calendar.css"
-      },
-      "./styles/calendar.css": {
-        "default": "./styles/calendar.css"
-      },
-      ".": "./src/index.ts"
+        "./calendar.css": {
+            "default": "./styles/calendar.css"
+        },
+        "./styles/calendar.css": {
+            "default": "./styles/calendar.css"
+        },
+        ".": "./src/index.ts"
     }
 }

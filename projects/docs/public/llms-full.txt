@@ -1,6 +1,6 @@
 # ng-pi — Full LLM Reference
 
-> Angular 22+ standalone UI library (`@ng-pi/*`) consisting of 18 packages: 6 core category packages (`base`, `navigation`, `data-entry`, `data-display`, `feedback`, `geo`), 11 standalone single-component packages (`command`, `editor`, `otp-input`, `rate`, `transfer`, `qr`, `calendar`, `schedule`, `tour`, `watermark`, `calculator`), and `@ng-pi/signal` (`arraySignal`, `objectSignal`), built on a `4px` design system with `--pi-*` CSS custom properties, signal-based APIs, and zero-Tailwind native nested CSS.
+> Angular 22+ standalone UI library (`@ng-pi/*`) consisting of 18 packages (`v1.12.1`): 6 core category packages (`base`, `navigation`, `data-entry`, `data-display`, `feedback`, `geo`), 11 standalone single-component packages (`command`, `editor`, `otp-input`, `rate`, `transfer`, `qr`, `calendar`, `schedule`, `tour`, `watermark`, `calculator`), and `@ng-pi/signal` (`arraySignal`, `objectSignal`), built on a `4px` design system with `--pi-*` CSS custom properties, shared `motion.css` tokens, signal-based APIs, and zero-Tailwind native nested CSS.
 > Live docs: https://ng-pi.tfe.id.vn | ARD: https://ng-pi.tfe.id.vn/.well-known/ard.json | AI Agent Skill: https://github.com/thanhtung1010/ng-pi-skills
 
 ---

@@ -1,6 +1,6 @@
 {
     "name": "@ng-pi/tour",
-    "version": "0.0.1",
+    "version": "1.12.1",
     "description": "Guided step-by-step product tour overlay component for @ng-pi.",
     "license": "MIT",
     "repository": {
@@ -26,15 +26,15 @@
     "peerDependencies": {
         "@angular/common": ">=22.0.0",
         "@angular/core": ">=22.0.0",
-        "@ng-pi/base": "^0.0.1"
+        "@ng-pi/base": "^1.12.1"
     },
     "exports": {
-      "./tour.css": {
-        "default": "./styles/tour.css"
-      },
-      "./styles/tour.css": {
-        "default": "./styles/tour.css"
-      },
-      ".": "./src/index.ts"
+        "./tour.css": {
+            "default": "./styles/tour.css"
+        },
+        "./styles/tour.css": {
+            "default": "./styles/tour.css"
+        },
+        ".": "./src/index.ts"
     }
 }

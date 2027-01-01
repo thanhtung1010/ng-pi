@@ -17,7 +17,7 @@ Install exact versions with `npm install -E @ng-pi/base` and add only the packag
 - [Blocks](https://ng-pi.tfe.id.vn/docs/blocks): Copy-paste multi-component page templates (`Auth`, `Admin CRUD Table` with `[serverSide]="true"`, `[trackBy]`, `(loadMore)`, and expandable `<pi-descriptions>` detail rows, and `Settings`).
 - [CLI Schematics & AI Skills](https://ng-pi.tfe.id.vn/docs/schematics): `ng add @ng-pi/base`, `ng g @ng-pi/base:crud-table`, `ng-pi-skills`, and ARD/LLM discovery endpoints.
 - [Internationalization (i18n)](https://ng-pi.tfe.id.vn/docs/i18n): EN/VI language switching, `providePiCurrency()` locale configuration, and `@ng-pi/geo` `[locale]` binding.
-- [Changelog](https://ng-pi.tfe.id.vn/docs/changelog): Release highlights across `@ng-pi/*` up to `v1.10.1`.
+- [Changelog](https://ng-pi.tfe.id.vn/docs/changelog): Release highlights across `@ng-pi/*` up to `v1.12.1`.
 
 ## General
 

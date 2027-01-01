@@ -1,5 +1,6 @@
 {
   "specVersion": "1.0",
+  "version": "1.12.1",
   "entries": [
     {
       "identifier": "urn:air:ng-pi.tfe.id.vn:content:llms",

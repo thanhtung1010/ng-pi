@@ -1,6 +1,6 @@
 {
     "name": "@ng-pi/transfer",
-    "version": "0.0.1",
+    "version": "1.12.1",
     "description": "Dual-list transfer selector component for @ng-pi.",
     "license": "MIT",
     "repository": {
@@ -27,16 +27,16 @@
         "@angular/common": ">=22.0.0",
         "@angular/core": ">=22.0.0",
         "@angular/forms": ">=22.0.0",
-        "@ng-pi/base": "^0.0.1",
-        "@ng-pi/data-entry": "^0.0.1"
+        "@ng-pi/base": "^1.12.1",
+        "@ng-pi/data-entry": "^1.12.1"
     },
     "exports": {
-      "./transfer.css": {
-        "default": "./styles/transfer.css"
-      },
-      "./styles/transfer.css": {
-        "default": "./styles/transfer.css"
-      },
-      ".": "./src/index.ts"
+        "./transfer.css": {
+            "default": "./styles/transfer.css"
+        },
+        "./styles/transfer.css": {
+            "default": "./styles/transfer.css"
+        },
+        ".": "./src/index.ts"
     }
 }

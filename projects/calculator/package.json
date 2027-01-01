@@ -1,6 +1,6 @@
 {
     "name": "@ng-pi/calculator",
-    "version": "0.0.1",
+    "version": "1.12.1",
     "description": "Arbitrary-precision BigInt Pi calculator component (Machin formula, Web Worker, progressive typewriter streaming) for @ng-pi.",
     "license": "MIT",
     "repository": {
@@ -27,18 +27,18 @@
     "peerDependencies": {
         "@angular/common": ">=22.0.0",
         "@angular/core": ">=22.0.0",
-        "@ng-pi/base": "^0.0.1",
-        "@ng-pi/data-display": "^0.0.1",
-        "@ng-pi/data-entry": "^0.0.1",
-        "@ng-pi/feedback": "^0.0.1"
+        "@ng-pi/base": "^1.12.1",
+        "@ng-pi/data-display": "^1.12.1",
+        "@ng-pi/data-entry": "^1.12.1",
+        "@ng-pi/feedback": "^1.12.1"
     },
     "exports": {
-      "./calculator.css": {
-        "default": "./styles/calculator.css"
-      },
-      "./styles/calculator.css": {
-        "default": "./styles/calculator.css"
-      },
-      ".": "./src/index.ts"
+        "./calculator.css": {
+            "default": "./styles/calculator.css"
+        },
+        "./styles/calculator.css": {
+            "default": "./styles/calculator.css"
+        },
+        ".": "./src/index.ts"
     }
 }

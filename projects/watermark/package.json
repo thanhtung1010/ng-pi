@@ -1,6 +1,6 @@
 {
     "name": "@ng-pi/watermark",
-    "version": "0.0.1",
+    "version": "1.12.1",
     "description": "Tiled watermark overlay component for @ng-pi.",
     "license": "MIT",
     "repository": {
@@ -26,15 +26,15 @@
     "peerDependencies": {
         "@angular/common": ">=22.0.0",
         "@angular/core": ">=22.0.0",
-        "@ng-pi/base": "^0.0.1"
+        "@ng-pi/base": "^1.12.1"
     },
     "exports": {
-      "./watermark.css": {
-        "default": "./styles/watermark.css"
-      },
-      "./styles/watermark.css": {
-        "default": "./styles/watermark.css"
-      },
-      ".": "./src/index.ts"
+        "./watermark.css": {
+            "default": "./styles/watermark.css"
+        },
+        "./styles/watermark.css": {
+            "default": "./styles/watermark.css"
+        },
+        ".": "./src/index.ts"
     }
 }
