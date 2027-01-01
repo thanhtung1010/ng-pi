@@ -43,9 +43,9 @@
     height: 100%;
     border-radius: 9999px;
     transition:
-        width 300ms cubic-bezier(0.4, 0, 0.2, 1),
-        background-color 300ms cubic-bezier(0.4, 0, 0.2, 1),
-        opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        width var(--pi-duration-slow) var(--pi-ease-standard),
+        background-color var(--pi-duration-slow) var(--pi-ease-standard),
+        opacity var(--pi-duration-slow) var(--pi-ease-standard);
 
     &.pi-progress-bar--default {
         background-color: var(--pi-primary);
@@ -125,9 +125,9 @@
 
     .pi-progress-circle-stroke {
         transition:
-            stroke-dashoffset 300ms cubic-bezier(0.4, 0, 0.2, 1),
-            color 300ms cubic-bezier(0.4, 0, 0.2, 1),
-            opacity 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            stroke-dashoffset var(--pi-duration-slow) var(--pi-ease-standard),
+            color var(--pi-duration-slow) var(--pi-ease-standard),
+            opacity var(--pi-duration-slow) var(--pi-ease-standard);
 
         &.pi-progress-circle-stroke--default {
             color: var(--pi-primary);

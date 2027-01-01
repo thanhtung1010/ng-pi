@@ -41,7 +41,7 @@
     border-radius: var(--pi-radius-md);
     background-color: var(--pi-surface);
     overflow: hidden;
-    transition: border-color 150ms ease;
+    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 }
 
 .pi-transfer-header {
@@ -105,7 +105,7 @@
     color: var(--pi-text);
     font-family: var(--pi-font-sans);
     font-size: var(--pi-b2-size);
-    transition: border-color 150ms ease, box-shadow 150ms ease;
+    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &::placeholder {
         color: var(--pi-text-muted);
@@ -162,7 +162,7 @@
     gap: calc(var(--pi-spacing) * 2.5);
     padding: calc(var(--pi-spacing) * 2) calc(var(--pi-spacing) * 3);
     cursor: pointer;
-    transition: background-color 120ms ease;
+    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &:hover:not(.pi-transfer-item--disabled) {
         background-color: var(--pi-surface-hover);
@@ -222,7 +222,7 @@
     background: transparent;
     color: var(--pi-text-muted);
     cursor: pointer;
-    transition: background-color 120ms ease, color 120ms ease;
+    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &:hover:not(:disabled) {
         background-color: var(--pi-error-bg);

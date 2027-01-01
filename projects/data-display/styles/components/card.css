@@ -12,10 +12,10 @@
     border-radius: var(--pi-radius-lg);
     background-color: var(--pi-surface);
     transition:
-        background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-        box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
-        transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
-        opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        background-color var(--pi-duration-fast) var(--pi-ease-standard),
+        box-shadow var(--pi-duration-fast) var(--pi-ease-standard),
+        transform var(--pi-duration-fast) var(--pi-ease-standard),
+        opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     @media (prefers-reduced-motion: reduce) {
         transition: none;

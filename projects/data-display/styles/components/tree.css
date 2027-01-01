@@ -25,8 +25,8 @@
         padding-inline: calc(var(--pi-spacing) * 2);
         font-size: var(--pi-b2-size);
         color: var(--pi-text);
-        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: background-color var(--pi-duration-fast) var(--pi-ease-standard),
+            color var(--pi-duration-fast) var(--pi-ease-standard);
 
         &:hover:not(.pi-tree-item--selected):not(.pi-tree-item--disabled) {
             background-color: var(--pi-surface-hover);
@@ -77,7 +77,7 @@
         transform: rotate(0deg);
 
         &.pi-tree-chevron--animated {
-            transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+            transition: transform var(--pi-duration-normal) var(--pi-ease-enter);
 
             @media (prefers-reduced-motion: reduce) {
                 transition: none;
@@ -147,8 +147,8 @@
 
         &.pi-tree-subtree--animated {
             transition-property: grid-template-rows, opacity;
-            transition-duration: 200ms;
-            transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            transition-duration: var(--pi-duration-normal);
+            transition-timing-function: var(--pi-ease-enter);
 
             @media (prefers-reduced-motion: reduce) {
                 transition: none;

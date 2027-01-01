@@ -24,6 +24,7 @@ import { IconComponent } from '@ng-pi/base/icon';
 import { PiOverlayService } from '@ng-pi/base/internal/overlay';
 import { ResultComponent } from '@ng-pi/base/result';
 import {
+    PI_PHONE_RULES,
     PiCountry,
     PiGeoDataService,
     PiGeoLocale,
@@ -157,6 +158,7 @@ export class PiPhoneInput implements ControlValueAccessor, FormValueControl<stri
         const code = this.activeCountryCode();
         const found = findCountryByCode(list, code) ?? findCountryByCode(list, 'VN') ?? list[0];
         if (found) return found;
+        const rule = PI_PHONE_RULES[code];
         const lib = this._phoneLib();
         const dialNum =
             lib && lib.isSupportedCountry(code) ? lib.getCountryCallingCode(code) : '';
@@ -166,7 +168,7 @@ export class PiPhoneInput implements ControlValueAccessor, FormValueControl<stri
             nameVi: code,
             nationality: code,
             nationalityVi: code,
-            dialCode: dialNum ? `+${dialNum}` : '+84',
+            dialCode: dialNum ? `+${dialNum}` : (rule?.dialCode ?? '+84'),
             flag: '🇻🇳',
         };
     });

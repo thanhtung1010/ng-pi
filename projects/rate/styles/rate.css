@@ -76,7 +76,7 @@
     width: var(--pi-rate-size);
     height: var(--pi-rate-size);
     cursor: pointer;
-    transition: transform 140ms ease;
+    transition: transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     .pi-rate:not(.pi-rate--disabled):not(.pi-rate--readonly) &:hover {
         transform: scale(1.12);
@@ -103,7 +103,7 @@
     color: var(--pi-rate-active-color);
     clip-path: inset(0 calc(100% - var(--pi-rate-fill) * 100%) 0 0);
     pointer-events: none;
-    transition: clip-path 100ms ease, color 140ms ease;
+    transition: clip-path var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     & .pi-rate-icon svg {
         fill: currentColor;

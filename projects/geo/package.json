@@ -71,6 +71,7 @@
       ".": "./src/index.ts",
       "./address": "./address/index.ts",
       "./country-select": "./country-select/index.ts",
+      "./data": "./src/data/index.ts",
       "./nationality-select": "./nationality-select/index.ts",
       "./phone-input": "./phone-input/index.ts",
       "./samples": "./samples/index.ts",

@@ -32,7 +32,7 @@ import { IPiDropdownItem } from './dropdown.types';
             #panelRef
             #ariaMenu="ngMenu"
             ngMenu
-            class="pi-dropdown-panel"
+            [class]="panelClasses()"
             [hidden]="!ariaMenu.visible()"
             [style.top.px]="coords().top"
             [style.left.px]="coords().left"
@@ -104,6 +104,9 @@ export class PiDropdown {
     );
     protected readonly leaveClass = computed(() =>
         this._axis() === 'x' ? 'pi-unroll-x-leave' : 'pi-unroll-down-leave'
+    );
+    protected readonly panelClasses = computed(() =>
+        this.ariaMenu()?.visible() ? `pi-dropdown-panel ${this.enterClass()}` : 'pi-dropdown-panel'
     );
     protected readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerRef');
     protected readonly menuTrigger = viewChild(MenuTrigger);

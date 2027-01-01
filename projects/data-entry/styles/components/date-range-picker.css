@@ -20,7 +20,7 @@
     color: var(--pi-text);
     font-size: var(--pi-b2-size);
     cursor: pointer;
-    transition: border-color 150ms ease, box-shadow 150ms ease;
+    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &:hover:not(.pi-date-range-trigger--disabled) {
         border-color: var(--pi-border-hover);

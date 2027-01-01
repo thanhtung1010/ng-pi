@@ -75,7 +75,7 @@
         line-height: 1.25rem;
         text-align: left;
         cursor: pointer;
-        transition: background-color 150ms ease, color 150ms ease;
+        transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
         &:hover:not(.pi-geo-option--selected) {
             background-color: var(--pi-bg-muted);

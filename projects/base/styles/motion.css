@@ -1,0 +1,1031 @@
+/* ==========================================================================
+   @ng-pi/base — Shared Motion Foundation (motion.css)
+   Motion tokens, reusable enter/leave @keyframes & utility classes,
+   and global prefers-reduced-motion handling.
+   ========================================================================== */
+
+:root {
+    --pi-duration-fast: var(--duration-fast, 120ms);
+    --pi-duration-normal: var(--duration-normal, 200ms);
+    --pi-duration-slow: var(--duration-slow, 280ms);
+
+    --pi-ease-standard: var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+    --pi-ease-enter: var(--ease-enter, cubic-bezier(0.16, 1, 0.3, 1));
+    --pi-ease-exit: var(--ease-exit, cubic-bezier(0.4, 0, 1, 1));
+}
+
+/* ==========================================================================
+   1. FADE / BACKDROP
+   ========================================================================== */
+@keyframes pi-motion-fade-enter {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes pi-motion-fade-leave {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.pi-motion-fade-enter,
+.pi-backdrop-enter {
+    animation: pi-motion-fade-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
+    will-change: opacity;
+}
+
+.pi-motion-fade-leave,
+.pi-backdrop-leave {
+    animation: pi-motion-fade-leave var(--pi-duration-fast) var(--pi-ease-exit) both;
+    pointer-events: none;
+    will-change: opacity;
+}
+
+/* ==========================================================================
+   2. OVERLAY / DROPDOWN / POPOVER / TOOLTIP (Fade + Scale/Slide)
+   ========================================================================== */
+@keyframes pi-motion-overlay-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pi-motion-overlay-leave {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.96);
+    }
+}
+
+.pi-motion-overlay-enter {
+    animation: pi-motion-overlay-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+.pi-motion-overlay-leave {
+    animation: pi-motion-overlay-leave var(--pi-duration-fast) var(--pi-ease-exit) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-unroll-down-enter {
+    0% {
+        opacity: 0;
+        transform: scaleY(0.84) translateY(-4px);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleY(1) translateY(0);
+    }
+}
+
+@keyframes pi-unroll-down-leave {
+    0% {
+        opacity: 1;
+        transform: scaleY(1) translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: scaleY(0.84) translateY(-4px);
+    }
+}
+
+@keyframes pi-unroll-x-enter {
+    0% {
+        opacity: 0;
+        transform: scaleX(0.84);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+@keyframes pi-unroll-x-leave {
+    0% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scaleX(0.84);
+    }
+}
+
+.pi-unroll-down-enter {
+    animation: pi-unroll-down-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+.pi-unroll-down-leave {
+    animation: pi-unroll-down-leave var(--pi-duration-fast) var(--pi-ease-exit) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.pi-unroll-x-enter {
+    animation: pi-unroll-x-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+.pi-unroll-x-leave {
+    animation: pi-unroll-x-leave var(--pi-duration-fast) var(--pi-ease-exit) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   3. DIALOG / MODAL / COMMAND / TOUR (Fade + Scale)
+   ========================================================================== */
+@keyframes pi-motion-dialog-enter {
+    0% {
+        opacity: 0;
+        transform: scale(0.94) translateY(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes pi-motion-dialog-leave {
+    0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.94) translateY(6px);
+    }
+}
+
+.pi-motion-dialog-enter {
+    animation: pi-motion-dialog-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+.pi-motion-dialog-leave {
+    animation: pi-motion-dialog-leave var(--pi-duration-fast) var(--pi-ease-exit) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-modal-zoom-enter {
+    0% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pi-modal-zoom-leave {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+}
+
+.pi-modal-zoom-enter {
+    animation: pi-modal-zoom-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+.pi-modal-zoom-leave {
+    animation: pi-modal-zoom-leave var(--pi-duration-fast) var(--pi-ease-exit) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   4. DRAWER (Fade + Slide from Edge)
+   ========================================================================== */
+@keyframes pi-drawer-right-enter {
+    0% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pi-drawer-right-leave {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+@keyframes pi-drawer-left-enter {
+    0% {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pi-drawer-left-leave {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes pi-drawer-top-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pi-drawer-top-leave {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+}
+
+@keyframes pi-drawer-bottom-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(100%);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pi-drawer-bottom-leave {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100%);
+    }
+}
+
+.pi-motion-drawer-right-enter,
+.pi-drawer-right-enter {
+    animation: pi-drawer-right-enter var(--pi-duration-slow) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+.pi-motion-drawer-right-leave,
+.pi-drawer-right-leave {
+    animation: pi-drawer-right-leave var(--pi-duration-normal) var(--pi-ease-exit) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.pi-motion-drawer-left-enter,
+.pi-drawer-left-enter {
+    animation: pi-drawer-left-enter var(--pi-duration-slow) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+.pi-motion-drawer-left-leave,
+.pi-drawer-left-leave {
+    animation: pi-drawer-left-leave var(--pi-duration-normal) var(--pi-ease-exit) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.pi-motion-drawer-top-enter,
+.pi-drawer-top-enter {
+    animation: pi-drawer-top-enter var(--pi-duration-slow) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+.pi-motion-drawer-top-leave,
+.pi-drawer-top-leave {
+    animation: pi-drawer-top-leave var(--pi-duration-normal) var(--pi-ease-exit) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.pi-motion-drawer-bottom-enter,
+.pi-drawer-bottom-enter {
+    animation: pi-drawer-bottom-enter var(--pi-duration-slow) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+.pi-motion-drawer-bottom-leave,
+.pi-drawer-bottom-leave {
+    animation: pi-drawer-bottom-leave var(--pi-duration-normal) var(--pi-ease-exit) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   5. COLLAPSE / ACCORDION EXPAND
+   ========================================================================== */
+@keyframes pi-motion-collapse-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pi-motion-collapse-leave {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+.pi-motion-collapse {
+    transition:
+        grid-template-rows var(--pi-duration-normal) var(--pi-ease-standard),
+        opacity var(--pi-duration-normal) var(--pi-ease-standard);
+}
+
+.pi-motion-collapse-enter {
+    animation: pi-motion-collapse-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+.pi-motion-collapse-leave {
+    animation: pi-motion-collapse-leave var(--pi-duration-fast) var(--pi-ease-exit) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   6. TAB / SEGMENTED INDICATOR GLIDE
+   ========================================================================== */
+.pi-motion-indicator {
+    transition:
+        transform var(--pi-duration-normal) var(--pi-ease-standard),
+        width var(--pi-duration-normal) var(--pi-ease-standard),
+        height var(--pi-duration-normal) var(--pi-ease-standard),
+        left var(--pi-duration-normal) var(--pi-ease-standard),
+        top var(--pi-duration-normal) var(--pi-ease-standard),
+        opacity var(--pi-duration-fast) var(--pi-ease-standard);
+}
+
+/* ==========================================================================
+   7. TOAST / MESSAGE / NOTIFICATION / ALERT SLIDE TRANSITIONS
+   ========================================================================== */
+@keyframes pi-message-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pi-message-leave {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.96);
+    }
+}
+
+.pi-motion-toast-enter,
+.pi-message-enter {
+    animation: pi-message-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+.pi-motion-toast-leave,
+.pi-message-leave {
+    animation: pi-message-leave var(--pi-duration-fast) var(--pi-ease-exit) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-notification-enter {
+    0% {
+        opacity: 0;
+        transform: translateX(20px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes pi-notification-leave {
+    0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(16px) scale(0.97);
+    }
+}
+
+.pi-motion-notification-enter,
+.pi-notification-enter {
+    animation: pi-notification-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+.pi-motion-notification-leave,
+.pi-notification-leave {
+    animation: pi-notification-leave var(--pi-duration-fast) var(--pi-ease-exit) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-motion-alert-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pi-motion-alert-leave {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+.pi-motion-alert-enter {
+    animation: pi-motion-alert-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+.pi-motion-alert-leave {
+    animation: pi-motion-alert-leave var(--pi-duration-fast) var(--pi-ease-exit) both;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   8. STEPS, PANELS & FORM VALIDATION MOTION
+   ========================================================================== */
+@keyframes pi-step-icon-enter {
+    0% {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.pi-step-icon-enter {
+    animation: pi-step-icon-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-step-panel-next-enter {
+    0% {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.pi-step-panel-next-enter {
+    animation: pi-step-panel-next-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-step-panel-prev-enter {
+    0% {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.pi-step-panel-prev-enter {
+    animation: pi-step-panel-prev-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-panel-slide-down-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pi-panel-slide-down-enter {
+    animation: pi-panel-slide-down-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-panel-slide-up-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pi-panel-slide-up-enter {
+    animation: pi-panel-slide-up-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+@keyframes pi-form-field-error-enter {
+    0% {
+        opacity: 0;
+        transform: translateY(-2px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pi-form-field-error-enter {
+    animation: pi-form-field-error-enter var(--pi-duration-fast) var(--pi-ease-enter) both;
+    will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   9. SKELETON SHIMMER & LOADING PROGRESS INDETERMINATE
+   ========================================================================== */
+@keyframes pi-skeleton-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.pi-skeleton {
+    background-color: var(--pi-skeleton-base);
+    background-image: linear-gradient(
+        90deg,
+        var(--pi-skeleton-base) 25%,
+        var(--pi-skeleton-highlight) 50%,
+        var(--pi-skeleton-base) 75%
+    );
+    background-size: 200% 100%;
+    animation: pi-skeleton-shimmer calc(var(--pi-duration-slow) * 5.5) var(--pi-ease-standard) infinite;
+}
+
+.pi-skeleton-static {
+    background-color: var(--pi-skeleton-base);
+}
+
+@keyframes pi-loading-progress-indeterminate {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(260%);
+    }
+}
+
+.pi-loading-progress-indeterminate {
+    animation: pi-loading-progress-indeterminate calc(var(--pi-duration-slow) * 5) var(--pi-ease-standard) infinite;
+    will-change: transform;
+}
+
+/* ==========================================================================
+   10. REDUCED MOTION PREFERENCE
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --pi-duration-fast: 0.01ms;
+        --pi-duration-normal: 0.01ms;
+        --pi-duration-slow: 0.01ms;
+    }
+
+    @keyframes pi-motion-overlay-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-motion-overlay-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-unroll-down-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-unroll-down-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-unroll-x-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-unroll-x-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-motion-dialog-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-motion-dialog-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-modal-zoom-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-modal-zoom-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-drawer-right-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-drawer-right-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-drawer-left-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-drawer-left-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-drawer-top-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-drawer-top-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-drawer-bottom-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-drawer-bottom-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-motion-collapse-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-motion-collapse-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-message-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-message-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-notification-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-notification-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-motion-alert-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-motion-alert-leave {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes pi-step-icon-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-step-panel-next-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-step-panel-prev-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-panel-slide-down-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-panel-slide-up-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes pi-form-field-error-enter {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    .pi-motion-fade-enter,
+    .pi-motion-fade-leave,
+    .pi-motion-overlay-enter,
+    .pi-motion-overlay-leave,
+    .pi-motion-dialog-enter,
+    .pi-motion-dialog-leave,
+    .pi-motion-drawer-right-enter,
+    .pi-motion-drawer-right-leave,
+    .pi-motion-drawer-left-enter,
+    .pi-motion-drawer-left-leave,
+    .pi-motion-drawer-top-enter,
+    .pi-motion-drawer-top-leave,
+    .pi-motion-drawer-bottom-enter,
+    .pi-motion-drawer-bottom-leave,
+    .pi-motion-collapse-enter,
+    .pi-motion-collapse-leave,
+    .pi-motion-toast-enter,
+    .pi-motion-toast-leave,
+    .pi-motion-notification-enter,
+    .pi-motion-notification-leave,
+    .pi-motion-alert-enter,
+    .pi-motion-alert-leave,
+    .pi-unroll-down-enter,
+    .pi-unroll-down-leave,
+    .pi-unroll-x-enter,
+    .pi-unroll-x-leave,
+    .pi-modal-zoom-enter,
+    .pi-modal-zoom-leave,
+    .pi-backdrop-enter,
+    .pi-backdrop-leave,
+    .pi-drawer-right-enter,
+    .pi-drawer-right-leave,
+    .pi-drawer-left-enter,
+    .pi-drawer-left-leave,
+    .pi-drawer-top-enter,
+    .pi-drawer-top-leave,
+    .pi-drawer-bottom-enter,
+    .pi-drawer-bottom-leave,
+    .pi-message-enter,
+    .pi-message-leave,
+    .pi-notification-enter,
+    .pi-notification-leave,
+    .pi-step-icon-enter,
+    .pi-step-panel-next-enter,
+    .pi-step-panel-prev-enter,
+    .pi-panel-slide-down-enter,
+    .pi-panel-slide-up-enter,
+    .pi-form-field-error-enter {
+        will-change: opacity;
+    }
+
+    .pi-motion-collapse,
+    .pi-motion-indicator {
+        transition: none;
+    }
+
+    .pi-skeleton {
+        animation: none;
+        background-image: none;
+    }
+
+    .pi-loading-progress-indeterminate {
+        animation: none;
+        width: 100%;
+        transform: none;
+    }
+}

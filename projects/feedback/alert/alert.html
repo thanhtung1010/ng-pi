@@ -1,5 +1,10 @@
 @if (visible()) {
-    <div [class]="containerClasses()" [attr.role]="ariaRole()">
+    <div
+        [class]="containerClasses()"
+        [attr.role]="ariaRole()"
+        animate.enter="pi-motion-alert-enter"
+        animate.leave="pi-motion-alert-leave"
+    >
         @if (shouldShowIcon()) {
             <pi-icon
                 [name]="resolvedIconName()"

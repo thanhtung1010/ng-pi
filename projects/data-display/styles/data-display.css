@@ -291,10 +291,10 @@
     border-radius: var(--pi-radius-lg);
     background-color: var(--pi-surface);
     transition:
-        background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-        box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
-        transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
-        opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        background-color var(--pi-duration-fast) var(--pi-ease-standard),
+        box-shadow var(--pi-duration-fast) var(--pi-ease-standard),
+        transform var(--pi-duration-fast) var(--pi-ease-standard),
+        opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     @media (prefers-reduced-motion: reduce) {
         transition: none;
@@ -454,8 +454,8 @@
         text-align: left;
         font-size: 14px;
         color: var(--pi-text);
-        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: background-color var(--pi-duration-fast) var(--pi-ease-standard),
+            color var(--pi-duration-fast) var(--pi-ease-standard);
 
         &:hover {
             background-color: var(--pi-bg-subtle);
@@ -559,7 +559,7 @@
 
     &.pi-collapse-panel--animated {
         .pi-collapse-chevron {
-            transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+            transition: transform var(--pi-duration-normal) var(--pi-ease-enter);
 
             @media (prefers-reduced-motion: reduce) {
                 transition: none;
@@ -568,8 +568,8 @@
 
         .pi-collapse-body-grid {
             transition-property: grid-template-rows, opacity;
-            transition-duration: 200ms;
-            transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            transition-duration: var(--pi-duration-normal);
+            transition-timing-function: var(--pi-ease-enter);
 
             @media (prefers-reduced-motion: reduce) {
                 transition: none;
@@ -822,9 +822,9 @@
     font-weight: 500;
     line-height: 1;
     user-select: none;
-    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-        border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-        color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: background-color var(--pi-duration-fast) var(--pi-ease-standard),
+        border-color var(--pi-duration-fast) var(--pi-ease-standard),
+        color var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-tag--sm {
         height: calc(var(--pi-spacing) * 6);
@@ -943,7 +943,7 @@
         padding: calc(var(--pi-spacing) * 0.5);
         color: inherit;
         opacity: 0.75;
-        transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
         &:hover:not(:disabled) {
             opacity: 1;
@@ -983,8 +983,8 @@
 
         &.pi-timeline-indicator--animated {
             transition-property: transform, width, height, opacity;
-            transition-duration: 250ms;
-            transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            transition-duration: var(--pi-duration-normal);
+            transition-timing-function: var(--pi-ease-enter);
 
             @media (prefers-reduced-motion: reduce) {
                 transition: none;
@@ -1114,8 +1114,8 @@
         .pi-timeline-icon-wrap,
         .pi-timeline-rail {
             transition-property: background-color, border-color, color, transform;
-            transition-duration: 200ms;
-            transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            transition-duration: var(--pi-duration-normal);
+            transition-timing-function: var(--pi-ease-enter);
 
             @media (prefers-reduced-motion: reduce) {
                 transition: none;
@@ -1216,8 +1216,8 @@
 
         &.pi-segmented-indicator--animated {
             transition-property: transform, width, height;
-            transition-duration: 200ms;
-            transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            transition-duration: var(--pi-duration-normal);
+            transition-timing-function: var(--pi-ease-enter);
 
             @media (prefers-reduced-motion: reduce) {
                 transition: none;
@@ -1266,7 +1266,7 @@
     }
 
     &.pi-segmented--animated .pi-segmented-option {
-        transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: color var(--pi-duration-fast) var(--pi-ease-standard);
 
         @media (prefers-reduced-motion: reduce) {
             transition: none;
@@ -1345,7 +1345,7 @@
         border: 1px solid var(--pi-border-strong);
         background-color: var(--pi-surface);
         font-size: 14px;
-        transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: border-color var(--pi-duration-fast) var(--pi-ease-standard);
 
         &:hover:not(.pi-pagination-combobox--disabled) {
             border-color: var(--pi-border-hover);
@@ -1392,8 +1392,8 @@
         background: transparent;
         padding-inline: calc(var(--pi-spacing) * 1.5);
         color: var(--pi-text-muted);
-        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: background-color var(--pi-duration-fast) var(--pi-ease-standard),
+            color var(--pi-duration-fast) var(--pi-ease-standard);
 
         &:hover:not(:disabled) {
             background-color: var(--pi-surface-hover);
@@ -1481,8 +1481,8 @@
         justify-content: center;
         font-weight: 500;
         user-select: none;
-        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: background-color var(--pi-duration-fast) var(--pi-ease-standard),
+            color var(--pi-duration-fast) var(--pi-ease-standard);
     }
 
     .pi-pagination-nav {
@@ -1604,8 +1604,8 @@
         font-size: 13px;
         font-variant-numeric: tabular-nums;
         color: var(--pi-text);
-        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: background-color var(--pi-duration-fast) var(--pi-ease-standard),
+            color var(--pi-duration-fast) var(--pi-ease-standard);
 
         &:hover:not(.pi-pagination-dropdown-option--selected) {
             background-color: var(--pi-surface-hover);
@@ -1644,6 +1644,9 @@
     background-color: var(--pi-surface);
     padding: calc(var(--pi-spacing) * 3.5);
     box-shadow: var(--pi-shadow-lg);
+    transition:
+        opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard),
+        transform var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-enter);
 
     .pi-popover-confirm-header {
         margin-bottom: calc(var(--pi-spacing) * 1.5);
@@ -1720,6 +1723,9 @@
     font-weight: 500;
     color: var(--pi-tooltip-fg, var(--pi-bg));
     box-shadow: var(--pi-shadow-md);
+    transition:
+        opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard),
+        transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-enter);
 }
 
 /* ==========================================================================
@@ -1792,8 +1798,8 @@
         color: var(--pi-text-secondary);
         cursor: pointer;
         transition:
-            background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            background-color var(--pi-duration-fast) var(--pi-ease-standard),
+            color var(--pi-duration-fast) var(--pi-ease-standard);
 
         &:hover {
             background-color: var(--pi-surface-hover);
@@ -1865,7 +1871,7 @@
             width: 2px;
             border-radius: var(--pi-radius-sm);
             background-color: transparent;
-            transition: background-color 120ms ease;
+            transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
         }
 
         &:hover::after,
@@ -2119,8 +2125,8 @@
         padding-inline: calc(var(--pi-spacing) * 2);
         font-size: var(--pi-b2-size);
         color: var(--pi-text);
-        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: background-color var(--pi-duration-fast) var(--pi-ease-standard),
+            color var(--pi-duration-fast) var(--pi-ease-standard);
 
         &:hover:not(.pi-tree-item--selected):not(.pi-tree-item--disabled) {
             background-color: var(--pi-surface-hover);
@@ -2171,7 +2177,7 @@
         transform: rotate(0deg);
 
         &.pi-tree-chevron--animated {
-            transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+            transition: transform var(--pi-duration-normal) var(--pi-ease-enter);
 
             @media (prefers-reduced-motion: reduce) {
                 transition: none;
@@ -2241,8 +2247,8 @@
 
         &.pi-tree-subtree--animated {
             transition-property: grid-template-rows, opacity;
-            transition-duration: 200ms;
-            transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            transition-duration: var(--pi-duration-normal);
+            transition-timing-function: var(--pi-ease-enter);
 
             @media (prefers-reduced-motion: reduce) {
                 transition: none;
@@ -2340,7 +2346,7 @@
 
     .pi-tree-svg-edge {
         stroke: var(--pi-border-strong);
-        transition: stroke 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: stroke var(--pi-duration-fast) var(--pi-ease-standard);
 
         @media (prefers-reduced-motion: reduce) {
             transition: none;
@@ -2374,10 +2380,10 @@
         text-align: left;
         box-shadow: var(--pi-shadow-sm);
         transition:
-            background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-            box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
-            transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
-            opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            background-color var(--pi-duration-fast) var(--pi-ease-standard),
+            box-shadow var(--pi-duration-fast) var(--pi-ease-standard),
+            transform var(--pi-duration-fast) var(--pi-ease-standard),
+            opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
         @media (prefers-reduced-motion: reduce) {
             transition: none;
@@ -2517,8 +2523,8 @@
         padding: 0;
         border-radius: var(--pi-radius-sm);
         color: var(--pi-text-secondary);
-        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: background-color var(--pi-duration-fast) var(--pi-ease-standard),
+            color var(--pi-duration-fast) var(--pi-ease-standard);
 
         &:hover:not(:disabled) {
             background-color: var(--pi-surface-hover);
@@ -2770,7 +2776,7 @@
     width: 100%;
     height: 100%;
     opacity: 0;
-    transition: opacity 200ms ease;
+    transition: opacity var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-standard);
 
     .pi-image--loaded & {
         opacity: 1;
@@ -2834,7 +2840,7 @@
     font-size: var(--pi-b3-size);
     font-weight: 500;
     opacity: 0;
-    transition: opacity 160ms ease;
+    transition: opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
     pointer-events: none;
 }
 
@@ -2910,7 +2916,7 @@
     background-color: color-mix(in srgb, var(--pi-neutral-900) 56%, transparent);
     color: var(--pi-primary-fg);
     cursor: pointer;
-    transition: background-color 150ms ease;
+    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &:hover {
         background-color: color-mix(in srgb, var(--pi-neutral-900) 80%, transparent);
@@ -2939,7 +2945,7 @@
     box-shadow: 0 20px 48px color-mix(in srgb, var(--pi-neutral-900) 45%, transparent);
     user-select: none;
     touch-action: none;
-    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform var(--pi-duration-normal) var(--pi-ease-enter);
 
     &.pi-image-lightbox-img--pannable {
         cursor: grab;
@@ -2967,7 +2973,7 @@
     background-color: color-mix(in srgb, var(--pi-neutral-900) 56%, transparent);
     color: var(--pi-primary-fg);
     cursor: pointer;
-    transition: background-color 150ms ease, opacity 150ms ease;
+    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &.pi-image-lightbox-nav--prev {
         inset-inline-start: calc(var(--pi-spacing) * 5);
@@ -3013,7 +3019,7 @@
     background: transparent;
     color: var(--pi-primary-fg);
     cursor: pointer;
-    transition: background-color 140ms ease, opacity 140ms ease;
+    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &:hover:not(:disabled) {
         background-color: color-mix(in srgb, var(--pi-primary-fg) 16%, transparent);
@@ -3093,7 +3099,7 @@
 .pi-carousel-track {
     display: flex;
     width: 100%;
-    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform var(--pi-duration-slow) var(--pi-ease-enter);
 
     .pi-carousel--fade & {
         display: grid;
@@ -3111,7 +3117,7 @@
         grid-area: 1 / 1;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 360ms ease;
+        transition: opacity var(--pi-duration-slow) var(--pi-var(--pi-ease-standard)-standard);
 
         &.pi-carousel-slide--active {
             opacity: 1;
@@ -3137,7 +3143,7 @@
     background-color: color-mix(in srgb, var(--pi-neutral-900) 48%, transparent);
     color: var(--pi-primary-fg);
     cursor: pointer;
-    transition: background-color 150ms ease, opacity 150ms ease;
+    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &.pi-carousel-arrow--prev {
         inset-inline-start: calc(var(--pi-spacing) * 3);
@@ -3190,7 +3196,7 @@
     background-color: color-mix(in srgb, var(--pi-primary-fg) 42%, transparent);
     cursor: pointer;
     pointer-events: auto;
-    transition: width 200ms ease, background-color 200ms ease;
+    transition: width var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-standard), background-color var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-standard);
 
     &:hover {
         background-color: color-mix(in srgb, var(--pi-primary-fg) 75%, transparent);

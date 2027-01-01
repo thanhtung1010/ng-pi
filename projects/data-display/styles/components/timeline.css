@@ -26,8 +26,8 @@
 
         &.pi-timeline-indicator--animated {
             transition-property: transform, width, height, opacity;
-            transition-duration: 250ms;
-            transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            transition-duration: var(--pi-duration-normal);
+            transition-timing-function: var(--pi-ease-enter);
 
             @media (prefers-reduced-motion: reduce) {
                 transition: none;
@@ -157,8 +157,8 @@
         .pi-timeline-icon-wrap,
         .pi-timeline-rail {
             transition-property: background-color, border-color, color, transform;
-            transition-duration: 200ms;
-            transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            transition-duration: var(--pi-duration-normal);
+            transition-timing-function: var(--pi-ease-enter);
 
             @media (prefers-reduced-motion: reduce) {
                 transition: none;

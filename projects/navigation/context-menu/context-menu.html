@@ -3,6 +3,8 @@
     role="menu"
     tabindex="-1"
     class="pi-context-menu"
+    animate.enter="pi-unroll-down-enter"
+    animate.leave="pi-unroll-down-leave"
     [class.pi-context-menu--submenu]="isSubmenu()"
     [style.top.px]="coords().top"
     [style.left.px]="coords().left"

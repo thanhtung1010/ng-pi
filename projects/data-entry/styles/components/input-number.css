@@ -17,9 +17,9 @@
     border: 1px solid var(--pi-border-strong);
     background-color: var(--pi-surface);
     transition:
-        background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-        box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
-        opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        background-color var(--pi-duration-fast) var(--pi-ease-standard),
+        box-shadow var(--pi-duration-fast) var(--pi-ease-standard),
+        opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover:not(.pi-input-number--disabled):not(.pi-input-number--focused):not(.pi-input-number--error) {
         border-color: var(--pi-border-hover);
@@ -153,8 +153,8 @@
         cursor: pointer;
         background-color: var(--pi-bg-subtle);
         color: var(--pi-text-secondary);
-        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: background-color var(--pi-duration-fast) var(--pi-ease-standard),
+            color var(--pi-duration-fast) var(--pi-ease-standard);
 
         &:hover:not(:disabled) {
             background-color: var(--pi-surface-hover);
@@ -185,8 +185,8 @@
         cursor: pointer;
         background: transparent;
         color: var(--pi-text-muted);
-        transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
-            color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+        transition: background-color var(--pi-duration-fast) var(--pi-ease-standard),
+            color var(--pi-duration-fast) var(--pi-ease-standard);
 
         &:hover:not(:disabled) {
             background-color: var(--pi-surface-hover);

@@ -28,7 +28,7 @@
     line-height: 1.25rem;
     cursor: pointer;
     user-select: none;
-    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &:hover:not(.pi-country-select-trigger--disabled):not(.pi-nationality-select-trigger--disabled):not(.pi-country-select-trigger--open):not(.pi-nationality-select-trigger--open):not(.pi-country-select-trigger--error):not(.pi-nationality-select-trigger--error):not(.pi-country-select-trigger--warning):not(.pi-nationality-select-trigger--warning) {
         border-color: var(--pi-border-strong);
@@ -147,7 +147,7 @@
         background: transparent;
         color: var(--pi-text-muted);
         cursor: pointer;
-        transition: color 150ms ease, background-color 150ms ease;
+        transition: color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
         &:hover {
             background-color: var(--pi-bg-muted);
@@ -159,7 +159,7 @@
     .pi-nationality-select-caret {
         flex-shrink: 0;
         color: var(--pi-text-muted);
-        transition: transform 150ms ease;
+        transition: transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
     }
 
     &.pi-country-select-trigger--open .pi-country-select-caret,
@@ -195,7 +195,7 @@
     background-color: var(--pi-bg);
     color: var(--pi-text);
     overflow: hidden;
-    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &.pi-phone-input--sm {
         height: calc(var(--pi-spacing) * 8);
@@ -256,7 +256,7 @@
         font-size: 0.875rem;
         font-weight: 500;
         cursor: pointer;
-        transition: background-color 150ms ease;
+        transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
         &:hover:not(:disabled) {
             background-color: var(--pi-bg-muted);
@@ -406,7 +406,7 @@
         line-height: 1.25rem;
         text-align: left;
         cursor: pointer;
-        transition: background-color 150ms ease, color 150ms ease;
+        transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
         &:hover:not(.pi-geo-option--selected) {
             background-color: var(--pi-bg-muted);
@@ -476,6 +476,7 @@
     display: flex;
     flex-direction: column;
     gap: calc(var(--pi-spacing) * 3.5);
+    transition: opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &.pi-address--disabled {
         opacity: 0.72;
@@ -540,6 +541,7 @@
     display: flex;
     flex-direction: column;
     gap: calc(var(--pi-spacing) * 3);
+    transition: opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &.pi-vn-address-converter--disabled {
         opacity: 0.72;

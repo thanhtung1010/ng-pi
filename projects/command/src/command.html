@@ -3,6 +3,7 @@
         #backdropRef
         class="pi-command-backdrop"
         animate.enter="pi-backdrop-enter"
+        animate.leave="pi-backdrop-leave"
     >
         <div
             #panelRef
@@ -10,7 +11,8 @@
             aria-modal="true"
             [attr.aria-label]="ariaLabel()"
             class="pi-command-panel"
-            animate.enter="pi-command-panel-enter"
+            animate.enter="pi-motion-dialog-enter"
+            animate.leave="pi-motion-dialog-leave"
         >
             <div class="pi-command-header">
                 <pi-icon name="search" [size]="16" class="pi-command-search-icon" />

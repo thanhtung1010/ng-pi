@@ -41,6 +41,58 @@ export interface PiPhoneValue {
     readonly isPossible: boolean;
 }
 
+export interface PiPhoneCountryRule {
+    readonly code: string;
+    readonly dialCode: string;
+    readonly supported: boolean;
+    readonly nationalPrefix?: string;
+    readonly possibleLengths: readonly number[];
+}
+
+export type PiCountryTuple = readonly [
+    code: string,
+    alpha3: string,
+    name: string,
+    nameVi: string,
+    nationality: string,
+    nationalityVi: string,
+    dialCode: string,
+    flag: string,
+    isNationality?: 0 | 1,
+];
+
+export type PiVnWardTuple = readonly [code: string, name: string, nameEn: string];
+
+export type PiVnProvinceTuple = readonly [
+    code: string,
+    name: string,
+    nameEn: string,
+    wards: readonly PiVnWardTuple[],
+];
+
+export type PiVnOldWardTuple = readonly [code: string, name: string];
+
+export type PiVnOldDistrictTuple = readonly [
+    code: string,
+    name: string,
+    wards: readonly PiVnOldWardTuple[],
+];
+
+export type PiVnOldProvinceTuple = readonly [
+    code: string,
+    name: string,
+    districts: readonly PiVnOldDistrictTuple[],
+];
+
+export type PiVnMappingTuple = readonly [
+    oldProvinceCode: string,
+    oldDistrictCode: string,
+    oldWardCode: string,
+    newProvinceCode: string,
+    newWardCode: string,
+    noteCode?: 0 | 1 | 2,
+];
+
 export interface PiVnWard {
     readonly code: string;
     readonly name: string;

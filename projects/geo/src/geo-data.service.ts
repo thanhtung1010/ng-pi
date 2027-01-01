@@ -7,6 +7,7 @@ import {
     makeEnvironmentProviders,
     signal,
 } from '@angular/core';
+import { PI_COUNTRIES } from './data/countries.data';
 import { PI_GEO_CONFIG } from './geo.constant';
 import {
     PiCountry,
@@ -37,8 +38,10 @@ export class PiGeoDataService {
     private _oldProvincesPromise: Promise<readonly PiVnOldProvince[]> | null = null;
     private _mappingsPromise: Promise<readonly PiVnAddressMapping[]> | null = null;
 
-    readonly countries = signal<readonly PiCountry[]>([]);
-    readonly nationalities = signal<readonly PiCountry[]>([]);
+    readonly countries = signal<readonly PiCountry[]>(PI_COUNTRIES);
+    readonly nationalities = signal<readonly PiCountry[]>(
+        PI_COUNTRIES.filter((c) => c.isNationality !== false),
+    );
     readonly countriesLoading = signal(false);
     readonly nationalitiesLoading = signal(false);
     readonly newProvincesLoading = signal(false);
@@ -46,15 +49,12 @@ export class PiGeoDataService {
     readonly mappingsLoading = signal(false);
 
     getCountries(): Promise<readonly PiCountry[]> {
-        if (!isPlatformBrowser(this._platformId)) {
-            return Promise.resolve([]);
-        }
         if (!this._countriesPromise) {
             this._countriesPromise = this._loadDataset(
                 this.countriesLoading,
                 this._config.loadCountries,
                 this._config.countriesUrl,
-                [],
+                () => Promise.resolve(PI_COUNTRIES),
             ).then((data) => {
                 this.countries.set(data);
                 return data;
@@ -64,16 +64,13 @@ export class PiGeoDataService {
     }
 
     getNationalities(): Promise<readonly PiCountry[]> {
-        if (!isPlatformBrowser(this._platformId)) {
-            return Promise.resolve([]);
-        }
         if (!this._nationalitiesPromise) {
             if (this._config.loadNationalities || this._config.nationalitiesUrl) {
                 this._nationalitiesPromise = this._loadDataset(
                     this.nationalitiesLoading,
                     this._config.loadNationalities,
                     this._config.nationalitiesUrl,
-                    [],
+                    () => Promise.resolve(PI_COUNTRIES),
                 ).then((data) => {
                     const filtered = data.filter((c) => c.isNationality !== false);
                     this.nationalities.set(filtered);
@@ -91,45 +88,36 @@ export class PiGeoDataService {
     }
 
     getVnNewProvinces(): Promise<readonly PiVnProvince[]> {
-        if (!isPlatformBrowser(this._platformId)) {
-            return Promise.resolve([]);
-        }
         if (!this._newProvincesPromise) {
             this._newProvincesPromise = this._loadDataset(
                 this.newProvincesLoading,
                 this._config.loadVnNew,
                 this._config.vnNewUrl,
-                [],
+                () => import('./data/vn-new.data').then((m) => m.PI_VN_PROVINCES),
             );
         }
         return this._newProvincesPromise;
     }
 
     getVnOldProvinces(): Promise<readonly PiVnOldProvince[]> {
-        if (!isPlatformBrowser(this._platformId)) {
-            return Promise.resolve([]);
-        }
         if (!this._oldProvincesPromise) {
             this._oldProvincesPromise = this._loadDataset(
                 this.oldProvincesLoading,
                 this._config.loadVnOld,
                 this._config.vnOldUrl,
-                [],
+                () => import('./data/vn-old.data').then((m) => m.PI_VN_OLD_PROVINCES),
             );
         }
         return this._oldProvincesPromise;
     }
 
     getVnMappings(): Promise<readonly PiVnAddressMapping[]> {
-        if (!isPlatformBrowser(this._platformId)) {
-            return Promise.resolve([]);
-        }
         if (!this._mappingsPromise) {
             this._mappingsPromise = this._loadDataset(
                 this.mappingsLoading,
                 this._config.loadVnMappings,
                 this._config.vnMappingUrl,
-                [],
+                () => import('./data/vn-mapping.data').then((m) => m.PI_VN_ADDRESS_MAPPINGS),
             );
         }
         return this._mappingsPromise;
@@ -201,7 +189,7 @@ export class PiGeoDataService {
         loadingSignal: ReturnType<typeof signal<boolean>>,
         customLoader: (() => Promise<readonly T[]>) | undefined,
         url: string | undefined,
-        fallback: readonly T[],
+        loadBuiltin: () => Promise<readonly T[]>,
     ): Promise<readonly T[]> {
         loadingSignal.set(true);
         try {
@@ -210,7 +198,7 @@ export class PiGeoDataService {
             }
             if (url && isPlatformBrowser(this._platformId)) {
                 if (!this._isSafeUrl(url)) {
-                    return fallback;
+                    return await loadBuiltin();
                 }
                 const res = await fetch(url);
                 if (!res.ok) {
@@ -222,9 +210,9 @@ export class PiGeoDataService {
                 }
                 return parsed as readonly T[];
             }
-            return fallback;
+            return await loadBuiltin();
         } catch {
-            return fallback;
+            return await loadBuiltin();
         } finally {
             loadingSignal.set(false);
         }

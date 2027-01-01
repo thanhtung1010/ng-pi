@@ -27,7 +27,7 @@
 .pi-carousel-track {
     display: flex;
     width: 100%;
-    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform var(--pi-duration-slow) var(--pi-ease-enter);
 
     .pi-carousel--fade & {
         display: grid;
@@ -45,7 +45,7 @@
         grid-area: 1 / 1;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 360ms ease;
+        transition: opacity var(--pi-duration-slow) var(--pi-var(--pi-ease-standard)-standard);
 
         &.pi-carousel-slide--active {
             opacity: 1;
@@ -71,7 +71,7 @@
     background-color: color-mix(in srgb, var(--pi-neutral-900) 48%, transparent);
     color: var(--pi-primary-fg);
     cursor: pointer;
-    transition: background-color 150ms ease, opacity 150ms ease;
+    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &.pi-carousel-arrow--prev {
         inset-inline-start: calc(var(--pi-spacing) * 3);
@@ -124,7 +124,7 @@
     background-color: color-mix(in srgb, var(--pi-primary-fg) 42%, transparent);
     cursor: pointer;
     pointer-events: auto;
-    transition: width 200ms ease, background-color 200ms ease;
+    transition: width var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-standard), background-color var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-standard);
 
     &:hover {
         background-color: color-mix(in srgb, var(--pi-primary-fg) 75%, transparent);

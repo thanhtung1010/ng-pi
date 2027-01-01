@@ -13,7 +13,7 @@
     border-radius: var(--pi-radius-md);
     background-color: var(--pi-surface);
     color: var(--pi-text);
-    transition: border-color 150ms ease, box-shadow 150ms ease;
+    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &.pi-autocomplete-trigger--sm {
         height: calc(var(--pi-spacing) * 8);

@@ -70,7 +70,7 @@
     font-size: var(--pi-c1-size);
     font-weight: 500;
     cursor: pointer;
-    transition: background-color 140ms ease, color 140ms ease;
+    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &.pi-calendar-mode-btn--active {
         background-color: var(--pi-surface);
@@ -123,7 +123,7 @@
     font-family: var(--pi-font-sans);
     text-align: start;
     cursor: pointer;
-    transition: background-color 120ms ease;
+    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &:nth-child(7n) {
         border-right: none;
@@ -213,7 +213,7 @@
     color: var(--pi-text);
     font-family: var(--pi-font-sans);
     cursor: pointer;
-    transition: background-color 140ms ease, border-color 140ms ease;
+    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &:hover {
         background-color: var(--pi-surface-hover);

@@ -16,6 +16,7 @@
     display: flex;
     background-color: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(1px);
+    transition: opacity var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-standard);
 
     &.pi-drawer-backdrop--left {
         justify-content: flex-start;
@@ -36,6 +37,9 @@
     border-width: 0;
     border-color: var(--pi-border-strong);
     box-shadow: var(--pi-shadow-lg);
+    transition:
+        transform var(--pi-duration-slow) var(--pi-var(--pi-ease-standard)-enter),
+        opacity var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-standard);
 
     &.pi-drawer--left {
         border-right-width: 1px;
@@ -74,6 +78,9 @@
     .pi-drawer-close {
         flex-shrink: 0;
         color: var(--pi-text-muted);
+        transition:
+            color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard),
+            background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
     }
 
     .pi-drawer-body {

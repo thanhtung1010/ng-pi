@@ -1,5 +1,11 @@
 export const PI_VERSION = '1.5.0';
 export {
+    PI_MOTION_CLASS,
+    PI_MOTION_TOKEN,
+    type PiMotionClass,
+    type PiMotionToken,
+} from './motion.constant';
+export {
     PI_DENSITY_TOKEN_MAP,
     PI_RESOLVED_THEME,
     PI_THEME_CONFIG,

@@ -19,6 +19,7 @@
     padding: calc(var(--pi-spacing) * 4);
     padding-top: calc(var(--pi-spacing) * 20);
     backdrop-filter: blur(1px);
+    transition: opacity var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-standard);
 
     &.pi-modal-backdrop--centered {
         align-items: center;
@@ -33,6 +34,9 @@
     border: 1px solid var(--pi-border-strong);
     background-color: var(--pi-surface);
     box-shadow: var(--pi-shadow-lg);
+    transition:
+        transform var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-enter),
+        opacity var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-standard);
 
     .pi-modal-header {
         display: flex;
@@ -74,6 +78,9 @@
     .pi-modal-close {
         flex-shrink: 0;
         color: var(--pi-text-muted);
+        transition:
+            color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard),
+            background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
     }
 
     .pi-modal-body {

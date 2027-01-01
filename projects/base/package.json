@@ -31,11 +31,17 @@
       "./theme.css": {
         "default": "./styles/theme.css"
       },
+      "./motion.css": {
+        "default": "./styles/motion.css"
+      },
       "./base.css": {
         "default": "./styles/base.css"
       },
       "./styles/theme.css": {
         "default": "./styles/theme.css"
+      },
+      "./styles/motion.css": {
+        "default": "./styles/motion.css"
       },
       "./styles/base.css": {
         "default": "./styles/base.css"

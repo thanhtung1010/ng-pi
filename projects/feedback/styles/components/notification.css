@@ -69,6 +69,9 @@
     background-color: var(--pi-surface);
     padding: calc(var(--pi-spacing) * 4);
     box-shadow: var(--pi-shadow-lg);
+    transition:
+        transform var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-enter),
+        opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     .pi-notification-header {
         display: flex;
@@ -114,6 +117,7 @@
         padding: 0;
         flex-shrink: 0;
         color: var(--pi-text-muted);
+        transition: color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
     }
 
     .pi-notification-desc {

@@ -24,11 +24,11 @@
 }
 
 .pi-command-panel-enter {
-    animation: pi-command-panel-enter 160ms cubic-bezier(0.2, 0, 0, 1) both;
+    animation: pi-command-panel-enter var(--pi-duration-normal) var(--pi-ease-enter) both;
 }
 
 .pi-command-panel-leave {
-    animation: pi-command-panel-leave 120ms ease-in both;
+    animation: pi-command-panel-leave var(--pi-duration-fast) var(--pi-ease-exit) both;
     pointer-events: none;
 }
 
@@ -108,7 +108,7 @@
     background: transparent;
     color: var(--pi-text-muted);
     cursor: pointer;
-    transition: background-color 140ms ease, color 140ms ease;
+    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &:hover {
         background-color: var(--pi-surface-hover);
@@ -172,6 +172,9 @@
     font-size: var(--pi-b2-size);
     text-align: start;
     cursor: pointer;
+    transition:
+        background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard),
+        color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &:focus-visible {
         outline: 2px solid var(--pi-primary);

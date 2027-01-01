@@ -22,7 +22,7 @@
     color: var(--pi-text);
     font-size: var(--pi-b2-size);
     cursor: pointer;
-    transition: border-color 150ms ease, box-shadow 150ms ease;
+    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &:hover:not(.pi-tree-select-trigger--disabled) {
         border-color: var(--pi-border-hover);
@@ -132,7 +132,7 @@
 }
 
 .pi-tree-select-caret {
-    transition: transform 150ms ease;
+    transition: transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &.pi-tree-select-caret--open {
         transform: rotate(180deg);
@@ -228,7 +228,7 @@
 }
 
 .pi-tree-select-chevron {
-    transition: transform 150ms ease;
+    transition: transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
 
     &.pi-tree-select-chevron--open {
         transform: rotate(90deg);

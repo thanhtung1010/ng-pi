@@ -41,6 +41,8 @@
     <div
         #panelRef
         class="pi-geo-panel"
+        animate.enter="pi-unroll-down-enter"
+        animate.leave="pi-unroll-down-leave"
         [style.top.px]="coords().top"
         [style.left.px]="coords().left"
         [style.width.px]="coords().width"
