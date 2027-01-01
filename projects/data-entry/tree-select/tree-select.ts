@@ -176,6 +176,9 @@ export class PiTreeSelect
 
     protected readonly triggerClasses = computed(() => {
         const classes = ['pi-tree-select-trigger', `pi-tree-select-trigger--${this.size()}`];
+        if (this.isMultipleMode()) {
+            classes.push('pi-tree-select-trigger--multiple');
+        }
         if (this.isDisabled()) {
             classes.push('pi-tree-select-trigger--disabled');
         } else if (this.isInvalid()) {

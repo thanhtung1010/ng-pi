@@ -354,35 +354,23 @@
     }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
     .pi-date-range-trigger {
-        flex-direction: row;
-        align-items: center;
-        height: auto;
-        min-height: var(--pi-control-height-md, 40px);
-        padding-block: calc(var(--pi-spacing) * 1.5);
-
-        &.pi-date-range-trigger--sm,
-        &.pi-date-range-trigger--md,
-        &.pi-date-range-trigger--lg {
-            height: auto;
-        }
+        gap: calc(var(--pi-spacing) * 1.5);
+        padding-inline: calc(var(--pi-spacing) * 2.5);
+        font-size: var(--pi-b3-size);
     }
 
     .pi-date-range-fields {
-        flex-direction: column;
-        align-items: stretch;
-        height: auto;
         gap: calc(var(--pi-spacing) * 1.5);
     }
 
-    .pi-date-range-field {
-        width: 100%;
-        height: calc(var(--pi-spacing) * 8);
+    .pi-date-range-icon--start {
+        display: none;
     }
 
-    .pi-date-range-sep {
-        display: none;
+    .pi-date-range-icon--end {
+        order: 1;
     }
 
     .pi-date-range-panel {

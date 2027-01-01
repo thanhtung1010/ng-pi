@@ -15,41 +15,29 @@
         [code]="code"
         defaultExpanded
     >
-        <div class="space-y-6">
-            <pi-vn-address-converter
-                [sourceTitle]="'GEO.VN_CONVERTER.SOURCE_TITLE' | translate"
-                [resultTitle]="'GEO.VN_CONVERTER.RESULT_TITLE' | translate"
-                [oldProvinceLabel]="'GEO.VN_CONVERTER.OLD_PROVINCE' | translate"
-                [oldProvincePlaceholder]="'GEO.VN_CONVERTER.OLD_PROVINCE_PH' | translate"
-                [oldDistrictLabel]="'GEO.VN_CONVERTER.OLD_DISTRICT' | translate"
-                [oldDistrictPlaceholder]="'GEO.VN_CONVERTER.OLD_DISTRICT_PH' | translate"
-                [oldWardLabel]="'GEO.VN_CONVERTER.OLD_WARD' | translate"
-                [oldWardPlaceholder]="'GEO.VN_CONVERTER.OLD_WARD_PH' | translate"
-                [streetLabel]="'GEO.VN_CONVERTER.STREET' | translate"
-                [streetPlaceholder]="'GEO.VN_CONVERTER.STREET_PH' | translate"
-                [copyButtonText]="'GEO.VN_CONVERTER.COPY' | translate"
-                [copiedButtonText]="'GEO.VN_CONVERTER.COPIED' | translate"
-                [applyButtonText]="'GEO.VN_CONVERTER.APPLY' | translate"
-                [unmatchedText]="'GEO.VN_CONVERTER.UNMATCHED' | translate"
-                [placeholderResultText]="'GEO.VN_CONVERTER.RESULT_PLACEHOLDER' | translate"
-                (converted)="lastResult.set($event)"
-                (applied)="onApplied($event)"
-            />
-
-            <div class="space-y-3 rounded-xl border border-pi-border bg-pi-bg-subtle p-4">
-                <div class="text-sm font-semibold text-pi-text">
-                    {{ 'GEO.VN_CONVERTER.APPLIED_TITLE' | translate }}
-                </div>
-                <pi-address
-                    [locale]="locale()"
-                    [ngModel]="appliedAddress()"
-                    (ngModelChange)="appliedAddress.set($event)"
-                />
-                @if (appliedAddress(); as addr) {
-                    <pre class="overflow-x-auto rounded-lg border border-pi-border bg-pi-bg p-3 font-mono text-xs text-pi-text-secondary">{{ addr | json }}</pre>
-                }
-            </div>
-        </div>
+        <pi-vn-address-converter
+            [sourceTitle]="'GEO.VN_CONVERTER.SOURCE_TITLE' | translate"
+            [resultTitle]="'GEO.VN_CONVERTER.RESULT_TITLE' | translate"
+            [oldProvinceLabel]="'GEO.VN_CONVERTER.OLD_PROVINCE' | translate"
+            [oldProvincePlaceholder]="'GEO.VN_CONVERTER.OLD_PROVINCE_PH' | translate"
+            [oldDistrictLabel]="'GEO.VN_CONVERTER.OLD_DISTRICT' | translate"
+            [oldDistrictPlaceholder]="'GEO.VN_CONVERTER.OLD_DISTRICT_PH' | translate"
+            [oldWardLabel]="'GEO.VN_CONVERTER.OLD_WARD' | translate"
+            [oldWardPlaceholder]="'GEO.VN_CONVERTER.OLD_WARD_PH' | translate"
+            [newProvinceLabel]="'GEO.VN_CONVERTER.NEW_PROVINCE' | translate"
+            [newProvincePlaceholder]="'GEO.VN_CONVERTER.NEW_PROVINCE_PH' | translate"
+            [newWardLabel]="'GEO.VN_CONVERTER.NEW_WARD' | translate"
+            [newWardPlaceholder]="'GEO.VN_CONVERTER.NEW_WARD_PH' | translate"
+            [streetLabel]="'GEO.VN_CONVERTER.STREET' | translate"
+            [streetPlaceholder]="'GEO.VN_CONVERTER.STREET_PH' | translate"
+            [newStreetPlaceholder]="'GEO.VN_CONVERTER.NEW_STREET_PH' | translate"
+            [copyButtonText]="'GEO.VN_CONVERTER.COPY' | translate"
+            [copiedButtonText]="'GEO.VN_CONVERTER.COPIED' | translate"
+            [applyButtonText]="'GEO.VN_CONVERTER.APPLY' | translate"
+            [unmatchedText]="'GEO.VN_CONVERTER.UNMATCHED' | translate"
+            [placeholderResultText]="'GEO.VN_CONVERTER.RESULT_PLACEHOLDER' | translate"
+            (converted)="lastResult.set($event)"
+        />
     </docs-demo-card>
 
     <docs-api-table [rows]="apiRows" />

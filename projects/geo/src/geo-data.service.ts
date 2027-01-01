@@ -126,10 +126,10 @@ export class PiGeoDataService {
     async convertOldToNew(
         oldProvinceCode: string,
         oldDistrictCode: string,
-        oldWardCode: string,
+        oldWardCode?: string | null,
         street?: string,
     ): Promise<PiVnConvertResult | null> {
-        if (!oldProvinceCode || !oldDistrictCode || !oldWardCode) {
+        if (!oldProvinceCode || !oldDistrictCode) {
             return null;
         }
 
@@ -139,26 +139,48 @@ export class PiGeoDataService {
             this.getVnMappings(),
         ]);
 
+        const normalizedWardCode = oldWardCode?.trim() || '';
         const oldProv = oldProvinces.find((p) => p.code === oldProvinceCode);
         const oldDist = oldProv?.districts.find((d) => d.code === oldDistrictCode);
-        const oldWard = oldDist?.wards.find((w) => w.code === oldWardCode);
+        const oldWard = normalizedWardCode
+            ? oldDist?.wards.find((w) => w.code === normalizedWardCode)
+            : undefined;
 
         const oldAddress = {
             provinceCode: oldProvinceCode,
             provinceName: oldProv?.name ?? oldProvinceCode,
             districtCode: oldDistrictCode,
             districtName: oldDist?.name ?? oldDistrictCode,
-            wardCode: oldWardCode,
-            wardName: oldWard?.name ?? oldWardCode,
+            wardCode: normalizedWardCode,
+            wardName: oldWard?.name ?? normalizedWardCode,
             street: street?.trim() || undefined,
         };
 
-        const mapping = mappings.find(
-            (m) =>
-                m.oldProvinceCode === oldProvinceCode &&
-                m.oldDistrictCode === oldDistrictCode &&
-                m.oldWardCode === oldWardCode,
-        );
+        let mapping: PiVnAddressMapping | undefined;
+        let districtFallbackNote: string | undefined;
+
+        if (normalizedWardCode) {
+            mapping = mappings.find(
+                (m) =>
+                    m.oldProvinceCode === oldProvinceCode &&
+                    m.oldDistrictCode === oldDistrictCode &&
+                    m.oldWardCode === normalizedWardCode,
+            );
+        } else {
+            const districtMappings = mappings.filter(
+                (m) =>
+                    m.oldProvinceCode === oldProvinceCode &&
+                    m.oldDistrictCode === oldDistrictCode,
+            );
+            mapping = districtMappings[0];
+            if (districtMappings.length > 0) {
+                const uniqueNewWards = new Set(districtMappings.map((m) => m.newWardCode));
+                if (uniqueNewWards.size > 1) {
+                    districtFallbackNote =
+                        'District maps to multiple post-2025 wards; select a legacy ward for exact ward precision.';
+                }
+            }
+        }
 
         if (!mapping) {
             return {
@@ -181,7 +203,7 @@ export class PiGeoDataService {
                 street: street?.trim() || undefined,
             },
             matched: Boolean(newProv && newWard),
-            note: mapping.note,
+            note: districtFallbackNote ?? mapping.note,
         };
     }
 

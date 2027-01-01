@@ -1,4 +1,4 @@
-<div [class]="wrapperClasses()">
+<div #wrapperRef [class]="wrapperClasses()">
     <pi-select
         class="pi-phone-input-select"
         [size]="size()"
@@ -7,7 +7,7 @@
         [disabled]="isCountrySelectDisabled()"
         [searchable]="true"
         [clearable]="false"
-        [panelMinWidth]="280"
+        [panelAnchor]="wrapperRef"
         [ariaLabel]="countryButtonAriaLabel()"
         [searchPlaceholder]="searchPlaceholder()"
         [emptyText]="emptyText()"

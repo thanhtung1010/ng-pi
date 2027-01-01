@@ -13,7 +13,7 @@
 >
     <div class="pi-date-range-fields">
         <div class="pi-date-range-field">
-            <pi-icon name="calendar" [size]="15" class="pi-date-range-icon" />
+            <pi-icon name="calendar" [size]="15" class="pi-date-range-icon pi-date-range-icon--start" />
             <input
                 #startInputRef
                 type="text"
@@ -33,7 +33,7 @@
         <span class="pi-date-range-sep" aria-hidden="true">{{ separator() }}</span>
 
         <div class="pi-date-range-field">
-            <pi-icon name="calendar" [size]="15" class="pi-date-range-icon" />
+            <pi-icon name="calendar" [size]="15" class="pi-date-range-icon pi-date-range-icon--end" />
             <input
                 #endInputRef
                 type="text"

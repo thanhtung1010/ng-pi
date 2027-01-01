@@ -25,16 +25,31 @@
         opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-select-trigger--sm {
-        min-height: var(--pi-control-height-sm, 32px);
+        height: var(--pi-control-height-sm, 32px);
         font-size: 12px;
+
+        &.pi-select-trigger--multiple {
+            height: auto;
+            min-height: var(--pi-control-height-sm, 32px);
+        }
     }
     &.pi-select-trigger--md {
-        min-height: var(--pi-control-height-md, 40px);
+        height: var(--pi-control-height-md, 40px);
         font-size: 14px;
+
+        &.pi-select-trigger--multiple {
+            height: auto;
+            min-height: var(--pi-control-height-md, 40px);
+        }
     }
     &.pi-select-trigger--lg {
-        min-height: var(--pi-control-height-lg, 44px);
+        height: var(--pi-control-height-lg, 44px);
         font-size: 14px;
+
+        &.pi-select-trigger--multiple {
+            height: auto;
+            min-height: var(--pi-control-height-lg, 44px);
+        }
     }
 
     &:hover:not(.pi-select-trigger--disabled):not(.pi-select-trigger--invalid):not(.pi-select-trigger--open) {
@@ -174,8 +189,10 @@
 }
 
 .pi-select-panel {
+    box-sizing: border-box;
     position: fixed;
     z-index: 1050;
+    max-width: calc(100vw - var(--pi-spacing) * 4);
     border-radius: var(--pi-radius-lg);
     border: 1px solid var(--pi-border-strong);
     background-color: var(--pi-surface);
@@ -221,17 +238,20 @@
     }
 
     .pi-select-option {
+        box-sizing: border-box;
         display: flex;
-        height: calc(var(--pi-spacing) * 8);
+        min-height: var(--pi-control-height-md, 40px);
         width: 100%;
         cursor: pointer;
         align-items: center;
         justify-content: space-between;
+        gap: calc(var(--pi-spacing) * 2);
         border: 0;
         background: transparent;
         border-radius: var(--pi-radius-sm);
-        padding-inline: calc(var(--pi-spacing) * 2.5);
-        font-size: 13px;
+        padding: calc(var(--pi-spacing) * 2.5) calc(var(--pi-spacing) * 3);
+        font-size: 14px;
+        line-height: 1.25rem;
         color: var(--pi-text);
 
         &:hover:not(.pi-select-option--disabled):not(.pi-select-option--selected) {

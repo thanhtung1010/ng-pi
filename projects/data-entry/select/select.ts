@@ -88,10 +88,11 @@ export class PiSelect
     readonly loading = input(false, { transform: booleanAttribute });
     readonly status = input<'default' | 'error' | 'warning'>('default');
     readonly virtualScroll = input(false, { transform: booleanAttribute });
-    readonly virtualItemSize = input(36, { transform: numberAttribute });
+    readonly virtualItemSize = input(40, { transform: numberAttribute });
     readonly virtualHeight = input(240, { transform: numberAttribute });
     readonly virtualOverscan = input(4, { transform: numberAttribute });
     readonly panelMinWidth = input<number | null>(null);
+    readonly panelAnchor = input<HTMLElement | null>(null);
     readonly ariaLabel = input<string | undefined>(undefined);
     readonly filterFn = input<((option: IPiSelectOption, query: string) => boolean) | null>(null);
     readonly optionTemplate = input<TemplateRef<{ $implicit: IPiSelectOption; selected: boolean }> | null>(null);
@@ -148,6 +149,9 @@ export class PiSelect
 
     protected readonly triggerClasses = computed(() => {
         const classes = ['pi-select-trigger', `pi-select-trigger--${this.size()}`];
+        if (this.multiple()) {
+            classes.push('pi-select-trigger--multiple');
+        }
         if (this.isDisabled()) {
             classes.push('pi-select-trigger--disabled');
         } else if (this.isInvalid()) {
@@ -218,12 +222,16 @@ export class PiSelect
             if (!trigger || !panel) return;
 
             const updatePosition = (): void => {
-                const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
+                const anchor = this.panelAnchor() ?? trigger;
+                const pos = this._overlay.computePosition(anchor, panel, 'bottom-start', 6);
                 const minWidth = this.panelMinWidth() ?? 0;
+                const anchorWidth = Math.round(
+                    anchor.getBoundingClientRect().width || anchor.offsetWidth
+                );
                 this.coords.set({
                     top: pos.top,
                     left: pos.left,
-                    width: Math.max(trigger.offsetWidth, minWidth),
+                    width: Math.max(anchorWidth, minWidth),
                     transformOrigin: pos.transformOrigin,
                 });
             };

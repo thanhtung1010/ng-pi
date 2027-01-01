@@ -271,6 +271,7 @@ export class PiDateRangePicker
             const unbind = this._overlay.bindDismiss({
                 panelEl: panel,
                 triggerEl: trigger,
+                restoreFocus: false,
                 onReposition: updatePosition,
                 onDismiss: () => this.close(),
             });

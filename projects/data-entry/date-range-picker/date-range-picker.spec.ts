@@ -417,6 +417,45 @@ describe('PiDateRangePicker', () => {
         expect(getPanel(fixture)).toBeNull();
     });
 
+    it('should close on outside click and auto-close on range completion even when opened via focused input', () => {
+        const fixture = TestBed.createComponent(PiDateRangePicker);
+        fixture.componentInstance.writeValue({ start: '2026-05-01', end: '2026-05-02' });
+        fixture.detectChanges();
+
+        const startInput = fixture.nativeElement.querySelector(
+            'input.pi-date-range-input'
+        ) as HTMLInputElement;
+
+        // Open by focusing the editable start input (simulating real desktop click)
+        startInput.focus();
+        startInput.dispatchEvent(new FocusEvent('focus'));
+        fixture.detectChanges();
+        expect(getPanel(fixture)).not.toBeNull();
+
+        // Clicking outside should close cleanly and stay closed (no focus-restore reopen)
+        document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+        fixture.detectChanges();
+        expect(getPanel(fixture)).toBeNull();
+
+        // Re-open via input focus, pick start date (stays open), then end date (auto-closes)
+        startInput.focus();
+        startInput.dispatchEvent(new FocusEvent('focus'));
+        fixture.detectChanges();
+        expect(getPanel(fixture)).not.toBeNull();
+
+        getInMonthCell(fixture, '2026-05-12')!.click();
+        fixture.detectChanges();
+        expect(getPanel(fixture)).not.toBeNull();
+
+        getInMonthCell(fixture, '2026-05-18')!.click();
+        fixture.detectChanges();
+        expect(getPanel(fixture)).toBeNull();
+        expect(fixture.componentInstance.value()).toEqual({
+            start: '2026-05-12',
+            end: '2026-05-18',
+        });
+    });
+
     it('should prevent interaction and auto-close when disabled', () => {
         const fixture = TestBed.createComponent(PiDateRangePicker);
         fixture.detectChanges();

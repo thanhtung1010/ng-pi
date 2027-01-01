@@ -4,6 +4,7 @@
 .pi-input-number-host {
     display: inline-flex;
     width: 100%;
+    align-items: center;
     vertical-align: middle;
 }
 

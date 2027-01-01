@@ -9,7 +9,7 @@
 .pi-input-host {
     display: inline-flex;
     width: 100%;
-    align-items: stretch;
+    align-items: center;
     vertical-align: middle;
 }
 

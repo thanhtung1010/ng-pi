@@ -159,7 +159,6 @@
     align-items: center;
     justify-content: space-between;
     gap: calc(var(--pi-spacing) * 2);
-    margin-inline-end: calc(var(--pi-spacing) * 1.5);
 }
 
 .pi-geo-option-main {
