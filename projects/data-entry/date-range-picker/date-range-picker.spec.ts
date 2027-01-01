@@ -63,11 +63,75 @@ describe('PiDateRangePicker', () => {
             'input.pi-date-range-input'
         ) as NodeListOf<HTMLInputElement>;
         expect(inputs.length).toBe(2);
-        expect(inputs[0].placeholder).toBe('Start date');
-        expect(inputs[1].placeholder).toBe('End date');
+        expect(inputs[0].placeholder).toBe('YYYY-MM-DD');
+        expect(inputs[1].placeholder).toBe('YYYY-MM-DD');
+        expect(inputs[0].readOnly).toBe(false);
+        expect(inputs[1].readOnly).toBe(false);
         const icons = fixture.nativeElement.querySelectorAll('.pi-date-range-icon');
         expect(icons.length).toBe(2);
+        const sepIcon = fixture.nativeElement.querySelector('.pi-date-range-sep pi-icon');
+        expect(sepIcon).toBeTruthy();
         expect(getPanel(fixture)).toBeNull();
+    });
+
+    it('should set readonly on inputs and toggle calendar cleanly when editable is false', () => {
+        const fixture = TestBed.createComponent(PiDateRangePicker);
+        fixture.componentRef.setInput('editable', false);
+        fixture.detectChanges();
+
+        const inputs = Array.from(
+            fixture.nativeElement.querySelectorAll('input.pi-date-range-input')
+        ) as HTMLInputElement[];
+        expect(inputs.length).toBe(2);
+        expect(inputs.every((el) => el.readOnly)).toBe(true);
+        expect(inputs.every((el) => el.getAttribute('inputmode') === 'none')).toBe(true);
+        expect(inputs.every((el) => el.classList.contains('pi-date-range-input--readonly'))).toBe(true);
+
+        // Clicking readonly input toggles panel open and closed
+        inputs[0].click();
+        fixture.detectChanges();
+        expect(getPanel(fixture)).not.toBeNull();
+
+        inputs[0].click();
+        fixture.detectChanges();
+        expect(getPanel(fixture)).toBeNull();
+
+        // Typing events are ignored when editable is false
+        inputs[0].value = '2026-07-01';
+        inputs[0].dispatchEvent(new Event('input'));
+        inputs[0].dispatchEvent(new Event('blur'));
+        fixture.detectChanges();
+        expect(fixture.componentInstance.value()).toBeNull();
+    });
+
+    it('should support custom separatorIcon and backward-compatible text separator', () => {
+        const fixture = TestBed.createComponent(PiDateRangePicker);
+        fixture.componentRef.setInput('separatorIcon', 'chevron-right');
+        fixture.detectChanges();
+
+        const sepEl = fixture.nativeElement.querySelector('.pi-date-range-sep') as HTMLElement;
+        expect(sepEl.querySelector('pi-icon')).toBeTruthy();
+
+        fixture.componentRef.setInput('separator', 'to');
+        fixture.detectChanges();
+        expect(sepEl.querySelector('pi-icon')).toBeNull();
+        expect(sepEl.textContent?.trim()).toBe('to');
+    });
+
+    it('should normalize non-padded ISO dates to YYYY-MM-DD in writeValue', () => {
+        const fixture = TestBed.createComponent(PiDateRangePicker);
+        fixture.componentInstance.writeValue({ start: '2026/5/3', end: '2026-5-9' });
+        fixture.detectChanges();
+
+        expect(fixture.componentInstance.value()).toEqual({
+            start: '2026-05-03',
+            end: '2026-05-09',
+        });
+        const inputs = fixture.nativeElement.querySelectorAll(
+            'input.pi-date-range-input'
+        ) as NodeListOf<HTMLInputElement>;
+        expect(inputs[0].value).toBe('2026-05-03');
+        expect(inputs[1].value).toBe('2026-05-09');
     });
 
     it('should render start and end dates in editable inputs after writeValue', () => {

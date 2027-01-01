@@ -13,14 +13,29 @@
         [code]="basicCode"
         defaultExpanded
     >
-        <div class="max-w-md space-y-2">
-            <pi-date-range-picker
-                [(value)]="range"
-                [presets]="presets"
-                minDate="2026-01-01"
-                maxDate="2027-12-31"
-            />
-            <p class="text-xs text-pi-text-muted">Selected range: <code class="font-mono">{{ formattedRange() }}</code></p>
+        <div class="max-w-md space-y-4">
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-muted">Editable ISO Inputs (default, editable="true")</div>
+                <pi-date-range-picker
+                    [(value)]="range"
+                    [presets]="presets"
+                    minDate="2026-01-01"
+                    maxDate="2027-12-31"
+                />
+                <p class="text-xs text-pi-text-muted">Selected range: <code class="font-mono">{{ formattedRange() }}</code></p>
+            </div>
+
+            <div class="space-y-1.5">
+                <div class="text-xs font-medium text-pi-text-muted">Select-Only ([editable]="false")</div>
+                <pi-date-range-picker
+                    [editable]="false"
+                    [(value)]="readonlyRange"
+                    [presets]="presets"
+                    minDate="2026-01-01"
+                    maxDate="2027-12-31"
+                />
+                <p class="text-xs text-pi-text-muted">Selected range: <code class="font-mono">{{ formattedReadonlyRange() }}</code></p>
+            </div>
         </div>
     </docs-demo-card>
 

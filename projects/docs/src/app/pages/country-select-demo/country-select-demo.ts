@@ -19,6 +19,7 @@ export class CountrySelectDemoPageComponent {
     protected readonly countryCode = signal<string | null>('VN');
     protected readonly showFlag = signal(true);
     protected readonly showDialCode = signal(true);
+    protected readonly isLoading = signal(false);
     protected readonly preferredCountries = ['VN', 'SG'] as const;
 
     protected readonly code = `import { Component, signal } from '@angular/core';
@@ -53,6 +54,7 @@ export class CountrySelectExampleComponent {
         { name: 'showDialCode', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Displays international dial code.' },
         { name: 'preferredCountries', kind: 'input', type: 'readonly string[]', defaultValue: "['VN', 'SG']", description: 'Pinned country codes shown at the top.' },
         { name: 'countries', kind: 'input', type: 'readonly PiCountry[] | undefined', defaultValue: 'PiGeoDataService', description: 'Optional custom country metadata list overriding PiGeoDataService.' },
+        { name: 'loading', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Displays an inline loading spinner inside the select input (merged with internal dataset loading).' },
         { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Disables the control.' },
     ];
 }

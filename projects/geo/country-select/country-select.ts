@@ -56,6 +56,7 @@ export class PiCountrySelect implements ControlValueAccessor, FormValueControl<s
     readonly preferredCountries = input<readonly string[]>(['VN', 'SG']);
     readonly countries = input<readonly PiCountry[] | undefined>(undefined);
     readonly size = input<'sm' | 'md' | 'lg'>('md');
+    readonly loading = input(false, { transform: booleanAttribute });
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly clearable = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
@@ -82,6 +83,9 @@ export class PiCountrySelect implements ControlValueAccessor, FormValueControl<s
     }
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
+    protected readonly isLoading = computed(
+        () => this.loading() || (this.countries() === undefined && this._geoData.countriesLoading()),
+    );
     protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
 
     protected readonly resolvedCountries = computed<readonly PiCountry[]>(

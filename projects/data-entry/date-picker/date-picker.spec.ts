@@ -18,7 +18,7 @@ describe('PiDatePicker', () => {
         expect(fixture.componentInstance.value()).toBeNull();
         const inputEl = fixture.nativeElement.querySelector('input') as HTMLInputElement;
         expect(inputEl).toBeTruthy();
-        expect(inputEl.placeholder).toBe('Select date');
+        expect(inputEl.placeholder).toBe('YYYY-MM-DD');
     });
 
     it('should emit ISO 8601 string when a date is entered', () => {

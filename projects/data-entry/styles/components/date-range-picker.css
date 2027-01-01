@@ -14,6 +14,8 @@
     gap: calc(var(--pi-spacing) * 2);
     width: 100%;
     height: var(--pi-control-height-md, 40px);
+    min-height: var(--pi-control-height-md, 40px);
+    max-height: var(--pi-control-height-md, 40px);
     padding-inline: calc(var(--pi-spacing) * 3);
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-md);
@@ -37,15 +39,21 @@
 
     &.pi-date-range-trigger--sm {
         height: var(--pi-control-height-sm, 32px);
+        min-height: var(--pi-control-height-sm, 32px);
+        max-height: var(--pi-control-height-sm, 32px);
         font-size: var(--pi-b3-size);
     }
 
     &.pi-date-range-trigger--md {
         height: var(--pi-control-height-md, 40px);
+        min-height: var(--pi-control-height-md, 40px);
+        max-height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-date-range-trigger--lg {
         height: var(--pi-control-height-lg, 44px);
+        min-height: var(--pi-control-height-lg, 44px);
+        max-height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-date-range-trigger--error {
@@ -117,10 +125,19 @@
         cursor: not-allowed;
         color: var(--pi-text-disabled);
     }
+
+    &.pi-date-range-input--readonly {
+        cursor: pointer;
+        user-select: none;
+        caret-color: transparent;
+    }
 }
 
 .pi-date-range-icon,
 .pi-date-range-sep {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
     color: var(--pi-text-muted);
 }
@@ -365,12 +382,8 @@
         gap: calc(var(--pi-spacing) * 1.5);
     }
 
-    .pi-date-range-icon--start {
-        display: none;
-    }
-
     .pi-date-range-icon--end {
-        order: 1;
+        display: none;
     }
 
     .pi-date-range-panel {

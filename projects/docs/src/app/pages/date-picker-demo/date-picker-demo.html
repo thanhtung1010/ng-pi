@@ -16,8 +16,8 @@
             </div>
 
             <div class="space-y-2">
-                <div class="text-xs font-medium text-pi-text-muted">Custom Format (DD/MM/YYYY)</div>
-                <pi-date-picker format="DD/MM/YYYY" [(value)]="formattedDate" />
+                <div class="text-xs font-medium text-pi-text-muted">Pre-filled ISO (YYYY-MM-DD)</div>
+                <pi-date-picker format="YYYY-MM-DD" [(value)]="formattedDate" />
                 <p class="break-all font-mono text-[11px] text-pi-text-muted">{{ formattedDate() ?? 'null' }}</p>
             </div>
 

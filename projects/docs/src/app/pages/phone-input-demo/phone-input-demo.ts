@@ -69,6 +69,7 @@ export class PhoneInputStatesComponent {}`;
         { name: 'preferredCountries', kind: 'input', type: 'readonly string[]', defaultValue: "['VN', 'SG']", description: 'Pinned countries in the dial-code selector.' },
         { name: 'showFlag', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Shows flag emoji in country trigger and list.' },
         { name: 'status', kind: 'input', type: "'default' | 'error' | 'warning'", defaultValue: "'default'", description: 'Visual validation status.' },
+        { name: 'loading', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Displays an inline loading spinner inside the country dial-code selector (merged with internal dataset loading).' },
         { name: 'disabled / readonly', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Disables or locks editing.' },
         { name: 'phoneMetaChange', kind: 'output', type: 'PiPhoneValue', defaultValue: '-', description: 'Emits parsed E.164, national/international format, and validity flags.' },
     ];

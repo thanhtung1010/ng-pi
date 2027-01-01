@@ -1,80 +1,78 @@
 <div [class]="rootClasses()">
-    @if (isLoading() && oldProvinces().length === 0) {
-        <div class="pi-vn-converter-loading">
-            <pi-icon name="loader" [size]="14" class="pi-vn-converter-loading-icon" />
-            <span>{{ loadingText() }}</span>
-        </div>
-    }
-
     <div class="pi-vn-converter-layout">
+        <!-- Desktop (>= md) Column Card Backdrops -->
+        <div class="pi-vn-converter-panel-bg pi-vn-converter-panel-bg--source" aria-hidden="true"></div>
+        <div class="pi-vn-converter-panel-bg pi-vn-converter-panel-bg--result" aria-hidden="true"></div>
+
         <!-- Left Column: Editable Legacy 3-Tier Input Section -->
         <div class="pi-vn-converter-section pi-vn-converter-section--source">
-            <div class="pi-vn-converter-section-title">{{ sourceTitle() }}</div>
+            <div class="pi-vn-converter-section-title pi-vn-converter-title--source">
+                {{ sourceTitle() }}
+            </div>
 
-            <div class="pi-vn-converter-fields">
-                <div class="pi-vn-converter-field">
-                    <label class="pi-vn-converter-label">{{ oldProvinceLabel() }}</label>
-                    <pi-select
+            <div class="pi-vn-converter-field pi-vn-converter-field--src-province">
+                <label class="pi-vn-converter-label">{{ oldProvinceLabel() }}</label>
+                <pi-select
+                    size="md"
+                    searchable
+                    clearable
+                    [options]="oldProvinceOptions()"
+                    [value]="oldProvinceCode()"
+                    [loading]="isSelectLoading()"
+                    [disabled]="disabled()"
+                    [placeholder]="oldProvincePlaceholder()"
+                    [searchPlaceholder]="searchPlaceholder()"
+                    [emptyText]="emptyText()"
+                    (valueChange)="onOldProvinceChange($event)"
+                />
+            </div>
+
+            <div class="pi-vn-converter-field pi-vn-converter-field--src-district">
+                <label class="pi-vn-converter-label">{{ oldDistrictLabel() }}</label>
+                <pi-select
+                    size="md"
+                    searchable
+                    clearable
+                    [options]="oldDistrictOptions()"
+                    [value]="oldDistrictCode()"
+                    [loading]="isSelectLoading()"
+                    [disabled]="disabled() || !oldProvinceCode()"
+                    [placeholder]="oldDistrictPlaceholder()"
+                    [searchPlaceholder]="searchPlaceholder()"
+                    [emptyText]="emptyText()"
+                    (valueChange)="onOldDistrictChange($event)"
+                />
+            </div>
+
+            <div class="pi-vn-converter-field pi-vn-converter-field--src-ward">
+                <label class="pi-vn-converter-label">{{ oldWardLabel() }}</label>
+                <pi-select
+                    size="md"
+                    searchable
+                    clearable
+                    [options]="oldWardOptions()"
+                    [value]="oldWardCode()"
+                    [loading]="isSelectLoading()"
+                    [disabled]="disabled() || !oldDistrictCode()"
+                    [placeholder]="oldWardPlaceholder()"
+                    [searchPlaceholder]="searchPlaceholder()"
+                    [emptyText]="emptyText()"
+                    (valueChange)="onOldWardChange($event)"
+                />
+            </div>
+
+            @if (showStreet()) {
+                <div class="pi-vn-converter-field pi-vn-converter-field--src-street">
+                    <label class="pi-vn-converter-label">{{ streetLabel() }}</label>
+                    <pi-input
                         size="md"
-                        searchable
-                        clearable
-                        [options]="oldProvinceOptions()"
-                        [value]="oldProvinceCode()"
+                        [value]="street()"
+                        [placeholder]="streetPlaceholder()"
                         [disabled]="disabled()"
-                        [placeholder]="oldProvincePlaceholder()"
-                        [searchPlaceholder]="searchPlaceholder()"
-                        [emptyText]="emptyText()"
-                        (valueChange)="onOldProvinceChange($event)"
+                        (valueChange)="onStreetChange($event)"
                     />
                 </div>
-
-                <div class="pi-vn-converter-merge-group">
-                    <div class="pi-vn-converter-field">
-                        <label class="pi-vn-converter-label">{{ oldDistrictLabel() }}</label>
-                        <pi-select
-                            size="md"
-                            searchable
-                            clearable
-                            [options]="oldDistrictOptions()"
-                            [value]="oldDistrictCode()"
-                            [disabled]="disabled() || !oldProvinceCode()"
-                            [placeholder]="oldDistrictPlaceholder()"
-                            [searchPlaceholder]="searchPlaceholder()"
-                            [emptyText]="emptyText()"
-                            (valueChange)="onOldDistrictChange($event)"
-                        />
-                    </div>
-
-                    <div class="pi-vn-converter-field">
-                        <label class="pi-vn-converter-label">{{ oldWardLabel() }}</label>
-                        <pi-select
-                            size="md"
-                            searchable
-                            clearable
-                            [options]="oldWardOptions()"
-                            [value]="oldWardCode()"
-                            [disabled]="disabled() || !oldDistrictCode()"
-                            [placeholder]="oldWardPlaceholder()"
-                            [searchPlaceholder]="searchPlaceholder()"
-                            [emptyText]="emptyText()"
-                            (valueChange)="onOldWardChange($event)"
-                        />
-                    </div>
-                </div>
-
-                @if (showStreet()) {
-                    <div class="pi-vn-converter-field">
-                        <label class="pi-vn-converter-label">{{ streetLabel() }}</label>
-                        <pi-input
-                            size="md"
-                            [value]="street()"
-                            [placeholder]="streetPlaceholder()"
-                            [disabled]="disabled()"
-                            (valueChange)="onStreetChange($event)"
-                        />
-                    </div>
-                }
-            </div>
+            }
 
             @if (showApplyButton()) {
                 <div class="pi-vn-converter-source-actions">
@@ -94,32 +92,42 @@
             }
         </div>
 
-        <!-- Center Mapping Arrows (Desktop >= md) -->
-        <div [class]="arrowGroupClasses()" aria-hidden="true">
-            <div class="pi-vn-converter-connector pi-vn-converter-connector--single">
+        <!-- Center Mapping Arrows (Desktop >= md) aligned to shared grid rows -->
+        <div
+            class="pi-vn-converter-connector pi-vn-converter-connector--single pi-vn-converter-connector--province"
+            [class.pi-vn-converter-connector--active]="hasMatchedResult()"
+            aria-hidden="true"
+        >
+            <svg class="pi-vn-converter-connector-svg" viewBox="0 0 64 40" fill="none">
+                <path d="M 4 20 H 54" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M 49 15 L 55 20 L 49 25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </div>
+
+        <div
+            class="pi-vn-converter-connector pi-vn-converter-connector--merge"
+            [class.pi-vn-converter-connector--active]="hasMatchedResult()"
+            aria-hidden="true"
+        >
+            <svg class="pi-vn-converter-connector-svg" viewBox="0 0 64 144" fill="none">
+                <path d="M 4 46 H 24 Q 30 46 30 52 V 79 Q 30 85 36 85 H 54" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 4 124 H 24 Q 30 124 30 118 V 91 Q 30 85 36 85" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 49 80 L 55 85 L 49 90" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </div>
+
+        @if (showStreet()) {
+            <div
+                class="pi-vn-converter-connector pi-vn-converter-connector--single pi-vn-converter-connector--street"
+                [class.pi-vn-converter-connector--active]="hasMatchedResult()"
+                aria-hidden="true"
+            >
                 <svg class="pi-vn-converter-connector-svg" viewBox="0 0 64 40" fill="none">
                     <path d="M 4 20 H 54" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
                     <path d="M 49 15 L 55 20 L 49 25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
             </div>
-
-            <div class="pi-vn-converter-connector pi-vn-converter-connector--merge">
-                <svg class="pi-vn-converter-connector-svg" viewBox="0 0 64 144" fill="none">
-                    <path d="M 4 46 H 24 Q 30 46 30 52 V 79 Q 30 85 36 85 H 54" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M 4 124 H 24 Q 30 124 30 118 V 91 Q 30 85 36 85" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M 49 80 L 55 85 L 49 90" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-            </div>
-
-            @if (showStreet()) {
-                <div class="pi-vn-converter-connector pi-vn-converter-connector--single">
-                    <svg class="pi-vn-converter-connector-svg" viewBox="0 0 64 40" fill="none">
-                        <path d="M 4 20 H 54" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                        <path d="M 49 15 L 55 20 L 49 25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </div>
-            }
-        </div>
+        }
 
         <!-- Mobile Mapping Indicators (< md) -->
         <div class="pi-vn-converter-arrows pi-vn-converter-arrows--mobile" aria-hidden="true">
@@ -153,43 +161,41 @@
                 </div>
             }
 
-            <div class="pi-vn-converter-section-title">{{ resultTitle() }}</div>
+            <div class="pi-vn-converter-section-title pi-vn-converter-title--result">
+                {{ resultTitle() }}
+            </div>
 
-            <div class="pi-vn-converter-fields">
-                <div class="pi-vn-converter-field">
-                    <label class="pi-vn-converter-label">{{ newProvinceLabel() }}</label>
+            <div class="pi-vn-converter-field pi-vn-converter-field--res-province">
+                <label class="pi-vn-converter-label">{{ newProvinceLabel() }}</label>
+                <pi-input
+                    size="md"
+                    readonly
+                    [value]="resultProvinceName()"
+                    [placeholder]="newProvincePlaceholder()"
+                />
+            </div>
+
+            <div class="pi-vn-converter-field pi-vn-converter-field--res-ward">
+                <label class="pi-vn-converter-label">{{ newWardLabel() }}</label>
+                <pi-input
+                    size="md"
+                    readonly
+                    [value]="resultWardName()"
+                    [placeholder]="newWardPlaceholder()"
+                />
+            </div>
+
+            @if (showStreet()) {
+                <div class="pi-vn-converter-field pi-vn-converter-field--res-street">
+                    <label class="pi-vn-converter-label">{{ streetLabel() }}</label>
                     <pi-input
                         size="md"
                         readonly
-                        [value]="resultProvinceName()"
-                        [placeholder]="newProvincePlaceholder()"
+                        [value]="resultStreet()"
+                        [placeholder]="newStreetPlaceholder()"
                     />
                 </div>
-
-                <div class="pi-vn-converter-merge-target">
-                    <div class="pi-vn-converter-field">
-                        <label class="pi-vn-converter-label">{{ newWardLabel() }}</label>
-                        <pi-input
-                            size="md"
-                            readonly
-                            [value]="resultWardName()"
-                            [placeholder]="newWardPlaceholder()"
-                        />
-                    </div>
-                </div>
-
-                @if (showStreet()) {
-                    <div class="pi-vn-converter-field">
-                        <label class="pi-vn-converter-label">{{ streetLabel() }}</label>
-                        <pi-input
-                            size="md"
-                            readonly
-                            [value]="resultStreet()"
-                            [placeholder]="newStreetPlaceholder()"
-                        />
-                    </div>
-                }
-            </div>
+            }
 
             <div class="pi-vn-converter-summary">
                 @if (hasMatchedResult()) {

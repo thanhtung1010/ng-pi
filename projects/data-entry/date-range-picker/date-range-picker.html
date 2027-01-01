@@ -17,10 +17,12 @@
             <input
                 #startInputRef
                 type="text"
-                class="pi-date-range-input"
+                [class]="inputClasses()"
                 [placeholder]="startPlaceholder()"
                 [value]="startInputText()"
+                [readOnly]="!editable()"
                 [disabled]="isDisabled()"
+                [attr.inputmode]="editable() ? null : 'none'"
                 [attr.aria-label]="startPlaceholder()"
                 [attr.aria-invalid]="startInputInvalid() ? 'true' : null"
                 (focus)="onFieldFocus()"
@@ -30,17 +32,25 @@
             />
         </div>
 
-        <span class="pi-date-range-sep" aria-hidden="true">{{ separator() }}</span>
+        <span class="pi-date-range-sep" aria-hidden="true">
+            @if (hasCustomSeparator()) {
+                {{ separator() }}
+            } @else {
+                <pi-icon [name]="separatorIcon()" [size]="14" />
+            }
+        </span>
 
         <div class="pi-date-range-field">
             <pi-icon name="calendar" [size]="15" class="pi-date-range-icon pi-date-range-icon--end" />
             <input
                 #endInputRef
                 type="text"
-                class="pi-date-range-input"
+                [class]="inputClasses()"
                 [placeholder]="endPlaceholder()"
                 [value]="endInputText()"
+                [readOnly]="!editable()"
                 [disabled]="isDisabled()"
+                [attr.inputmode]="editable() ? null : 'none'"
                 [attr.aria-label]="endPlaceholder()"
                 [attr.aria-invalid]="endInputInvalid() ? 'true' : null"
                 (focus)="onFieldFocus()"

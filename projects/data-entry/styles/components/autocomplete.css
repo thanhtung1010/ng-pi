@@ -7,6 +7,9 @@
     box-sizing: border-box;
     display: flex;
     width: 100%;
+    height: var(--pi-control-height-md, 40px);
+    min-height: var(--pi-control-height-md, 40px);
+    max-height: var(--pi-control-height-md, 40px);
     align-items: center;
     gap: calc(var(--pi-spacing) * 2);
     padding-inline: calc(var(--pi-spacing) * 3);
@@ -18,14 +21,20 @@
 
     &.pi-autocomplete-trigger--sm {
         height: var(--pi-control-height-sm, 32px);
+        min-height: var(--pi-control-height-sm, 32px);
+        max-height: var(--pi-control-height-sm, 32px);
     }
 
     &.pi-autocomplete-trigger--md {
         height: var(--pi-control-height-md, 40px);
+        min-height: var(--pi-control-height-md, 40px);
+        max-height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-autocomplete-trigger--lg {
         height: var(--pi-control-height-lg, 44px);
+        min-height: var(--pi-control-height-lg, 44px);
+        max-height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-autocomplete-trigger--open {

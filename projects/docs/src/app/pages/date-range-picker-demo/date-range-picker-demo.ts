@@ -19,9 +19,18 @@ export class DateRangePickerDemoPageComponent {
         start: '2026-12-10',
         end: '2026-12-20',
     });
+    protected readonly readonlyRange = signal<IPiDateRangeValue | null>({
+        start: '2026-12-14',
+        end: '2026-12-20',
+    });
 
     protected readonly formattedRange = computed(() => {
         const r = this.range();
+        return r?.start && r?.end ? `${r.start} → ${r.end}` : '—';
+    });
+
+    protected readonly formattedReadonlyRange = computed(() => {
+        const r = this.readonlyRange();
         return r?.start && r?.end ? `${r.start} → ${r.end}` : '—';
     });
 
@@ -73,9 +82,11 @@ export class DateRangePickerBasicComponent {
         { name: 'status', kind: 'input', type: "'default' | 'error' | 'warning'", defaultValue: "'default'", description: 'Validation status styling.' },
         { name: 'clearable', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Show clear button when a range is selected.' },
         { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Disable user interaction.' },
-        { name: 'startPlaceholder', kind: 'input', type: 'string', defaultValue: "'Start date'", description: 'Placeholder text when no start date is selected.' },
-        { name: 'endPlaceholder', kind: 'input', type: 'string', defaultValue: "'End date'", description: 'Placeholder text when no end date is selected.' },
-        { name: 'separator', kind: 'input', type: 'string', defaultValue: "'→'", description: 'Separator character between start and end dates.' },
+        { name: 'editable', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'When true, allows manual ISO (YYYY-MM-DD) typing; when false, inputs are readonly so clicking opens the calendar without mobile keyboard popup.' },
+        { name: 'separatorIcon', kind: 'input', type: 'string', defaultValue: "'arrow-right'", description: '<pi-icon> name rendered between start and end inputs when custom separator text is not set.' },
+        { name: 'separator', kind: 'input', type: 'string | null', defaultValue: 'null', description: 'Optional backward-compatible custom text separator overriding separatorIcon.' },
+        { name: 'startPlaceholder', kind: 'input', type: 'string', defaultValue: "'YYYY-MM-DD'", description: 'Placeholder text when no start date is selected.' },
+        { name: 'endPlaceholder', kind: 'input', type: 'string', defaultValue: "'YYYY-MM-DD'", description: 'Placeholder text when no end date is selected.' },
         { name: 'rangeChange', kind: 'output', type: 'IPiDateRangeValue | null', defaultValue: '—', description: 'Emitted when a complete range is selected or cleared.' },
     ];
 }

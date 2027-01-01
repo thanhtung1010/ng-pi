@@ -72,6 +72,7 @@ export class AddressExampleComponent {
         { name: 'showCountry', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Shows country selector.' },
         { name: 'showAddressLine2', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Shows optional apartment/building line.' },
         { name: 'status', kind: 'input', type: "'default' | 'error' | 'warning'", defaultValue: "'default'", description: 'Validation status.' },
+        { name: 'loading', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Displays inline loading spinners inside country, province, and ward selects (merged with internal dataset loading).' },
         { name: 'countryChange', kind: 'output', type: 'string', defaultValue: '-', description: 'Emits ISO country code when country changes.' },
         { name: 'formattedAddressChange', kind: 'output', type: 'string', defaultValue: '-', description: 'Emits single-line formatted address string.' },
     ];

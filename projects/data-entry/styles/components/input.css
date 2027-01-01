@@ -19,6 +19,8 @@
     flex-shrink: 0;
     align-items: center;
     height: var(--pi-control-height-md, 40px);
+    min-height: var(--pi-control-height-md, 40px);
+    max-height: var(--pi-control-height-md, 40px);
     border: 1px solid var(--pi-border-strong);
     background-color: var(--pi-bg-subtle);
     font-family: var(--pi-font-mono);
@@ -29,15 +31,21 @@
 
     &.pi-input-addon--sm {
         height: var(--pi-control-height-sm, 32px);
+        min-height: var(--pi-control-height-sm, 32px);
+        max-height: var(--pi-control-height-sm, 32px);
         padding-inline: calc(var(--pi-spacing) * 3);
     }
 
     &.pi-input-addon--md {
         height: var(--pi-control-height-md, 40px);
+        min-height: var(--pi-control-height-md, 40px);
+        max-height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-input-addon--lg {
         height: var(--pi-control-height-lg, 44px);
+        min-height: var(--pi-control-height-lg, 44px);
+        max-height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-input-addon--before {
@@ -59,6 +67,8 @@
     flex: 1 1 0%;
     min-width: 0;
     height: var(--pi-control-height-md, 40px);
+    min-height: var(--pi-control-height-md, 40px);
+    max-height: var(--pi-control-height-md, 40px);
     align-items: center;
     gap: calc(var(--pi-spacing) * 2);
     padding-inline: calc(var(--pi-spacing) * 3.5);
@@ -74,15 +84,21 @@
 
     &.pi-input--sm {
         height: var(--pi-control-height-sm, 32px);
+        min-height: var(--pi-control-height-sm, 32px);
+        max-height: var(--pi-control-height-sm, 32px);
         padding-inline: calc(var(--pi-spacing) * 3);
     }
 
     &.pi-input--md {
         height: var(--pi-control-height-md, 40px);
+        min-height: var(--pi-control-height-md, 40px);
+        max-height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-input--lg {
         height: var(--pi-control-height-lg, 44px);
+        min-height: var(--pi-control-height-lg, 44px);
+        max-height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-input--has-before {

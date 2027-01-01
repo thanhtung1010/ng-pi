@@ -50,6 +50,7 @@ export class NationalitySelectExampleComponent {
         { name: 'showFlag', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Displays country flag emoji.' },
         { name: 'preferredCountries', kind: 'input', type: 'readonly string[]', defaultValue: "['VN', 'SG']", description: 'Pinned entries shown first in the dropdown.' },
         { name: 'nationalities', kind: 'input', type: 'readonly PiCountry[] | undefined', defaultValue: 'PiGeoDataService', description: 'Optional custom nationality list overriding PiGeoDataService.' },
+        { name: 'loading', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Displays an inline loading spinner inside the select input (merged with internal dataset loading).' },
         { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Disables the control.' },
     ];
 }

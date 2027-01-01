@@ -45,4 +45,11 @@ describe('PiPhoneInput', () => {
         expect(fixture.nativeElement.querySelector('pi-select')).toBeTruthy();
         expect(fixture.nativeElement.textContent).toContain('+84');
     });
+
+    it('should propagate loading input to internal country pi-select spinner', () => {
+        expect(fixture.nativeElement.querySelector('.pi-select-spinner')).toBeNull();
+        fixture.componentRef.setInput('loading', true);
+        fixture.detectChanges();
+        expect(fixture.nativeElement.querySelector('.pi-select-spinner')).toBeTruthy();
+    });
 });

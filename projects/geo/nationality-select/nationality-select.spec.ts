@@ -51,4 +51,11 @@ describe('PiNationalitySelect', () => {
         fixture.detectChanges();
         expect(fixture.nativeElement.textContent).toContain('Singaporean');
     });
+
+    it('should propagate loading input to internal pi-select spinner', () => {
+        expect(fixture.nativeElement.querySelector('.pi-select-spinner')).toBeNull();
+        fixture.componentRef.setInput('loading', true);
+        fixture.detectChanges();
+        expect(fixture.nativeElement.querySelector('.pi-select-spinner')).toBeTruthy();
+    });
 });

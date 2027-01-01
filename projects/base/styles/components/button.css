@@ -2,10 +2,12 @@
    BUTTON (.pi-button)
    ========================================================================== */
 .pi-button {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: fit-content;
+    max-height: 40px;
     font-weight: 600;
     user-select: none;
     text-decoration: none;
@@ -53,21 +55,21 @@
 
     /* Sizes */
     &.pi-button--sm {
-        height: calc(var(--pi-spacing) * 8);
+        height: min(var(--pi-control-sm, 32px), 40px);
         padding-inline: calc(var(--pi-spacing) * 3);
         font-size: 13px;
         gap: calc(var(--pi-spacing) * 1.5);
     }
 
     &.pi-button--md {
-        height: calc(var(--pi-spacing) * 9);
+        height: min(var(--pi-control-md, 36px), 40px);
         padding-inline: calc(var(--pi-spacing) * 4);
         font-size: 13.5px;
         gap: calc(var(--pi-spacing) * 2);
     }
 
     &.pi-button--lg {
-        height: calc(var(--pi-spacing) * 10);
+        height: min(var(--pi-control-lg, 40px), 40px);
         padding-inline: calc(var(--pi-spacing) * 5);
         font-size: 14.5px;
         gap: calc(var(--pi-spacing) * 2);
@@ -84,18 +86,18 @@
         padding: 0;
 
         &.pi-button--sm {
-            width: calc(var(--pi-spacing) * 8);
-            height: calc(var(--pi-spacing) * 8);
+            width: min(var(--pi-control-sm, 32px), 40px);
+            height: min(var(--pi-control-sm, 32px), 40px);
         }
 
         &.pi-button--md {
-            width: calc(var(--pi-spacing) * 9);
-            height: calc(var(--pi-spacing) * 9);
+            width: min(var(--pi-control-md, 36px), 40px);
+            height: min(var(--pi-control-md, 36px), 40px);
         }
 
         &.pi-button--lg {
-            width: calc(var(--pi-spacing) * 10);
-            height: calc(var(--pi-spacing) * 10);
+            width: min(var(--pi-control-lg, 40px), 40px);
+            height: min(var(--pi-control-lg, 40px), 40px);
         }
     }
 

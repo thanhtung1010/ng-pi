@@ -12,10 +12,20 @@ import {
     viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import {
+    NavigationCancel,
+    NavigationEnd,
+    NavigationError,
+    NavigationStart,
+    RouteConfigLoadStart,
+    Router,
+    RouterLink,
+    RouterOutlet,
+} from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ButtonComponent } from '@ng-pi/base/button';
 import { DividerComponent } from '@ng-pi/base/divider';
+import { PiLoadingBarComponent } from '@ng-pi/base/loading';
 import {
     isPiThemeDensity,
     isPiThemeMode,
@@ -29,6 +39,7 @@ import { IPiMenuItem, PI_MENU_ITEM_TYPES, PiMenu } from '@ng-pi/navigation/menu'
 import { PiTabPane, PiTabs } from '@ng-pi/navigation/tabs';
 import { IPiCommandGroup, IPiCommandItem, PiCommand } from '@ng-pi/command';
 import { filter, merge } from 'rxjs';
+import { routes } from '../../app.routes';
 import {
     DOCS_GUIDE_GROUPS,
     DOCS_NAV_CATEGORIES,
@@ -63,6 +74,7 @@ import { version as APP_VERSION } from '../../../../../../package.json';
         DocsFooterComponent,
         DocsThemeStudioDrawerComponent,
         PiCommand,
+        PiLoadingBarComponent,
         PiMenu,
         PiPopover,
         PiSegmented,
@@ -107,6 +119,7 @@ export class DocsShellComponent {
     );
     protected readonly commandLoaded = signal(false);
     protected readonly commandOpen = signal(false);
+    protected readonly isRouteLoading = signal(false);
     protected readonly sidebarRef = viewChild<ElementRef<HTMLElement>>('sidebarRef');
 
     private readonly _translationTick = signal(0);
@@ -350,6 +363,9 @@ export class DocsShellComponent {
 
     private _initialScrollDone = false;
     private _scrollTimer: ReturnType<typeof setTimeout> | null = null;
+    private _routeLoaderTimer: ReturnType<typeof setTimeout> | null = null;
+    private _preloadTimer: ReturnType<typeof setTimeout> | null = null;
+    private _preloadIdleId: number | null = null;
     private _rafHandle: number | null = null;
     private _desktopMediaQuery: MediaQueryList | null = null;
     private _desktopMediaListener: ((event: MediaQueryListEvent) => void) | null = null;
@@ -373,6 +389,24 @@ export class DocsShellComponent {
                 clearTimeout(this._scrollTimer);
                 this._scrollTimer = null;
             }
+            if (this._routeLoaderTimer !== null) {
+                clearTimeout(this._routeLoaderTimer);
+                this._routeLoaderTimer = null;
+            }
+            if (this._preloadTimer !== null) {
+                clearTimeout(this._preloadTimer);
+                this._preloadTimer = null;
+            }
+            if (
+                this._preloadIdleId !== null &&
+                typeof window !== 'undefined' &&
+                'cancelIdleCallback' in window
+            ) {
+                (window as Window & { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(
+                    this._preloadIdleId
+                );
+                this._preloadIdleId = null;
+            }
             if (this._rafHandle !== null && typeof cancelAnimationFrame === 'function') {
                 cancelAnimationFrame(this._rafHandle);
                 this._rafHandle = null;
@@ -395,6 +429,7 @@ export class DocsShellComponent {
             }
 
             this._initialScrollDone = true;
+            this._scheduleRoutePreload();
             const restored = this._restoreExpandedCategories();
             const autoExpanded = this._expandCategoryForUrl(this._router.url);
             if (restored || autoExpanded) {
@@ -403,6 +438,36 @@ export class DocsShellComponent {
             }
             this._scrollActiveIntoView('instant', false);
         });
+
+        this._router.events
+            .pipe(takeUntilDestroyed(this._destroyRef))
+            .subscribe((event) => {
+                if (
+                    event instanceof NavigationStart ||
+                    event instanceof RouteConfigLoadStart
+                ) {
+                    if (this._routeLoaderTimer !== null) {
+                        clearTimeout(this._routeLoaderTimer);
+                        this._routeLoaderTimer = null;
+                    }
+                    this.isRouteLoading.set(true);
+                    return;
+                }
+
+                if (
+                    event instanceof NavigationEnd ||
+                    event instanceof NavigationCancel ||
+                    event instanceof NavigationError
+                ) {
+                    if (this._routeLoaderTimer !== null) {
+                        clearTimeout(this._routeLoaderTimer);
+                    }
+                    this._routeLoaderTimer = setTimeout(() => {
+                        this._routeLoaderTimer = null;
+                        this.isRouteLoading.set(false);
+                    }, 180);
+                }
+            });
 
         this._router.events
             .pipe(
@@ -414,6 +479,12 @@ export class DocsShellComponent {
                 this.currentPath.set(normalized);
                 this._rememberRouteForSection(normalized);
                 this.mobileMenuOpen.set(false);
+                if (
+                    isPlatformBrowser(this._platformId) &&
+                    !event.urlAfterRedirects.includes('#')
+                ) {
+                    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                }
                 const expanded = this._expandCategoryForUrl(event.urlAfterRedirects);
                 if (!this._initialScrollDone || !isPlatformBrowser(this._platformId)) return;
                 if (expanded) {
@@ -631,6 +702,50 @@ export class DocsShellComponent {
             }
         }
         return null;
+    }
+
+    private _scheduleRoutePreload(): void {
+        if (!isPlatformBrowser(this._platformId)) return;
+        const loaders = routes
+            .map((r) => r.loadComponent)
+            .filter((fn): fn is NonNullable<typeof fn> => typeof fn === 'function');
+        if (loaders.length === 0) return;
+
+        let index = 0;
+        const runBatch = (): void => {
+            this._preloadIdleId = null;
+            const end = Math.min(index + 3, loaders.length);
+            for (; index < end; index++) {
+                try {
+                    void loaders[index]();
+                } catch {
+                    // Ignore speculative preload failures.
+                }
+            }
+            if (index < loaders.length) {
+                scheduleNext();
+            }
+        };
+
+        const scheduleNext = (): void => {
+            if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+                this._preloadIdleId = (
+                    window as Window & {
+                        requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number;
+                    }
+                ).requestIdleCallback(runBatch, { timeout: 2000 });
+            } else {
+                this._preloadTimer = setTimeout(() => {
+                    this._preloadTimer = null;
+                    runBatch();
+                }, 150);
+            }
+        };
+
+        this._preloadTimer = setTimeout(() => {
+            this._preloadTimer = null;
+            scheduleNext();
+        }, 1200);
     }
 
     private _normalizePath(url: string): string {

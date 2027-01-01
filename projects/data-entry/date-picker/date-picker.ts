@@ -67,7 +67,7 @@ export class PiDatePicker
 
     readonly mode = input<PI_DATE_PICKER_MODE>('single');
     readonly value = model<string | IPiDateRange | null>(null);
-    readonly placeholder = input<string>('Select date');
+    readonly placeholder = input<string>('YYYY-MM-DD');
     readonly format = input<string>('YYYY-MM-DD');
     readonly allowInput = input(true, { transform: booleanAttribute });
     readonly size = input<PI_DATE_PICKER_SIZE>('md');

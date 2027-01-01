@@ -49,11 +49,12 @@ export class VnConverterExampleComponent {
         { name: 'oldDistrictCode', kind: 'model', type: 'string | null', defaultValue: 'null', description: 'Selected legacy 3-tier district code.' },
         { name: 'oldWardCode', kind: 'model', type: 'string | null', defaultValue: 'null', description: 'Selected legacy 3-tier ward/commune code.' },
         { name: 'street', kind: 'model', type: 'string', defaultValue: "''", description: 'Street / house number carried over to the Post-2025 result.' },
-        { name: 'showDefaultResult', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'When true, automatically converts and displays pre-populated legacy selections on initial load; when false, waits for Apply.' },
+        { name: 'showDefaultResult', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'When true, automatically converts and displays pre-populated legacy selections on initial load; when false, waits for Convert.' },
+        { name: 'loading', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Shows a loading spinner inside the legacy select inputs (merged with internal dataset loading state).' },
         { name: 'showStreet', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Shows optional street / house number field on both columns.' },
-        { name: 'showApplyButton', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Shows Apply button in the left column action bar (enabled when Province and District are selected).' },
+        { name: 'showApplyButton', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Shows Convert button in the left column action bar (enabled when Province and District are selected).' },
         { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'Disables converter inputs and actions.' },
-        { name: 'converted', kind: 'output', type: 'PiVnConvertResult', defaultValue: '-', description: 'Emits conversion result after clicking Apply (or initial default conversion).' },
-        { name: 'applied', kind: 'output', type: 'PiAddressValue', defaultValue: '-', description: 'Emits mapped 2-tier PiAddressValue when Apply completes with a match.' },
+        { name: 'converted', kind: 'output', type: 'PiVnConvertResult', defaultValue: '-', description: 'Emits conversion result after clicking Convert (or initial default conversion).' },
+        { name: 'applied', kind: 'output', type: 'PiAddressValue', defaultValue: '-', description: 'Emits mapped 2-tier PiAddressValue when Convert completes with a match.' },
     ];
 }

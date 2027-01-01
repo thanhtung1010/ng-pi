@@ -10,6 +10,9 @@
     box-sizing: border-box;
     display: flex;
     width: 100%;
+    height: var(--pi-control-height-md, 40px);
+    min-height: var(--pi-control-height-md, 40px);
+    max-height: var(--pi-control-height-md, 40px);
     align-items: center;
     justify-content: space-between;
     gap: calc(var(--pi-spacing) * 2);
@@ -17,7 +20,7 @@
     border: 1px solid var(--pi-border-strong);
     background-color: var(--pi-surface);
     padding-inline: calc(var(--pi-spacing) * 3);
-    padding-block: calc(var(--pi-spacing) * 1);
+    padding-block: 0;
     cursor: pointer;
     transition:
         background-color var(--pi-duration-fast) var(--pi-ease-standard),
@@ -26,29 +29,41 @@
 
     &.pi-select-trigger--sm {
         height: var(--pi-control-height-sm, 32px);
+        min-height: var(--pi-control-height-sm, 32px);
+        max-height: var(--pi-control-height-sm, 32px);
         font-size: 12px;
 
         &.pi-select-trigger--multiple {
             height: auto;
             min-height: var(--pi-control-height-sm, 32px);
+            max-height: none;
+            padding-block: calc(var(--pi-spacing) * 1);
         }
     }
     &.pi-select-trigger--md {
         height: var(--pi-control-height-md, 40px);
+        min-height: var(--pi-control-height-md, 40px);
+        max-height: var(--pi-control-height-md, 40px);
         font-size: 14px;
 
         &.pi-select-trigger--multiple {
             height: auto;
             min-height: var(--pi-control-height-md, 40px);
+            max-height: none;
+            padding-block: calc(var(--pi-spacing) * 1);
         }
     }
     &.pi-select-trigger--lg {
         height: var(--pi-control-height-lg, 44px);
+        min-height: var(--pi-control-height-lg, 44px);
+        max-height: var(--pi-control-height-lg, 44px);
         font-size: 14px;
 
         &.pi-select-trigger--multiple {
             height: auto;
             min-height: var(--pi-control-height-lg, 44px);
+            max-height: none;
+            padding-block: calc(var(--pi-spacing) * 1);
         }
     }
 
@@ -186,6 +201,11 @@
     .pi-select-caret {
         flex-shrink: 0;
     }
+
+    .pi-select-spinner {
+        flex-shrink: 0;
+        color: var(--pi-primary);
+    }
 }
 
 .pi-select-panel {
@@ -235,6 +255,14 @@
         flex-direction: column;
         gap: calc(var(--pi-spacing) * 0.5);
         overflow-y: auto;
+    }
+
+    .pi-select-loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: calc(var(--pi-spacing) * 4);
+        color: var(--pi-primary);
     }
 
     .pi-select-option {

@@ -56,7 +56,7 @@ export class PiTimePicker implements ControlValueAccessor, FormValueControl<stri
     private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
 
     readonly value = model<string | null>(null);
-    readonly placeholder = input<string>('Select time');
+    readonly placeholder = input<string>('HH:mm');
     readonly use12Hours = input(false, { transform: booleanAttribute });
     readonly allowInput = input(true, { transform: booleanAttribute });
     readonly size = input<'sm' | 'md' | 'lg'>('md');

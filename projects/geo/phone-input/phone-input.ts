@@ -63,6 +63,7 @@ export class PiPhoneInput implements ControlValueAccessor, FormValueControl<stri
     readonly countries = input<readonly PiCountry[] | undefined>(undefined);
     readonly showFlag = input(true, { transform: booleanAttribute });
     readonly size = input<'sm' | 'md' | 'lg'>('md');
+    readonly loading = input(false, { transform: booleanAttribute });
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly readonly = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
@@ -94,6 +95,9 @@ export class PiPhoneInput implements ControlValueAccessor, FormValueControl<stri
     }
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
+    protected readonly isLoading = computed(
+        () => this.loading() || (this.countries() === undefined && this._geoData.countriesLoading()),
+    );
     protected readonly isCountrySelectDisabled = computed(() => this.isDisabled() || this.readonly());
 
     protected readonly resolvedCountries = computed<readonly PiCountry[]>(

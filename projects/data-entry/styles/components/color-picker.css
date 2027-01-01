@@ -7,11 +7,15 @@
 }
 
 .pi-color-picker-trigger {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     gap: calc(var(--pi-spacing) * 2);
-    min-height: var(--pi-control-md, 36px);
+    height: var(--pi-control-height-md, 40px);
+    min-height: var(--pi-control-height-md, 40px);
+    max-height: var(--pi-control-height-md, 40px);
     padding-inline: calc(var(--pi-spacing) * 2.5);
+    padding-block: 0;
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-md);
     background-color: var(--pi-surface);
@@ -32,12 +36,22 @@
     }
 
     &.pi-color-picker-trigger--sm {
-        min-height: var(--pi-control-sm, 32px);
+        height: var(--pi-control-height-sm, 32px);
+        min-height: var(--pi-control-height-sm, 32px);
+        max-height: var(--pi-control-height-sm, 32px);
         font-size: var(--pi-b3-size);
     }
 
+    &.pi-color-picker-trigger--md {
+        height: var(--pi-control-height-md, 40px);
+        min-height: var(--pi-control-height-md, 40px);
+        max-height: var(--pi-control-height-md, 40px);
+    }
+
     &.pi-color-picker-trigger--lg {
-        min-height: var(--pi-control-lg, 40px);
+        height: var(--pi-control-height-lg, 44px);
+        min-height: var(--pi-control-height-lg, 44px);
+        max-height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-color-picker-trigger--error {

@@ -16,7 +16,6 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
-import { IconComponent } from '@ng-pi/base/icon';
 import { InputComponent } from '@ng-pi/data-entry/input';
 import { IPiSelectOption, PiSelect } from '@ng-pi/data-entry/select';
 import {
@@ -32,7 +31,7 @@ import { PiCountrySelect } from '@ng-pi/geo/country-select';
 
 @Component({
     selector: 'pi-address',
-    imports: [IconComponent, InputComponent, PiSelect, PiCountrySelect],
+    imports: [InputComponent, PiSelect, PiCountrySelect],
     templateUrl: './address.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -59,6 +58,7 @@ export class PiAddress implements ControlValueAccessor, FormValueControl<PiAddre
     readonly preferredCountries = input<readonly string[]>(['VN', 'SG']);
     readonly countries = input<readonly PiCountry[] | undefined>(undefined);
     readonly size = input<'sm' | 'md' | 'lg'>('md');
+    readonly loading = input(false, { transform: booleanAttribute });
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly readonly = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
@@ -135,6 +135,10 @@ export class PiAddress implements ControlValueAccessor, FormValueControl<PiAddre
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
     protected readonly isControlDisabled = computed(() => this.isDisabled() || this.readonly());
+    protected readonly isCountryLoading = computed(
+        () => this.loading() || (this.countries() === undefined && this._geoData.countriesLoading()),
+    );
+    protected readonly isVnLoading = computed(() => this.loading() || this.vnLoading());
     protected readonly isVnMode = computed(() => this.countryCode().toUpperCase() === 'VN');
     protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
     protected readonly inputStatus = computed<'' | 'error' | 'warning'>(() => {

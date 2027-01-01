@@ -67,9 +67,11 @@ export class PiDateRangePicker
     private readonly _formField = inject(PI_FORM_FIELD_CONTEXT, { optional: true });
 
     readonly value = model<IPiDateRangeValue | null>(null);
-    readonly startPlaceholder = input<string>('Start date');
-    readonly endPlaceholder = input<string>('End date');
-    readonly separator = input<string>('→');
+    readonly startPlaceholder = input<string>('YYYY-MM-DD');
+    readonly endPlaceholder = input<string>('YYYY-MM-DD');
+    readonly editable = input(true, { transform: booleanAttribute });
+    readonly separatorIcon = input<string>('arrow-right');
+    readonly separator = input<string | null>(null);
     readonly size = input<PI_DATE_RANGE_PICKER_SIZE>('md');
     readonly status = input<PI_DATE_RANGE_PICKER_STATUS>('default');
     readonly clearable = input(true, { transform: booleanAttribute });
@@ -145,6 +147,14 @@ export class PiDateRangePicker
     );
     protected readonly showClearButton = computed(
         () => this.clearable() && this.hasValue() && !this.isDisabled()
+    );
+    protected readonly hasCustomSeparator = computed(() =>
+        Boolean(this.separator()?.trim())
+    );
+    protected readonly inputClasses = computed(() =>
+        this.editable()
+            ? 'pi-date-range-input'
+            : 'pi-date-range-input pi-date-range-input--readonly'
     );
 
     protected readonly leftMonthTitle = computed(
@@ -280,7 +290,12 @@ export class PiDateRangePicker
     }
 
     writeValue(value: IPiDateRangeValue | null): void {
-        const next = value ? { start: value.start ?? null, end: value.end ?? null } : null;
+        const next = value
+            ? {
+                  start: normalizeIsoDate(value.start) ?? value.start ?? null,
+                  end: normalizeIsoDate(value.end) ?? value.end ?? null,
+              }
+            : null;
         this.value.set(next);
         this.draftStart.set(next?.start ?? null);
         this.draftEnd.set(next?.end ?? null);
@@ -334,7 +349,7 @@ export class PiDateRangePicker
     protected onTriggerClick(event: MouseEvent): void {
         if (this.isDisabled()) return;
         const target = event.target as HTMLElement | null;
-        if (target?.tagName === 'INPUT') {
+        if (target?.tagName === 'INPUT' && this.editable()) {
             this.openPanel();
             return;
         }
@@ -352,34 +367,48 @@ export class PiDateRangePicker
     }
 
     protected onStartInput(event: Event): void {
-        if (this.isDisabled()) return;
+        if (this.isDisabled() || !this.editable()) return;
         const raw = (event.target as HTMLInputElement).value;
         this.startInputText.set(raw);
         this._tryLiveParse('start', raw);
     }
 
     protected onEndInput(event: Event): void {
-        if (this.isDisabled()) return;
+        if (this.isDisabled() || !this.editable()) return;
         const raw = (event.target as HTMLInputElement).value;
         this.endInputText.set(raw);
         this._tryLiveParse('end', raw);
     }
 
     protected onStartBlur(): void {
+        if (!this.editable()) return;
         this._commitTypedInput('start');
     }
 
     protected onEndBlur(): void {
+        if (!this.editable()) return;
         this._commitTypedInput('end');
     }
 
     protected onFieldFocus(): void {
-        if (this.isDisabled()) return;
+        if (this.isDisabled() || !this.editable()) return;
         this.openPanel();
     }
 
     protected onFieldKeyDown(event: KeyboardEvent, field: 'start' | 'end'): void {
         if (this.isDisabled()) return;
+        if (!this.editable()) {
+            if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
+                event.preventDefault();
+                if (!this.open()) {
+                    this.openPanel();
+                }
+            } else if (event.key === 'Escape' && this.open()) {
+                event.preventDefault();
+                this.close();
+            }
+            return;
+        }
         if (event.key === 'Enter') {
             event.preventDefault();
             this._commitTypedInput(field);

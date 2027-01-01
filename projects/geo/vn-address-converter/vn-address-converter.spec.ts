@@ -79,23 +79,34 @@ describe('PiVnAddressConverter', () => {
         }).compileComponents();
     });
 
-    it('should create with Apply disabled until both legacy province and district are selected', () => {
+    it('should create with Convert button disabled until both legacy province and district are selected', () => {
         const fixture = TestBed.createComponent(PiVnAddressConverter);
         fixture.detectChanges();
 
         const component = fixture.componentInstance;
         expect(component).toBeTruthy();
-        expect(getApplyButton(fixture).disabled).toBe(true);
+        const convertBtn = getApplyButton(fixture);
+        expect(convertBtn.textContent?.trim()).toBe('Convert');
+        expect(convertBtn.disabled).toBe(true);
 
-        // Selecting only province keeps Apply disabled
+        // Selecting only province keeps Convert disabled
         component.oldProvinceCode.set('79');
         fixture.detectChanges();
-        expect(getApplyButton(fixture).disabled).toBe(true);
+        expect(convertBtn.disabled).toBe(true);
 
-        // Selecting district as well enables Apply
+        // Selecting district as well enables Convert
         component.oldDistrictCode.set('760');
         fixture.detectChanges();
-        expect(getApplyButton(fixture).disabled).toBe(false);
+        expect(convertBtn.disabled).toBe(false);
+    });
+
+    it('should propagate loading input to all three legacy pi-select triggers', () => {
+        const fixture = TestBed.createComponent(PiVnAddressConverter);
+        fixture.componentRef.setInput('loading', true);
+        fixture.detectChanges();
+
+        const spinners = fixture.nativeElement.querySelectorAll('.pi-select-spinner');
+        expect(spinners.length).toBe(3);
     });
 
     it('should keep right readonly section empty until Apply when showDefaultResult is false', async () => {

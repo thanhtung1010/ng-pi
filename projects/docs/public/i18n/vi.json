@@ -176,7 +176,7 @@
             "TITLE": "Chuyển đổi Địa chỉ VN",
             "DESC": "Chuyển đổi địa chỉ Việt Nam 3 cấp cũ (Tỉnh -> Quận/Huyện -> Phường/Xã) sang đơn vị hành chính 2 cấp sau 2025 (Tỉnh -> Phường/Xã).",
             "DEMO_TITLE": "Chuyển đổi 3 cấp sang 2 cấp trực quan",
-            "DEMO_DESC": "Chọn tối thiểu tỉnh và quận/huyện cũ (có thể thêm phường/xã và số nhà), sau đó bấm Áp dụng để chuyển sang định dạng 2 cấp chỉ đọc.",
+            "DEMO_DESC": "Chọn tối thiểu tỉnh và quận/huyện cũ (có thể thêm phường/xã và số nhà), sau đó bấm Chuyển đổi để chuyển sang định dạng 2 cấp chỉ đọc.",
             "SOURCE_TITLE": "Địa chỉ 3 cấp cũ",
             "RESULT_TITLE": "Địa chỉ 2 cấp sau 2025",
             "OLD_PROVINCE": "Tỉnh / Thành phố (cũ)",
@@ -194,9 +194,9 @@
             "NEW_STREET_PH": "Số nhà, tên đường",
             "COPY": "Sao chép",
             "COPIED": "Đã sao chép",
-            "APPLY": "Áp dụng",
+            "APPLY": "Chuyển đổi",
             "UNMATCHED": "Không tìm thấy đơn vị 2 cấp tương ứng trong bộ dữ liệu hiện tại.",
-            "RESULT_PLACEHOLDER": "Chọn tối thiểu tỉnh và quận/huyện cũ rồi bấm Áp dụng để xem địa chỉ 2 cấp sau 2025."
+            "RESULT_PLACEHOLDER": "Chọn tối thiểu tỉnh và quận/huyện cũ rồi bấm Chuyển đổi để xem địa chỉ 2 cấp sau 2025."
         }
     },
     "GETTING_STARTED": {

@@ -25,6 +25,10 @@
                     <pi-switch [(checked)]="showDialCode" />
                     <span>{{ 'GEO.COMMON.SHOW_DIAL_CODE' | translate }}</span>
                 </label>
+                <label class="inline-flex items-center gap-2">
+                    <pi-switch [(checked)]="isLoading" />
+                    <span>Loading</span>
+                </label>
                 <span class="font-mono text-xs text-pi-text-muted">
                     {{ 'GEO.COMMON.SELECTED_VALUE' | translate }}: <strong>{{ countryCode() ?? 'null' }}</strong>
                 </span>
@@ -37,6 +41,7 @@
                     [preferredCountries]="preferredCountries"
                     [showFlag]="showFlag()"
                     [showDialCode]="showDialCode()"
+                    [loading]="isLoading()"
                     [placeholder]="'GEO.COUNTRY_SELECT.PLACEHOLDER' | translate"
                     [searchPlaceholder]="'GEO.COUNTRY_SELECT.SEARCH' | translate"
                     [emptyText]="'GEO.COUNTRY_SELECT.EMPTY' | translate"

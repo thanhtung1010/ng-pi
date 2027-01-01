@@ -15,8 +15,10 @@
     gap: calc(var(--pi-spacing) * 2);
     width: 100%;
     height: var(--pi-control-height-md, 40px);
+    min-height: var(--pi-control-height-md, 40px);
+    max-height: var(--pi-control-height-md, 40px);
     padding-inline: calc(var(--pi-spacing) * 3);
-    padding-block: calc(var(--pi-spacing) * 1);
+    padding-block: 0;
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-md);
     background-color: var(--pi-surface);
@@ -38,29 +40,41 @@
 
     &.pi-tree-select-trigger--sm {
         height: var(--pi-control-height-sm, 32px);
+        min-height: var(--pi-control-height-sm, 32px);
+        max-height: var(--pi-control-height-sm, 32px);
         font-size: var(--pi-b3-size);
 
         &.pi-tree-select-trigger--multiple {
             height: auto;
             min-height: var(--pi-control-height-sm, 32px);
+            max-height: none;
+            padding-block: calc(var(--pi-spacing) * 1);
         }
     }
 
     &.pi-tree-select-trigger--md {
         height: var(--pi-control-height-md, 40px);
+        min-height: var(--pi-control-height-md, 40px);
+        max-height: var(--pi-control-height-md, 40px);
 
         &.pi-tree-select-trigger--multiple {
             height: auto;
             min-height: var(--pi-control-height-md, 40px);
+            max-height: none;
+            padding-block: calc(var(--pi-spacing) * 1);
         }
     }
 
     &.pi-tree-select-trigger--lg {
         height: var(--pi-control-height-lg, 44px);
+        min-height: var(--pi-control-height-lg, 44px);
+        max-height: var(--pi-control-height-lg, 44px);
 
         &.pi-tree-select-trigger--multiple {
             height: auto;
             min-height: var(--pi-control-height-lg, 44px);
+            max-height: none;
+            padding-block: calc(var(--pi-spacing) * 1);
         }
     }
 

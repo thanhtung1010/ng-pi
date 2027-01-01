@@ -54,6 +54,7 @@ export class PiVnAddressConverter {
     readonly street = model<string>('');
 
     readonly showDefaultResult = input(false, { transform: booleanAttribute });
+    readonly loading = input(false, { transform: booleanAttribute });
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly showStreet = input(true, { transform: booleanAttribute });
     readonly showApplyButton = input(true, { transform: booleanAttribute });
@@ -78,14 +79,14 @@ export class PiVnAddressConverter {
     readonly emptyText = input<string>('No options found');
     readonly loadingText = input<string>('Loading Vietnam administrative data...');
     readonly placeholderResultText = input<string>(
-        'Select at least a legacy province and district, then click Apply to convert.',
+        'Select at least a legacy province and district, then click Convert.',
     );
     readonly unmatchedText = input<string>(
         'No matching 2-tier administrative unit was found for this selection in the active dataset.',
     );
     readonly copyButtonText = input<string>('Copy');
     readonly copiedButtonText = input<string>('Copied');
-    readonly applyButtonText = input<string>('Apply');
+    readonly applyButtonText = input<string>('Convert');
 
     readonly converted = output<PiVnConvertResult>();
     readonly applied = output<PiAddressValue>();
@@ -101,6 +102,8 @@ export class PiVnAddressConverter {
             this._geoData.newProvincesLoading() ||
             this._geoData.mappingsLoading(),
     );
+
+    protected readonly isSelectLoading = computed(() => this.loading() || this.isLoading());
 
     protected readonly canApply = computed(
         () =>
@@ -186,6 +189,7 @@ export class PiVnAddressConverter {
         const classes = ['pi-vn-address-converter'];
         if (this.disabled()) classes.push('pi-vn-address-converter--disabled');
         if (this.hasMatchedResult()) classes.push('pi-vn-address-converter--matched');
+        if (!this.showStreet()) classes.push('pi-vn-address-converter--no-street');
         return classes.join(' ');
     });
 
@@ -193,12 +197,6 @@ export class PiVnAddressConverter {
         this.applying()
             ? 'pi-vn-converter-section pi-vn-converter-section--result pi-vn-converter-section--loading'
             : 'pi-vn-converter-section pi-vn-converter-section--result',
-    );
-
-    protected readonly arrowGroupClasses = computed(() =>
-        this.hasMatchedResult()
-            ? 'pi-vn-converter-arrows pi-vn-converter-arrows--desktop pi-vn-converter-arrows--active'
-            : 'pi-vn-converter-arrows pi-vn-converter-arrows--desktop',
     );
 
     constructor() {

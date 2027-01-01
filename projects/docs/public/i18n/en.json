@@ -176,7 +176,7 @@
             "TITLE": "VN Address Converter",
             "DESC": "Converts legacy 3-tier Vietnam addresses (Province -> District -> Ward) into the Post-2025 2-tier administrative units (Province -> Ward).",
             "DEMO_TITLE": "Side-by-Side 3-Tier to 2-Tier Converter",
-            "DEMO_DESC": "Select at least a legacy province and district (optionally ward and street), then click Apply to convert into the readonly Post-2025 2-tier format.",
+            "DEMO_DESC": "Select at least a legacy province and district (optionally ward and street), then click Convert to transform into the readonly Post-2025 2-tier format.",
             "SOURCE_TITLE": "Legacy 3-Tier Address",
             "RESULT_TITLE": "Post-2025 2-Tier Address",
             "OLD_PROVINCE": "Province / City (Old)",
@@ -194,9 +194,9 @@
             "NEW_STREET_PH": "Street / house number",
             "COPY": "Copy",
             "COPIED": "Copied",
-            "APPLY": "Apply",
+            "APPLY": "Convert",
             "UNMATCHED": "No matching 2-tier administrative unit was found for this selection in the active dataset.",
-            "RESULT_PLACEHOLDER": "Select at least a legacy province and district, then click Apply to view the Post-2025 2-tier address."
+            "RESULT_PLACEHOLDER": "Select at least a legacy province and district, then click Convert to view the Post-2025 2-tier address."
         }
     },
     "GETTING_STARTED": {

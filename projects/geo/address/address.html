@@ -8,6 +8,7 @@
                 [locale]="locale()"
                 [countries]="countries()"
                 [preferredCountries]="preferredCountries()"
+                [loading]="isCountryLoading()"
                 [disabled]="isControlDisabled()"
                 [status]="status()"
                 [placeholder]="countryPlaceholder()"
@@ -19,13 +20,6 @@
     }
 
     @if (isVnMode()) {
-        @if (vnLoading() && vnProvinces().length === 0) {
-            <div class="pi-address-loading">
-                <pi-icon name="loader" [size]="14" class="pi-address-loading-icon" />
-                <span>{{ loadingText() }}</span>
-            </div>
-        }
-
         <div class="pi-address-grid">
             <div class="pi-address-field">
                 <label class="pi-address-label">{{ provinceLabel() }}</label>
@@ -35,6 +29,7 @@
                     clearable
                     [options]="provinceOptions()"
                     [value]="provinceCode()"
+                    [loading]="isVnLoading()"
                     [disabled]="isControlDisabled()"
                     [invalid]="isInvalid()"
                     [placeholder]="provincePlaceholder()"
@@ -52,6 +47,7 @@
                     clearable
                     [options]="wardOptions()"
                     [value]="wardCode()"
+                    [loading]="isVnLoading()"
                     [disabled]="isControlDisabled() || !provinceCode()"
                     [invalid]="isInvalid()"
                     [placeholder]="wardPlaceholder()"

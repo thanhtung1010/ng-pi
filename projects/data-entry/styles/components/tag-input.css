@@ -7,10 +7,12 @@
 }
 
 .pi-tag-input {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     gap: calc(var(--pi-spacing) * 1.5);
-    min-height: var(--pi-input-height, 40px);
+    height: auto;
+    min-height: var(--pi-control-height-md, 40px);
     padding: calc(var(--pi-spacing) * 1.25) calc(var(--pi-spacing) * 2.5);
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-md);
@@ -29,16 +31,16 @@
     }
 
     &.pi-tag-input--sm {
-        min-height: var(--pi-control-sm, 32px);
-        padding: var(--pi-spacing) calc(var(--pi-spacing) * 2);
+        min-height: var(--pi-control-height-sm, 32px);
+        padding: calc(var(--pi-spacing) * 0.75) calc(var(--pi-spacing) * 2);
     }
 
     &.pi-tag-input--md {
-        min-height: var(--pi-control-md, 36px);
+        min-height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-tag-input--lg {
-        min-height: var(--pi-control-lg, 40px);
+        min-height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-tag-input--error {
@@ -75,6 +77,7 @@
 }
 
 .pi-tag-input-chip {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     gap: var(--pi-spacing);

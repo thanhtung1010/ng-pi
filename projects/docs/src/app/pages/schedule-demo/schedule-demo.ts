@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { formatYmd, pad2 } from '@ng-pi/base/utils';
 import {
     IPiScheduleEvent,
     IPiScheduleRangeChange,
@@ -174,13 +175,28 @@ export class ScheduleBasicComponent {
     }
 
     protected onSlotClick(slot: IPiScheduleSlotClick): void {
-        const label = slot.allDay ? 'All-day slot' : slot.date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        this.lastAction.set(`Slot clicked: ${slot.date.toDateString()} · ${label}`);
+        const isoDate = formatYmd(
+            slot.date.getFullYear(),
+            slot.date.getMonth(),
+            slot.date.getDate()
+        );
+        const label = slot.allDay
+            ? `${isoDate} (All-day)`
+            : `${isoDate}T${pad2(slot.date.getHours())}:${pad2(slot.date.getMinutes())}`;
+        this.lastAction.set(`Slot clicked: ${label}`);
     }
 
     protected onRangeChange(range: IPiScheduleRangeChange): void {
-        this.lastAction.set(
-            `Range: ${range.view} (${range.start.toLocaleDateString()} – ${range.end.toLocaleDateString()})`
+        const startIso = formatYmd(
+            range.start.getFullYear(),
+            range.start.getMonth(),
+            range.start.getDate()
         );
+        const endIso = formatYmd(
+            range.end.getFullYear(),
+            range.end.getMonth(),
+            range.end.getDate()
+        );
+        this.lastAction.set(`Range: ${range.view} (${startIso} – ${endIso})`);
     }
 }

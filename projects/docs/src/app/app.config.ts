@@ -6,8 +6,10 @@ import {
 } from '@angular/core';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import {
+    PreloadAllModules,
     provideRouter,
     withInMemoryScrolling,
+    withPreloading,
     withViewTransitions,
 } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
@@ -31,7 +33,11 @@ export const appConfig: ApplicationConfig = {
         provideZonelessChangeDetection(),
         provideRouter(
             routes,
-            withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
+            withPreloading(PreloadAllModules),
+            withInMemoryScrolling({
+                scrollPositionRestoration: 'top',
+                anchorScrolling: 'enabled',
+            }),
             withViewTransitions({
                 skipInitialTransition: true,
                 onViewTransitionCreated: ({ transition, from, to }) => {

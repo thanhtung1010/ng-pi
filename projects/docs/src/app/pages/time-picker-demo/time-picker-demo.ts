@@ -38,7 +38,7 @@ export class TimePickerExampleComponent {
         { name: 'value', kind: 'model', type: 'string | null', defaultValue: 'new Date().toISOString()', description: 'DATA_ENTRY.TIME_PICKER.API.VALUE' },
         { name: 'use12Hours', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_ENTRY.TIME_PICKER.API.USE_12_HOURS' },
         { name: 'allowInput', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'DATA_ENTRY.TIME_PICKER.API.ALLOW_INPUT' },
-        { name: 'size', kind: 'input', type: "'sm' | 'md' | 'lg'", defaultValue: "'lg'", description: 'DATA_ENTRY.TIME_PICKER.API.SIZE' },
+        { name: 'size', kind: 'input', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", description: 'DATA_ENTRY.TIME_PICKER.API.SIZE' },
         { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_ENTRY.TIME_PICKER.API.DISABLED' },
     ];
 }

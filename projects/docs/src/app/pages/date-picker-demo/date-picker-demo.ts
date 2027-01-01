@@ -12,7 +12,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 })
 export class DatePickerDemoPageComponent {
     protected readonly singleDate = signal<string | null>(null);
-    protected readonly formattedDate = signal<string | null>(new Date(2026, 11, 31).toISOString());
+    protected readonly formattedDate = signal<string | null>('2026-12-31');
     protected readonly selectOnlyDate = signal<string | null>(null);
     protected readonly rangeDate = signal<IPiDateRange>({ start: null, end: null });
 
@@ -21,18 +21,17 @@ import { IPiDateRange, PiDatePicker } from '@ng-pi/data-entry/date-picker';
 
 @Component({
     selector: 'app-date-picker-example',
-    standalone: true,
     imports: [PiDatePicker],
     template: \`
         <pi-date-picker [(value)]="singleDate" />
-        <pi-date-picker format="DD/MM/YYYY" [(value)]="formattedDate" />
+        <pi-date-picker format="YYYY-MM-DD" [(value)]="formattedDate" />
         <pi-date-picker [allowInput]="false" [(value)]="selectOnlyDate" />
         <pi-date-picker mode="range" [(value)]="rangeDate" />
     \`,
 })
 export class DatePickerExampleComponent {
     protected readonly singleDate = signal<string | null>(null);
-    protected readonly formattedDate = signal<string | null>(new Date(2026, 11, 31).toISOString());
+    protected readonly formattedDate = signal<string | null>('2026-12-31');
     protected readonly selectOnlyDate = signal<string | null>(null);
     protected readonly rangeDate = signal<IPiDateRange>({ start: null, end: null });
 }`;
@@ -42,7 +41,7 @@ export class DatePickerExampleComponent {
         { name: 'value', kind: 'model', type: 'string | IPiDateRange | null', defaultValue: 'null', description: 'DATA_ENTRY.DATE_PICKER.API.VALUE' },
         { name: 'format', kind: 'input', type: 'string', defaultValue: "'YYYY-MM-DD'", description: 'DATA_ENTRY.DATE_PICKER.API.FORMAT' },
         { name: 'allowInput', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'DATA_ENTRY.DATE_PICKER.API.ALLOW_INPUT' },
-        { name: 'size', kind: 'input', type: "'sm' | 'md' | 'lg'", defaultValue: "'lg'", description: 'DATA_ENTRY.DATE_PICKER.API.SIZE' },
+        { name: 'size', kind: 'input', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", description: 'DATA_ENTRY.DATE_PICKER.API.SIZE' },
         { name: 'disabled', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'DATA_ENTRY.DATE_PICKER.API.DISABLED' },
     ];
 }

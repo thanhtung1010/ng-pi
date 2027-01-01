@@ -60,7 +60,16 @@
                 <pi-icon name="x" [size]="13" />
             </button>
         }
-        <pi-icon name="chevron-down" [size]="16" class="pi-select-caret" />
+        @if (loading()) {
+            <pi-icon
+                name="loader-circle"
+                [size]="15"
+                class="pi-select-spinner pi-spin"
+                aria-hidden="true"
+            />
+        } @else {
+            <pi-icon name="chevron-down" [size]="16" class="pi-select-caret" />
+        }
     </div>
 </div>
 
@@ -107,7 +116,7 @@
         >
             @if (loading()) {
                 <div class="pi-select-loading" role="status" aria-live="polite">
-                    <pi-icon name="loader" [size]="16" class="pi-spin-icon" />
+                    <pi-icon name="loader-circle" [size]="16" class="pi-spin" />
                 </div>
             } @else if (virtualScroll()) {
                 @if (filteredOptions().length > 0) {

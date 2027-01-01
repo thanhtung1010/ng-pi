@@ -59,6 +59,7 @@ export class PiNationalitySelect
     readonly countries = input<readonly PiCountry[] | undefined>(undefined);
     readonly nationalities = input<readonly PiCountry[] | undefined>(undefined);
     readonly size = input<'sm' | 'md' | 'lg'>('md');
+    readonly loading = input(false, { transform: booleanAttribute });
     readonly disabled = input(false, { transform: booleanAttribute });
     readonly clearable = input(false, { transform: booleanAttribute });
     readonly invalid = input(false, { transform: booleanAttribute });
@@ -89,6 +90,13 @@ export class PiNationalitySelect
     }
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
+    protected readonly isLoading = computed(
+        () =>
+            this.loading() ||
+            (this.nationalities() === undefined &&
+                this.countries() === undefined &&
+                (this._geoData.nationalitiesLoading() || this._geoData.countriesLoading())),
+    );
     protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
 
     protected readonly resolvedNationalities = computed<readonly PiCountry[]>(() => {

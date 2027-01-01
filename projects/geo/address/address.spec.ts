@@ -18,4 +18,11 @@ describe('PiAddress', () => {
     it('should create', () => {
         expect(component).toBeTruthy();
     });
+
+    it('should propagate loading input to internal country, province, and ward selects', () => {
+        fixture.componentRef.setInput('loading', true);
+        fixture.detectChanges();
+        const spinners = fixture.nativeElement.querySelectorAll('.pi-select-spinner');
+        expect(spinners.length).toBeGreaterThanOrEqual(3);
+    });
 });

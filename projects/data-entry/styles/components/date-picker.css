@@ -11,6 +11,9 @@
     box-sizing: border-box;
     display: flex;
     width: 100%;
+    height: var(--pi-control-height-md, 40px);
+    min-height: var(--pi-control-height-md, 40px);
+    max-height: var(--pi-control-height-md, 40px);
     cursor: pointer;
     align-items: center;
     justify-content: space-between;
@@ -26,14 +29,20 @@
 
     &.pi-date-picker-trigger--sm {
         height: var(--pi-control-height-sm, 32px);
+        min-height: var(--pi-control-height-sm, 32px);
+        max-height: var(--pi-control-height-sm, 32px);
         font-size: 12px;
     }
     &.pi-date-picker-trigger--md {
         height: var(--pi-control-height-md, 40px);
+        min-height: var(--pi-control-height-md, 40px);
+        max-height: var(--pi-control-height-md, 40px);
         font-size: 14px;
     }
     &.pi-date-picker-trigger--lg {
         height: var(--pi-control-height-lg, 44px);
+        min-height: var(--pi-control-height-lg, 44px);
+        max-height: var(--pi-control-height-lg, 44px);
         font-size: 14px;
     }
 

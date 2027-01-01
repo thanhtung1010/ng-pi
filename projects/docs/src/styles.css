@@ -116,6 +116,43 @@
     }
 }
 
+.docs-route-loader {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    z-index: 60;
+    height: 3px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 160ms ease;
+
+    &.docs-route-loader--active {
+        opacity: 1;
+    }
+
+    .pi-loading-bar-wrap {
+        width: 100%;
+    }
+
+    .pi-loading-bar-track {
+        height: 3px;
+        border-radius: 0;
+        background-color: transparent;
+    }
+}
+
+.docs-main {
+    transition: opacity 160ms ease;
+
+    &.docs-main--loading {
+        opacity: 0.72;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
 .docs-nav-toggle {
     &:focus:not(:focus-visible) {
         outline: none;
