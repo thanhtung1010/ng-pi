@@ -4,7 +4,7 @@
 .pi-message-stack {
     pointer-events: none;
     position: fixed;
-    z-index: 50;
+    z-index: 1200;
     display: flex;
     gap: calc(var(--pi-spacing) * 2.5);
 
@@ -68,8 +68,8 @@
     color: var(--pi-text);
     box-shadow: var(--pi-shadow-lg);
     transition:
-        transform var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-enter),
-        opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+        transform var(--pi-duration-normal) var(--pi-ease-enter),
+        opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     .pi-message-icon {
         flex-shrink: 0;
@@ -99,6 +99,6 @@
         padding: 0;
         flex-shrink: 0;
         color: var(--pi-text-muted);
-        transition: color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+        transition: color var(--pi-duration-fast) var(--pi-ease-standard);
     }
 }

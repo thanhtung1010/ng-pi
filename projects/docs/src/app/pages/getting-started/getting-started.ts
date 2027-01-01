@@ -162,11 +162,6 @@ export class GettingStartedPageComponent {
             installCmd: 'npm install -E @ng-pi/base @ng-pi/qr',
         },
         {
-            name: '@ng-pi/calendar',
-            peers: '@ng-pi/base',
-            installCmd: 'npm install -E @ng-pi/base @ng-pi/calendar',
-        },
-        {
             name: '@ng-pi/schedule',
             peers: '@ng-pi/base',
             installCmd: 'npm install -E @ng-pi/base @ng-pi/schedule',

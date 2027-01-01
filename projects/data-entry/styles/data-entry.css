@@ -14,28 +14,30 @@
 }
 
 .pi-input-addon {
+    box-sizing: border-box;
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
-    height: calc(var(--pi-spacing) * 9);
+    height: var(--pi-control-height-md, 40px);
     border: 1px solid var(--pi-border-strong);
     background-color: var(--pi-bg-subtle);
     font-family: var(--pi-font-mono);
     font-size: 12px;
+    line-height: 1;
     color: var(--pi-text-secondary);
     padding-inline: calc(var(--pi-spacing) * 3.5);
 
     &.pi-input-addon--sm {
-        height: calc(var(--pi-spacing) * 8);
+        height: var(--pi-control-height-sm, 32px);
         padding-inline: calc(var(--pi-spacing) * 3);
     }
 
     &.pi-input-addon--md {
-        height: calc(var(--pi-spacing) * 9);
+        height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-input-addon--lg {
-        height: calc(var(--pi-spacing) * 10);
+        height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-input-addon--before {
@@ -52,13 +54,15 @@
 }
 
 .pi-input {
+    box-sizing: border-box;
     display: inline-flex;
     flex: 1 1 0%;
     min-width: 0;
-    height: calc(var(--pi-spacing) * 9);
+    height: var(--pi-control-height-md, 40px);
     align-items: center;
     gap: calc(var(--pi-spacing) * 2);
     padding-inline: calc(var(--pi-spacing) * 3.5);
+    padding-block: 0;
     font-size: 14px;
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-md);
@@ -66,20 +70,19 @@
     transition:
         background-color var(--pi-duration-fast) var(--pi-ease-standard),
         box-shadow var(--pi-duration-fast) var(--pi-ease-standard),
-        transform var(--pi-duration-fast) var(--pi-ease-standard),
         opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-input--sm {
-        height: calc(var(--pi-spacing) * 8);
+        height: var(--pi-control-height-sm, 32px);
         padding-inline: calc(var(--pi-spacing) * 3);
     }
 
     &.pi-input--md {
-        height: calc(var(--pi-spacing) * 9);
+        height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-input--lg {
-        height: calc(var(--pi-spacing) * 10);
+        height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-input--has-before {
@@ -189,6 +192,7 @@
     .pi-input-affix-slot {
         display: inline-flex;
         align-items: center;
+        line-height: 1;
         color: var(--pi-text-muted);
 
         &:empty {
@@ -197,12 +201,16 @@
     }
 
     .pi-input-control {
+        box-sizing: border-box;
         width: 100%;
+        height: 100%;
         min-width: 0;
         flex: 1 1 0%;
         border: 0;
+        padding: 0;
         background: transparent;
         font-size: inherit;
+        line-height: normal;
         color: var(--pi-text);
         outline: none;
 
@@ -244,6 +252,7 @@
     .pi-input-count {
         flex-shrink: 0;
         font-size: 12px;
+        line-height: 1;
         font-variant-numeric: tabular-nums;
         color: var(--pi-text-muted);
     }
@@ -367,6 +376,7 @@
 }
 
 .pi-input-number {
+    box-sizing: border-box;
     display: inline-flex;
     width: 100%;
     min-width: 0;
@@ -411,29 +421,29 @@
     }
 
     &.pi-input-number--sm {
-        height: calc(var(--pi-spacing) * 8);
+        height: var(--pi-control-height-sm, 32px);
         font-size: 13px;
 
         .pi-input-number-split-btn {
-            width: calc(var(--pi-spacing) * 8);
+            width: var(--pi-control-height-sm, 32px);
         }
     }
 
     &.pi-input-number--md {
-        height: calc(var(--pi-spacing) * 9);
+        height: var(--pi-control-height-md, 40px);
         font-size: 14px;
 
         .pi-input-number-split-btn {
-            width: calc(var(--pi-spacing) * 9);
+            width: var(--pi-control-height-md, 40px);
         }
     }
 
     &.pi-input-number--lg {
-        height: calc(var(--pi-spacing) * 10);
+        height: var(--pi-control-height-lg, 44px);
         font-size: 14px;
 
         .pi-input-number-split-btn {
-            width: calc(var(--pi-spacing) * 10);
+            width: var(--pi-control-height-lg, 44px);
         }
     }
 
@@ -452,6 +462,7 @@
 
     .pi-input-number-field {
         display: flex;
+        height: 100%;
         min-width: 0;
         flex: 1 1 0%;
         align-items: center;
@@ -460,10 +471,13 @@
     }
 
     .pi-input-number-control {
+        box-sizing: border-box;
         width: 100%;
+        height: 100%;
         min-width: 0;
         flex: 1 1 0%;
         border: 0;
+        padding: 0;
         background: transparent;
         font-family: var(--pi-font-mono);
         font-size: inherit;
@@ -687,6 +701,7 @@
     }
 
     .pi-checkbox-box {
+        box-sizing: border-box;
         position: relative;
         display: inline-flex;
         flex-shrink: 0;
@@ -1101,6 +1116,8 @@
    SWITCH (.pi-switch)
    ========================================================================== */
 .pi-switch {
+    --pi-switch-thumb-size: 18px;
+    --pi-switch-inset: 2px;
     display: inline-flex;
     user-select: none;
     align-items: center;
@@ -1117,6 +1134,7 @@
     }
 
     .pi-switch-track {
+        box-sizing: border-box;
         position: relative;
         display: inline-flex;
         flex-shrink: 0;
@@ -1146,6 +1164,9 @@
     }
 
     &.pi-switch--sm {
+        --pi-switch-thumb-size: 14px;
+        --pi-switch-inset: 2px;
+
         .pi-switch-track {
             height: calc(var(--pi-spacing) * 5);
             width: calc(var(--pi-spacing) * 9);
@@ -1157,8 +1178,8 @@
         }
 
         .pi-switch-thumb {
-            width: calc(var(--pi-spacing) * 4);
-            height: calc(var(--pi-spacing) * 4);
+            width: var(--pi-switch-thumb-size);
+            height: var(--pi-switch-thumb-size);
         }
 
         .pi-switch-inner-label--checked {
@@ -1213,12 +1234,13 @@
     }
 
     .pi-switch-thumb {
+        box-sizing: border-box;
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
         display: inline-flex;
-        width: calc(var(--pi-spacing) * 5);
-        height: calc(var(--pi-spacing) * 5);
+        width: var(--pi-switch-thumb-size);
+        height: var(--pi-switch-thumb-size);
         flex-shrink: 0;
         align-items: center;
         justify-content: center;
@@ -1330,6 +1352,7 @@
 }
 
 .pi-select-trigger {
+    box-sizing: border-box;
     display: flex;
     width: 100%;
     align-items: center;
@@ -1344,19 +1367,18 @@
     transition:
         background-color var(--pi-duration-fast) var(--pi-ease-standard),
         box-shadow var(--pi-duration-fast) var(--pi-ease-standard),
-        transform var(--pi-duration-fast) var(--pi-ease-standard),
         opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-select-trigger--sm {
-        min-height: calc(var(--pi-spacing) * 8);
+        min-height: var(--pi-control-height-sm, 32px);
         font-size: 12px;
     }
     &.pi-select-trigger--md {
-        min-height: calc(var(--pi-spacing) * 9);
-        font-size: 13px;
+        min-height: var(--pi-control-height-md, 40px);
+        font-size: 14px;
     }
     &.pi-select-trigger--lg {
-        min-height: calc(var(--pi-spacing) * 10);
+        min-height: var(--pi-control-height-lg, 44px);
         font-size: 14px;
     }
 
@@ -1442,7 +1464,7 @@
         line-height: 1;
         opacity: 0.7;
         cursor: pointer;
-        transition: opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+        transition: opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
         &:hover {
             opacity: 1;
@@ -1595,6 +1617,7 @@
 }
 
 .pi-date-picker-trigger {
+    box-sizing: border-box;
     display: flex;
     width: 100%;
     cursor: pointer;
@@ -1608,19 +1631,18 @@
     transition:
         background-color var(--pi-duration-fast) var(--pi-ease-standard),
         box-shadow var(--pi-duration-fast) var(--pi-ease-standard),
-        transform var(--pi-duration-fast) var(--pi-ease-standard),
         opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-date-picker-trigger--sm {
-        height: calc(var(--pi-spacing) * 8);
+        height: var(--pi-control-height-sm, 32px);
         font-size: 12px;
     }
     &.pi-date-picker-trigger--md {
-        height: calc(var(--pi-spacing) * 9);
-        font-size: 13px;
+        height: var(--pi-control-height-md, 40px);
+        font-size: 14px;
     }
     &.pi-date-picker-trigger--lg {
-        height: calc(var(--pi-spacing) * 10);
+        height: var(--pi-control-height-lg, 44px);
         font-size: 14px;
     }
 
@@ -1816,6 +1838,7 @@
 }
 
 .pi-time-picker-trigger {
+    box-sizing: border-box;
     display: flex;
     width: 100%;
     cursor: pointer;
@@ -1829,19 +1852,18 @@
     transition:
         background-color var(--pi-duration-fast) var(--pi-ease-standard),
         box-shadow var(--pi-duration-fast) var(--pi-ease-standard),
-        transform var(--pi-duration-fast) var(--pi-ease-standard),
         opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-time-picker-trigger--sm {
-        height: calc(var(--pi-spacing) * 8);
+        height: var(--pi-control-height-sm, 32px);
         font-size: 12px;
     }
     &.pi-time-picker-trigger--md {
-        height: calc(var(--pi-spacing) * 9);
-        font-size: 13px;
+        height: var(--pi-control-height-md, 40px);
+        font-size: 14px;
     }
     &.pi-time-picker-trigger--lg {
-        height: calc(var(--pi-spacing) * 10);
+        height: var(--pi-control-height-lg, 44px);
         font-size: 14px;
     }
 
@@ -2442,6 +2464,7 @@
    STEPS (.pi-steps, .pi-step)
    ========================================================================== */
 .pi-steps-host {
+    container-type: inline-size;
     display: block;
     width: 100%;
 }
@@ -2449,14 +2472,20 @@
 .pi-steps {
     display: flex;
     width: 100%;
-    align-items: center;
+    align-items: flex-start;
 
     &.pi-steps--vertical {
         flex-direction: column;
         align-items: stretch;
     }
 
-    @media (max-width: 639px) {
+    @media (max-width: 767px) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: calc(var(--pi-spacing) * 1.5);
+    }
+
+    @container (max-width: 640px) {
         flex-direction: column;
         align-items: stretch;
         gap: calc(var(--pi-spacing) * 1.5);
@@ -2476,11 +2505,11 @@
     display: flex;
     min-width: 0;
     flex: 1 1 0%;
-    align-items: center;
+    align-items: flex-start;
 
     &.pi-step--last {
-        flex: none;
-        flex-shrink: 0;
+        flex: 0 1 auto;
+        min-width: 0;
     }
 
     &.pi-step--vertical {
@@ -2522,7 +2551,9 @@
 
     .pi-step-trigger {
         display: inline-flex;
-        align-items: center;
+        min-width: 0;
+        max-width: 100%;
+        align-items: flex-start;
         gap: calc(var(--pi-spacing) * 2.5);
         border: 0;
         background: transparent;
@@ -2578,13 +2609,23 @@
     }
 
     .pi-step-heading {
+        display: flex;
         min-width: 0;
+        flex: 1 1 auto;
+        flex-direction: column;
+        justify-content: center;
+        min-height: calc(var(--pi-spacing) * 8);
+    }
+
+    &.pi-step--sm .pi-step-heading {
+        min-height: calc(var(--pi-spacing) * 6);
     }
 
     .pi-step-title {
         display: block;
         white-space: nowrap;
         font-size: 14px;
+        line-height: 20px;
         font-weight: 500;
         color: var(--pi-text-muted);
     }
@@ -2595,6 +2636,7 @@
 
     &.pi-step--sm .pi-step-title {
         font-size: 13px;
+        line-height: 18px;
     }
 
     &.pi-step--animated .pi-step-title {
@@ -2627,6 +2669,7 @@
 
         &.pi-step-connector--horizontal {
             margin-inline: calc(var(--pi-spacing) * 3);
+            margin-top: calc(var(--pi-spacing) * 4 - 1px);
             height: 2px;
             min-width: calc(var(--pi-spacing) * 6);
         }
@@ -2635,6 +2678,36 @@
             margin-block: calc(var(--pi-spacing) * 1.5);
             width: 2px;
             min-height: calc(var(--pi-spacing) * 6);
+        }
+    }
+
+    &.pi-step--sm .pi-step-connector.pi-step-connector--horizontal {
+        margin-top: calc(var(--pi-spacing) * 3 - 1px);
+    }
+
+    @media (max-width: 1023px) {
+        .pi-step-title,
+        .pi-step-description {
+            white-space: normal;
+            overflow-wrap: break-word;
+        }
+
+        .pi-step-connector.pi-step-connector--horizontal {
+            margin-inline: calc(var(--pi-spacing) * 2);
+            min-width: calc(var(--pi-spacing) * 4);
+        }
+    }
+
+    @container (max-width: 920px) {
+        .pi-step-title,
+        .pi-step-description {
+            white-space: normal;
+            overflow-wrap: break-word;
+        }
+
+        .pi-step-connector.pi-step-connector--horizontal {
+            margin-inline: calc(var(--pi-spacing) * 2);
+            min-width: calc(var(--pi-spacing) * 4);
         }
     }
 
@@ -2683,7 +2756,7 @@
         }
     }
 
-    @media (max-width: 639px) {
+    @media (max-width: 767px) {
         flex: none;
         width: 100%;
         flex-direction: column;
@@ -2711,6 +2784,48 @@
 
         &.pi-step--sm .pi-step-connector.pi-step-connector--horizontal {
             margin-left: calc(var(--pi-spacing) * 3 - 1px);
+            margin-top: calc(var(--pi-spacing) * 1.5);
+        }
+
+        .pi-step-connector-fill--horizontal {
+            transform-origin: top center;
+            transform: scaleY(0);
+        }
+
+        &.pi-step--finish .pi-step-connector-fill--horizontal {
+            transform: scaleY(1);
+        }
+    }
+
+    @container (max-width: 640px) {
+        flex: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+
+        .pi-step-trigger {
+            width: 100%;
+        }
+
+        .pi-step-title,
+        .pi-step-description {
+            white-space: normal;
+        }
+
+        .pi-step-connector.pi-step-connector--horizontal {
+            flex: none;
+            width: 2px;
+            min-width: 2px;
+            height: calc(var(--pi-spacing) * 5);
+            min-height: calc(var(--pi-spacing) * 5);
+            margin-inline: 0;
+            margin-left: calc(var(--pi-spacing) * 4 - 1px);
+            margin-block: calc(var(--pi-spacing) * 1.5);
+        }
+
+        &.pi-step--sm .pi-step-connector.pi-step-connector--horizontal {
+            margin-left: calc(var(--pi-spacing) * 3 - 1px);
+            margin-top: calc(var(--pi-spacing) * 1.5);
         }
 
         .pi-step-connector-fill--horizontal {
@@ -2968,8 +3083,8 @@
         opacity: 0;
         pointer-events: none;
         transition:
-            opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard),
-            transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+            opacity var(--pi-duration-fast) var(--pi-ease-standard),
+            transform var(--pi-duration-fast) var(--pi-ease-standard);
     }
 
     .pi-slider-marks {
@@ -3001,6 +3116,7 @@
 }
 
 .pi-autocomplete-trigger {
+    box-sizing: border-box;
     display: flex;
     width: 100%;
     align-items: center;
@@ -3010,18 +3126,18 @@
     border-radius: var(--pi-radius-md);
     background-color: var(--pi-surface);
     color: var(--pi-text);
-    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: border-color var(--pi-duration-fast) var(--pi-ease-standard), box-shadow var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-autocomplete-trigger--sm {
-        height: calc(var(--pi-spacing) * 8);
+        height: var(--pi-control-height-sm, 32px);
     }
 
     &.pi-autocomplete-trigger--md {
-        height: calc(var(--pi-spacing) * 9);
+        height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-autocomplete-trigger--lg {
-        height: calc(var(--pi-spacing) * 10);
+        height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-autocomplete-trigger--open {
@@ -3072,8 +3188,8 @@
         line-height: 1;
         cursor: pointer;
         transition:
-            background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard),
-            color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+            background-color var(--pi-duration-fast) var(--pi-ease-standard),
+            color var(--pi-duration-fast) var(--pi-ease-standard);
 
         &:hover {
             background-color: var(--pi-surface-hover);
@@ -3121,7 +3237,7 @@
         font-size: 14px;
         text-align: left;
         cursor: pointer;
-        transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+        transition: background-color var(--pi-duration-fast) var(--pi-ease-standard);
 
         &:hover:not(:disabled),
         &[data-active="true"]:not(:disabled) {
@@ -3173,9 +3289,9 @@
     justify-content: space-between;
     gap: calc(var(--pi-spacing) * 2);
     width: 100%;
-    min-height: var(--pi-input-height, 40px);
+    height: var(--pi-control-height-md, 40px);
     padding-inline: calc(var(--pi-spacing) * 3);
-    padding-block: calc(var(--pi-spacing) * 1.5);
+    padding-block: 0;
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-md);
     background-color: var(--pi-surface);
@@ -3183,7 +3299,7 @@
     font-size: var(--pi-b2-size);
     line-height: var(--pi-b2-lh);
     cursor: pointer;
-    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: border-color var(--pi-duration-fast) var(--pi-ease-standard), box-shadow var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover:not(.pi-cascader-trigger--disabled) {
         border-color: var(--pi-border-hover);
@@ -3197,17 +3313,17 @@
     }
 
     &.pi-cascader-trigger--sm {
-        min-height: var(--pi-control-sm, 32px);
+        height: var(--pi-control-height-sm, 32px);
         font-size: var(--pi-b3-size);
         line-height: var(--pi-b3-lh);
     }
 
     &.pi-cascader-trigger--md {
-        min-height: var(--pi-control-md, 36px);
+        height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-cascader-trigger--lg {
-        min-height: var(--pi-control-lg, 40px);
+        height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-cascader-trigger--error {
@@ -3278,7 +3394,7 @@
 }
 
 .pi-cascader-caret {
-    transition: transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: transform var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-cascader-caret--open {
         transform: rotate(180deg);
@@ -3288,6 +3404,8 @@
 .pi-cascader-panel {
     box-sizing: border-box;
     position: fixed;
+    z-index: 1050;
+    max-width: calc(100vw - var(--pi-spacing) * 4);
     border: 1px solid var(--pi-border);
     border-radius: var(--pi-radius-lg);
     background-color: var(--pi-surface);
@@ -3319,12 +3437,16 @@
 .pi-cascader-columns {
     display: flex;
     align-items: stretch;
+    width: 100%;
     max-width: min(92vw, 720px);
     overflow-x: auto;
 }
 
 .pi-cascader-column {
+    box-sizing: border-box;
+    flex: 1 0 calc(var(--pi-spacing) * 44);
     min-width: calc(var(--pi-spacing) * 44);
+    max-width: calc(var(--pi-spacing) * 64);
     max-height: calc(var(--pi-spacing) * 64);
     overflow-y: auto;
     padding: calc(var(--pi-spacing) * 1.5);
@@ -3332,6 +3454,25 @@
     & + .pi-cascader-column {
         border-inline-start: 1px solid var(--pi-border);
     }
+}
+
+.pi-cascader-loading-col {
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 calc(var(--pi-spacing) * 32);
+    min-width: calc(var(--pi-spacing) * 32);
+    align-items: center;
+    justify-content: center;
+    border-inline-start: 1px solid var(--pi-border);
+    padding: calc(var(--pi-spacing) * 4);
+    color: var(--pi-primary);
+}
+
+.pi-cascader-spinner {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--pi-primary);
+    animation: pi-spin-rotate 1s linear infinite;
 }
 
 .pi-cascader-option {
@@ -3431,21 +3572,22 @@
 }
 
 .pi-tree-select-trigger {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: calc(var(--pi-spacing) * 2);
     width: 100%;
-    min-height: var(--pi-input-height, 40px);
+    min-height: var(--pi-control-height-md, 40px);
     padding-inline: calc(var(--pi-spacing) * 3);
-    padding-block: calc(var(--pi-spacing) * 1.5);
+    padding-block: calc(var(--pi-spacing) * 1);
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-md);
     background-color: var(--pi-surface);
     color: var(--pi-text);
     font-size: var(--pi-b2-size);
     cursor: pointer;
-    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: border-color var(--pi-duration-fast) var(--pi-ease-standard), box-shadow var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover:not(.pi-tree-select-trigger--disabled) {
         border-color: var(--pi-border-hover);
@@ -3459,16 +3601,16 @@
     }
 
     &.pi-tree-select-trigger--sm {
-        min-height: var(--pi-control-sm, 32px);
+        min-height: var(--pi-control-height-sm, 32px);
         font-size: var(--pi-b3-size);
     }
 
     &.pi-tree-select-trigger--md {
-        min-height: var(--pi-control-md, 36px);
+        min-height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-tree-select-trigger--lg {
-        min-height: var(--pi-control-lg, 40px);
+        min-height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-tree-select-trigger--error {
@@ -3555,7 +3697,7 @@
 }
 
 .pi-tree-select-caret {
-    transition: transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: transform var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-tree-select-caret--open {
         transform: rotate(180deg);
@@ -3564,6 +3706,7 @@
 
 .pi-tree-select-panel {
     position: fixed;
+    z-index: 1050;
     border: 1px solid var(--pi-border);
     border-radius: var(--pi-radius-lg);
     background-color: var(--pi-surface);
@@ -3651,7 +3794,7 @@
 }
 
 .pi-tree-select-chevron {
-    transition: transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: transform var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-tree-select-chevron--open {
         transform: rotate(90deg);
@@ -3685,11 +3828,12 @@
 }
 
 .pi-date-range-trigger {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     gap: calc(var(--pi-spacing) * 2);
     width: 100%;
-    min-height: var(--pi-input-height, 40px);
+    height: var(--pi-control-height-md, 40px);
     padding-inline: calc(var(--pi-spacing) * 3);
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-md);
@@ -3697,13 +3841,14 @@
     color: var(--pi-text);
     font-size: var(--pi-b2-size);
     cursor: pointer;
-    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: border-color var(--pi-duration-fast) var(--pi-ease-standard), box-shadow var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover:not(.pi-date-range-trigger--disabled) {
         border-color: var(--pi-border-hover);
     }
 
     &:focus-visible,
+    &:focus-within:not(.pi-date-range-trigger--disabled),
     &.pi-date-range-trigger--open {
         outline: none;
         border-color: var(--pi-primary);
@@ -3711,16 +3856,16 @@
     }
 
     &.pi-date-range-trigger--sm {
-        min-height: var(--pi-control-sm, 32px);
+        height: var(--pi-control-height-sm, 32px);
         font-size: var(--pi-b3-size);
     }
 
     &.pi-date-range-trigger--md {
-        min-height: var(--pi-control-md, 36px);
+        height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-date-range-trigger--lg {
-        min-height: var(--pi-control-lg, 40px);
+        height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-date-range-trigger--error {
@@ -3748,6 +3893,49 @@
         border-color: var(--pi-border);
         color: var(--pi-text-disabled);
         cursor: not-allowed;
+    }
+}
+
+.pi-date-range-fields {
+    display: flex;
+    flex: 1 1 0%;
+    min-width: 0;
+    height: 100%;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 2);
+}
+
+.pi-date-range-field {
+    display: inline-flex;
+    flex: 1 1 0%;
+    min-width: 0;
+    height: 100%;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 1.5);
+}
+
+.pi-date-range-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    flex: 1 1 0%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    font-family: var(--pi-font-mono);
+    font-size: inherit;
+    color: var(--pi-text);
+    outline: none;
+
+    &::placeholder {
+        font-family: var(--pi-font-sans);
+        color: var(--pi-text-muted);
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        color: var(--pi-text-disabled);
     }
 }
 
@@ -3793,7 +3981,7 @@
 
 .pi-date-range-panel {
     position: fixed;
-    z-index: 50;
+    z-index: 1050;
     display: flex;
     flex-wrap: wrap;
     max-width: calc(100vw - var(--pi-spacing) * 4);
@@ -3985,6 +4173,65 @@
         font-weight: 600;
     }
 }
+
+@media (max-width: 639px) {
+    .pi-date-range-trigger {
+        flex-direction: row;
+        align-items: center;
+        height: auto;
+        min-height: var(--pi-control-height-md, 40px);
+        padding-block: calc(var(--pi-spacing) * 1.5);
+
+        &.pi-date-range-trigger--sm,
+        &.pi-date-range-trigger--md,
+        &.pi-date-range-trigger--lg {
+            height: auto;
+        }
+    }
+
+    .pi-date-range-fields {
+        flex-direction: column;
+        align-items: stretch;
+        height: auto;
+        gap: calc(var(--pi-spacing) * 1.5);
+    }
+
+    .pi-date-range-field {
+        width: 100%;
+        height: calc(var(--pi-spacing) * 8);
+    }
+
+    .pi-date-range-sep {
+        display: none;
+    }
+
+    .pi-date-range-panel {
+        flex-direction: column;
+        max-height: calc(100vh - var(--pi-spacing) * 8);
+        overflow-y: auto;
+    }
+
+    .pi-date-range-presets {
+        flex-direction: row;
+        flex-wrap: wrap;
+        min-width: 0;
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--pi-border);
+    }
+
+    .pi-date-range-calendars {
+        flex-direction: column;
+    }
+
+    .pi-date-range-cal {
+        width: min(calc(var(--pi-spacing) * 68), calc(100vw - var(--pi-spacing) * 6));
+
+        & + .pi-date-range-cal {
+            border-inline-start: 0;
+            border-top: 1px solid var(--pi-border);
+        }
+    }
+}
 /* ==========================================================================
    COLOR PICKER (.pi-color-picker)
    ========================================================================== */
@@ -4005,7 +4252,7 @@
     color: var(--pi-text);
     font-size: var(--pi-b2-size);
     cursor: pointer;
-    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: border-color var(--pi-duration-fast) var(--pi-ease-standard), box-shadow var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover:not(.pi-color-picker-trigger--disabled) {
         border-color: var(--pi-border-hover);
@@ -4297,7 +4544,7 @@
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-sm);
     cursor: pointer;
-    transition: transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: transform var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover {
         transform: scale(1.08);
@@ -4327,7 +4574,7 @@
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-md);
     background-color: var(--pi-surface);
-    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: border-color var(--pi-duration-fast) var(--pi-ease-standard), box-shadow var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover:not(.pi-mention--disabled) {
         border-color: var(--pi-border-hover);
@@ -4528,7 +4775,7 @@
     background-color: var(--pi-surface);
     color: var(--pi-text);
     cursor: text;
-    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: border-color var(--pi-duration-fast) var(--pi-ease-standard), box-shadow var(--pi-duration-fast) var(--pi-ease-standard), background-color var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover:not(.pi-tag-input--disabled) {
         border-color: var(--pi-border-hover);
@@ -4620,7 +4867,7 @@
     color: currentColor;
     cursor: pointer;
     opacity: 0.75;
-    transition: opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: opacity var(--pi-duration-fast) var(--pi-ease-standard), background-color var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover {
         opacity: 1;
@@ -4664,7 +4911,7 @@
     background: transparent;
     color: var(--pi-text-muted);
     cursor: pointer;
-    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: background-color var(--pi-duration-fast) var(--pi-ease-standard), color var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover {
         background-color: var(--pi-bg-muted);

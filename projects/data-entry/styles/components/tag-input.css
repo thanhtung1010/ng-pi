@@ -17,7 +17,7 @@
     background-color: var(--pi-surface);
     color: var(--pi-text);
     cursor: text;
-    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: border-color var(--pi-duration-fast) var(--pi-ease-standard), box-shadow var(--pi-duration-fast) var(--pi-ease-standard), background-color var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover:not(.pi-tag-input--disabled) {
         border-color: var(--pi-border-hover);
@@ -109,7 +109,7 @@
     color: currentColor;
     cursor: pointer;
     opacity: 0.75;
-    transition: opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: opacity var(--pi-duration-fast) var(--pi-ease-standard), background-color var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover {
         opacity: 1;
@@ -153,7 +153,7 @@
     background: transparent;
     color: var(--pi-text-muted);
     cursor: pointer;
-    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: background-color var(--pi-duration-fast) var(--pi-ease-standard), color var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover {
         background-color: var(--pi-bg-muted);

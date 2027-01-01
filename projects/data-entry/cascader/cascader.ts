@@ -149,6 +149,13 @@ export class PiCascader
         return classes.join(' ');
     });
 
+    protected readonly isLazyLoadingColumn = computed(() => {
+        const active = this.activePath();
+        if (active.length === 0) return false;
+        const activeKey = active.join('\0');
+        return this.loadingValues().has(activeKey);
+    });
+
     protected readonly columns = computed(() => {
         const active = this.activePath();
         const lazyMap = this.lazyChildrenMap();
@@ -267,6 +274,7 @@ export class PiCascader
         effect(() => {
             if (!this.open()) return;
             void this.columns().length;
+            void this.isLazyLoadingColumn();
             void this.isSearching();
             void this.searchResults().length;
             const trigger = this.triggerRef()?.nativeElement;

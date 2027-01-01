@@ -141,7 +141,7 @@
             width: 2px;
             border-radius: var(--pi-radius-sm);
             background-color: transparent;
-            transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+            transition: background-color var(--pi-duration-fast) var(--pi-ease-standard);
         }
 
         &:hover::after,

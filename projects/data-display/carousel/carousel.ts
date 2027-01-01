@@ -16,11 +16,17 @@ import {
 } from '@angular/core';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiCarouselSlide } from './carousel-slide';
-import { MIN_AUTOPLAY_MS, SWIPE_THRESHOLD_PX } from './carousel.constant';
+import {
+    DEFAULT_CAROUSEL_EASING,
+    DEFAULT_CAROUSEL_TRANSITION_DURATION,
+    MIN_AUTOPLAY_MS,
+    SWIPE_THRESHOLD_PX,
+} from './carousel.constant';
 import {
     IPiCarouselChangeEvent,
     IPiCarouselDotView,
     PI_CAROUSEL_DOT_POSITION,
+    PI_CAROUSEL_EASING,
     PI_CAROUSEL_EFFECT,
 } from './carousel.types';
 
@@ -46,6 +52,8 @@ export class PiCarousel {
     readonly dotPosition = input<PI_CAROUSEL_DOT_POSITION>('bottom');
     readonly loop = input(true, { transform: booleanAttribute });
     readonly swipeable = input(true, { transform: booleanAttribute });
+    readonly transitionDuration = input<number | string>(DEFAULT_CAROUSEL_TRANSITION_DURATION);
+    readonly easing = input<PI_CAROUSEL_EASING>(DEFAULT_CAROUSEL_EASING);
     readonly ariaLabel = input<string>('Carousel');
 
     readonly slideChange = output<IPiCarouselChangeEvent>();
@@ -78,6 +86,22 @@ export class PiCarousel {
         if (this.effect() === 'fade') return null;
         return `translate3d(-${this.safeIndex() * 100}%, 0, 0)`;
     });
+
+    protected readonly resolvedTransitionDuration = computed(() => {
+        const val = this.transitionDuration();
+        if (typeof val === 'number') {
+            return Number.isFinite(val) && val >= 0
+                ? `${val}ms`
+                : `${DEFAULT_CAROUSEL_TRANSITION_DURATION}ms`;
+        }
+        const trimmed = val.trim();
+        if (!trimmed) return `${DEFAULT_CAROUSEL_TRANSITION_DURATION}ms`;
+        return /^\d+(\.\d+)?$/.test(trimmed) ? `${trimmed}ms` : trimmed;
+    });
+
+    protected readonly resolvedEasing = computed(
+        () => this.easing().trim() || DEFAULT_CAROUSEL_EASING
+    );
 
     protected readonly showControls = computed(() => this.slideCount() > 1);
     protected readonly canPrev = computed(

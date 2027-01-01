@@ -68,4 +68,26 @@ describe('PiCarousel', () => {
         fixture.detectChanges();
         expect(fixture.componentInstance.index()).toBe(0);
     });
+
+    it('should bind default and custom transitionDuration and easing CSS custom properties', () => {
+        const fixture = TestBed.createComponent(PiCarousel);
+        fixture.detectChanges();
+
+        const section = fixture.nativeElement.querySelector('.pi-carousel') as HTMLElement;
+        expect(section.style.getPropertyValue('--pi-carousel-duration')).toBe('450ms');
+        expect(section.style.getPropertyValue('--pi-carousel-easing')).toBe(
+            'cubic-bezier(0.22, 1, 0.36, 1)'
+        );
+
+        fixture.componentRef.setInput('transitionDuration', 700);
+        fixture.componentRef.setInput('easing', 'ease-in-out');
+        fixture.detectChanges();
+
+        expect(section.style.getPropertyValue('--pi-carousel-duration')).toBe('700ms');
+        expect(section.style.getPropertyValue('--pi-carousel-easing')).toBe('ease-in-out');
+
+        fixture.componentRef.setInput('transitionDuration', '0.6s');
+        fixture.detectChanges();
+        expect(section.style.getPropertyValue('--pi-carousel-duration')).toBe('0.6s');
+    });
 });

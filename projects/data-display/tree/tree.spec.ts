@@ -204,4 +204,19 @@ describe('PiTree', () => {
         const virtualEl = fixture.nativeElement.querySelector('pi-virtual-scroll');
         expect(virtualEl).toBeTruthy();
     });
+
+    it('should disable single-node selected highlight on row click when checkable is enabled', () => {
+        fixture.componentRef.setInput('checkable', true);
+        fixture.componentRef.setInput('defaultExpandAll', true);
+        fixture.detectChanges();
+
+        const nodeBtn = fixture.nativeElement.querySelector('.pi-tree-node-btn') as HTMLButtonElement;
+        nodeBtn.click();
+        fixture.detectChanges();
+
+        expect(fixture.componentInstance.selectedKeys()).toEqual([]);
+        expect(fixture.nativeElement.querySelector('.pi-tree-item--selected')).toBeNull();
+        const firstItem = fixture.nativeElement.querySelector('[role="treeitem"]') as HTMLElement;
+        expect(firstItem.getAttribute('aria-selected')).toBeNull();
+    });
 });

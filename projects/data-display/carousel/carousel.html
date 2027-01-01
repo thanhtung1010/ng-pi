@@ -3,6 +3,8 @@
     role="region"
     aria-roledescription="carousel"
     [attr.aria-label]="ariaLabel()"
+    [style.--pi-carousel-duration]="resolvedTransitionDuration()"
+    [style.--pi-carousel-easing]="resolvedEasing()"
     tabindex="0"
     (mouseenter)="onMouseEnter()"
     (mouseleave)="onMouseLeave()"

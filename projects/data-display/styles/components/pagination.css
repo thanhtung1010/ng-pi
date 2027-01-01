@@ -2,7 +2,6 @@
    PAGINATION (.pi-pagination)
    ========================================================================== */
 .pi-pagination {
-    container-type: inline-size;
     display: flex;
     width: 100%;
     flex-wrap: wrap;
@@ -130,57 +129,38 @@
         }
     }
 
+    .pi-pagination-info ~ .pi-pagination-controls {
+        margin-left: auto;
+    }
+
     .pi-pagination-controls {
         align-items: center;
         gap: calc(var(--pi-spacing) * 1.5);
 
         &.pi-pagination-controls--wide {
-            display: none;
+            display: flex;
 
-            @container (min-width: 28rem) {
-                display: flex;
-            }
-
-            @media (max-width: 639px) {
+            @media (max-width: 1023px) {
                 display: none;
             }
         }
 
         &.pi-pagination-controls--medium {
             display: none;
-            gap: calc(var(--pi-spacing) * 1);
+            gap: calc(var(--pi-spacing) * 1.5);
 
-            @container (min-width: 24rem) {
+            @media (max-width: 1023px) and (min-width: 640px) {
                 display: flex;
-            }
-
-            @container (min-width: 28rem) {
-                display: none;
-            }
-
-            @media (max-width: 639px) {
-                display: none;
             }
         }
 
         &.pi-pagination-controls--compact {
-            display: flex;
-
-            @container (min-width: 24rem) {
-                display: none;
-            }
+            display: none;
+            gap: calc(var(--pi-spacing) * 1);
 
             @media (max-width: 639px) {
                 display: flex;
             }
-        }
-    }
-
-    @media (max-width: 639px) {
-        justify-content: center;
-
-        .pi-pagination-info {
-            display: none;
         }
     }
 

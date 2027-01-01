@@ -275,6 +275,9 @@
     --pi-control-md: var(--control-md, 36px);
     --pi-control-lg: var(--control-lg, 40px);
     --pi-input-height: var(--input-height, 40px);
+    --pi-control-height-sm: var(--pi-control-sm, 32px);
+    --pi-control-height-md: var(--pi-input-height, 40px);
+    --pi-control-height-lg: var(--control-height-lg, 44px);
 
     --pi-font-size: var(--font-size, 15px);
     --pi-text-sm: var(--text-sm, 13px);
@@ -667,6 +670,9 @@
     --pi-control-md: 32px;
     --pi-control-lg: 36px;
     --pi-input-height: 36px;
+    --pi-control-height-sm: 28px;
+    --pi-control-height-md: 36px;
+    --pi-control-height-lg: 40px;
 }
 
 :root[data-density="comfortable"] {
@@ -675,6 +681,9 @@
     --pi-control-md: 40px;
     --pi-control-lg: 44px;
     --pi-input-height: 44px;
+    --pi-control-height-sm: 36px;
+    --pi-control-height-md: 44px;
+    --pi-control-height-lg: 48px;
 }
 
 /* Prevent theme-change transitions during SSR pre-paint boot */

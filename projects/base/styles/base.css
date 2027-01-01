@@ -1200,6 +1200,7 @@
     &.pi-spin--overlay {
         position: relative;
         display: block;
+        width: 100%;
     }
 
     .pi-spin-content {
@@ -1208,7 +1209,7 @@
         &.pi-spin-content--loading {
             pointer-events: none;
             user-select: none;
-            opacity: 0.6;
+            opacity: 0.55;
         }
     }
 
@@ -1227,6 +1228,7 @@
             border-radius: inherit;
             background-color: color-mix(in srgb, var(--pi-surface) 80%, transparent);
             backdrop-filter: blur(1px);
+            transition: opacity var(--pi-duration-normal) var(--pi-ease-standard);
         }
     }
 

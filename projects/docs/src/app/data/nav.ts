@@ -121,7 +121,6 @@ export const DOCS_CATEGORY_I18N_KEY = {
     'Pi OTP Input': 'NAV.CATEGORIES.PI_OTP_INPUT',
     'Pi Rate': 'NAV.CATEGORIES.PI_RATE',
     'Pi Transfer': 'NAV.CATEGORIES.PI_TRANSFER',
-    'Pi Calendar': 'NAV.CATEGORIES.PI_CALENDAR',
     'Pi Schedule': 'NAV.CATEGORIES.PI_SCHEDULE',
     'Pi Tour': 'NAV.CATEGORIES.PI_TOUR',
     'Pi Watermark': 'NAV.CATEGORIES.PI_WATERMARK',
@@ -632,19 +631,6 @@ export const DOCS_NAV_CATEGORIES: readonly IDocsNavCategory[] = [
                 status: 'ready',
                 entryPoint: '@ng-pi/transfer',
                 icon: 'arrow-left-right',
-            },
-        ],
-    },
-    {
-        name: 'Pi Calendar',
-        items: [
-            {
-                title: 'Pi Calendar',
-                subtitle: 'Month',
-                route: '/components/calendar',
-                status: 'ready',
-                entryPoint: '@ng-pi/calendar',
-                icon: 'calendar',
             },
         ],
     },

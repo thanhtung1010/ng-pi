@@ -63,7 +63,7 @@ export class OverviewPageComponent {
 # Optional Geo package (lazy-loads libphonenumber-js/min on focus/input):
 npm install @ng-pi/geo libphonenumber-js -E
 # Optional standalone packages (install only what you need):
-npm install @ng-pi/command @ng-pi/editor @ng-pi/otp-input @ng-pi/rate @ng-pi/transfer @ng-pi/qr @ng-pi/calendar @ng-pi/schedule @ng-pi/tour @ng-pi/watermark @ng-pi/calculator -E`;
+npm install @ng-pi/command @ng-pi/editor @ng-pi/otp-input @ng-pi/rate @ng-pi/transfer @ng-pi/qr @ng-pi/schedule @ng-pi/tour @ng-pi/watermark @ng-pi/calculator -E`;
 
     protected readonly stylesSnippet = `/* src/styles.css (aggregate or per-component CSS) */
 @import "@ng-pi/base/styles/theme.css";

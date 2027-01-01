@@ -185,4 +185,63 @@ describe('PiTreeSelect', () => {
         fixture.detectChanges();
         expect(fixture.nativeElement.textContent).toContain('Angular Core');
     });
+
+    it('should collapse expanded parent nodes cleanly even with defaultExpandAll enabled', () => {
+        const fixture = TestBed.createComponent(PiTreeSelect);
+        fixture.componentRef.setInput('nodes', SAMPLE_NODES);
+        fixture.componentRef.setInput('defaultExpandAll', true);
+        fixture.detectChanges();
+
+        const trigger = fixture.nativeElement.querySelector('[role="combobox"]') as HTMLElement;
+        trigger.click();
+        fixture.detectChanges();
+
+        expect(fixture.nativeElement.textContent).toContain('Angular Core');
+
+        const engExpander = fixture.nativeElement.querySelector(
+            '.pi-tree-select-expander'
+        ) as HTMLButtonElement;
+        engExpander.click();
+        fixture.detectChanges();
+
+        expect(fixture.nativeElement.textContent).not.toContain('Angular Core');
+        expect(fixture.componentInstance.expandedKeys()).not.toContain('eng');
+    });
+
+    it('should toggle expand/collapse on parent click by default and select parent only when allowSelectParent is true', () => {
+        const fixture = TestBed.createComponent(PiTreeSelect);
+        fixture.componentRef.setInput('nodes', SAMPLE_NODES);
+        fixture.detectChanges();
+
+        const trigger = fixture.nativeElement.querySelector('[role="combobox"]') as HTMLElement;
+        trigger.click();
+        fixture.detectChanges();
+
+        const getRow = (label: string) =>
+            (
+                Array.from(
+                    fixture.nativeElement.querySelectorAll('[role="treeitem"]')
+                ) as HTMLElement[]
+            ).find((el) => el.textContent?.includes(label));
+
+        // Default allowSelectParent=false: clicking parent expands instead of selecting
+        getRow('Engineering')?.click();
+        fixture.detectChanges();
+        expect(fixture.componentInstance.value()).toBeNull();
+        expect(fixture.componentInstance.expandedKeys()).toContain('eng');
+        expect(getRow('Frontend')).toBeTruthy();
+
+        // Clicking expanded parent again collapses it
+        getRow('Engineering')?.click();
+        fixture.detectChanges();
+        expect(fixture.componentInstance.expandedKeys()).not.toContain('eng');
+        expect(getRow('Frontend')).toBeUndefined();
+
+        // Opt-in allowSelectParent=true selects parent node and closes
+        fixture.componentRef.setInput('allowSelectParent', true);
+        fixture.detectChanges();
+        getRow('Engineering')?.click();
+        fixture.detectChanges();
+        expect(fixture.componentInstance.value()).toBe('eng');
+    });
 });

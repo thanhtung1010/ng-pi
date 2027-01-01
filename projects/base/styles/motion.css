@@ -48,6 +48,12 @@
     will-change: opacity;
 }
 
+.pi-drawer-backdrop-leave {
+    animation: pi-motion-fade-leave var(--pi-duration-normal) var(--pi-ease-exit) both;
+    pointer-events: none;
+    will-change: opacity;
+}
+
 /* ==========================================================================
    2. OVERLAY / DROPDOWN / POPOVER / TOOLTIP (Fade + Scale/Slide)
    ========================================================================== */

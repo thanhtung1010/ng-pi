@@ -45,8 +45,11 @@
         justify-content: space-between;
         gap: calc(var(--pi-spacing) * 3);
         border-bottom: 1px solid var(--pi-border);
-        padding-inline: calc(var(--pi-spacing) * 5);
-        padding-block: calc(var(--pi-spacing) * 3.5);
+
+        &.pi-card-header--custom {
+            display: block;
+            padding: 0;
+        }
     }
 
     .pi-card-title {
@@ -73,7 +76,6 @@
     }
 
     .pi-card-body {
-        padding: calc(var(--pi-spacing) * 5);
         font-size: 14px;
         color: var(--pi-text-secondary);
     }
@@ -81,24 +83,20 @@
     .pi-card-footer {
         border-top: 1px solid var(--pi-border);
         background-color: var(--pi-bg-subtle);
-        padding-inline: calc(var(--pi-spacing) * 5);
-        padding-block: calc(var(--pi-spacing) * 3);
     }
 
     &.pi-card--sm {
-        .pi-card-header {
-            padding-inline: calc(var(--pi-spacing) * 4);
-            padding-block: calc(var(--pi-spacing) * 3);
-        }
-
         .pi-card-body {
-            padding: calc(var(--pi-spacing) * 4);
             font-size: 13px;
         }
-
-        .pi-card-footer {
-            padding-inline: calc(var(--pi-spacing) * 4);
-            padding-block: calc(var(--pi-spacing) * 2.5);
-        }
     }
+}
+
+/* Low-specificity default 12px padding so consumer utility classes override cleanly */
+:where(.pi-card .pi-card-header:not(.pi-card-header--custom)),
+:where(.pi-card [piCardHeader]),
+:where(.pi-card .pi-card-body),
+:where(.pi-card [piCardFooter]),
+:where(.pi-card .pi-card-footer:not(:has(> [piCardFooter]))) {
+    padding: calc(var(--pi-spacing) * 3);
 }

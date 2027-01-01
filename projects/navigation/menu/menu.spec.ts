@@ -87,4 +87,12 @@ describe('PiMenu', () => {
         expect(event.defaultPrevented).toBe(true);
         expect(selected).toEqual([]);
     });
+
+    it('should render sliding active highlight indicator element', () => {
+        fixture.componentRef.setInput('selectedKey', 'home');
+        fixture.detectChanges();
+
+        const indicator = fixture.nativeElement.querySelector('.pi-menu-indicator') as HTMLElement;
+        expect(indicator).toBeTruthy();
+    });
 });

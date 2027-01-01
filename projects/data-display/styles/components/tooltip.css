@@ -22,6 +22,6 @@
     color: var(--pi-tooltip-fg, var(--pi-bg));
     box-shadow: var(--pi-shadow-md);
     transition:
-        opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard),
-        transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-enter);
+        opacity var(--pi-duration-fast) var(--pi-ease-standard),
+        transform var(--pi-duration-fast) var(--pi-ease-enter);
 }

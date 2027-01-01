@@ -11,170 +11,57 @@
     width: 100%;
 }
 
-.pi-country-select-trigger,
-.pi-nationality-select-trigger {
+/* --------------------------------------------------------------------------
+   SHARED GEO SELECT OPTION & VALUE TEMPLATES
+   -------------------------------------------------------------------------- */
+.pi-geo-select-value {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 2);
+}
+
+.pi-geo-option-row {
     display: flex;
-    width: 100%;
-    height: calc(var(--pi-spacing) * 9);
+    min-width: 0;
+    flex: 1 1 0%;
     align-items: center;
     justify-content: space-between;
     gap: calc(var(--pi-spacing) * 2);
-    padding: 0 calc(var(--pi-spacing) * 3);
-    border-radius: var(--pi-radius-md);
-    border: 1px solid var(--pi-border);
-    background-color: var(--pi-bg);
-    color: var(--pi-text);
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    cursor: pointer;
-    user-select: none;
-    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    margin-inline-end: calc(var(--pi-spacing) * 1.5);
+}
 
-    &:hover:not(.pi-country-select-trigger--disabled):not(.pi-nationality-select-trigger--disabled):not(.pi-country-select-trigger--open):not(.pi-nationality-select-trigger--open):not(.pi-country-select-trigger--error):not(.pi-nationality-select-trigger--error):not(.pi-country-select-trigger--warning):not(.pi-nationality-select-trigger--warning) {
-        border-color: var(--pi-border-strong);
-    }
+.pi-geo-option-main {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 0%;
+    align-items: center;
+    gap: calc(var(--pi-spacing) * 2);
+}
 
-    &.pi-country-select-trigger--sm,
-    &.pi-nationality-select-trigger--sm {
-        height: calc(var(--pi-spacing) * 8);
-    }
+.pi-geo-option-flag {
+    flex-shrink: 0;
+    font-size: 1rem;
+    line-height: 1;
+}
 
-    &.pi-country-select-trigger--md,
-    &.pi-nationality-select-trigger--md {
-        height: calc(var(--pi-spacing) * 9);
-    }
+.pi-geo-option-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
 
-    &.pi-country-select-trigger--lg,
-    &.pi-nationality-select-trigger--lg {
-        height: calc(var(--pi-spacing) * 10);
-    }
+.pi-geo-option-code {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: var(--pi-text-muted);
+}
 
-    &:focus-visible,
-    &.pi-country-select-trigger--open,
-    &.pi-nationality-select-trigger--open {
-        outline: none;
-        border-color: var(--pi-primary);
-        box-shadow: 0 0 0 2px var(--pi-ring, color-mix(in srgb, var(--pi-primary) 25%, transparent));
-    }
-
-    &.pi-country-select-trigger--error,
-    &.pi-nationality-select-trigger--error {
-        border-color: var(--pi-error);
-
-        &:focus-visible,
-        &.pi-country-select-trigger--open,
-        &.pi-nationality-select-trigger--open {
-            border-color: var(--pi-error);
-            box-shadow: 0 0 0 2px color-mix(in srgb, var(--pi-error) 25%, transparent);
-        }
-    }
-
-    &.pi-country-select-trigger--warning,
-    &.pi-nationality-select-trigger--warning {
-        border-color: var(--pi-warning);
-
-        &:focus-visible,
-        &.pi-country-select-trigger--open,
-        &.pi-nationality-select-trigger--open {
-            border-color: var(--pi-warning);
-            box-shadow: 0 0 0 2px color-mix(in srgb, var(--pi-warning) 25%, transparent);
-        }
-    }
-
-    &.pi-country-select-trigger--disabled,
-    &.pi-nationality-select-trigger--disabled {
-        cursor: not-allowed;
-        border-color: var(--pi-border-subtle);
-        background-color: var(--pi-bg-disabled);
-        color: var(--pi-text-disabled);
-    }
-
-    .pi-country-select-value-wrap,
-    .pi-nationality-select-value-wrap {
-        display: flex;
-        min-width: 0;
-        flex: 1 1 0%;
-        align-items: center;
-        gap: calc(var(--pi-spacing) * 2);
-    }
-
-    .pi-country-select-flag,
-    .pi-nationality-select-flag {
-        flex-shrink: 0;
-        font-size: 1rem;
-        line-height: 1;
-    }
-
-    .pi-country-select-label,
-    .pi-nationality-select-label {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        color: inherit;
-    }
-
-    .pi-country-select-dial {
-        flex-shrink: 0;
-        font-size: 0.75rem;
-        color: var(--pi-text-muted);
-    }
-
-    .pi-country-select-placeholder,
-    .pi-nationality-select-placeholder {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        color: var(--pi-text-muted);
-    }
-
-    .pi-country-select-actions,
-    .pi-nationality-select-actions {
-        display: flex;
-        flex-shrink: 0;
-        align-items: center;
-        gap: calc(var(--pi-spacing) * 1.5);
-        color: var(--pi-text-muted);
-    }
-
-    .pi-country-select-clear,
-    .pi-nationality-select-clear {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: calc(var(--pi-spacing) * 0.5);
-        border: 0;
-        border-radius: var(--pi-radius-sm);
-        background: transparent;
-        color: var(--pi-text-muted);
-        cursor: pointer;
-        transition: color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
-
-        &:hover {
-            background-color: var(--pi-bg-muted);
-            color: var(--pi-text);
-        }
-    }
-
-    .pi-country-select-caret,
-    .pi-nationality-select-caret {
-        flex-shrink: 0;
-        color: var(--pi-text-muted);
-        transition: transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
-    }
-
-    &.pi-country-select-trigger--open .pi-country-select-caret,
-    &.pi-nationality-select-trigger--open .pi-nationality-select-caret {
-        transform: rotate(180deg);
-    }
-
-    [data-theme="dark"] & {
-        background-color: var(--pi-bg-subtle);
-
-        &.pi-country-select-trigger--disabled,
-        &.pi-nationality-select-trigger--disabled {
-            background-color: var(--pi-bg-disabled);
-        }
-    }
+.pi-geo-option-dial {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--pi-text-muted);
 }
 
 /* --------------------------------------------------------------------------
@@ -186,31 +73,35 @@
 }
 
 .pi-phone-input {
+    box-sizing: border-box;
     display: flex;
     width: 100%;
-    height: calc(var(--pi-spacing) * 9);
+    height: var(--pi-control-height-md, 40px);
     align-items: center;
     border-radius: var(--pi-radius-md);
-    border: 1px solid var(--pi-border);
-    background-color: var(--pi-bg);
+    border: 1px solid var(--pi-border-strong);
+    background-color: var(--pi-surface);
     color: var(--pi-text);
     overflow: hidden;
-    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition:
+        border-color var(--pi-duration-fast) var(--pi-ease-standard),
+        box-shadow var(--pi-duration-fast) var(--pi-ease-standard),
+        background-color var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-phone-input--sm {
-        height: calc(var(--pi-spacing) * 8);
+        height: var(--pi-control-height-sm, 32px);
     }
 
     &.pi-phone-input--md {
-        height: calc(var(--pi-spacing) * 9);
+        height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-phone-input--lg {
-        height: calc(var(--pi-spacing) * 10);
+        height: var(--pi-control-height-lg, 44px);
     }
 
     &:hover:not(.pi-phone-input--disabled):not(:focus-within):not(.pi-phone-input--error):not(.pi-phone-input--warning) {
-        border-color: var(--pi-border-strong);
+        border-color: var(--pi-border-hover);
     }
 
     &:focus-within:not(.pi-phone-input--disabled) {
@@ -238,39 +129,52 @@
 
     &.pi-phone-input--disabled {
         cursor: not-allowed;
-        border-color: var(--pi-border-subtle);
+        border-color: var(--pi-border);
         background-color: var(--pi-bg-disabled);
         color: var(--pi-text-disabled);
     }
 
-    .pi-phone-input-country-btn {
+    .pi-phone-input-select {
         display: inline-flex;
+        width: auto;
         height: 100%;
         flex-shrink: 0;
+
+        .pi-select-trigger {
+            height: 100%;
+            min-height: 0;
+            width: auto;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            padding-block: 0;
+            padding-inline: calc(var(--pi-spacing) * 2.5);
+            gap: calc(var(--pi-spacing) * 1.5);
+
+            &:hover:not(.pi-select-trigger--disabled) {
+                border-color: transparent;
+                background-color: var(--pi-surface-hover);
+            }
+
+            &.pi-select-trigger--open {
+                border-color: transparent;
+                box-shadow: none;
+                background-color: var(--pi-surface-hover);
+            }
+
+            &.pi-select-trigger--disabled {
+                background-color: transparent;
+                border-color: transparent;
+            }
+        }
+    }
+
+    .pi-phone-input-country-value {
+        display: inline-flex;
         align-items: center;
         gap: calc(var(--pi-spacing) * 1.5);
-        padding: 0 calc(var(--pi-spacing) * 2.5) 0 calc(var(--pi-spacing) * 3);
-        border: 0;
-        background: transparent;
-        color: inherit;
-        font-size: 0.875rem;
         font-weight: 500;
-        cursor: pointer;
-        transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
-
-        &:hover:not(:disabled) {
-            background-color: var(--pi-bg-muted);
-        }
-
-        &:focus-visible {
-            outline: none;
-            background-color: var(--pi-bg-muted);
-        }
-
-        &:disabled {
-            cursor: not-allowed;
-            color: var(--pi-text-disabled);
-        }
     }
 
     .pi-phone-input-flag {
@@ -282,10 +186,6 @@
         font-variant-numeric: tabular-nums;
     }
 
-    .pi-phone-input-caret {
-        color: var(--pi-text-muted);
-    }
-
     .pi-phone-input-divider {
         width: 1px;
         height: calc(var(--pi-spacing) * 5);
@@ -294,6 +194,7 @@
     }
 
     .pi-phone-input-control {
+        box-sizing: border-box;
         min-width: 0;
         flex: 1 1 0%;
         height: 100%;
@@ -302,165 +203,18 @@
         background: transparent;
         color: inherit;
         font-size: 0.875rem;
-        line-height: 1.25rem;
+        line-height: normal;
         font-variant-numeric: tabular-nums;
+        outline: none;
 
         &::placeholder {
             color: var(--pi-text-muted);
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--pi-primary);
-            outline-offset: -2px;
         }
 
         &:disabled {
             cursor: not-allowed;
             color: var(--pi-text-disabled);
         }
-    }
-
-    [data-theme="dark"] & {
-        background-color: var(--pi-bg-subtle);
-
-        &.pi-phone-input--disabled {
-            background-color: var(--pi-bg-disabled);
-        }
-    }
-}
-
-/* --------------------------------------------------------------------------
-   SHARED GEO DROPDOWN PANEL (.pi-geo-panel)
-   -------------------------------------------------------------------------- */
-.pi-geo-panel {
-    position: fixed;
-    z-index: 1050;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: var(--pi-radius-md);
-    border: 1px solid var(--pi-border);
-    background-color: var(--pi-surface);
-    color: var(--pi-text);
-    box-shadow: var(--pi-shadow-lg);
-
-    [data-theme="dark"] & {
-        background-color: var(--pi-bg-subtle);
-    }
-
-    .pi-geo-search {
-        display: flex;
-        align-items: center;
-        gap: calc(var(--pi-spacing) * 2);
-        padding: calc(var(--pi-spacing) * 2) calc(var(--pi-spacing) * 3);
-        background-color: var(--pi-surface);
-        border-bottom: 1px solid var(--pi-border-subtle);
-
-        [data-theme="dark"] & {
-            background-color: var(--pi-bg-subtle);
-        }
-    }
-
-    .pi-geo-search-icon {
-        flex-shrink: 0;
-        color: var(--pi-text-muted);
-    }
-
-    .pi-geo-search-input {
-        width: 100%;
-        min-width: 0;
-        border: 0;
-        background: transparent;
-        color: var(--pi-text);
-        font-size: 0.875rem;
-        line-height: 1.25rem;
-
-        &::placeholder {
-            color: var(--pi-text-muted);
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--pi-primary);
-            outline-offset: -2px;
-        }
-    }
-
-    .pi-geo-options {
-        max-height: 256px;
-        overflow-y: auto;
-        padding: calc(var(--pi-spacing) * 1);
-    }
-
-    .pi-geo-option {
-        display: flex;
-        width: 100%;
-        align-items: center;
-        justify-content: space-between;
-        gap: calc(var(--pi-spacing) * 2);
-        padding: calc(var(--pi-spacing) * 2) calc(var(--pi-spacing) * 2.5);
-        border: 0;
-        border-radius: var(--pi-radius-sm);
-        background: transparent;
-        color: var(--pi-text);
-        font-size: 0.875rem;
-        line-height: 1.25rem;
-        text-align: left;
-        cursor: pointer;
-        transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
-
-        &:hover:not(.pi-geo-option--selected) {
-            background-color: var(--pi-bg-muted);
-        }
-
-        &.pi-geo-option--selected {
-            background-color: var(--pi-primary-subtle);
-            color: var(--pi-on-sweet);
-            font-weight: 500;
-        }
-    }
-
-    .pi-geo-option-main {
-        display: flex;
-        min-width: 0;
-        flex: 1 1 0%;
-        align-items: center;
-        gap: calc(var(--pi-spacing) * 2);
-    }
-
-    .pi-geo-option-flag {
-        flex-shrink: 0;
-        font-size: 1rem;
-        line-height: 1;
-    }
-
-    .pi-geo-option-label {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
-    .pi-geo-option-code {
-        flex-shrink: 0;
-        font-size: 0.75rem;
-        color: var(--pi-text-muted);
-    }
-
-    .pi-geo-option-right {
-        display: flex;
-        flex-shrink: 0;
-        align-items: center;
-        gap: calc(var(--pi-spacing) * 1.5);
-    }
-
-    .pi-geo-option-dial {
-        font-size: 0.75rem;
-        font-variant-numeric: tabular-nums;
-        color: var(--pi-text-muted);
-    }
-
-    .pi-geo-option-check {
-        flex-shrink: 0;
-        color: var(--pi-primary);
     }
 }
 
@@ -476,7 +230,7 @@
     display: flex;
     flex-direction: column;
     gap: calc(var(--pi-spacing) * 3.5);
-    transition: opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-address--disabled {
         opacity: 0.72;
@@ -491,7 +245,7 @@
     }
 
     .pi-address-loading-icon {
-        animation: pi-spin 1s linear infinite;
+        animation: pi-spin-rotate 1s linear infinite;
     }
 
     .pi-address-grid {
@@ -541,7 +295,7 @@
     display: flex;
     flex-direction: column;
     gap: calc(var(--pi-spacing) * 3);
-    transition: opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-vn-address-converter--disabled {
         opacity: 0.72;
@@ -557,7 +311,7 @@
     }
 
     .pi-vn-converter-loading-icon {
-        animation: pi-spin 1s linear infinite;
+        animation: pi-spin-rotate 1s linear infinite;
     }
 
     .pi-vn-converter-layout {
@@ -701,10 +455,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .pi-country-select-trigger,
-    .pi-nationality-select-trigger,
     .pi-phone-input,
-    .pi-geo-option {
+    .pi-address,
+    .pi-vn-address-converter {
         transition: none;
     }
 }

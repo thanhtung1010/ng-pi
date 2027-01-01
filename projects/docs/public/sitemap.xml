@@ -487,12 +487,6 @@
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://ng-pi.tfe.id.vn/components/calendar</loc>
-        <lastmod>2027-01-01</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
         <loc>https://ng-pi.tfe.id.vn/components/schedule</loc>
         <lastmod>2027-01-01</lastmod>
         <changefreq>monthly</changefreq>

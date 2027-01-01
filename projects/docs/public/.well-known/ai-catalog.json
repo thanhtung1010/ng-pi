@@ -7,7 +7,7 @@
       "displayName": "@ng-pi Documentation Index (llms.txt)",
       "type": "text/plain",
       "url": "https://ng-pi.tfe.id.vn/llms.txt",
-      "description": "Concise AI-readable overview and package map for all 18 @ng-pi Angular 22+ UI component and signal packages.",
+      "description": "Concise AI-readable overview and package map for all 17 @ng-pi Angular 22+ UI component and signal packages.",
       "representativeQueries": [
         "What packages are included in the @ng-pi Angular UI library?",
         "How do I install and configure @ng-pi in an Angular 22+ project?",

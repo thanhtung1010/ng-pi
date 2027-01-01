@@ -8,6 +8,7 @@
 }
 
 .pi-time-picker-trigger {
+    box-sizing: border-box;
     display: flex;
     width: 100%;
     cursor: pointer;
@@ -24,15 +25,15 @@
         opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-time-picker-trigger--sm {
-        height: calc(var(--pi-spacing) * 8);
+        height: var(--pi-control-height-sm, 32px);
         font-size: 12px;
     }
     &.pi-time-picker-trigger--md {
-        height: calc(var(--pi-spacing) * 9);
-        font-size: 13px;
+        height: var(--pi-control-height-md, 40px);
+        font-size: 14px;
     }
     &.pi-time-picker-trigger--lg {
-        height: calc(var(--pi-spacing) * 10);
+        height: var(--pi-control-height-lg, 44px);
         font-size: 14px;
     }
 

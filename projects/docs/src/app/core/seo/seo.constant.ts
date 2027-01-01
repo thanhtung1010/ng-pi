@@ -43,7 +43,6 @@ export const ROUTE_I18N_KEY_OVERRIDES: ReadonlyMap<string, string> = new Map([
     ['/components/otp-input', 'DATA_ENTRY.OTP_INPUT'],
     ['/components/rate', 'DATA_ENTRY.RATE'],
     ['/components/transfer', 'DATA_ENTRY.TRANSFER'],
-    ['/components/calendar', 'DATA_DISPLAY.CALENDAR'],
     ['/components/schedule', 'DATA_DISPLAY.SCHEDULE'],
     ['/components/tour', 'FEEDBACK.TOUR'],
     ['/components/watermark', 'FEEDBACK.WATERMARK'],

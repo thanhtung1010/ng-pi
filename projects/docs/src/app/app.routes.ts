@@ -590,12 +590,6 @@ export const routes: Routes = [
             import('./pages/carousel-demo/carousel-demo').then((m) => m.CarouselDemoPageComponent),
     },
     {
-        path: 'components/calendar',
-        title: 'Calendar — Pi UI',
-        loadComponent: () =>
-            import('./pages/calendar-demo/calendar-demo').then((m) => m.CalendarDemoPageComponent),
-    },
-    {
         path: 'components/schedule',
         title: 'Schedule — Pi UI',
         loadComponent: () =>

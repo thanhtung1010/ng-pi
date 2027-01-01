@@ -37,8 +37,6 @@ const INTERACTIVE_AND_OVERLAY_STYLESHEETS: readonly string[] = [
     'projects/feedback/styles/components/progress.css',
     'projects/command/styles/command.css',
     'projects/tour/styles/tour.css',
-    'projects/geo/styles/components/country-select.css',
-    'projects/geo/styles/components/nationality-select.css',
     'projects/geo/styles/components/phone-input.css',
     'projects/geo/styles/components/address.css',
     'projects/geo/styles/components/vn-address-converter.css',
@@ -56,7 +54,7 @@ const OVERLAY_AND_FEEDBACK_TEMPLATES: readonly {
     { path: 'projects/data-entry/time-picker/time-picker.html', expectedMotionPattern: /pi-unroll-down-enter/ },
     { path: 'projects/data-entry/color-picker/color-picker.html', expectedMotionPattern: /pi-unroll-down-enter/ },
     { path: 'projects/navigation/dropdown/dropdown.ts', expectedMotionPattern: /pi-unroll-down-enter/ },
-    { path: 'projects/navigation/context-menu/context-menu.html', expectedMotionPattern: /pi-unroll-down-enter/ },
+    { path: 'projects/navigation/context-menu/context-menu.html', expectedMotionPattern: /pi-motion-overlay-enter/ },
     { path: 'projects/data-display/popover/popover.ts', expectedMotionPattern: /pi-unroll-down-enter/ },
     { path: 'projects/data-display/tooltip/tooltip.ts', expectedMotionPattern: /pi-unroll-down-enter/ },
     { path: 'projects/feedback/modal/modal.html', expectedMotionPattern: /pi-modal-zoom-enter/ },
@@ -66,9 +64,9 @@ const OVERLAY_AND_FEEDBACK_TEMPLATES: readonly {
     { path: 'projects/feedback/notification/notification-container.ts', expectedMotionPattern: /pi-notification-enter/ },
     { path: 'projects/command/src/command.html', expectedMotionPattern: /pi-motion-dialog-enter/ },
     { path: 'projects/tour/src/tour.html', expectedMotionPattern: /pi-modal-zoom-enter/ },
-    { path: 'projects/geo/country-select/country-select.html', expectedMotionPattern: /pi-unroll-down-enter/ },
-    { path: 'projects/geo/nationality-select/nationality-select.html', expectedMotionPattern: /pi-unroll-down-enter/ },
-    { path: 'projects/geo/phone-input/phone-input.html', expectedMotionPattern: /pi-unroll-down-enter/ },
+    { path: 'projects/geo/country-select/country-select.html', expectedMotionPattern: /<pi-select/ },
+    { path: 'projects/geo/nationality-select/nationality-select.html', expectedMotionPattern: /<pi-select/ },
+    { path: 'projects/geo/phone-input/phone-input.html', expectedMotionPattern: /<pi-select/ },
 ];
 
 describe('@ng-pi/base motion foundation structural invariants', () => {

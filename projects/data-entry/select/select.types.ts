@@ -5,6 +5,8 @@ export interface IPiSelectOption {
     readonly label: string;
     readonly disabled?: boolean;
     readonly group?: string;
+    readonly searchText?: string;
+    readonly data?: unknown;
 }
 
 export interface IPiSelectOptionGroup {

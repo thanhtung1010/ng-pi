@@ -1,9 +1,12 @@
 import { MenuBar, MenuItem } from '@angular/aria/menu';
+import { isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
     DestroyRef,
     ElementRef,
+    PLATFORM_ID,
+    afterRenderEffect,
     booleanAttribute,
     computed,
     effect,
@@ -11,6 +14,7 @@ import {
     input,
     model,
     output,
+    signal,
     untracked,
     viewChild,
 } from '@angular/core';
@@ -51,6 +55,7 @@ interface IRenderedMenuItem extends IPiMenuItem {
     },
 })
 export class PiMenu {
+    private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
     private readonly _destroyRef = inject(DestroyRef);
 
     readonly items = input<readonly IPiMenuItem[]>([]);
@@ -63,6 +68,24 @@ export class PiMenu {
     readonly itemSelect = output<IPiMenuItem>();
 
     protected readonly navRef = viewChild<ElementRef<HTMLElement>>('navRef');
+
+    protected readonly indicatorRect = signal<{
+        left: number;
+        top: number;
+        width: number;
+        height: number;
+        isSubitem: boolean;
+        ready: boolean;
+    }>({
+        left: 0,
+        top: 0,
+        width: 0,
+        height: 0,
+        isSubitem: false,
+        ready: false,
+    });
+    private readonly _indicatorTransitionEnabled = signal(false);
+    private _rafId: number | null = null;
 
     protected readonly isHorizontal = computed(() => this.mode() === PI_MENU_MODES.HORIZONTAL);
     protected readonly isInline = computed(() => this.mode() === PI_MENU_MODES.INLINE);
@@ -84,17 +107,37 @@ export class PiMenu {
     });
 
     protected readonly navClasses = computed(() => {
-        if (this.isHorizontal()) {
-            return 'pi-menu pi-menu--horizontal';
-        }
         const classes = ['pi-menu'];
-        if (this.isInline()) {
-            classes.push('pi-menu--inline');
+        if (this.isHorizontal()) {
+            classes.push('pi-menu--horizontal');
+        } else {
+            if (this.isInline()) {
+                classes.push('pi-menu--inline');
+            }
+            if (this.collapsed()) {
+                classes.push('pi-menu--collapsed');
+            }
         }
-        if (this.collapsed()) {
-            classes.push('pi-menu--collapsed');
+        if (this.indicatorRect().ready) {
+            classes.push('pi-menu--indicator-ready');
         }
         return classes.join(' ');
+    });
+
+    protected readonly indicatorClasses = computed(() => {
+        const classes = ['pi-menu-indicator'];
+        if (this._indicatorTransitionEnabled()) {
+            classes.push('pi-menu-indicator--animated');
+        }
+        if (this.indicatorRect().isSubitem) {
+            classes.push('pi-menu-indicator--subitem');
+        }
+        return classes.join(' ');
+    });
+
+    protected readonly indicatorTransform = computed(() => {
+        const rect = this.indicatorRect();
+        return `translate3d(${rect.left}px, ${rect.top}px, 0)`;
     });
 
     protected readonly renderedItems = computed<readonly IRenderedMenuItem[]>(() => {
@@ -221,7 +264,42 @@ export class PiMenu {
             }
         });
 
-        this._destroyRef.onDestroy(() => this.keyManager.destroy());
+        afterRenderEffect(() => {
+            this.selectedKey();
+            this.expandedKeys();
+            this.collapsed();
+            this.mode();
+            this.items();
+            this._updateIndicator();
+        });
+
+        effect((onCleanup) => {
+            if (!this._isBrowser) return;
+            const navEl = this.navRef()?.nativeElement;
+            if (!navEl) return;
+
+            const onTransitionEnd = (): void => this._updateIndicator();
+            navEl.addEventListener('transitionend', onTransitionEnd);
+
+            let observer: ResizeObserver | null = null;
+            if (typeof ResizeObserver !== 'undefined') {
+                observer = new ResizeObserver(() => this._updateIndicator());
+                observer.observe(navEl);
+            }
+
+            onCleanup(() => {
+                navEl.removeEventListener('transitionend', onTransitionEnd);
+                observer?.disconnect();
+            });
+        });
+
+        this._destroyRef.onDestroy(() => {
+            this.keyManager.destroy();
+            if (this._rafId !== null && typeof cancelAnimationFrame !== 'undefined') {
+                cancelAnimationFrame(this._rafId);
+                this._rafId = null;
+            }
+        });
     }
 
     protected onMenuKeyDown(event: KeyboardEvent): void {
@@ -287,6 +365,64 @@ export class PiMenu {
             this.selectedKey.set(item.key);
             this.itemSelect.emit(item);
         }
+    }
+
+    private _updateIndicator(): void {
+        if (!this._isBrowser) return;
+        const nav = this.navRef()?.nativeElement;
+        if (!nav) {
+            this.indicatorRect.update((prev) => ({ ...prev, ready: false }));
+            return;
+        }
+
+        const activeEl = this._findActiveElement(nav);
+        if (!activeEl) {
+            this.indicatorRect.update((prev) => ({ ...prev, ready: false }));
+            return;
+        }
+
+        const navRect = nav.getBoundingClientRect();
+        const activeRect = activeEl.getBoundingClientRect();
+        if (activeRect.width <= 0 || activeRect.height <= 0) {
+            this.indicatorRect.update((prev) => ({ ...prev, ready: false }));
+            return;
+        }
+
+        const wasReady = untracked(() => this.indicatorRect().ready);
+        this.indicatorRect.set({
+            left: activeRect.left - navRect.left + nav.scrollLeft - nav.clientLeft,
+            top: activeRect.top - navRect.top + nav.scrollTop - nav.clientTop,
+            width: activeRect.width,
+            height: activeRect.height,
+            isSubitem: activeEl.classList.contains('pi-menu-subitem'),
+            ready: true,
+        });
+
+        if (!wasReady && typeof requestAnimationFrame !== 'undefined') {
+            if (this._rafId !== null && typeof cancelAnimationFrame !== 'undefined') {
+                cancelAnimationFrame(this._rafId);
+            }
+            this._rafId = requestAnimationFrame(() => {
+                this._rafId = null;
+                this._indicatorTransitionEnabled.set(true);
+            });
+        }
+    }
+
+    private _findActiveElement(nav: HTMLElement): HTMLElement | null {
+        const directActive = nav.querySelector<HTMLElement>(
+            '.pi-menu-item--active, .pi-menu-subitem--active'
+        );
+        if (directActive) {
+            const hiddenSubmenu = directActive.closest('.pi-menu-submenu-wrap:not(.pi-menu-submenu-wrap--open)');
+            if (!hiddenSubmenu) {
+                return directActive;
+            }
+        }
+        if (this.collapsed()) {
+            return nav.querySelector<HTMLElement>('.pi-menu-item--has-active');
+        }
+        return null;
     }
 
     private _focusItemByKey(key: string): void {

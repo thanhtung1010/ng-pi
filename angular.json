@@ -456,43 +456,6 @@
                 }
             }
         },
-        "calendar": {
-            "projectType": "library",
-            "root": "projects/calendar",
-            "sourceRoot": "projects/calendar",
-            "prefix": "pi",
-            "architect": {
-                "build": {
-                    "builder": "@angular/build:library",
-                    "options": {
-                      "tsConfig": "projects/calendar/tsconfig.lib.json",
-                        "outputPath": "dist/calendar",
-                        "assets": [
-                          {
-                            "glob": "**/*.css",
-                            "input": "projects/calendar/styles",
-                            "output": "styles"
-                          }
-                        ]
-                    },
-                    "configurations": {
-                        "production": {
-                            "tsConfig": "projects/calendar/tsconfig.lib.prod.json"
-                        },
-                        "development": {
-                          "compilationMode": "full"
-                        }
-                    },
-                    "defaultConfiguration": "production"
-                },
-                "test": {
-                    "builder": "@angular/build:unit-test",
-                    "options": {
-                        "tsConfig": "projects/calendar/tsconfig.spec.json"
-                    }
-                }
-            }
-        },
         "schedule": {
             "projectType": "library",
             "root": "projects/schedule",

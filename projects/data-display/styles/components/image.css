@@ -65,7 +65,7 @@
     width: 100%;
     height: 100%;
     opacity: 0;
-    transition: opacity var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-standard);
+    transition: opacity var(--pi-duration-normal) var(--pi-ease-standard);
 
     .pi-image--loaded & {
         opacity: 1;
@@ -129,7 +129,7 @@
     font-size: var(--pi-b3-size);
     font-weight: 500;
     opacity: 0;
-    transition: opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: opacity var(--pi-duration-fast) var(--pi-ease-standard);
     pointer-events: none;
 }
 
@@ -206,7 +206,7 @@
     background-color: color-mix(in srgb, var(--pi-neutral-900) 56%, transparent);
     color: var(--pi-primary-fg);
     cursor: pointer;
-    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: background-color var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover {
         background-color: color-mix(in srgb, var(--pi-neutral-900) 80%, transparent);
@@ -263,7 +263,7 @@
     background-color: color-mix(in srgb, var(--pi-neutral-900) 56%, transparent);
     color: var(--pi-primary-fg);
     cursor: pointer;
-    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: background-color var(--pi-duration-fast) var(--pi-ease-standard), opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-image-lightbox-nav--prev {
         inset-inline-start: calc(var(--pi-spacing) * 5);
@@ -309,7 +309,7 @@
     background: transparent;
     color: var(--pi-primary-fg);
     cursor: pointer;
-    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: background-color var(--pi-duration-fast) var(--pi-ease-standard), opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover:not(:disabled) {
         background-color: color-mix(in srgb, var(--pi-primary-fg) 16%, transparent);

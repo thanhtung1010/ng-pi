@@ -54,26 +54,35 @@ class DateRangeSignalFormHost {
 }
 
 describe('PiDateRangePicker', () => {
-    it('should create with default placeholders and closed panel', () => {
+    it('should create with default placeholders, dual calendar icons, and closed panel', () => {
         const fixture = TestBed.createComponent(PiDateRangePicker);
         fixture.detectChanges();
 
         expect(fixture.componentInstance).toBeTruthy();
-        expect(getTrigger(fixture).textContent).toContain('Start date');
-        expect(getTrigger(fixture).textContent).toContain('End date');
+        const inputs = fixture.nativeElement.querySelectorAll(
+            'input.pi-date-range-input'
+        ) as NodeListOf<HTMLInputElement>;
+        expect(inputs.length).toBe(2);
+        expect(inputs[0].placeholder).toBe('Start date');
+        expect(inputs[1].placeholder).toBe('End date');
+        const icons = fixture.nativeElement.querySelectorAll('.pi-date-range-icon');
+        expect(icons.length).toBe(2);
         expect(getPanel(fixture)).toBeNull();
     });
 
-    it('should render start and end dates after writeValue', () => {
+    it('should render start and end dates in editable inputs after writeValue', () => {
         const fixture = TestBed.createComponent(PiDateRangePicker);
         fixture.componentInstance.writeValue({ start: '2026-05-01', end: '2026-05-10' });
         fixture.detectChanges();
 
-        expect(fixture.nativeElement.textContent).toContain('2026-05-01');
-        expect(fixture.nativeElement.textContent).toContain('2026-05-10');
+        const inputs = fixture.nativeElement.querySelectorAll(
+            'input.pi-date-range-input'
+        ) as NodeListOf<HTMLInputElement>;
+        expect(inputs[0].value).toBe('2026-05-01');
+        expect(inputs[1].value).toBe('2026-05-10');
     });
 
-    it('should keep right calendar synchronized one month ahead during month and year navigation', () => {
+    it('should decouple left and right calendar panel navigation', () => {
         const fixture = TestBed.createComponent(PiDateRangePicker);
         fixture.componentInstance.writeValue({ start: '2026-11-05', end: '2026-11-12' });
         fixture.detectChanges();
@@ -82,37 +91,72 @@ describe('PiDateRangePicker', () => {
         fixture.detectChanges();
         expect(getCalendarTitles(fixture)).toEqual(['November 2026', 'December 2026']);
 
-        const nextMonthBtn = fixture.nativeElement.querySelector(
-            'button[aria-label="Next month"]'
+        // Navigating right panel forward does not shift left panel
+        const nextRightMonth = fixture.nativeElement.querySelector(
+            'button[aria-label="Next month (end calendar)"]'
         ) as HTMLButtonElement;
-        nextMonthBtn.click();
+        nextRightMonth.click();
         fixture.detectChanges();
-        expect(getCalendarTitles(fixture)).toEqual(['December 2026', 'January 2027']);
+        expect(getCalendarTitles(fixture)).toEqual(['November 2026', 'January 2027']);
 
-        nextMonthBtn.click();
-        fixture.detectChanges();
-        expect(getCalendarTitles(fixture)).toEqual(['January 2027', 'February 2027']);
-
-        const prevMonthBtn = fixture.nativeElement.querySelector(
-            'button[aria-label="Previous month"]'
+        // Navigating left panel backward does not shift right panel
+        const prevLeftMonth = fixture.nativeElement.querySelector(
+            'button[aria-label="Previous month (start calendar)"]'
         ) as HTMLButtonElement;
-        prevMonthBtn.click();
+        prevLeftMonth.click();
         fixture.detectChanges();
-        expect(getCalendarTitles(fixture)).toEqual(['December 2026', 'January 2027']);
+        expect(getCalendarTitles(fixture)).toEqual(['October 2026', 'January 2027']);
 
-        const nextYearBtn = fixture.nativeElement.querySelector(
-            'button[aria-label="Next year"]'
+        // Navigating right year forward does not shift left panel
+        const nextRightYear = fixture.nativeElement.querySelector(
+            'button[aria-label="Next year (end calendar)"]'
         ) as HTMLButtonElement;
-        nextYearBtn.click();
+        nextRightYear.click();
         fixture.detectChanges();
-        expect(getCalendarTitles(fixture)).toEqual(['December 2027', 'January 2028']);
+        expect(getCalendarTitles(fixture)).toEqual(['October 2026', 'January 2028']);
 
-        const prevYearBtn = fixture.nativeElement.querySelector(
-            'button[aria-label="Previous year"]'
+        // Navigating left year backward does not shift right panel
+        const prevLeftYear = fixture.nativeElement.querySelector(
+            'button[aria-label="Previous year (start calendar)"]'
         ) as HTMLButtonElement;
-        prevYearBtn.click();
+        prevLeftYear.click();
         fixture.detectChanges();
-        expect(getCalendarTitles(fixture)).toEqual(['December 2026', 'January 2027']);
+        expect(getCalendarTitles(fixture)).toEqual(['October 2025', 'January 2028']);
+    });
+
+    it('should allow manual date typing with parsing, validation, and auto-ordering', () => {
+        const fixture = TestBed.createComponent(PiDateRangePicker);
+        fixture.detectChanges();
+
+        const [startInput, endInput] = Array.from(
+            fixture.nativeElement.querySelectorAll('input.pi-date-range-input')
+        ) as HTMLInputElement[];
+
+        startInput.value = '2026-06-15';
+        startInput.dispatchEvent(new Event('input'));
+        startInput.dispatchEvent(new Event('blur'));
+        fixture.detectChanges();
+
+        endInput.value = '2026-06-25';
+        endInput.dispatchEvent(new Event('input'));
+        endInput.dispatchEvent(new Event('blur'));
+        fixture.detectChanges();
+
+        expect(fixture.componentInstance.value()).toEqual({
+            start: '2026-06-15',
+            end: '2026-06-25',
+        });
+
+        // Invalid date reverts on blur without corrupting value
+        endInput.value = '2026-02-31';
+        endInput.dispatchEvent(new Event('input'));
+        endInput.dispatchEvent(new Event('blur'));
+        fixture.detectChanges();
+        expect(fixture.componentInstance.value()).toEqual({
+            start: '2026-06-15',
+            end: '2026-06-25',
+        });
+        expect(endInput.value).toBe('2026-06-25');
     });
 
     it('should select a range across both dual calendars, emit once, and close', () => {
@@ -400,7 +444,10 @@ describe('PiDateRangePicker', () => {
         const host = fixture.componentInstance;
         host.ctrl.setValue({ start: '2026-05-01', end: '2026-05-05' });
         fixture.detectChanges();
-        expect(getTrigger(fixture).textContent).toContain('2026-05-01');
+        const inputs = fixture.nativeElement.querySelectorAll(
+            'input.pi-date-range-input'
+        ) as NodeListOf<HTMLInputElement>;
+        expect(inputs[0].value).toBe('2026-05-01');
 
         // Select preset updates FormControl value and marks touched
         getTrigger(fixture).click();
@@ -423,8 +470,11 @@ describe('PiDateRangePicker', () => {
         fixture.detectChanges();
 
         const host = fixture.componentInstance;
-        expect(getTrigger(fixture).textContent).toContain('2026-05-01');
-        expect(getTrigger(fixture).textContent).toContain('2026-05-10');
+        const inputs = fixture.nativeElement.querySelectorAll(
+            'input.pi-date-range-input'
+        ) as NodeListOf<HTMLInputElement>;
+        expect(inputs[0].value).toBe('2026-05-01');
+        expect(inputs[1].value).toBe('2026-05-10');
 
         // Open and pick a new range
         getTrigger(fixture).click();

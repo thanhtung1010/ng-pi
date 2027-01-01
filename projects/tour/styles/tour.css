@@ -32,7 +32,7 @@
     border-radius: var(--pi-radius-md);
     box-shadow: 0 0 0 2px var(--pi-primary), 0 0 0 6px color-mix(in srgb, var(--pi-primary) 24%, transparent);
     pointer-events: none;
-    transition: left var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-standard), top var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-standard), width var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-standard), height var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-standard);
+    transition: left var(--pi-duration-normal) var(--pi-ease-standard), top var(--pi-duration-normal) var(--pi-ease-standard), width var(--pi-duration-normal) var(--pi-ease-standard), height var(--pi-duration-normal) var(--pi-ease-standard);
 }
 
 .pi-tour-card {
@@ -141,7 +141,7 @@
     border-radius: var(--pi-radius-full, 9999px);
     background-color: var(--pi-border-strong);
     cursor: pointer;
-    transition: width var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: width var(--pi-duration-fast) var(--pi-ease-standard), background-color var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:focus-visible {
         outline: 2px solid var(--pi-primary);

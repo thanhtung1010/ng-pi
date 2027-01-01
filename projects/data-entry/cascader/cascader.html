@@ -100,7 +100,7 @@
                             >
                                 <span class="pi-cascader-option-label">{{ item.label }}</span>
                                 @if (item.loading) {
-                                    <pi-icon name="loader" [size]="13" class="pi-spin-icon" />
+                                    <pi-icon name="loader" [size]="13" class="pi-cascader-spinner" />
                                 } @else if (item.hasChildren) {
                                     <pi-icon name="chevron-right" [size]="13" class="pi-cascader-arrow" />
                                 }
@@ -110,6 +110,11 @@
                 } @empty {
                     <div class="pi-cascader-empty">
                         <pi-result status="empty" size="sm" [subTitle]="emptyText()" />
+                    </div>
+                }
+                @if (isLazyLoadingColumn()) {
+                    <div class="pi-cascader-loading-col" role="status" aria-live="polite">
+                        <pi-icon name="loader" [size]="16" class="pi-cascader-spinner" />
                     </div>
                 }
             </div>

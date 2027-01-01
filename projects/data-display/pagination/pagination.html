@@ -150,46 +150,36 @@
             </button>
         </div>
 
-        <!-- Medium (@sm to @md): icon-only < and > + compact page numbers -->
+        <!-- Medium (md breakpoint): {< Prev} {page}/{totalPage} {Next >} -->
         <div class="pi-pagination-controls pi-pagination-controls--medium">
             <button
                 type="button"
                 [attr.aria-label]="prevPageAriaLabel()"
                 [disabled]="isPrevDisabled()"
-                [class]="prevIconButtonClasses()"
+                [class]="prevWideButtonClasses()"
                 (click)="onPrev()"
             >
                 <pi-icon name="chevron-left" [size]="iconSize()" />
+                <span>{{ prevLabel() }}</span>
             </button>
 
-            @for (item of compactPageItems(); track $index) {
-                @if (item.kind === 'jump-prev' || item.kind === 'jump-next') {
-                    <span aria-hidden="true" [class]="item.classes">...</span>
-                } @else if (item.page; as pageNum) {
-                    <button
-                        type="button"
-                        [disabled]="disabled()"
-                        [class]="item.classes"
-                        [attr.aria-current]="item.active ? 'page' : null"
-                        (click)="goToPage(pageNum)"
-                    >
-                        {{ pageNum }}
-                    </button>
-                }
-            }
+            <span class="pi-pagination-compact-status">
+                {{ currentPage() }}/{{ totalPages() }}
+            </span>
 
             <button
                 type="button"
                 [attr.aria-label]="nextPageAriaLabel()"
                 [disabled]="isNextDisabled()"
-                [class]="nextIconButtonClasses()"
+                [class]="nextWideButtonClasses()"
                 (click)="onNext()"
             >
+                <span>{{ nextLabel() }}</span>
                 <pi-icon name="chevron-right" [size]="iconSize()" />
             </button>
         </div>
 
-        <!-- Small (below @sm): icon-only < and > with non-clickable currentPage/totalPages -->
+        <!-- Small (sm breakpoint): {<} {page}/{totalPage} {>} -->
         <div class="pi-pagination-controls pi-pagination-controls--compact">
             <button
                 type="button"

@@ -18,12 +18,12 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { IconComponent } from '@ng-pi/base/icon';
 import { PiOverlayService } from '@ng-pi/base/overlay';
+import { formatYmd } from '@ng-pi/base/utils';
 import {
     PI_FORM_FIELD_CONTEXT,
     PiSignalValidationError,
     providePiFormControlBridge,
 } from '@ng-pi/data-entry/form';
-import { formatYmd } from '@ng-pi/base/utils';
 import {
     DEFAULT_MONTHS,
     DEFAULT_WEEKDAYS,
@@ -90,6 +90,7 @@ export class PiDateRangePicker
     readonly touch = output<void>();
 
     private readonly _now = new Date();
+    private readonly _initialRight = addMonths(this._now.getFullYear(), this._now.getMonth(), 1);
     protected readonly todayIso = formatYmd(
         this._now.getFullYear(),
         this._now.getMonth(),
@@ -99,8 +100,14 @@ export class PiDateRangePicker
     protected readonly open = signal(false);
     protected readonly leftYear = signal(this._now.getFullYear());
     protected readonly leftMonth = signal(this._now.getMonth());
+    protected readonly rightYear = signal(this._initialRight.year);
+    protected readonly rightMonth = signal(this._initialRight.month);
     protected readonly draftStart = signal<string | null>(null);
     protected readonly draftEnd = signal<string | null>(null);
+    protected readonly startInputText = signal('');
+    protected readonly endInputText = signal('');
+    protected readonly startInputInvalid = signal(false);
+    protected readonly endInputInvalid = signal(false);
     protected readonly hoverIso = signal<string | null>(null);
     protected readonly coords = signal({
         top: -9999,
@@ -111,13 +118,20 @@ export class PiDateRangePicker
 
     protected readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerRef');
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
+    protected readonly startInputRef = viewChild<ElementRef<HTMLInputElement>>('startInputRef');
+    protected readonly endInputRef = viewChild<ElementRef<HTMLInputElement>>('endInputRef');
 
     private _onChange: (value: IPiDateRangeValue | null) => void = () => undefined;
     private _onTouched: () => void = () => undefined;
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
     protected readonly isInvalid = computed(
-        () => this.invalid() || this.status() === 'error' || Boolean(this._formField?.isInvalid())
+        () =>
+            this.invalid() ||
+            this.status() === 'error' ||
+            this.startInputInvalid() ||
+            this.endInputInvalid() ||
+            Boolean(this._formField?.isInvalid())
     );
     protected readonly triggerTabIndex = computed(() => (this.isDisabled() ? -1 : 0));
 
@@ -126,23 +140,20 @@ export class PiDateRangePicker
 
     protected readonly startText = computed(() => this.value()?.start ?? '');
     protected readonly endText = computed(() => this.value()?.end ?? '');
-    protected readonly hasValue = computed(() => Boolean(this.startText() || this.endText()));
+    protected readonly hasValue = computed(() =>
+        Boolean(this.startText() || this.endText() || this.startInputText() || this.endInputText())
+    );
     protected readonly showClearButton = computed(
         () => this.clearable() && this.hasValue() && !this.isDisabled()
-    );
-
-    protected readonly rightCalendar = computed(() =>
-        addMonths(this.leftYear(), this.leftMonth(), 1)
     );
 
     protected readonly leftMonthTitle = computed(
         () => `${this.months()[this.leftMonth()] ?? ''} ${this.leftYear()}`
     );
 
-    protected readonly rightMonthTitle = computed(() => {
-        const right = this.rightCalendar();
-        return `${this.months()[right.month] ?? ''} ${right.year}`;
-    });
+    protected readonly rightMonthTitle = computed(
+        () => `${this.months()[this.rightMonth()] ?? ''} ${this.rightYear()}`
+    );
 
     protected readonly leftCells = computed(() =>
         buildMonthGrid(
@@ -158,11 +169,10 @@ export class PiDateRangePicker
         )
     );
 
-    protected readonly rightCells = computed(() => {
-        const right = this.rightCalendar();
-        return buildMonthGrid(
-            right.year,
-            right.month,
+    protected readonly rightCells = computed(() =>
+        buildMonthGrid(
+            this.rightYear(),
+            this.rightMonth(),
             this.todayIso,
             this.draftStart(),
             this.draftEnd(),
@@ -170,8 +180,8 @@ export class PiDateRangePicker
             this.normalizedMinDate(),
             this.normalizedMaxDate(),
             this.disabledDate()
-        );
-    });
+        )
+    );
 
     protected readonly presetViews = computed(() => {
         const cur = this.value();
@@ -223,8 +233,14 @@ export class PiDateRangePicker
     constructor() {
         effect(() => {
             const current = this.value();
-            this.draftStart.set(current?.start ?? null);
-            this.draftEnd.set(current?.end ?? null);
+            const s = current?.start ?? null;
+            const e = current?.end ?? null;
+            this.draftStart.set(s);
+            this.draftEnd.set(e);
+            this.startInputText.set(s ?? '');
+            this.endInputText.set(e ?? '');
+            this.startInputInvalid.set(false);
+            this.endInputInvalid.set(false);
             this.hoverIso.set(null);
         });
 
@@ -267,6 +283,10 @@ export class PiDateRangePicker
         this.value.set(next);
         this.draftStart.set(next?.start ?? null);
         this.draftEnd.set(next?.end ?? null);
+        this.startInputText.set(next?.start ?? '');
+        this.endInputText.set(next?.end ?? '');
+        this.startInputInvalid.set(false);
+        this.endInputInvalid.set(false);
         this.hoverIso.set(null);
     }
 
@@ -283,7 +303,22 @@ export class PiDateRangePicker
     }
 
     focus(options?: FocusOptions): void {
+        const inputEl = this.startInputRef()?.nativeElement;
+        if (inputEl) {
+            inputEl.focus(options);
+            return;
+        }
         this.triggerRef()?.nativeElement.focus(options);
+    }
+
+    protected openPanel(): void {
+        if (this.isDisabled() || this.open()) return;
+        const current = this.value();
+        this.draftStart.set(current?.start ?? null);
+        this.draftEnd.set(current?.end ?? null);
+        this.hoverIso.set(null);
+        this._syncPanelsToRange(current?.start ?? null, current?.end ?? null);
+        this.open.set(true);
     }
 
     protected toggleOpen(): void {
@@ -292,18 +327,17 @@ export class PiDateRangePicker
             this.close();
             return;
         }
+        this.openPanel();
+    }
 
-        const current = this.value();
-        this.draftStart.set(current?.start ?? null);
-        this.draftEnd.set(current?.end ?? null);
-        this.hoverIso.set(null);
-
-        const parsed = parseYmd(current?.start) ?? parseYmd(current?.end);
-        if (parsed) {
-            this.leftYear.set(parsed.year);
-            this.leftMonth.set(parsed.month);
+    protected onTriggerClick(event: MouseEvent): void {
+        if (this.isDisabled()) return;
+        const target = event.target as HTMLElement | null;
+        if (target?.tagName === 'INPUT') {
+            this.openPanel();
+            return;
         }
-        this.open.set(true);
+        this.toggleOpen();
     }
 
     protected close(emitTouch = true): void {
@@ -316,24 +350,94 @@ export class PiDateRangePicker
         }
     }
 
-    protected prevMonth(): void {
+    protected onStartInput(event: Event): void {
+        if (this.isDisabled()) return;
+        const raw = (event.target as HTMLInputElement).value;
+        this.startInputText.set(raw);
+        this._tryLiveParse('start', raw);
+    }
+
+    protected onEndInput(event: Event): void {
+        if (this.isDisabled()) return;
+        const raw = (event.target as HTMLInputElement).value;
+        this.endInputText.set(raw);
+        this._tryLiveParse('end', raw);
+    }
+
+    protected onStartBlur(): void {
+        this._commitTypedInput('start');
+    }
+
+    protected onEndBlur(): void {
+        this._commitTypedInput('end');
+    }
+
+    protected onFieldFocus(): void {
+        if (this.isDisabled()) return;
+        this.openPanel();
+    }
+
+    protected onFieldKeyDown(event: KeyboardEvent, field: 'start' | 'end'): void {
+        if (this.isDisabled()) return;
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            this._commitTypedInput(field);
+            if (field === 'start') {
+                this.endInputRef()?.nativeElement.focus();
+            } else {
+                this.close(false);
+            }
+            return;
+        }
+        if (event.key === 'Escape' && this.open()) {
+            event.preventDefault();
+            this.close();
+            return;
+        }
+        if (event.key === 'ArrowDown' && !this.open()) {
+            event.preventDefault();
+            this.openPanel();
+        }
+    }
+
+    protected prevLeftMonth(): void {
         const prev = addMonths(this.leftYear(), this.leftMonth(), -1);
         this.leftYear.set(prev.year);
         this.leftMonth.set(prev.month);
     }
 
-    protected nextMonth(): void {
+    protected nextLeftMonth(): void {
         const next = addMonths(this.leftYear(), this.leftMonth(), 1);
         this.leftYear.set(next.year);
         this.leftMonth.set(next.month);
     }
 
-    protected prevYear(): void {
+    protected prevLeftYear(): void {
         this.leftYear.update((y) => y - 1);
     }
 
-    protected nextYear(): void {
+    protected nextLeftYear(): void {
         this.leftYear.update((y) => y + 1);
+    }
+
+    protected prevRightMonth(): void {
+        const prev = addMonths(this.rightYear(), this.rightMonth(), -1);
+        this.rightYear.set(prev.year);
+        this.rightMonth.set(prev.month);
+    }
+
+    protected nextRightMonth(): void {
+        const next = addMonths(this.rightYear(), this.rightMonth(), 1);
+        this.rightYear.set(next.year);
+        this.rightMonth.set(next.month);
+    }
+
+    protected prevRightYear(): void {
+        this.rightYear.update((y) => y - 1);
+    }
+
+    protected nextRightYear(): void {
+        this.rightYear.update((y) => y + 1);
     }
 
     protected onCellHover(cell: IPiDateRangeCell): void {
@@ -357,6 +461,10 @@ export class PiDateRangePicker
         if (!start || (start && end)) {
             this.draftStart.set(cell.iso);
             this.draftEnd.set(null);
+            this.startInputText.set(cell.iso);
+            this.endInputText.set('');
+            this.startInputInvalid.set(false);
+            this.endInputInvalid.set(false);
             this.hoverIso.set(null);
             return;
         }
@@ -368,6 +476,10 @@ export class PiDateRangePicker
 
         this.draftStart.set(ordered.start);
         this.draftEnd.set(ordered.end);
+        this.startInputText.set(ordered.start ?? '');
+        this.endInputText.set(ordered.end ?? '');
+        this.startInputInvalid.set(false);
+        this.endInputInvalid.set(false);
         this._commit(ordered);
         this.close(false);
     }
@@ -396,12 +508,12 @@ export class PiDateRangePicker
 
         this.draftStart.set(ordered.start);
         this.draftEnd.set(ordered.end);
+        this.startInputText.set(ordered.start ?? '');
+        this.endInputText.set(ordered.end ?? '');
+        this.startInputInvalid.set(false);
+        this.endInputInvalid.set(false);
         this.hoverIso.set(null);
-        const parsed = parseYmd(ordered.start) ?? parseYmd(ordered.end);
-        if (parsed) {
-            this.leftYear.set(parsed.year);
-            this.leftMonth.set(parsed.month);
-        }
+        this._syncPanelsToRange(ordered.start, ordered.end);
         this._commit(ordered);
         this.close(false);
     }
@@ -411,20 +523,180 @@ export class PiDateRangePicker
         if (this.isDisabled()) return;
         this.draftStart.set(null);
         this.draftEnd.set(null);
+        this.startInputText.set('');
+        this.endInputText.set('');
+        this.startInputInvalid.set(false);
+        this.endInputInvalid.set(false);
         this.hoverIso.set(null);
         this._commit(null);
     }
 
     protected onTriggerKeyDown(event: KeyboardEvent): void {
         if (this.isDisabled()) return;
+        const target = event.target as HTMLElement | null;
+        if (target?.tagName === 'INPUT') return;
+
         if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
             event.preventDefault();
             if (!this.open()) {
-                this.toggleOpen();
+                this.openPanel();
             }
         } else if (event.key === 'Escape' && this.open()) {
             event.preventDefault();
             this.close();
+        }
+    }
+
+    private _tryLiveParse(field: 'start' | 'end', raw: string): void {
+        const trimmed = raw.trim();
+        if (!trimmed) {
+            if (field === 'start') this.startInputInvalid.set(false);
+            else this.endInputInvalid.set(false);
+            return;
+        }
+        const normalized = normalizeIsoDate(trimmed);
+        if (!normalized) return;
+
+        const disabled = isIsoDateDisabled(
+            normalized,
+            this.normalizedMinDate(),
+            this.normalizedMaxDate(),
+            this.disabledDate()
+        );
+        if (disabled) {
+            if (field === 'start') this.startInputInvalid.set(true);
+            else this.endInputInvalid.set(true);
+            return;
+        }
+
+        const parsed = parseYmd(normalized);
+        if (field === 'start') {
+            this.startInputInvalid.set(false);
+            this.draftStart.set(normalized);
+            if (parsed) {
+                this.leftYear.set(parsed.year);
+                this.leftMonth.set(parsed.month);
+            }
+        } else {
+            this.endInputInvalid.set(false);
+            this.draftEnd.set(normalized);
+            if (parsed) {
+                this.rightYear.set(parsed.year);
+                this.rightMonth.set(parsed.month);
+            }
+        }
+    }
+
+    private _commitTypedInput(field: 'start' | 'end'): void {
+        if (this.isDisabled()) return;
+        const raw = (field === 'start' ? this.startInputText() : this.endInputText()).trim();
+        const current = this.value();
+
+        if (!raw) {
+            if (field === 'start') {
+                this.startInputInvalid.set(false);
+                this.draftStart.set(null);
+            } else {
+                this.endInputInvalid.set(false);
+                this.draftEnd.set(null);
+            }
+            const nextStart = this.draftStart();
+            const nextEnd = this.draftEnd();
+            if (!nextStart && !nextEnd) {
+                if (current !== null) {
+                    this._commit(null);
+                }
+            } else {
+                this._commit({ start: nextStart, end: nextEnd });
+            }
+            return;
+        }
+
+        const normalized = normalizeIsoDate(raw);
+        const disabled = normalized
+            ? isIsoDateDisabled(
+                  normalized,
+                  this.normalizedMinDate(),
+                  this.normalizedMaxDate(),
+                  this.disabledDate()
+              )
+            : true;
+
+        if (!normalized || disabled) {
+            if (field === 'start') {
+                const reverted = current?.start ?? '';
+                this.startInputInvalid.set(true);
+                this.startInputText.set(reverted);
+                this.draftStart.set(current?.start ?? null);
+                const el = this.startInputRef()?.nativeElement;
+                if (el) el.value = reverted;
+            } else {
+                const reverted = current?.end ?? '';
+                this.endInputInvalid.set(true);
+                this.endInputText.set(reverted);
+                this.draftEnd.set(current?.end ?? null);
+                const el = this.endInputRef()?.nativeElement;
+                if (el) el.value = reverted;
+            }
+            this._onTouched();
+            this.touch.emit();
+            return;
+        }
+
+        const nextStart = field === 'start' ? normalized : (this.draftStart() ?? current?.start ?? null);
+        const nextEnd = field === 'end' ? normalized : (this.draftEnd() ?? current?.end ?? null);
+
+        const ordered: IPiDateRangeValue =
+            nextStart && nextEnd && nextStart > nextEnd
+                ? { start: nextEnd, end: nextStart }
+                : { start: nextStart, end: nextEnd };
+
+        this.draftStart.set(ordered.start);
+        this.draftEnd.set(ordered.end);
+        this.startInputText.set(ordered.start ?? '');
+        this.endInputText.set(ordered.end ?? '');
+        this.startInputInvalid.set(false);
+        this.endInputInvalid.set(false);
+
+        const parsed = parseYmd(normalized);
+        if (parsed) {
+            if (field === 'start') {
+                this.leftYear.set(parsed.year);
+                this.leftMonth.set(parsed.month);
+            } else {
+                this.rightYear.set(parsed.year);
+                this.rightMonth.set(parsed.month);
+            }
+        }
+
+        if (ordered.start !== (current?.start ?? null) || ordered.end !== (current?.end ?? null)) {
+            this._commit(ordered);
+        }
+    }
+
+    private _syncPanelsToRange(start: string | null, end: string | null): void {
+        const parsedStart = parseYmd(start);
+        const parsedEnd = parseYmd(end);
+        if (parsedStart) {
+            this.leftYear.set(parsedStart.year);
+            this.leftMonth.set(parsedStart.month);
+            if (
+                parsedEnd &&
+                (parsedEnd.year !== parsedStart.year || parsedEnd.month !== parsedStart.month)
+            ) {
+                this.rightYear.set(parsedEnd.year);
+                this.rightMonth.set(parsedEnd.month);
+            } else {
+                const next = addMonths(parsedStart.year, parsedStart.month, 1);
+                this.rightYear.set(next.year);
+                this.rightMonth.set(next.month);
+            }
+        } else if (parsedEnd) {
+            const prev = addMonths(parsedEnd.year, parsedEnd.month, -1);
+            this.leftYear.set(prev.year);
+            this.leftMonth.set(prev.month);
+            this.rightYear.set(parsedEnd.year);
+            this.rightMonth.set(parsedEnd.month);
         }
     }
 

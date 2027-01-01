@@ -13,6 +13,19 @@ export function collectNodeMap(
     return map;
 }
 
+export function collectExpandableKeys(
+    nodes: readonly IPiTreeSelectNode[],
+    keys: string[] = []
+): string[] {
+    for (const node of nodes) {
+        if (node.children?.length) {
+            keys.push(node.key);
+            collectExpandableKeys(node.children, keys);
+        }
+    }
+    return keys;
+}
+
 export function collectCheckableDescendantKeys(node: IPiTreeSelectNode): string[] {
     const keys: string[] = [];
     for (const child of node.children ?? []) {

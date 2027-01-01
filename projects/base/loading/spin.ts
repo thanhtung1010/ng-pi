@@ -37,9 +37,25 @@ export class PiSpinComponent {
     protected readonly resolvedIcon = computed(() => this.icon() || 'loader-circle');
     protected readonly hasTip = computed(() => this.tip().length > 0);
 
+    protected readonly showContent = computed(() => this.overlay() || !this.loading());
+
+    protected readonly contentClasses = computed(() =>
+        this.overlay() && this.loading()
+            ? 'pi-spin-content pi-spin-content--loading'
+            : 'pi-spin-content'
+    );
+
     protected readonly indicatorClasses = computed(() =>
         this.overlay()
             ? 'pi-spin-indicator pi-spin-indicator--overlay'
             : 'pi-spin-indicator'
+    );
+
+    protected readonly indicatorEnterClass = computed(() =>
+        this.overlay() ? 'pi-motion-fade-enter' : ''
+    );
+
+    protected readonly indicatorLeaveClass = computed(() =>
+        this.overlay() ? 'pi-motion-fade-leave' : ''
     );
 }

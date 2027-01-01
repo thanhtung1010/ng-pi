@@ -12,7 +12,7 @@
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-md);
     background-color: var(--pi-surface);
-    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: border-color var(--pi-duration-fast) var(--pi-ease-standard), box-shadow var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover:not(.pi-mention--disabled) {
         border-color: var(--pi-border-hover);

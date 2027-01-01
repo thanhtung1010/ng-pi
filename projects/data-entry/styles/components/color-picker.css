@@ -18,7 +18,7 @@
     color: var(--pi-text);
     font-size: var(--pi-b2-size);
     cursor: pointer;
-    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: border-color var(--pi-duration-fast) var(--pi-ease-standard), box-shadow var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover:not(.pi-color-picker-trigger--disabled) {
         border-color: var(--pi-border-hover);
@@ -310,7 +310,7 @@
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-sm);
     cursor: pointer;
-    transition: transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: transform var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover {
         transform: scale(1.08);

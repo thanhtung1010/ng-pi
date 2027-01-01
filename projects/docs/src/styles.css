@@ -12,7 +12,6 @@
 @import "../../rate/styles/rate.css";
 @import "../../transfer/styles/transfer.css";
 @import "../../qr/styles/qr.css";
-@import "../../calendar/styles/calendar.css";
 @import "../../schedule/styles/schedule.css";
 @import "../../tour/styles/tour.css";
 @import "../../watermark/styles/watermark.css";
@@ -102,20 +101,9 @@
     }
 
     /* Custom elements default to display:inline, which breaks vertical margins and space-y-*. */
-    docs-overview-page,
-    docs-icon-demo-page,
-    docs-button-demo-page,
-    docs-typography-demo-page,
-    docs-float-button-demo-page,
-    docs-divider-demo-page,
-    docs-flex-demo-page,
-    docs-grid-demo-page,
-    docs-layout-demo-page,
-    docs-space-demo-page,
-    docs-splitter-demo-page,
-    docs-input-demo-page,
-    docs-alert-demo-page,
-    docs-pi-calculator-page,
+    .docs-main router-outlet + *,
+    docs-demo-card,
+    docs-api-table,
     pi-alert {
         display: block;
     }
@@ -126,10 +114,6 @@
     samp {
         font-family: var(--pi-font-mono);
     }
-}
-
-.docs-header {
-    view-transition-name: docs-header;
 }
 
 .docs-nav-toggle {
@@ -144,7 +128,6 @@
 }
 
 .docs-sidebar {
-    view-transition-name: docs-sidebar;
     transition:
         width 220ms cubic-bezier(0.2, 0, 0, 1),
         padding 220ms cubic-bezier(0.2, 0, 0, 1),
@@ -212,12 +195,8 @@
     width: 100%;
 }
 
-.docs-demo-card .pi-card-body {
+.docs-demo-card > .pi-card > .pi-card-body {
     padding: 0;
-}
-
-.docs-main {
-    view-transition-name: docs-main;
 }
 
 .docs-overview-categories {
@@ -280,18 +259,11 @@
     }
 }
 
-::view-transition-old(docs-header),
-::view-transition-new(docs-header),
-::view-transition-old(docs-sidebar),
-::view-transition-new(docs-sidebar) {
-    animation: none;
-}
-
-::view-transition-old(docs-main) {
+::view-transition-old(root) {
     animation: 150ms cubic-bezier(0.4, 0, 1, 1) both docs-page-fade-out;
 }
 
-::view-transition-new(docs-main) {
+::view-transition-new(root) {
     animation: 220ms cubic-bezier(0.2, 0, 0, 1) both docs-page-fade-in;
 }
 

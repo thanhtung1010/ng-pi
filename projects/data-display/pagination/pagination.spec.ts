@@ -38,4 +38,23 @@ describe('PaginationComponent', () => {
         expect(fixture.nativeElement.querySelector('input[aria-label="Current page"]')).toBeTruthy();
         expect(fixture.nativeElement.querySelector('input[aria-label="Items per page"]')).toBeTruthy();
     });
+
+    it('should render md controls as {< Prev} {page}/{totalPage} {Next >} and sm controls as {<} {page}/{totalPage} {>}', () => {
+        fixture.componentRef.setInput('total', 240);
+        fixture.componentRef.setInput('pageSize', 20);
+        fixture.componentRef.setInput('page', 3);
+        fixture.detectChanges();
+
+        const medium = fixture.nativeElement.querySelector('.pi-pagination-controls--medium') as HTMLElement;
+        expect(medium).toBeTruthy();
+        expect(medium.textContent).toContain('Prev');
+        expect(medium.textContent).toContain('3/12');
+        expect(medium.textContent).toContain('Next');
+
+        const compact = fixture.nativeElement.querySelector('.pi-pagination-controls--compact') as HTMLElement;
+        expect(compact).toBeTruthy();
+        expect(compact.textContent?.trim()).toBe('3/12');
+        expect(compact.textContent).not.toContain('Prev');
+        expect(compact.textContent).not.toContain('Next');
+    });
 });

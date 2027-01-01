@@ -1,6 +1,6 @@
 # ng-pi — Full LLM Reference
 
-> Angular 22+ standalone UI library (`@ng-pi/*`) consisting of 18 packages (`v1.12.1`): 6 core category packages (`base`, `navigation`, `data-entry`, `data-display`, `feedback`, `geo`), 11 standalone single-component packages (`command`, `editor`, `otp-input`, `rate`, `transfer`, `qr`, `calendar`, `schedule`, `tour`, `watermark`, `calculator`), and `@ng-pi/signal` (`arraySignal`, `objectSignal`), built on a `4px` design system with `--pi-*` CSS custom properties, shared `motion.css` tokens, signal-based APIs, and zero-Tailwind native nested CSS.
+> Angular 22+ standalone UI library (`@ng-pi/*`) consisting of 17 packages (`v1.12.1`): 6 core category packages (`base`, `navigation`, `data-entry`, `data-display`, `feedback`, `geo`), 10 standalone single-component packages (`command`, `editor`, `otp-input`, `rate`, `transfer`, `qr`, `schedule`, `tour`, `watermark`, `calculator`), and `@ng-pi/signal` (`arraySignal`, `objectSignal`), built on a `4px` design system with `--pi-*` CSS custom properties, shared `motion.css` tokens, signal-based APIs, and zero-Tailwind native nested CSS.
 > Live docs: https://ng-pi.tfe.id.vn | ARD: https://ng-pi.tfe.id.vn/.well-known/ard.json | AI Agent Skill: https://github.com/thanhtung1010/ng-pi-skills
 
 ---
@@ -15,7 +15,7 @@ npm install -E @ng-pi/navigation @ng-pi/data-entry @ng-pi/data-display @ng-pi/fe
 npm install -E @ng-pi/geo libphonenumber-js
 # Optional signal utilities & standalone packages (install only what you need):
 npm install -E @ng-pi/signal
-npm install -E @ng-pi/command @ng-pi/editor @ng-pi/otp-input @ng-pi/rate @ng-pi/transfer @ng-pi/qr @ng-pi/calendar @ng-pi/schedule @ng-pi/tour @ng-pi/watermark @ng-pi/calculator
+npm install -E @ng-pi/command @ng-pi/editor @ng-pi/otp-input @ng-pi/rate @ng-pi/transfer @ng-pi/qr @ng-pi/schedule @ng-pi/tour @ng-pi/watermark @ng-pi/calculator
 ```
 
 Import stylesheets in `src/styles.css` in this order (`@ng-pi/signal` has no CSS):
@@ -35,7 +35,6 @@ Import stylesheets in `src/styles.css` in this order (`@ng-pi/signal` has no CSS
 @import "@ng-pi/rate/rate.css";
 @import "@ng-pi/transfer/transfer.css";
 @import "@ng-pi/qr/qr.css";
-@import "@ng-pi/calendar/calendar.css";
 @import "@ng-pi/schedule/schedule.css";
 @import "@ng-pi/tour/tour.css";
 @import "@ng-pi/watermark/watermark.css";
@@ -180,8 +179,7 @@ Configure lazy datasets with `providePiGeo(config)` (`countriesUrl`, `nationalit
 - `@ng-pi/data-entry/tag-input` (`PiTagInput`, route `/components/tag-input`): Multi-value chip input (`value` model, `separators`, `addOnBlur`, `allowDuplicates`, `maxTags`, `maxTagLength`, `validateTag`, `clearable`, `size`, `status`, `tagAdded`, `tagRemoved`, `tagRejected`, `cleared`, `touch`) with `[formField]` + CVA.
 - `@ng-pi/data-display/tree` (`PiTree`, route `/components/tree`): Expandable, checkable, searchable hierarchical tree powered by `@ng-pi/base/virtual-scroll`.
 - `@ng-pi/data-display/image` (`PiImage`, `PiImagePreviewGroup`, `PiImageLightbox`, route `/components/image`): Lazy-loading image display with shimmer placeholder, fallback URL recovery, and a `PiOverlayService`-powered full-screen Lightbox with wheel/button zoom, drag-to-pan, rotate, flip, keyboard shortcuts, and multi-image gallery navigation.
-- `@ng-pi/data-display/carousel` (`PiCarousel`, `PiCarouselSlide`, route `/components/carousel`): Accessible carousel (`activeIndex` model, `effect: 'slide' | 'fade'`, `autoplay`, `autoplaySpeed`, `pauseOnHover`, `arrows`, `dots`, `dotPosition`, `loop`, `swipeable`, `slideChange`, `next`/`prev`/`goTo`).
-- `@ng-pi/calendar` (`PiCalendar`, `PiCalendarDateCellDirective`, `PiCalendarMonthCellDirective`, route `/components/calendar`): Fullscreen/card Month & Year calendar (`value` model, `mode` model, `fullscreen`, `firstDayOfWeek`, `showHeader`, `showTodayButton`, `disabledDate`, `dateSelect`, `panelChange`).
+- `@ng-pi/data-display/carousel` (`PiCarousel`, `PiCarouselSlide`, route `/components/carousel`): Accessible carousel (`activeIndex` model, `effect: 'slide' | 'fade'`, `autoplay`, `autoplaySpeed`, `pauseOnHover`, `arrows`, `dots`, `dotPosition`, `loop`, `swipeable`, `transitionDuration`, `easing`, `slideChange`, `next`/`prev`/`goTo`).
 - `@ng-pi/schedule` (`PiSchedule`, `PiScheduleEventTemplate`, route `/components/schedule`): Zero-dependency timetable & event scheduler (`events`, `view` model `'day' | 'week' | 'month' | 'agenda'`, `date` model, `startHour`, `endHour`, `slotDuration`, `firstDayOfWeek`, `showCurrentTime`, `height`, `eventClick`, `slotClick`, `rangeChange`).
 - `@ng-pi/command` (`PiCommand` / `PiCommandComponent`, `PiCommandService`, route `/components/command`): `Cmd+K` / `Ctrl+K` command palette modal with grouped actions, fuzzy filtering, keyboard navigation, and root `PiCommandService` imperative command registry (`open`, `close`, `toggle`, `registerGroup`, `registerItems`, `execute`).
 - `@ng-pi/navigation/context-menu` (`PiContextMenu`, `PiContextMenuDirective`, `PiContextMenuService`, route `/components/context-menu`): Viewport-aware right-click and `Shift+F10` / `ContextMenu` menu anchored at cursor coordinates via `PiOverlayService.computePositionAtPoint()` with nested submenus, shortcuts, dividers, danger styling, WAI-ARIA `role="menu"` keyboard navigation, and programmatic `openAt()` / `close()`.

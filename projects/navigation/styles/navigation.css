@@ -560,6 +560,7 @@
    MENU (.pi-menu)
    ========================================================================== */
 .pi-menu {
+    position: relative;
     display: flex;
     box-sizing: border-box;
     width: calc(var(--pi-spacing) * 60);
@@ -636,6 +637,38 @@
         }
     }
 
+    .pi-menu-indicator {
+        pointer-events: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        border-radius: var(--pi-radius-md);
+        background-color: var(--pi-bg-selected);
+        will-change: transform, width, height;
+
+        &.pi-menu-indicator--subitem {
+            border-radius: var(--pi-radius-sm);
+        }
+
+        &.pi-menu-indicator--animated {
+            transition:
+                transform var(--pi-duration-normal) var(--pi-ease-standard),
+                width var(--pi-duration-normal) var(--pi-ease-standard),
+                height var(--pi-duration-normal) var(--pi-ease-standard),
+                border-radius var(--pi-duration-normal) var(--pi-ease-standard),
+                opacity var(--pi-duration-fast) var(--pi-ease-standard);
+        }
+    }
+
+    &.pi-menu--indicator-ready {
+        .pi-menu-item--active,
+        .pi-menu-subitem--active,
+        &.pi-menu--collapsed .pi-menu-item--has-active {
+            background-color: transparent;
+        }
+    }
+
     .pi-menu-divider {
         height: 1px;
         width: 100%;
@@ -697,6 +730,8 @@
     }
 
     .pi-menu-item {
+        position: relative;
+        z-index: 1;
         display: flex;
         box-sizing: border-box;
         height: calc(var(--pi-spacing) * 9.5);
@@ -890,6 +925,8 @@
     }
 
     .pi-menu-submenu-wrap {
+        position: relative;
+        z-index: 1;
         display: grid;
         grid-template-rows: 0fr;
         opacity: 0;
@@ -920,6 +957,8 @@
     }
 
     .pi-menu-subitem {
+        position: relative;
+        z-index: 1;
         display: flex;
         box-sizing: border-box;
         height: calc(var(--pi-spacing) * 8);
@@ -999,6 +1038,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .pi-menu,
+    .pi-menu .pi-menu-indicator,
     .pi-menu .pi-menu-group-header,
     .pi-menu .pi-menu-item,
     .pi-menu .pi-menu-label,

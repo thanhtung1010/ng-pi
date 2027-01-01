@@ -8,6 +8,9 @@ import {
     input,
 } from '@angular/core';
 
+@Directive({ selector: '[piCardHeader]' })
+export class PiCardHeaderDirective {}
+
 @Directive({ selector: '[piCardExtra]' })
 export class PiCardExtraDirective {}
 
@@ -32,12 +35,18 @@ export class PiCard {
     readonly hoverable = input(false, { transform: booleanAttribute });
     readonly size = input<'md' | 'sm'>('md');
 
+    protected readonly headerSlot = contentChild(PiCardHeaderDirective);
     protected readonly extraSlot = contentChild(PiCardExtraDirective);
     protected readonly coverSlot = contentChild(PiCardCoverDirective);
     protected readonly footerSlot = contentChild(PiCardFooterDirective);
 
+    protected readonly hasCustomHeader = computed(() => Boolean(this.headerSlot()));
     protected readonly hasHeader = computed(
-        () => Boolean(this.title()) || Boolean(this.extra()) || Boolean(this.extraSlot())
+        () =>
+            Boolean(this.headerSlot()) ||
+            Boolean(this.title()) ||
+            Boolean(this.extra()) ||
+            Boolean(this.extraSlot())
     );
     protected readonly hasCover = computed(() => Boolean(this.coverSlot()));
     protected readonly hasFooter = computed(() => Boolean(this.footerSlot()));
@@ -49,7 +58,9 @@ export class PiCard {
         return classes.join(' ');
     });
 
-    protected readonly headerClasses = computed(() => 'pi-card-header');
+    protected readonly headerClasses = computed(() =>
+        this.hasCustomHeader() ? 'pi-card-header pi-card-header--custom' : 'pi-card-header'
+    );
 
     protected readonly bodyClasses = computed(() => 'pi-card-body');
 

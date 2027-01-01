@@ -80,8 +80,8 @@ export class PiSwitch implements ControlValueAccessor, FormCheckboxControl {
 
     protected readonly thumbIconSize = computed(() => (this.size() === 'sm' ? 10 : 12));
     protected readonly thumbLeft = computed(() => {
-        if (!this.checked()) return 'calc(0% + 2px)';
-        return this.size() === 'sm' ? 'calc(100% - 18px)' : 'calc(100% - 22px)';
+        if (!this.checked()) return 'var(--pi-switch-inset, 2px)';
+        return 'calc(100% - var(--pi-switch-thumb-size, 18px) - var(--pi-switch-inset, 2px))';
     });
 
     protected readonly ariaChecked = computed(() => (this.checked() ? 'true' : 'false'));

@@ -2,6 +2,8 @@
    SWITCH (.pi-switch)
    ========================================================================== */
 .pi-switch {
+    --pi-switch-thumb-size: 18px;
+    --pi-switch-inset: 2px;
     display: inline-flex;
     user-select: none;
     align-items: center;
@@ -18,6 +20,7 @@
     }
 
     .pi-switch-track {
+        box-sizing: border-box;
         position: relative;
         display: inline-flex;
         flex-shrink: 0;
@@ -47,6 +50,9 @@
     }
 
     &.pi-switch--sm {
+        --pi-switch-thumb-size: 14px;
+        --pi-switch-inset: 2px;
+
         .pi-switch-track {
             height: calc(var(--pi-spacing) * 5);
             width: calc(var(--pi-spacing) * 9);
@@ -58,8 +64,8 @@
         }
 
         .pi-switch-thumb {
-            width: calc(var(--pi-spacing) * 4);
-            height: calc(var(--pi-spacing) * 4);
+            width: var(--pi-switch-thumb-size);
+            height: var(--pi-switch-thumb-size);
         }
 
         .pi-switch-inner-label--checked {
@@ -114,12 +120,13 @@
     }
 
     .pi-switch-thumb {
+        box-sizing: border-box;
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
         display: inline-flex;
-        width: calc(var(--pi-spacing) * 5);
-        height: calc(var(--pi-spacing) * 5);
+        width: var(--pi-switch-thumb-size);
+        height: var(--pi-switch-thumb-size);
         flex-shrink: 0;
         align-items: center;
         justify-content: center;

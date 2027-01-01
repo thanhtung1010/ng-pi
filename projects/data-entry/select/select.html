@@ -4,6 +4,7 @@
     #combobox="ngCombobox"
     [disabled]="isDisabled()"
     [expanded]="open()"
+    [attr.aria-label]="ariaLabel() ?? null"
     [attr.aria-invalid]="isInvalid() ? 'true' : null"
     (expandedChange)="onExpandedChange($event)"
     (keydown)="virtualScroll() ? onVirtualKeyDown($event) : null"
@@ -33,7 +34,18 @@
                 </span>
             }
         } @else {
-            <span class="pi-select-value">{{ selectedLabels()[0]?.label }}</span>
+            @if (valueTemplate(); as valTpl) {
+                @if (selectedOption(); as selOpt) {
+                    <ng-container
+                        [ngTemplateOutlet]="valTpl"
+                        [ngTemplateOutletContext]="{ $implicit: selOpt }"
+                    />
+                } @else {
+                    <span class="pi-select-value">{{ selectedLabels()[0]?.label }}</span>
+                }
+            } @else {
+                <span class="pi-select-value">{{ selectedLabels()[0]?.label }}</span>
+            }
         }
     </div>
 

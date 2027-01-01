@@ -69,6 +69,7 @@ export class PiContextMenu {
 
     protected readonly activeIndex = signal<number>(-1);
     protected readonly activeSubmenu = signal<IActiveSubmenuState | null>(null);
+    readonly closing = signal(false);
     protected readonly coords = signal<{
         top: number;
         left: number;
@@ -77,6 +78,17 @@ export class PiContextMenu {
         top: -9999,
         left: -9999,
         transformOrigin: 'top left',
+    });
+
+    protected readonly panelClasses = computed(() => {
+        const classes = ['pi-context-menu'];
+        if (this.isSubmenu()) {
+            classes.push('pi-context-menu--submenu');
+        }
+        if (this.closing()) {
+            classes.push('pi-motion-overlay-leave');
+        }
+        return classes.join(' ');
     });
 
     protected readonly renderedItems = computed<readonly IRenderedMenuItem[]>(() => {
@@ -191,6 +203,14 @@ export class PiContextMenu {
             this._unregisterOverlay?.();
             this._unregisterOverlay = null;
         });
+    }
+
+    startClosing(): HTMLElement | null {
+        this.closing.set(true);
+        this.activeSubmenu.set(null);
+        this._unregisterOverlay?.();
+        this._unregisterOverlay = null;
+        return this.panelRef()?.nativeElement ?? null;
     }
 
     focusFirstEnabled(): void {

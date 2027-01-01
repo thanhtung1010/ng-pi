@@ -7,6 +7,14 @@
         (keydown)="onMenuKeyDown($event)"
         (itemSelected)="onAriaMenuBarSelect($event)"
     >
+        <span
+            aria-hidden="true"
+            [class]="indicatorClasses()"
+            [style.transform]="indicatorTransform()"
+            [style.width.px]="indicatorRect().width"
+            [style.height.px]="indicatorRect().height"
+            [style.opacity]="indicatorRect().ready ? 1 : 0"
+        ></span>
         @for (item of renderedItems(); track item.key) {
             @if (!item.isDivider && !item.isGroup) {
                 @if (item.routerLink) {
@@ -72,6 +80,14 @@
     </nav>
 } @else {
     <nav #navRef [attr.aria-label]="ariaLabel()" [class]="navClasses()" (keydown)="onMenuKeyDown($event)">
+        <span
+            aria-hidden="true"
+            [class]="indicatorClasses()"
+            [style.transform]="indicatorTransform()"
+            [style.width.px]="indicatorRect().width"
+            [style.height.px]="indicatorRect().height"
+            [style.opacity]="indicatorRect().ready ? 1 : 0"
+        ></span>
         @for (item of renderedItems(); track item.key) {
             @if (item.isDivider) {
                 <div class="pi-menu-divider" role="separator"></div>

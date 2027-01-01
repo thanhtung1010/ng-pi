@@ -94,6 +94,7 @@ export class PiDrawer {
                 lockScroll: true,
                 trapFocus: true,
                 restoreFocus: true,
+                topLayer: false,
                 onDismiss: () => this.close(),
             });
 

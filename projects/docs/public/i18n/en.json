@@ -81,12 +81,12 @@
         "COPIED": "Copied"
     },
     "OVERVIEW": {
-        "BADGE": "Angular 22 · Signals · 18 Modular Packages · SSR Ready",
+        "BADGE": "Angular 22 · Signals · 17 Modular Packages · SSR Ready",
         "TITLE": "Pi UI Component Library",
-        "SUBTITLE": "A lightweight, tree-shakable, zoneless-compatible Angular 22 UI library with 18 modular packages: 6 core category packages, 11 standalone component packages, and @ng-pi/signal with pure native CSS tokens.",
+        "SUBTITLE": "A lightweight, tree-shakable, zoneless-compatible Angular 22 UI library with 17 modular packages: 6 core category packages, 10 standalone component packages, and @ng-pi/signal with pure native CSS tokens.",
         "EXPLORE_BTN": "Explore Components",
         "ICONS_BTN": "Configure SVG Icons",
-        "ALERT_TITLE": "All 18 @ng-pi/* Packages Ready",
+        "ALERT_TITLE": "All 17 @ng-pi/* Packages Ready",
         "ALERT_DESC": "Entry points across @ng-pi/base, @ng-pi/navigation, @ng-pi/data-entry, @ng-pi/data-display, @ng-pi/feedback, and @ng-pi/geo are live with SSR hydration, dark mode, and pure native CSS.",
         "STEP1_TITLE": "1. Install Category Packages",
         "STEP1_DESC": "Install only the @ng-pi/* packages and secondary entry points you use.",
@@ -96,8 +96,8 @@
         "STEP3_DESC": "Register one or more SVG sprite URLs globally using providePiIcon(...).",
         "ROADMAP_TITLE": "Component Roadmap",
         "HIGHLIGHTS": {
-            "PACKAGES_TITLE": "18 Modular Packages",
-            "PACKAGES_DESC": "6 core category packages, 11 standalone widget packages, and @ng-pi/signal with strict one-way dependencies.",
+            "PACKAGES_TITLE": "17 Modular Packages",
+            "PACKAGES_DESC": "6 core category packages, 10 standalone widget packages, and @ng-pi/signal with strict one-way dependencies.",
             "SIGNALS_TITLE": "Zoneless Signals",
             "SIGNALS_DESC": "Built from the ground up with Angular 22+ Signals, OnPush change detection, and Signal Forms parity.",
             "TOKENS_TITLE": "Pure Native CSS Tokens",

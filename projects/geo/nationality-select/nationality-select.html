@@ -1,98 +1,39 @@
-<div
-    #triggerRef
-    ngCombobox
-    #combobox="ngCombobox"
+<pi-select
+    [size]="size()"
+    [options]="selectOptions()"
+    [value]="normalizedValue()"
     [disabled]="isDisabled()"
-    [expanded]="open()"
-    [attr.aria-invalid]="isInvalid() ? 'true' : null"
-    (expandedChange)="onExpandedChange($event)"
-    [class]="triggerClasses()"
->
-    <div class="pi-nationality-select-value-wrap">
-        @if (selectedCountry(); as selected) {
-            @if (showFlag()) {
-                <span class="pi-nationality-select-flag" aria-hidden="true">{{ selected.flag }}</span>
-            }
-            <span class="pi-nationality-select-label">{{ selectedDisplayNationality() }}</span>
-        } @else {
-            <span class="pi-nationality-select-placeholder">{{ placeholder() }}</span>
+    [invalid]="isInvalid()"
+    [status]="status()"
+    [clearable]="clearable()"
+    [searchable]="true"
+    [placeholder]="placeholder()"
+    [searchPlaceholder]="searchPlaceholder()"
+    [emptyText]="emptyText()"
+    [clearAriaLabel]="clearAriaLabel()"
+    [valueTemplate]="nationalityValueTpl"
+    [optionTemplate]="nationalityOptionTpl"
+    (valueChange)="onSelectValueChange($event)"
+    (touch)="onSelectTouch()"
+/>
+
+<ng-template #nationalityValueTpl let-opt>
+    <span class="pi-geo-select-value">
+        @if (showFlag() && opt.data?.flag) {
+            <span class="pi-geo-option-flag" aria-hidden="true">{{ opt.data.flag }}</span>
         }
-    </div>
+        <span class="pi-geo-option-label">{{ opt.label }}</span>
+    </span>
+</ng-template>
 
-    <div class="pi-nationality-select-actions">
-        @if (clearable() && selectedCountry() && !isDisabled()) {
-            <button
-                type="button"
-                class="pi-nationality-select-clear"
-                [attr.aria-label]="clearAriaLabel()"
-                (click)="clear($event)"
-            >
-                <pi-icon name="x" [size]="12" />
-            </button>
-        }
-        <pi-icon name="chevron-down" [size]="14" class="pi-nationality-select-caret" />
-    </div>
-</div>
-
-<ng-template ngComboboxPopup [combobox]="combobox">
-    <div
-        #panelRef
-        class="pi-geo-panel"
-        animate.enter="pi-unroll-down-enter"
-        animate.leave="pi-unroll-down-leave"
-        [style.top.px]="coords().top"
-        [style.left.px]="coords().left"
-        [style.width.px]="coords().width"
-        [style.transformOrigin]="coords().transformOrigin"
-    >
-        <div class="pi-geo-search">
-            <pi-icon name="search" [size]="14" class="pi-geo-search-icon" />
-            <input
-                type="text"
-                class="pi-geo-search-input"
-                [placeholder]="searchPlaceholder()"
-                [value]="query()"
-                (focusin)="widgetRef.onFocusin()"
-                (focusout)="widgetRef.onFocusout($event)"
-                (input)="onSearchInput($event)"
-                (click)="$event.stopPropagation()"
-            />
-        </div>
-
-        <div
-            ngComboboxWidget
-            #widgetRef="ngComboboxWidget"
-            ngListbox
-            #listbox="ngListbox"
-            [activeDescendant]="listbox.activeDescendant()"
-            [disabled]="isDisabled()"
-            [value]="ariaSelectedValues()"
-            (valueChange)="onAriaValueChange($event)"
-            class="pi-geo-options"
-        >
-            @for (opt of filteredOptions(); track opt.country.code) {
-                <button
-                    type="button"
-                    ngOption
-                    [value]="opt.optionValue"
-                    [label]="opt.displayNationality"
-                    class="pi-geo-option"
-                    [class.pi-geo-option--selected]="opt.selected"
-                >
-                    <span class="pi-geo-option-main">
-                        @if (showFlag()) {
-                            <span class="pi-geo-option-flag" aria-hidden="true">{{ opt.country.flag }}</span>
-                        }
-                        <span class="pi-geo-option-label">{{ opt.displayNationality }}</span>
-                        <span class="pi-geo-option-code">{{ opt.optionValue }}</span>
-                    </span>
-                    @if (opt.selected) {
-                        <pi-icon name="check" [size]="14" class="pi-geo-option-check" />
-                    }
-                </button>
-            } @empty {
-                <pi-result status="empty" size="sm" [title]="emptyText()" />
+<ng-template #nationalityOptionTpl let-opt>
+    <span class="pi-geo-option-row">
+        <span class="pi-geo-option-main">
+            @if (showFlag() && opt.data?.flag) {
+                <span class="pi-geo-option-flag" aria-hidden="true">{{ opt.data.flag }}</span>
             }
-        </div>
-    </div>
+            <span class="pi-geo-option-label">{{ opt.label }}</span>
+            <span class="pi-geo-option-code">{{ opt.value }}</span>
+        </span>
+    </span>
 </ng-template>

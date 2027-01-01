@@ -108,7 +108,7 @@
     background: transparent;
     color: var(--pi-text-muted);
     cursor: pointer;
-    transition: background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: background-color var(--pi-duration-fast) var(--pi-ease-standard), color var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover {
         background-color: var(--pi-surface-hover);
@@ -173,8 +173,8 @@
     text-align: start;
     cursor: pointer;
     transition:
-        background-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard),
-        color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+        background-color var(--pi-duration-fast) var(--pi-ease-standard),
+        color var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:focus-visible {
         outline: 2px solid var(--pi-primary);

@@ -11,6 +11,7 @@
         <div class="flex flex-wrap gap-3">
             <button pi-button variant="primary" type="button" (click)="standardOpen.set(true)">{{ 'FEEDBACK.MODAL.BTN_OPEN_STANDARD' | translate }}</button>
             <button pi-button variant="primary" danger type="button" (click)="dangerOpen.set(true)">{{ 'FEEDBACK.MODAL.BTN_OPEN_DANGER' | translate }}</button>
+            <button pi-button type="button" (click)="lockedOpen.set(true)">Non-Mask Closable</button>
         </div>
 
         <pi-modal [(open)]="standardOpen" title="Edit Project Settings" hint="Last saved 2m ago" confirmText="Save Changes" (confirmed)="standardOpen.set(false)">
@@ -19,6 +20,10 @@
 
         <pi-modal [(open)]="dangerOpen" title="Delete Workspace?" danger confirmText="Delete Permanently" (confirmed)="dangerOpen.set(false)">
             This action cannot be undone. All 14 projects and deployment logs will be permanently removed.
+        </pi-modal>
+
+        <pi-modal [(open)]="lockedOpen" title="Confirm Required Action" [maskClosable]="false" confirmText="Acknowledge" (confirmed)="lockedOpen.set(false)">
+            Clicking the backdrop overlay will not close this dialog because <code>[maskClosable]="false"</code> is enabled. Use the Cancel button, close icon, or Escape key.
         </pi-modal>
     </docs-demo-card>
 

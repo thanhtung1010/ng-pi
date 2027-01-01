@@ -14,7 +14,7 @@
         defaultExpanded
     >
         <div class="space-y-5">
-            <div class="overflow-x-auto rounded-pi-lg border border-pi-border bg-pi-bg p-5">
+            <div class="rounded-pi-lg border border-pi-border bg-pi-surface p-5">
                 <pi-steps [(current)]="interactiveStep" clickable>
                     <pi-step title="Account" description="Credentials verified" />
                     <pi-step title="Workspace" description="Configure team settings" />
@@ -169,10 +169,10 @@
         [code]="statusSizesCode"
     >
         <div class="space-y-4">
-            <div class="overflow-x-auto rounded-pi-lg border border-pi-border bg-pi-bg p-5">
+            <div class="rounded-pi-lg border border-pi-border bg-pi-surface p-5">
                 <pi-steps [steps]="errorSteps" [current]="1" />
             </div>
-            <div class="overflow-x-auto rounded-pi-lg border border-pi-border bg-pi-bg p-5">
+            <div class="rounded-pi-lg border border-pi-border bg-pi-surface p-5">
                 <pi-steps [steps]="compactSteps" [current]="2" size="sm" />
             </div>
         </div>

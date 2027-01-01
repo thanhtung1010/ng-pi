@@ -81,12 +81,12 @@
         "COPIED": "Đã sao chép"
     },
     "OVERVIEW": {
-        "BADGE": "Angular 22 · Signals · 18 Gói Mô-đun · Hỗ trợ SSR",
+        "BADGE": "Angular 22 · Signals · 17 Gói Mô-đun · Hỗ trợ SSR",
         "TITLE": "Thư viện giao diện Pi UI",
-        "SUBTITLE": "Thư viện giao diện Angular 22 nhẹ, hỗ trợ tree-shaking và zoneless, gồm 18 gói mô-đun: 6 gói danh mục cốt lõi, 11 gói component độc lập và @ng-pi/signal với CSS thuần và design token.",
+        "SUBTITLE": "Thư viện giao diện Angular 22 nhẹ, hỗ trợ tree-shaking và zoneless, gồm 17 gói mô-đun: 6 gói danh mục cốt lõi, 10 gói component độc lập và @ng-pi/signal với CSS thuần và design token.",
         "EXPLORE_BTN": "Khám phá thành phần",
         "ICONS_BTN": "Cấu hình SVG Icons",
-        "ALERT_TITLE": "Tất cả 18 gói @ng-pi/* đã sẵn sàng",
+        "ALERT_TITLE": "Tất cả 17 gói @ng-pi/* đã sẵn sàng",
         "ALERT_DESC": "Các entry point thuộc @ng-pi/base, @ng-pi/navigation, @ng-pi/data-entry, @ng-pi/data-display, @ng-pi/feedback và @ng-pi/geo đã hoạt động với SSR hydration, chế độ tối và CSS thuần.",
         "STEP1_TITLE": "1. Cài đặt gói theo danh mục",
         "STEP1_DESC": "Chỉ cài đặt các gói @ng-pi/* và entry point phụ mà ứng dụng của bạn sử dụng.",
@@ -96,8 +96,8 @@
         "STEP3_DESC": "Đăng ký toàn cục một hoặc nhiều URL SVG sprite bằng providePiIcon(...).",
         "ROADMAP_TITLE": "Lộ trình thành phần",
         "HIGHLIGHTS": {
-            "PACKAGES_TITLE": "18 Gói Mô-đun",
-            "PACKAGES_DESC": "6 gói danh mục cốt lõi, 11 gói widget độc lập và @ng-pi/signal với đồ thị phụ thuộc một chiều.",
+            "PACKAGES_TITLE": "17 Gói Mô-đun",
+            "PACKAGES_DESC": "6 gói danh mục cốt lõi, 10 gói widget độc lập và @ng-pi/signal với đồ thị phụ thuộc một chiều.",
             "SIGNALS_TITLE": "Zoneless Signals",
             "SIGNALS_DESC": "Xây dựng hoàn toàn với Angular 22+ Signals, OnPush và tương thích đầy đủ Angular Signal Forms.",
             "TOKENS_TITLE": "CSS Thuần & Token",

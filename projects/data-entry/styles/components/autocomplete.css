@@ -4,6 +4,7 @@
 }
 
 .pi-autocomplete-trigger {
+    box-sizing: border-box;
     display: flex;
     width: 100%;
     align-items: center;
@@ -13,18 +14,18 @@
     border-radius: var(--pi-radius-md);
     background-color: var(--pi-surface);
     color: var(--pi-text);
-    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: border-color var(--pi-duration-fast) var(--pi-ease-standard), box-shadow var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-autocomplete-trigger--sm {
-        height: calc(var(--pi-spacing) * 8);
+        height: var(--pi-control-height-sm, 32px);
     }
 
     &.pi-autocomplete-trigger--md {
-        height: calc(var(--pi-spacing) * 9);
+        height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-autocomplete-trigger--lg {
-        height: calc(var(--pi-spacing) * 10);
+        height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-autocomplete-trigger--open {

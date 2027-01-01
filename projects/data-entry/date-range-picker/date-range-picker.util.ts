@@ -6,11 +6,12 @@ export function parseYmd(
 ): { year: number; month: number; day: number } | null {
     if (!iso) return null;
     const trimmed = iso.trim();
-    const match = trimmed.slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const match = trimmed.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
     if (!match) return null;
     const year = Number(match[1]);
     const month = Number(match[2]) - 1;
     const day = Number(match[3]);
+    if (month < 0 || month > 11 || day < 1 || day > 31) return null;
     const check = new Date(year, month, day);
     if (check.getFullYear() !== year || check.getMonth() !== month || check.getDate() !== day) {
         return null;

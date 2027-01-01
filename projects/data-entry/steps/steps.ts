@@ -33,6 +33,7 @@ import {
     ],
     host: {
         class: 'pi-steps-host',
+        ngSkipHydration: 'true',
     },
 })
 export class StepsComponent implements IStepsContext {

@@ -261,7 +261,7 @@ export class DocsShellComponent {
                     {
                         id: '/docs/overview',
                         label: 'Overview / Introduction',
-                        description: 'Architecture, 18 packages & Signals',
+                        description: 'Architecture, 17 packages & Signals',
                         icon: 'book-open',
                         keywords: ['overview', 'introduction', 'architecture', 'home'],
                     },

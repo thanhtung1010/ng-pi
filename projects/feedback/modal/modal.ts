@@ -90,6 +90,7 @@ export class PiModal {
                 lockScroll: true,
                 trapFocus: true,
                 restoreFocus: true,
+                topLayer: false,
                 onDismiss: () => this.close(),
             });
 

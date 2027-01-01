@@ -91,7 +91,11 @@ export class PiSelect
     readonly virtualItemSize = input(36, { transform: numberAttribute });
     readonly virtualHeight = input(240, { transform: numberAttribute });
     readonly virtualOverscan = input(4, { transform: numberAttribute });
+    readonly panelMinWidth = input<number | null>(null);
+    readonly ariaLabel = input<string | undefined>(undefined);
+    readonly filterFn = input<((option: IPiSelectOption, query: string) => boolean) | null>(null);
     readonly optionTemplate = input<TemplateRef<{ $implicit: IPiSelectOption; selected: boolean }> | null>(null);
+    readonly valueTemplate = input<TemplateRef<{ $implicit: IPiSelectOption }> | null>(null);
     readonly tagTemplate = input<TemplateRef<{ $implicit: { value: string; label: string } }> | null>(null);
 
     readonly searchChange = output<string>();
@@ -130,6 +134,12 @@ export class PiSelect
         return this.selectedArray().map((val) => ({ value: val, label: map.get(val) ?? val }));
     });
 
+    protected readonly selectedOption = computed<IPiSelectOption | null>(() => {
+        const val = this.selectedArray()[0];
+        if (!val) return null;
+        return this.options().find((o) => o.value === val) ?? null;
+    });
+
     protected readonly hasValue = computed(() => this.selectedArray().length > 0);
 
     protected readonly isInvalid = computed(
@@ -151,10 +161,16 @@ export class PiSelect
     });
 
     protected readonly filteredOptions = computed(() => {
-        const q = this.query().trim().toLowerCase();
+        const rawQuery = this.query().trim();
+        const q = rawQuery.toLowerCase();
+        const customFilter = this.filterFn();
         const selected = new Set(this.selectedArray());
         return this.options()
-            .filter((o) => !q || o.label.toLowerCase().includes(q))
+            .filter((o) => {
+                if (!q) return true;
+                if (customFilter) return customFilter(o, rawQuery);
+                return (o.searchText ?? o.label).toLowerCase().includes(q);
+            })
             .map((o) => {
                 const isSelected = selected.has(o.value);
                 const classes = ['pi-select-option'];
@@ -203,10 +219,11 @@ export class PiSelect
 
             const updatePosition = (): void => {
                 const pos = this._overlay.computePosition(trigger, panel, 'bottom-start', 6);
+                const minWidth = this.panelMinWidth() ?? 0;
                 this.coords.set({
                     top: pos.top,
                     left: pos.left,
-                    width: trigger.offsetWidth,
+                    width: Math.max(trigger.offsetWidth, minWidth),
                     transformOrigin: pos.transformOrigin,
                 });
             };

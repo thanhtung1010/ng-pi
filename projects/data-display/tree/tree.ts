@@ -224,7 +224,7 @@ export class PiTree {
         const loadingSet = this._loadingKeys();
         const loadedMap = this._loadedChildrenMap();
         const hasLoadData = Boolean(this.loadData());
-        const isSelectable = this.selectable();
+        const isSelectable = this.selectable() && !this.checkable();
         const isAnimated = this.animated();
         const isCheckStrictly = this.checkStrictly();
 
@@ -470,7 +470,7 @@ export class PiTree {
     protected selectNode(node: IPiTreeNode, event?: Event): void {
         if (node.disabled) return;
         this.nodeClick.emit({ node, event });
-        if (!this.selectable()) return;
+        if (this.checkable() || !this.selectable()) return;
 
         const current = this.effectiveSelectedKeys();
         let nextKeys: readonly string[];

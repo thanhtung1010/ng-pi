@@ -80,7 +80,7 @@ import { PiCheckbox, PiCheckboxGroup } from '@ng-pi/data-entry/checkbox';
         >
             Select all notifications
         </pi-checkbox>
-        <pi-checkbox-group direction="vertical" size="sm" [(value)]="selectedItems">
+        <pi-checkbox-group direction="vertical" [(value)]="selectedItems">
             <pi-checkbox value="direct">Direct messages</pi-checkbox>
             <pi-checkbox value="mentions">Mentions &amp; replies</pi-checkbox>
             <pi-checkbox value="weekly">Weekly summary</pi-checkbox>

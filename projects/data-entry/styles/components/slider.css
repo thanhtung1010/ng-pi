@@ -75,7 +75,7 @@
         white-space: nowrap;
         opacity: 0;
         pointer-events: none;
-        transition: opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+        transition: opacity var(--pi-duration-fast) var(--pi-ease-standard);
     }
 
     .pi-slider-marks {

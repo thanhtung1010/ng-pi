@@ -8,21 +8,22 @@
 }
 
 .pi-tree-select-trigger {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: calc(var(--pi-spacing) * 2);
     width: 100%;
-    min-height: var(--pi-input-height, 40px);
+    min-height: var(--pi-control-height-md, 40px);
     padding-inline: calc(var(--pi-spacing) * 3);
-    padding-block: calc(var(--pi-spacing) * 1.5);
+    padding-block: calc(var(--pi-spacing) * 1);
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-md);
     background-color: var(--pi-surface);
     color: var(--pi-text);
     font-size: var(--pi-b2-size);
     cursor: pointer;
-    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: border-color var(--pi-duration-fast) var(--pi-ease-standard), box-shadow var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover:not(.pi-tree-select-trigger--disabled) {
         border-color: var(--pi-border-hover);
@@ -36,16 +37,16 @@
     }
 
     &.pi-tree-select-trigger--sm {
-        min-height: var(--pi-control-sm, 32px);
+        min-height: var(--pi-control-height-sm, 32px);
         font-size: var(--pi-b3-size);
     }
 
     &.pi-tree-select-trigger--md {
-        min-height: var(--pi-control-md, 36px);
+        min-height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-tree-select-trigger--lg {
-        min-height: var(--pi-control-lg, 40px);
+        min-height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-tree-select-trigger--error {
@@ -132,7 +133,7 @@
 }
 
 .pi-tree-select-caret {
-    transition: transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: transform var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-tree-select-caret--open {
         transform: rotate(180deg);
@@ -141,6 +142,7 @@
 
 .pi-tree-select-panel {
     position: fixed;
+    z-index: 1050;
     border: 1px solid var(--pi-border);
     border-radius: var(--pi-radius-lg);
     background-color: var(--pi-surface);
@@ -228,7 +230,7 @@
 }
 
 .pi-tree-select-chevron {
-    transition: transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: transform var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-tree-select-chevron--open {
         transform: rotate(90deg);

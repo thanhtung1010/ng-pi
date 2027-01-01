@@ -13,9 +13,9 @@
     justify-content: space-between;
     gap: calc(var(--pi-spacing) * 2);
     width: 100%;
-    min-height: var(--pi-input-height, 40px);
+    height: var(--pi-control-height-md, 40px);
     padding-inline: calc(var(--pi-spacing) * 3);
-    padding-block: calc(var(--pi-spacing) * 1.5);
+    padding-block: 0;
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-md);
     background-color: var(--pi-surface);
@@ -23,7 +23,7 @@
     font-size: var(--pi-b2-size);
     line-height: var(--pi-b2-lh);
     cursor: pointer;
-    transition: border-color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard), box-shadow var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: border-color var(--pi-duration-fast) var(--pi-ease-standard), box-shadow var(--pi-duration-fast) var(--pi-ease-standard);
 
     &:hover:not(.pi-cascader-trigger--disabled) {
         border-color: var(--pi-border-hover);
@@ -37,17 +37,17 @@
     }
 
     &.pi-cascader-trigger--sm {
-        min-height: var(--pi-control-sm, 32px);
+        height: var(--pi-control-height-sm, 32px);
         font-size: var(--pi-b3-size);
         line-height: var(--pi-b3-lh);
     }
 
     &.pi-cascader-trigger--md {
-        min-height: var(--pi-control-md, 36px);
+        height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-cascader-trigger--lg {
-        min-height: var(--pi-control-lg, 40px);
+        height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-cascader-trigger--error {
@@ -118,7 +118,7 @@
 }
 
 .pi-cascader-caret {
-    transition: transform var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: transform var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-cascader-caret--open {
         transform: rotate(180deg);
@@ -128,6 +128,8 @@
 .pi-cascader-panel {
     box-sizing: border-box;
     position: fixed;
+    z-index: 1050;
+    max-width: calc(100vw - var(--pi-spacing) * 4);
     border: 1px solid var(--pi-border);
     border-radius: var(--pi-radius-lg);
     background-color: var(--pi-surface);
@@ -159,12 +161,16 @@
 .pi-cascader-columns {
     display: flex;
     align-items: stretch;
+    width: 100%;
     max-width: min(92vw, 720px);
     overflow-x: auto;
 }
 
 .pi-cascader-column {
+    box-sizing: border-box;
+    flex: 1 0 calc(var(--pi-spacing) * 44);
     min-width: calc(var(--pi-spacing) * 44);
+    max-width: calc(var(--pi-spacing) * 64);
     max-height: calc(var(--pi-spacing) * 64);
     overflow-y: auto;
     padding: calc(var(--pi-spacing) * 1.5);
@@ -172,6 +178,25 @@
     & + .pi-cascader-column {
         border-inline-start: 1px solid var(--pi-border);
     }
+}
+
+.pi-cascader-loading-col {
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 calc(var(--pi-spacing) * 32);
+    min-width: calc(var(--pi-spacing) * 32);
+    align-items: center;
+    justify-content: center;
+    border-inline-start: 1px solid var(--pi-border);
+    padding: calc(var(--pi-spacing) * 4);
+    color: var(--pi-primary);
+}
+
+.pi-cascader-spinner {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--pi-primary);
+    animation: pi-spin-rotate 1s linear infinite;
 }
 
 .pi-cascader-option {

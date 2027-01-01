@@ -4,7 +4,7 @@
 .pi-notification-stack {
     pointer-events: none;
     position: fixed;
-    z-index: 50;
+    z-index: 1200;
     display: flex;
     width: 100%;
     max-width: 24rem;
@@ -70,8 +70,8 @@
     padding: calc(var(--pi-spacing) * 4);
     box-shadow: var(--pi-shadow-lg);
     transition:
-        transform var(--pi-duration-normal) var(--pi-var(--pi-ease-standard)-enter),
-        opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+        transform var(--pi-duration-normal) var(--pi-ease-enter),
+        opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     .pi-notification-header {
         display: flex;
@@ -117,7 +117,7 @@
         padding: 0;
         flex-shrink: 0;
         color: var(--pi-text-muted);
-        transition: color var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+        transition: color var(--pi-duration-fast) var(--pi-ease-standard);
     }
 
     .pi-notification-desc {

@@ -12,10 +12,10 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve docs",
-    "build:libs": "ng build base && ng build navigation && ng build data-entry && ng build data-display && ng build feedback && ng build geo && ng build command && ng build editor && ng build otp-input && ng build rate && ng build transfer && ng build qr && ng build calendar && ng build schedule && ng build tour && ng build watermark && ng build calculator && ng build signal",
+    "build:libs": "ng build base && ng build navigation && ng build data-entry && ng build data-display && ng build feedback && ng build geo && ng build command && ng build editor && ng build otp-input && ng build rate && ng build transfer && ng build qr && ng build schedule && ng build tour && ng build watermark && ng build calculator && ng build signal",
     "build:docs": "node scripts/generate-sitemap.mjs && ng build docs",
     "build": "npm run build:libs && ng build docs",
-    "test:libs": "ng test base && ng test navigation && ng test data-entry && ng test data-display && ng test feedback && ng test geo && ng test command && ng test editor && ng test otp-input && ng test rate && ng test transfer && ng test qr && ng test calendar && ng test schedule && ng test tour && ng test watermark && ng test calculator && ng test signal",
+    "test:libs": "ng test base && ng test navigation && ng test data-entry && ng test data-display && ng test feedback && ng test geo && ng test command && ng test editor && ng test otp-input && ng test rate && ng test transfer && ng test qr && ng test schedule && ng test tour && ng test watermark && ng test calculator && ng test signal",
     "test:docs": "ng test docs",
     "serve:ssr:docs": "node dist/docs/server/server.mjs"
   },

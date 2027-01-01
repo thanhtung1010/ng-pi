@@ -8,17 +8,49 @@
     [attr.aria-invalid]="isInvalid() ? 'true' : null"
     [attr.aria-required]="required() ? 'true' : null"
     [class]="triggerClasses()"
-    (click)="toggleOpen()"
+    (click)="onTriggerClick($event)"
     (keydown)="onTriggerKeyDown($event)"
 >
-    <pi-icon name="calendar" [size]="15" class="pi-date-range-icon" />
-    <span class="pi-date-range-part" [class.pi-date-range-part--placeholder]="!startText()">
-        {{ startText() || startPlaceholder() }}
-    </span>
-    <span class="pi-date-range-sep" aria-hidden="true">{{ separator() }}</span>
-    <span class="pi-date-range-part" [class.pi-date-range-part--placeholder]="!endText()">
-        {{ endText() || endPlaceholder() }}
-    </span>
+    <div class="pi-date-range-fields">
+        <div class="pi-date-range-field">
+            <pi-icon name="calendar" [size]="15" class="pi-date-range-icon" />
+            <input
+                #startInputRef
+                type="text"
+                class="pi-date-range-input"
+                [placeholder]="startPlaceholder()"
+                [value]="startInputText()"
+                [disabled]="isDisabled()"
+                [attr.aria-label]="startPlaceholder()"
+                [attr.aria-invalid]="startInputInvalid() ? 'true' : null"
+                (focus)="onFieldFocus()"
+                (input)="onStartInput($event)"
+                (blur)="onStartBlur()"
+                (keydown)="onFieldKeyDown($event, 'start')"
+            />
+        </div>
+
+        <span class="pi-date-range-sep" aria-hidden="true">{{ separator() }}</span>
+
+        <div class="pi-date-range-field">
+            <pi-icon name="calendar" [size]="15" class="pi-date-range-icon" />
+            <input
+                #endInputRef
+                type="text"
+                class="pi-date-range-input"
+                [placeholder]="endPlaceholder()"
+                [value]="endInputText()"
+                [disabled]="isDisabled()"
+                [attr.aria-label]="endPlaceholder()"
+                [attr.aria-invalid]="endInputInvalid() ? 'true' : null"
+                (focus)="onFieldFocus()"
+                (input)="onEndInput($event)"
+                (blur)="onEndBlur()"
+                (keydown)="onFieldKeyDown($event, 'end')"
+            />
+        </div>
+    </div>
+
     @if (showClearButton()) {
         <button
             type="button"
@@ -60,18 +92,25 @@
         }
 
         <div class="pi-date-range-calendars" (mouseleave)="onCalendarsMouseLeave()">
-            <div class="pi-date-range-cal">
+            <div class="pi-date-range-cal pi-date-range-cal--left">
                 <div class="pi-date-range-header">
                     <div class="pi-date-range-nav">
-                        <button type="button" class="pi-date-range-nav-btn" aria-label="Previous year" (click)="prevYear()">
+                        <button type="button" class="pi-date-range-nav-btn" aria-label="Previous year (start calendar)" (click)="prevLeftYear()">
                             <pi-icon name="chevrons-left" [size]="14" />
                         </button>
-                        <button type="button" class="pi-date-range-nav-btn" aria-label="Previous month" (click)="prevMonth()">
+                        <button type="button" class="pi-date-range-nav-btn" aria-label="Previous month (start calendar)" (click)="prevLeftMonth()">
                             <pi-icon name="chevron-left" [size]="14" />
                         </button>
                     </div>
                     <span class="pi-date-range-title">{{ leftMonthTitle() }}</span>
-                    <span class="pi-date-range-nav-spacer"></span>
+                    <div class="pi-date-range-nav">
+                        <button type="button" class="pi-date-range-nav-btn" aria-label="Next month (start calendar)" (click)="nextLeftMonth()">
+                            <pi-icon name="chevron-right" [size]="14" />
+                        </button>
+                        <button type="button" class="pi-date-range-nav-btn" aria-label="Next year (start calendar)" (click)="nextLeftYear()">
+                            <pi-icon name="chevrons-right" [size]="14" />
+                        </button>
+                    </div>
                 </div>
 
                 <div class="pi-date-range-weekdays">
@@ -98,15 +137,22 @@
                 </div>
             </div>
 
-            <div class="pi-date-range-cal">
+            <div class="pi-date-range-cal pi-date-range-cal--right">
                 <div class="pi-date-range-header">
-                    <span class="pi-date-range-nav-spacer"></span>
+                    <div class="pi-date-range-nav">
+                        <button type="button" class="pi-date-range-nav-btn" aria-label="Previous year (end calendar)" (click)="prevRightYear()">
+                            <pi-icon name="chevrons-left" [size]="14" />
+                        </button>
+                        <button type="button" class="pi-date-range-nav-btn" aria-label="Previous month (end calendar)" (click)="prevRightMonth()">
+                            <pi-icon name="chevron-left" [size]="14" />
+                        </button>
+                    </div>
                     <span class="pi-date-range-title">{{ rightMonthTitle() }}</span>
                     <div class="pi-date-range-nav">
-                        <button type="button" class="pi-date-range-nav-btn" aria-label="Next month" (click)="nextMonth()">
+                        <button type="button" class="pi-date-range-nav-btn" aria-label="Next month (end calendar)" (click)="nextRightMonth()">
                             <pi-icon name="chevron-right" [size]="14" />
                         </button>
-                        <button type="button" class="pi-date-range-nav-btn" aria-label="Next year" (click)="nextYear()">
+                        <button type="button" class="pi-date-range-nav-btn" aria-label="Next year (end calendar)" (click)="nextRightYear()">
                             <pi-icon name="chevrons-right" [size]="14" />
                         </button>
                     </div>

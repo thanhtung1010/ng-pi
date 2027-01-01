@@ -12,6 +12,7 @@ import {
     model,
     output,
     signal,
+    untracked,
     viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -36,6 +37,7 @@ import {
 } from './tree-select.types';
 import {
     collectCheckableDescendantKeys,
+    collectExpandableKeys,
     collectNodeMap,
     filterTreeNodes,
     reconcileAncestors,
@@ -81,6 +83,7 @@ export class PiTreeSelect
     readonly multiple = input(false, { transform: booleanAttribute });
     readonly checkable = input(false, { transform: booleanAttribute });
     readonly checkStrictly = input(false, { transform: booleanAttribute });
+    readonly allowSelectParent = input(false, { transform: booleanAttribute });
     readonly searchable = input(false, { transform: booleanAttribute });
     readonly clearable = input(true, { transform: booleanAttribute });
     readonly maxTagCount = input<number | undefined>(undefined);
@@ -193,7 +196,7 @@ export class PiTreeSelect
         const filtered = filterTreeNodes(this.nodes(), q);
         const expandedSet = new Set(this.expandedKeys());
         const selectedSet = new Set(this.selectedKeys());
-        const expandAll = this.defaultExpandAll() || q.length > 0;
+        const forceExpandForSearch = q.length > 0;
         const isCheckable = this.checkable();
         const isStrictly = this.checkStrictly();
         const activeIdx = this._activeRowIndex();
@@ -202,7 +205,7 @@ export class PiTreeSelect
         const walk = (list: readonly IPiTreeSelectNode[], depth: number, parentKey: string | null): void => {
             for (const node of list) {
                 const hasChildren = Boolean(node.children?.length);
-                const expanded = expandAll || expandedSet.has(node.key);
+                const expanded = forceExpandForSearch || expandedSet.has(node.key);
                 const descendants =
                     isCheckable && !isStrictly ? collectCheckableDescendantKeys(node) : [];
                 const checkedDesc =
@@ -273,8 +276,24 @@ export class PiTreeSelect
         },
     });
 
+    private _defaultExpandSeeded = false;
+
     constructor() {
         this._destroyRef.onDestroy(() => this.keyManager.destroy());
+
+        effect(() => {
+            const expandAll = this.defaultExpandAll();
+            const currentNodes = this.nodes();
+            if (!expandAll) {
+                this._defaultExpandSeeded = false;
+                return;
+            }
+            if (currentNodes.length === 0 || this._defaultExpandSeeded) return;
+            this._defaultExpandSeeded = true;
+            if (untracked(() => this.expandedKeys().length) === 0) {
+                this.expandedKeys.set(collectExpandableKeys(currentNodes));
+            }
+        });
 
         effect((onCleanup) => {
             if (!this.open()) return;
@@ -361,6 +380,10 @@ export class PiTreeSelect
 
     protected selectRow(row: IPiFlatTreeSelectRow): void {
         if (this.isDisabled() || row.disabled) return;
+        if (row.hasChildren && !this.allowSelectParent()) {
+            this.toggleExpand(row.key);
+            return;
+        }
         if (this.checkable()) {
             if (!row.checkboxDisabled) {
                 this.toggleCheck(row);

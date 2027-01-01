@@ -15,6 +15,7 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 export class ModalDemoPageComponent {
     protected readonly standardOpen = signal(false);
     protected readonly dangerOpen = signal(false);
+    protected readonly lockedOpen = signal(false);
     protected readonly customOpen = signal(false);
 
     protected readonly code = `import { Component, signal } from '@angular/core';
@@ -61,6 +62,7 @@ export class ModalCustomComponent {
         { name: 'title', kind: 'input', type: 'string', defaultValue: "''", description: 'FEEDBACK.MODAL.API_TITLE' },
         { name: 'danger', kind: 'input', type: 'boolean', defaultValue: 'false', description: 'FEEDBACK.MODAL.API_DANGER' },
         { name: 'centered', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'FEEDBACK.MODAL.API_CENTERED' },
+        { name: 'maskClosable', kind: 'input', type: 'boolean', defaultValue: 'true', description: 'Whether clicking the backdrop overlay closes the modal.' },
         { name: 'headerTemplate / contentTemplate / footerTemplate', kind: 'input', type: 'TemplateRef<unknown> | null', defaultValue: 'null', description: 'FEEDBACK.MODAL.API_TEMPLATES' },
         { name: 'confirmed', kind: 'output', type: 'void', defaultValue: '—', description: 'FEEDBACK.MODAL.API_CONFIRMED' },
     ];

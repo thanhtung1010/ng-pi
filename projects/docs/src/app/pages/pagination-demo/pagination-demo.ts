@@ -13,8 +13,6 @@ import { DemoCardComponent } from '../../components/demo-card/demo-card';
 export class PaginationDemoPageComponent {
     protected readonly basicPage = signal(1);
     protected readonly basicPageSize = signal(20);
-    protected readonly narrowPage = signal(4);
-    protected readonly narrowPageSize = signal(24);
     protected readonly simplePage = signal(2);
 
     protected readonly basicCode = `import { Component, signal } from '@angular/core';
@@ -38,7 +36,7 @@ export class PaginationBasicComponent {
     protected readonly basicPageSize = signal(20);
 }`;
 
-    protected readonly sizesCode = `import { Component } from '@angular/core';
+    protected readonly sizesCode = `import { Component, signal } from '@angular/core';
 import { PaginationComponent } from '@ng-pi/data-display/pagination';
 
 @Component({
@@ -48,28 +46,11 @@ import { PaginationComponent } from '@ng-pi/data-display/pagination';
     template: \`
         <pi-pagination [page]="2" [total]="240" [pageSize]="20" size="sm" />
         <pi-pagination [page]="2" [total]="240" [pageSize]="20" size="md" showTotal />
-    \`,
-})
-export class PaginationSizesComponent {}`;
-
-    protected readonly responsiveSimpleCode = `import { Component, signal } from '@angular/core';
-import { PaginationComponent } from '@ng-pi/data-display/pagination';
-
-@Component({
-    selector: 'app-pagination-responsive',
-    standalone: true,
-    imports: [PaginationComponent],
-    template: \`
-        <div class="max-w-lg">
-            <pi-pagination [(page)]="narrowPage" [(pageSize)]="narrowPageSize" [total]="648" />
-        </div>
         <pi-pagination [(page)]="simplePage" [total]="240" [pageSize]="20" simple />
     \`,
 })
-export class PaginationResponsiveComponent {
-    protected readonly narrowPage = signal(1);
-    protected readonly narrowPageSize = signal(20);
-    protected readonly simplePage = signal(1);
+export class PaginationSizesComponent {
+    protected readonly simplePage = signal(2);
 }`;
 
     protected readonly apiRows: readonly IApiTableRow[] = [

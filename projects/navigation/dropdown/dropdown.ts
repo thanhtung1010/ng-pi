@@ -1,4 +1,3 @@
-import { Menu, MenuContent, MenuItem, MenuTrigger } from '@angular/aria/menu';
 import {
     ChangeDetectionStrategy,
     Component,
@@ -11,62 +10,18 @@ import {
     model,
     output,
     signal,
-    untracked,
     viewChild,
     viewChildren,
 } from '@angular/core';
 import { createRovingKeyManager } from '@ng-pi/base/a11y';
-import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@ng-pi/base/overlay';
 import { IconComponent } from '@ng-pi/base/icon';
+import { PI_OVERLAY_PLACEMENT, PiOverlayService } from '@ng-pi/base/overlay';
 import { IPiDropdownItem } from './dropdown.types';
 
 @Component({
     selector: 'pi-dropdown',
-    imports: [IconComponent, MenuTrigger, Menu, MenuContent, MenuItem],
-    template: `
-        <span #triggerRef ngMenuTrigger [menu]="ariaMenu" class="pi-dropdown-trigger">
-            <ng-content />
-        </span>
-
-        <div
-            #panelRef
-            #ariaMenu="ngMenu"
-            ngMenu
-            [class]="panelClasses()"
-            [hidden]="!ariaMenu.visible()"
-            [style.top.px]="coords().top"
-            [style.left.px]="coords().left"
-            [style.transform-origin]="coords().transformOrigin"
-            (keydown)="onPanelKeyDown($event)"
-            (itemSelected)="onAriaItemSelected($event)"
-        >
-            <ng-template ngMenuContent>
-                @for (item of renderedItems(); track item.key) {
-                    @if (item.dividerBefore) {
-                        <div class="pi-dropdown-divider" role="separator"></div>
-                    }
-                    <button
-                        #dropdownItemBtn
-                        type="button"
-                        ngMenuItem
-                        [value]="item.key"
-                        [disabled]="item.disabled ?? false"
-                        [class]="item.classes"
-                    >
-                        <span class="pi-dropdown-item-main">
-                            @if (item.icon) {
-                                <pi-icon [name]="item.icon" [size]="14" class="pi-dropdown-item-icon" />
-                            }
-                            <span class="pi-dropdown-item-label">{{ item.label }}</span>
-                        </span>
-                        @if (item.shortcut) {
-                            <span class="pi-dropdown-item-shortcut">{{ item.shortcut }}</span>
-                        }
-                    </button>
-                }
-            </ng-template>
-        </div>
-    `,
+    imports: [IconComponent],
+    templateUrl: './dropdown.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
         class: 'pi-dropdown',
@@ -105,12 +60,7 @@ export class PiDropdown {
     protected readonly leaveClass = computed(() =>
         this._axis() === 'x' ? 'pi-unroll-x-leave' : 'pi-unroll-down-leave'
     );
-    protected readonly panelClasses = computed(() =>
-        this.ariaMenu()?.visible() ? `pi-dropdown-panel ${this.enterClass()}` : 'pi-dropdown-panel'
-    );
     protected readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerRef');
-    protected readonly menuTrigger = viewChild(MenuTrigger);
-    protected readonly ariaMenu = viewChild<Menu<string>>('ariaMenu');
     protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
     protected readonly itemButtons = viewChildren<ElementRef<HTMLButtonElement>>('dropdownItemBtn');
 
@@ -135,31 +85,13 @@ export class PiDropdown {
         getLabel: (item) => item.label,
     });
 
+    private _focusFirstOnOpen = false;
+
     constructor() {
         this._destroyRef.onDestroy(() => this.keyManager.destroy());
-        effect(() => {
-            const visible = this.ariaMenu()?.visible() ?? false;
-            if (untracked(() => this.open()) !== visible) {
-                this.open.set(visible);
-            }
-        });
-
-        effect(() => {
-            const desiredOpen = this.open();
-            const menu = this.ariaMenu();
-            const trigger = this.menuTrigger();
-            if (!menu || !trigger) return;
-            const visible = untracked(() => menu.visible());
-            if (desiredOpen && !visible) {
-                trigger.open();
-            } else if (!desiredOpen && visible) {
-                trigger.close();
-            }
-        });
 
         effect((onCleanup) => {
-            const visible = this.ariaMenu()?.visible() ?? false;
-            if (!visible) return;
+            if (!this.open()) return;
             const trigger = this.triggerRef()?.nativeElement;
             const panel = this.panelRef()?.nativeElement;
             if (!trigger || !panel) return;
@@ -176,28 +108,69 @@ export class PiDropdown {
 
             updatePosition();
 
+            if (this._focusFirstOnOpen) {
+                this._focusFirstOnOpen = false;
+                const firstEnabled = this.renderedItems().findIndex((item) => !item.disabled);
+                if (firstEnabled >= 0) {
+                    this.keyManager.setActiveIndex(firstEnabled);
+                    this.itemButtons()[firstEnabled]?.nativeElement.focus();
+                }
+            }
+
             const unbind = this._overlay.bindDismiss({
                 panelEl: panel,
                 triggerEl: trigger,
                 onReposition: updatePosition,
-                onDismiss: () => this.menuTrigger()?.close(),
+                onDismiss: () => this.open.set(false),
             });
             onCleanup(unbind);
         });
     }
 
-    protected onAriaItemSelected(key: string | undefined): void {
-        if (!key) return;
-        const item = this.items().find((i) => i.key === key);
-        if (!item || item.disabled) return;
+    protected onTriggerClick(): void {
+        this._focusFirstOnOpen = false;
+        this.open.update((v) => !v);
+    }
+
+    protected onTriggerKeyDown(event: KeyboardEvent): void {
+        if (event.key === 'ArrowDown' && !this.open()) {
+            event.preventDefault();
+            this._focusFirstOnOpen = true;
+            this.open.set(true);
+            return;
+        }
+        if (event.key === 'Escape' && this.open()) {
+            event.preventDefault();
+            this.open.set(false);
+        }
+    }
+
+    protected onItemClick(item: IPiDropdownItem): void {
+        if (item.disabled) return;
         this.itemSelect.emit(item);
+        this.open.set(false);
     }
 
     protected onPanelKeyDown(event: KeyboardEvent): void {
         if (event.defaultPrevented) return;
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            this.open.set(false);
+            this._focusTrigger();
+            return;
+        }
         const result = this.keyManager.onKeyDown(event);
         if (result.handled && result.index >= 0) {
             this.itemButtons()[result.index]?.nativeElement.focus();
         }
+    }
+
+    private _focusTrigger(): void {
+        const trigger = this.triggerRef()?.nativeElement;
+        if (!trigger) return;
+        const focusable = trigger.querySelector<HTMLElement>(
+            'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+        );
+        (focusable ?? trigger).focus();
     }
 }

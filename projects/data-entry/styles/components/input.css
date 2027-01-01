@@ -14,28 +14,30 @@
 }
 
 .pi-input-addon {
+    box-sizing: border-box;
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
-    height: calc(var(--pi-spacing) * 9);
+    height: var(--pi-control-height-md, 40px);
     border: 1px solid var(--pi-border-strong);
     background-color: var(--pi-bg-subtle);
     font-family: var(--pi-font-mono);
     font-size: 12px;
+    line-height: 1;
     color: var(--pi-text-secondary);
     padding-inline: calc(var(--pi-spacing) * 3.5);
 
     &.pi-input-addon--sm {
-        height: calc(var(--pi-spacing) * 8);
+        height: var(--pi-control-height-sm, 32px);
         padding-inline: calc(var(--pi-spacing) * 3);
     }
 
     &.pi-input-addon--md {
-        height: calc(var(--pi-spacing) * 9);
+        height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-input-addon--lg {
-        height: calc(var(--pi-spacing) * 10);
+        height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-input-addon--before {
@@ -52,13 +54,15 @@
 }
 
 .pi-input {
+    box-sizing: border-box;
     display: inline-flex;
     flex: 1 1 0%;
     min-width: 0;
-    height: calc(var(--pi-spacing) * 9);
+    height: var(--pi-control-height-md, 40px);
     align-items: center;
     gap: calc(var(--pi-spacing) * 2);
     padding-inline: calc(var(--pi-spacing) * 3.5);
+    padding-block: 0;
     font-size: 14px;
     border: 1px solid var(--pi-border-strong);
     border-radius: var(--pi-radius-md);
@@ -69,16 +73,16 @@
         opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-input--sm {
-        height: calc(var(--pi-spacing) * 8);
+        height: var(--pi-control-height-sm, 32px);
         padding-inline: calc(var(--pi-spacing) * 3);
     }
 
     &.pi-input--md {
-        height: calc(var(--pi-spacing) * 9);
+        height: var(--pi-control-height-md, 40px);
     }
 
     &.pi-input--lg {
-        height: calc(var(--pi-spacing) * 10);
+        height: var(--pi-control-height-lg, 44px);
     }
 
     &.pi-input--has-before {
@@ -188,6 +192,7 @@
     .pi-input-affix-slot {
         display: inline-flex;
         align-items: center;
+        line-height: 1;
         color: var(--pi-text-muted);
 
         &:empty {
@@ -196,12 +201,16 @@
     }
 
     .pi-input-control {
+        box-sizing: border-box;
         width: 100%;
+        height: 100%;
         min-width: 0;
         flex: 1 1 0%;
         border: 0;
+        padding: 0;
         background: transparent;
         font-size: inherit;
+        line-height: normal;
         color: var(--pi-text);
         outline: none;
 
@@ -243,6 +252,7 @@
     .pi-input-count {
         flex-shrink: 0;
         font-size: 12px;
+        line-height: 1;
         font-variant-numeric: tabular-nums;
         color: var(--pi-text-muted);
     }

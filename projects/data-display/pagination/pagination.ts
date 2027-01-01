@@ -171,14 +171,10 @@ export class PaginationComponent {
     protected readonly simpleInputClasses = computed(() => 'pi-pagination-simple-input');
 
     protected readonly pageItems = computed<ReadonlyArray<IPaginationToken>>(() =>
-        this._buildTokens(false)
+        this._buildTokens()
     );
 
-    protected readonly compactPageItems = computed<ReadonlyArray<IPaginationToken>>(() =>
-        this._buildTokens(true)
-    );
-
-    private _buildTokens(compact: boolean): ReadonlyArray<IPaginationToken> {
+    private _buildTokens(): ReadonlyArray<IPaginationToken> {
         const total = this.totalPages();
         const current = this.currentPage();
         const isDisabled = this.disabled();
@@ -204,24 +200,6 @@ export class PaginationComponent {
                 : 'pi-pagination-btn pi-pagination-jump',
             key: kind,
         });
-
-        if (compact) {
-            if (total <= 3) {
-                return Array.from({ length: total }, (_, idx) => makePage(idx + 1));
-            }
-            const tokens: IPaginationToken[] = [makePage(1)];
-            if (current > 2) {
-                tokens.push(makeJump('jump-prev'));
-            }
-            if (current !== 1 && current !== total) {
-                tokens.push(makePage(current));
-            }
-            if (current < total - 1) {
-                tokens.push(makeJump('jump-next'));
-            }
-            tokens.push(makePage(total));
-            return tokens;
-        }
 
         if (total <= 7) {
             return Array.from({ length: total }, (_, idx) => makePage(idx + 1));

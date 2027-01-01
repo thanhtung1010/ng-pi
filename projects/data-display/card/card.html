@@ -7,15 +7,19 @@
 
     @if (hasHeader()) {
         <div [class]="headerClasses()">
-            @if (title()) {
-                <h3 class="pi-card-title">{{ title() }}</h3>
-            }
-            <div class="pi-card-extra">
-                @if (extra()) {
-                    <span class="pi-card-extra-text">{{ extra() }}</span>
+            @if (hasCustomHeader()) {
+                <ng-content select="[piCardHeader]" />
+            } @else {
+                @if (title()) {
+                    <h3 class="pi-card-title">{{ title() }}</h3>
                 }
-                <ng-content select="[piCardExtra]" />
-            </div>
+                <div class="pi-card-extra">
+                    @if (extra()) {
+                        <span class="pi-card-extra-text">{{ extra() }}</span>
+                    }
+                    <ng-content select="[piCardExtra]" />
+                </div>
+            }
         </div>
     }
 

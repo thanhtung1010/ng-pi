@@ -1,22 +1,20 @@
-<div #rootRef [class]="wrapperClasses()">
-    <button
-        #triggerRef
-        type="button"
-        ngCombobox
-        #combobox="ngCombobox"
-        [disabled]="isDisabled()"
-        [readonly]="readonly()"
-        [expanded]="open()"
-        (expandedChange)="onExpandedChange($event)"
-        class="pi-phone-input-country-btn"
-        [attr.aria-label]="countryButtonAriaLabel()"
-    >
-        @if (showFlag()) {
-            <span class="pi-phone-input-flag" aria-hidden="true">{{ activeCountry().flag }}</span>
-        }
-        <span class="pi-phone-input-dial">{{ activeCountry().dialCode }}</span>
-        <pi-icon name="chevron-down" [size]="13" class="pi-phone-input-caret" />
-    </button>
+<div [class]="wrapperClasses()">
+    <pi-select
+        class="pi-phone-input-select"
+        [size]="size()"
+        [options]="countryOptions()"
+        [value]="activeCountry().code"
+        [disabled]="isCountrySelectDisabled()"
+        [searchable]="true"
+        [clearable]="false"
+        [panelMinWidth]="280"
+        [ariaLabel]="countryButtonAriaLabel()"
+        [searchPlaceholder]="searchPlaceholder()"
+        [emptyText]="emptyText()"
+        [valueTemplate]="phoneValueTpl"
+        [optionTemplate]="phoneOptionTpl"
+        (valueChange)="onSelectCountryChange($event)"
+    />
 
     <span class="pi-phone-input-divider" aria-hidden="true"></span>
 
@@ -34,68 +32,28 @@
     />
 </div>
 
-<ng-template ngComboboxPopup [combobox]="combobox">
-    <div
-        #panelRef
-        class="pi-geo-panel"
-        animate.enter="pi-unroll-down-enter"
-        animate.leave="pi-unroll-down-leave"
-        [style.top.px]="coords().top"
-        [style.left.px]="coords().left"
-        [style.width.px]="coords().width"
-        [style.transformOrigin]="coords().transformOrigin"
-    >
-        <div class="pi-geo-search">
-            <pi-icon name="search" [size]="14" class="pi-geo-search-icon" />
-            <input
-                type="text"
-                class="pi-geo-search-input"
-                [placeholder]="searchPlaceholder()"
-                [value]="query()"
-                (focusin)="widgetRef.onFocusin()"
-                (focusout)="widgetRef.onFocusout($event)"
-                (input)="onSearchInput($event)"
-                (click)="$event.stopPropagation()"
-            />
-        </div>
+<ng-template #phoneValueTpl let-opt>
+    <span class="pi-phone-input-country-value">
+        @if (showFlag() && opt.data?.flag) {
+            <span class="pi-phone-input-flag" aria-hidden="true">{{ opt.data.flag }}</span>
+        }
+        <span class="pi-phone-input-dial">{{ opt.data?.dialCode ?? activeCountry().dialCode }}</span>
+    </span>
+</ng-template>
 
-        <div
-            ngComboboxWidget
-            #widgetRef="ngComboboxWidget"
-            ngListbox
-            #listbox="ngListbox"
-            [activeDescendant]="listbox.activeDescendant()"
-            [disabled]="isDisabled()"
-            [value]="ariaSelectedValues()"
-            (valueChange)="onAriaCountryChange($event)"
-            class="pi-geo-options"
-        >
-            @for (opt of filteredOptions(); track opt.country.code) {
-                <button
-                    type="button"
-                    ngOption
-                    [value]="opt.country.code"
-                    [label]="opt.displayName"
-                    class="pi-geo-option"
-                    [class.pi-geo-option--selected]="opt.selected"
-                >
-                    <span class="pi-geo-option-main">
-                        @if (showFlag()) {
-                            <span class="pi-geo-option-flag" aria-hidden="true">{{ opt.country.flag }}</span>
-                        }
-                        <span class="pi-geo-option-label">{{ opt.displayName }}</span>
-                        <span class="pi-geo-option-code">{{ opt.country.code }}</span>
-                    </span>
-                    <span class="pi-geo-option-right">
-                        <span class="pi-geo-option-dial">{{ opt.country.dialCode }}</span>
-                        @if (opt.selected) {
-                            <pi-icon name="check" [size]="14" class="pi-geo-option-check" />
-                        }
-                    </span>
-                </button>
-            } @empty {
-                <pi-result status="empty" size="sm" [title]="emptyText()" />
+<ng-template #phoneOptionTpl let-opt>
+    <span class="pi-geo-option-row">
+        <span class="pi-geo-option-main">
+            @if (showFlag() && opt.data?.flag) {
+                <span class="pi-geo-option-flag" aria-hidden="true">{{ opt.data.flag }}</span>
             }
-        </div>
-    </div>
+            <span class="pi-geo-option-label">{{ opt.label }}</span>
+            @if (opt.data?.code) {
+                <span class="pi-geo-option-code">{{ opt.data.code }}</span>
+            }
+        </span>
+        @if (opt.data?.dialCode) {
+            <span class="pi-geo-option-dial">{{ opt.data.dialCode }}</span>
+        }
+    </span>
 </ng-template>

@@ -7,6 +7,7 @@
 }
 
 .pi-select-trigger {
+    box-sizing: border-box;
     display: flex;
     width: 100%;
     align-items: center;
@@ -24,15 +25,15 @@
         opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-select-trigger--sm {
-        min-height: calc(var(--pi-spacing) * 8);
+        min-height: var(--pi-control-height-sm, 32px);
         font-size: 12px;
     }
     &.pi-select-trigger--md {
-        min-height: calc(var(--pi-spacing) * 9);
-        font-size: 13px;
+        min-height: var(--pi-control-height-md, 40px);
+        font-size: 14px;
     }
     &.pi-select-trigger--lg {
-        min-height: calc(var(--pi-spacing) * 10);
+        min-height: var(--pi-control-height-lg, 44px);
         font-size: 14px;
     }
 
@@ -118,7 +119,7 @@
         line-height: 1;
         opacity: 0.7;
         cursor: pointer;
-        transition: opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+        transition: opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
         &:hover {
             opacity: 1;

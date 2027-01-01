@@ -1,0 +1,49 @@
+<span
+    #triggerRef
+    class="pi-dropdown-trigger"
+    [attr.aria-expanded]="open()"
+    aria-haspopup="menu"
+    (click)="onTriggerClick()"
+    (keydown)="onTriggerKeyDown($event)"
+>
+    <ng-content />
+</span>
+
+@if (open()) {
+    <div
+        #panelRef
+        role="menu"
+        class="pi-dropdown-panel"
+        [animate.enter]="enterClass()"
+        [animate.leave]="leaveClass()"
+        [style.top.px]="coords().top"
+        [style.left.px]="coords().left"
+        [style.transform-origin]="coords().transformOrigin"
+        (keydown)="onPanelKeyDown($event)"
+    >
+        @for (item of renderedItems(); track item.key) {
+            @if (item.dividerBefore) {
+                <div class="pi-dropdown-divider" role="separator"></div>
+            }
+            <button
+                #dropdownItemBtn
+                type="button"
+                role="menuitem"
+                [disabled]="item.disabled ?? false"
+                [attr.aria-disabled]="item.disabled ? 'true' : null"
+                [class]="item.classes"
+                (click)="onItemClick(item)"
+            >
+                <span class="pi-dropdown-item-main">
+                    @if (item.icon) {
+                        <pi-icon [name]="item.icon" [size]="14" class="pi-dropdown-item-icon" />
+                    }
+                    <span class="pi-dropdown-item-label">{{ item.label }}</span>
+                </span>
+                @if (item.shortcut) {
+                    <span class="pi-dropdown-item-shortcut">{{ item.shortcut }}</span>
+                }
+            </button>
+        }
+    </div>
+}

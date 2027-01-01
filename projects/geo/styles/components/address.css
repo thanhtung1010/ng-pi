@@ -10,7 +10,7 @@
     display: flex;
     flex-direction: column;
     gap: calc(var(--pi-spacing) * 3.5);
-    transition: opacity var(--pi-duration-fast) var(--pi-var(--pi-ease-standard)-standard);
+    transition: opacity var(--pi-duration-fast) var(--pi-ease-standard);
 
     &.pi-address--disabled {
         opacity: 0.72;
@@ -25,7 +25,7 @@
     }
 
     .pi-address-loading-icon {
-        animation: pi-spin 1s linear infinite;
+        animation: pi-spin-rotate 1s linear infinite;
     }
 
     .pi-address-grid {

@@ -1,28 +1,21 @@
-import { Combobox, ComboboxPopup, ComboboxWidget } from '@angular/aria/combobox';
-import { Listbox, Option } from '@angular/aria/listbox';
 import { isPlatformBrowser } from '@angular/common';
 import {
     ChangeDetectionStrategy,
     Component,
-    ElementRef,
     PLATFORM_ID,
     afterNextRender,
     booleanAttribute,
     computed,
-    effect,
     forwardRef,
     inject,
     input,
     model,
     output,
     signal,
-    viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
-import { IconComponent } from '@ng-pi/base/icon';
-import { PiOverlayService } from '@ng-pi/base/internal/overlay';
-import { ResultComponent } from '@ng-pi/base/result';
+import { IPiSelectOption, PiSelect } from '@ng-pi/data-entry/select';
 import {
     PI_PHONE_RULES,
     PiCountry,
@@ -37,15 +30,13 @@ import type { CountryCode } from 'libphonenumber-js/min';
 
 type PhoneLibModule = typeof import('libphonenumber-js/min');
 
-interface PiPhoneCountryOptionView {
-    readonly country: PiCountry;
-    readonly displayName: string;
-    readonly selected: boolean;
+interface IPiPhoneCountrySelectOption extends IPiSelectOption {
+    readonly data: PiCountry;
 }
 
 @Component({
     selector: 'pi-phone-input',
-    imports: [IconComponent, ResultComponent, Combobox, ComboboxPopup, ComboboxWidget, Listbox, Option],
+    imports: [PiSelect],
     templateUrl: './phone-input.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
@@ -60,7 +51,6 @@ interface PiPhoneCountryOptionView {
     },
 })
 export class PiPhoneInput implements ControlValueAccessor, FormValueControl<string> {
-    private readonly _overlay = inject(PiOverlayService);
     private readonly _geoData = inject(PiGeoDataService);
     private readonly _isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
     private _phoneLibPromise: Promise<PhoneLibModule> | null = null;
@@ -88,21 +78,9 @@ export class PiPhoneInput implements ControlValueAccessor, FormValueControl<stri
     readonly countryChange = output<string>();
     readonly touch = output<void>();
 
-    protected readonly open = signal(false);
-    protected readonly query = signal('');
     protected readonly displayValue = signal('');
     protected readonly selectedCountryCode = signal<string | null>(null);
-    protected readonly coords = signal({
-        top: -9999,
-        left: -9999,
-        width: 280,
-        transformOrigin: 'top left',
-    });
     private readonly _cvaDisabled = signal(false);
-
-    protected readonly rootRef = viewChild<ElementRef<HTMLElement>>('rootRef');
-    protected readonly triggerRef = viewChild<ElementRef<HTMLElement>>('triggerRef');
-    protected readonly panelRef = viewChild<ElementRef<HTMLElement>>('panelRef');
 
     private _onChange: (value: string) => void = () => undefined;
     private _onTouched: () => void = () => undefined;
@@ -113,37 +91,10 @@ export class PiPhoneInput implements ControlValueAccessor, FormValueControl<stri
                 void this._geoData.getCountries();
             }
         });
-
-        effect((onCleanup) => {
-            if (!this.open()) return;
-            const anchor = this.rootRef()?.nativeElement ?? this.triggerRef()?.nativeElement;
-            const trigger = this.triggerRef()?.nativeElement;
-            const panel = this.panelRef()?.nativeElement;
-            if (!anchor || !trigger || !panel) return;
-
-            const updatePosition = (): void => {
-                const pos = this._overlay.computePosition(anchor, panel, 'bottom-start', 6);
-                this.coords.set({
-                    top: pos.top,
-                    left: pos.left,
-                    width: Math.max(anchor.offsetWidth, 260),
-                    transformOrigin: pos.transformOrigin,
-                });
-            };
-
-            updatePosition();
-
-            const unbind = this._overlay.bindDismiss({
-                triggerEl: anchor,
-                panelEl: panel,
-                onReposition: updatePosition,
-                onDismiss: () => this.close(),
-            });
-            onCleanup(unbind);
-        });
     }
 
     protected readonly isDisabled = computed(() => this.disabled() || this._cvaDisabled());
+    protected readonly isCountrySelectDisabled = computed(() => this.isDisabled() || this.readonly());
 
     protected readonly resolvedCountries = computed<readonly PiCountry[]>(
         () => this.countries() ?? this._geoData.countries(),
@@ -173,33 +124,29 @@ export class PiPhoneInput implements ControlValueAccessor, FormValueControl<stri
         };
     });
 
-    protected readonly ariaSelectedValues = computed<string[]>(() => [this.activeCountry().code]);
-
     protected readonly orderedCountries = computed(() =>
         sortCountriesWithPreferred(this.resolvedCountries(), this.preferredCountries()),
     );
 
-    protected readonly filteredOptions = computed<readonly PiPhoneCountryOptionView[]>(() => {
-        const q = this.query().trim().toLowerCase();
-        const current = this.activeCountry().code.toUpperCase();
+    protected readonly countryOptions = computed<readonly IPiPhoneCountrySelectOption[]>(() => {
         const isVi = this.locale() === 'vi';
-
-        return this.orderedCountries()
-            .filter((country) => {
-                if (!q) return true;
-                return (
-                    country.name.toLowerCase().includes(q) ||
-                    country.nameVi.toLowerCase().includes(q) ||
-                    country.code.toLowerCase().includes(q) ||
-                    (country.alpha3?.toLowerCase().includes(q) ?? false) ||
-                    country.dialCode.toLowerCase().includes(q)
-                );
-            })
-            .map((country) => ({
-                country,
-                displayName: isVi ? country.nameVi : country.name,
-                selected: country.code.toUpperCase() === current,
-            }));
+        const list = this.orderedCountries();
+        const source = list.length > 0 ? list : [this.activeCountry()];
+        return source.map((country) => {
+            const label = isVi ? country.nameVi : country.name;
+            return {
+                value: country.code,
+                label,
+                searchText: [
+                    country.name,
+                    country.nameVi,
+                    country.code,
+                    country.alpha3 ?? '',
+                    country.dialCode,
+                ].join(' '),
+                data: country,
+            };
+        });
     });
 
     protected readonly isInvalid = computed(() => this.invalid() || this.status() === 'error');
@@ -250,29 +197,13 @@ export class PiPhoneInput implements ControlValueAccessor, FormValueControl<stri
         this._cvaDisabled.set(isDisabled);
     }
 
-    protected onExpandedChange(next: boolean): void {
+    protected onSelectCountryChange(next: string | readonly string[] | null): void {
         if (this.isDisabled() || this.readonly()) return;
-        this.open.set(next);
-        this.query.set('');
-    }
-
-    protected close(): void {
-        if (!this.open()) return;
-        this.open.set(false);
-        this.query.set('');
-    }
-
-    protected onAriaCountryChange(values: string[]): void {
-        const code = values[0];
-        if (!code) {
-            this.close();
-            return;
-        }
+        const code = typeof next === 'string' && next.length > 0 ? next : null;
+        if (!code) return;
         const country = findCountryByCode(this.resolvedCountries(), code);
         if (country) {
             this.selectCountry(country);
-        } else {
-            this.close();
         }
     }
 
@@ -280,13 +211,7 @@ export class PiPhoneInput implements ControlValueAccessor, FormValueControl<stri
         if (this.isDisabled() || this.readonly()) return;
         this.selectedCountryCode.set(country.code);
         this.countryChange.emit(country.code);
-        this.close();
         this._processRawInput(this.displayValue());
-    }
-
-    protected onSearchInput(event: Event): void {
-        const target = event.target as HTMLInputElement | null;
-        this.query.set(target?.value ?? '');
     }
 
     protected onNumberFocus(): void {
